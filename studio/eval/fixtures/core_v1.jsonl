@@ -1,0 +1,10 @@
+{"id": "core_v1_py_completion_add", "category": "code_completion", "language": "python", "prompt": "def add(a, b):\n    ", "expected": "return a + b"}
+{"id": "core_v1_py_completion_greet", "category": "code_completion", "language": "python", "prompt": "def greet(name):\n    ", "expected": "return f\"Hello, {name}!\""}
+{"id": "core_v1_py_function_clamp", "category": "function_generation", "language": "python", "prompt": "def clamp(value, low, high):\n    ", "expected": "return max(low, min(value, high))"}
+{"id": "core_v1_py_debug_median", "category": "debugging", "language": "python", "prompt": "def median(values):\n    values = sorted(values)\n    n = len(values)\n    if n == 0:\n        raise ValueError(\"empty input\")\n    mid = n // 2\n    ", "expected": "if n % 2:\n        return values[mid]\n    return (values[mid - 1] + values[mid]) / 2"}
+{"id": "core_v1_py_syntax_divide", "category": "syntax_correctness", "language": "python", "prompt": "def divide(a, b):\n    if b == 0:\n        raise ValueError(\"b must not be zero\")\n    ", "expected": "return a / b"}
+{"id": "core_v1_py_refactor_square", "category": "refactoring", "language": "python", "prompt": "def square(n):\n    result = n * n\n    ", "expected": "return result"}
+{"id": "core_v1_explain_ternary", "category": "code_explanation", "language": "text", "prompt": "# Explain this line of Python\nvalue = a if a > b else b\n", "expected": "It assigns the larger of a and b to value."}
+{"id": "core_v1_instruction_length", "category": "instruction_understanding", "language": "python", "prompt": "Instruction: write a Python function that returns the length of a list.\n", "expected": "def length(items):\n    return len(items)"}
+{"id": "core_v1_unit_test_add", "category": "unit_test_pass_rate", "language": "python", "prompt": "def test_add():\n    assert add(1, 2) == 3\n", "expected": "assert add(2, 3) == 5"}
+{"id": "core_v1_multi_file_helper", "category": "multi_file_project_understanding", "language": "python", "prompt": "File: utils.py\ndef helper():\n    return 1\n\nFile: main.py\nfrom utils import helper\n", "expected": "print(helper())"}

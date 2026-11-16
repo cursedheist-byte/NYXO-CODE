@@ -1,0 +1,255 @@
+{
+  "count": 25,
+  "tasks": [
+    {
+      "task_id": "heldout-python-001",
+      "kind": "code_completion",
+      "language": "python",
+      "prompt": "    try:\n        if args.path == \"-\":\n            json_data = sys.stdin.read()\n        else:\n",
+      "expected": "            json_data = Path(args.path).read_text()",
+      "syntax_mode": "combined",
+      "origin": "corpus-v2 test split",
+      "prompt_tokens": 29
+    },
+    {
+      "task_id": "heldout-python-002",
+      "kind": "code_completion",
+      "language": "python",
+      "prompt": "        ('https', core_options, {}),\n        ('httpie', manager_options, {'is_top_level_cmd': True}),\n    ]:\n        with open((MAN_PAGE_PATH / program_name).with_suffix('.1'), 'w') as stream:\n",
+      "expected": "            stream.write(to_man_page(program_name, spec, **config))",
+      "syntax_mode": "combined",
+      "origin": "corpus-v2 test split",
+      "prompt_tokens": 68
+    },
+    {
+      "task_id": "heldout-python-003",
+      "kind": "code_completion",
+      "language": "python",
+      "prompt": "                confidence=bandit.HIGH,\n                cwe=issue.Cwe.CLEARTEXT_TRANSMISSION,\n",
+      "expected": "                text=\"You should not use SNMPv3 without encryption. \"",
+      "syntax_mode": "combined",
+      "origin": "corpus-v2 test split",
+      "prompt_tokens": 39
+    },
+    {
+      "task_id": "heldout-python-004",
+      "kind": "code_completion",
+      "language": "python",
+      "prompt": "        print(\"usage: proxy {enable,disable,status}\", file=sys.stderr)\n\n\ndef cmdline(*items):\n",
+      "expected": "    print(list2cmdline(items))",
+      "syntax_mode": "combined",
+      "origin": "corpus-v2 test split",
+      "prompt_tokens": 31
+    },
+    {
+      "task_id": "heldout-javascript-005",
+      "kind": "code_completion",
+      "language": "javascript",
+      "prompt": "    isModalShowing: false,\n    setIsModalShowing,\n    environmentNames: null,\n",
+      "expected": "    hookSettings: null,",
+      "syntax_mode": "combined",
+      "origin": "corpus-v2 test split",
+      "prompt_tokens": 26
+    },
+    {
+      "task_id": "heldout-javascript-006",
+      "kind": "code_completion",
+      "language": "javascript",
+      "prompt": "  return line.trim() === '';\n}\n\nfunction firstNonWhitespaceIndex(line) {\n  const match = /\\S/u.exec(line);\n",
+      "expected": "  return match == null ? 0 : match.index;",
+      "syntax_mode": "combined",
+      "origin": "corpus-v2 test split",
+      "prompt_tokens": 39
+    },
+    {
+      "task_id": "heldout-javascript-007",
+      "kind": "code_completion",
+      "language": "javascript",
+      "prompt": "  console.log('treeshaken baz6')\n}\nexport const removed = () => {\n  console.log('treeshaken removed')\n}\n",
+      "expected": "export default () => {",
+      "syntax_mode": "combined",
+      "origin": "corpus-v2 test split",
+      "prompt_tokens": 38
+    },
+    {
+      "task_id": "heldout-javascript-008",
+      "kind": "code_completion",
+      "language": "javascript",
+      "prompt": "              </p>\n            </div>\n            <div className=\"padding-top--md\">\n              <GridBlock contents={supportLinks} layout=\"threeColumn\" />\n            </div>\n          </div>\n        </Container>\n      </div>\n    );\n  }\n}\n\n",
+      "expected": "export default function HelpPage(props) {",
+      "syntax_mode": "combined",
+      "origin": "corpus-v2 test split",
+      "prompt_tokens": 63
+    },
+    {
+      "task_id": "heldout-typescript-009",
+      "kind": "code_completion",
+      "language": "typescript",
+      "prompt": "    console.error('  '.repeat(depth) + dep)\n    const deps = dependencies[dep]\n",
+      "expected": "    if (deps && !dep.includes('node_modules')) {",
+      "syntax_mode": "combined",
+      "origin": "corpus-v2 test split",
+      "prompt_tokens": 27
+    },
+    {
+      "task_id": "heldout-typescript-010",
+      "kind": "code_completion",
+      "language": "typescript",
+      "prompt": "export const importMetaResolveWithCustomHookString: string = /* js */ `\n\n  (() => {\n    const resolve = 'resolve'\n",
+      "expected": "    return (specifier, importer) =>",
+      "syntax_mode": "combined",
+      "origin": "corpus-v2 test split",
+      "prompt_tokens": 31
+    },
+    {
+      "task_id": "heldout-typescript-011",
+      "kind": "code_completion",
+      "language": "typescript",
+      "prompt": "// the CommonJS entrypoint settles its re-export accessors into data properties, so callers do not read every API through a getter\nconst validateDescriptor = Object.getOwnPropertyDescriptor(z1, \"validate\");\n",
+      "expected": "if (typeof validateDescriptor?.value !== \"function\") {",
+      "syntax_mode": "combined",
+      "origin": "corpus-v2 test split",
+      "prompt_tokens": 52
+    },
+    {
+      "task_id": "heldout-typescript-012",
+      "kind": "code_completion",
+      "language": "typescript",
+      "prompt": "    throw new GraphQLError(\n      'Subscription field must return Async Iterable. ' +\n        `Received: ${inspect(result)}.`,\n    );\n  }\n\n",
+      "expected": "  return result;",
+      "syntax_mode": "combined",
+      "origin": "corpus-v2 test split",
+      "prompt_tokens": 40
+    },
+    {
+      "task_id": "probe-generation-python-001",
+      "kind": "code_generation",
+      "language": "python",
+      "prompt": "Write a Python function add(a, b) that returns the sum of two numbers.",
+      "expected": "return",
+      "syntax_mode": "completion",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt_tokens": 21
+    },
+    {
+      "task_id": "probe-generation-javascript-001",
+      "kind": "code_generation",
+      "language": "javascript",
+      "prompt": "Write a JavaScript function add(a, b) that returns the sum of two numbers.",
+      "expected": "return",
+      "syntax_mode": "completion",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt_tokens": 21
+    },
+    {
+      "task_id": "probe-generation-typescript-001",
+      "kind": "code_generation",
+      "language": "typescript",
+      "prompt": "Write a TypeScript function add(a: number, b: number): number that returns a + b.",
+      "expected": "return",
+      "syntax_mode": "completion",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt_tokens": 23
+    },
+    {
+      "task_id": "probe-generation-python-csv-001",
+      "kind": "code_generation",
+      "language": "python",
+      "prompt": "Write a Python function that reads a CSV file and returns its header row.",
+      "expected": "def",
+      "syntax_mode": "completion",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt_tokens": 19
+    },
+    {
+      "task_id": "probe-understanding-english-001",
+      "kind": "requirement_extraction",
+      "language": "text",
+      "prompt": "Extract the explicit requirements from: Build a small web store with login and an admin area for managing products. Do not invent unspecified technologies.",
+      "expected": "admin",
+      "syntax_mode": null,
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt_tokens": 41
+    },
+    {
+      "task_id": "probe-understanding-hinglish-001",
+      "kind": "intent_extraction",
+      "language": "text",
+      "prompt": "Is nirdesh ka coding objective batao: \"Python mein CSV file padho aur invalid rows ko alag report karo.\"",
+      "expected": "Python",
+      "syntax_mode": null,
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt_tokens": 41
+    },
+    {
+      "task_id": "probe-explanation-python-001",
+      "kind": "code_explanation",
+      "language": "python",
+      "prompt": "Explain what this Python function does:\n\ndef f(xs):\n    return sum(xs) / len(xs)",
+      "expected": "average",
+      "syntax_mode": null,
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt_tokens": 31
+    },
+    {
+      "task_id": "probe-explanation-javascript-001",
+      "kind": "code_explanation",
+      "language": "javascript",
+      "prompt": "Explain what this JavaScript function does:\n\nfunction f(xs) { return xs.reduce((a, b) => a + b, 0); }",
+      "expected": "sum",
+      "syntax_mode": null,
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt_tokens": 38
+    },
+    {
+      "task_id": "probe-debugging-python-001",
+      "kind": "debugging",
+      "language": "python",
+      "prompt": "Find and fix the bug in this function:\n\ndef double(x):\n    x * 2",
+      "expected": "return",
+      "syntax_mode": "completion",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt_tokens": 23
+    },
+    {
+      "task_id": "probe-debugging-javascript-001",
+      "kind": "debugging",
+      "language": "javascript",
+      "prompt": "Find and fix the bug in this function:\n\nfunction double(x) {\n  x * 2;\n}",
+      "expected": "return",
+      "syntax_mode": "completion",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt_tokens": 27
+    },
+    {
+      "task_id": "probe-debugging-typescript-001",
+      "kind": "debugging",
+      "language": "typescript",
+      "prompt": "Find and fix the type error in this function:\n\nfunction double(x: number) {\n  return x * \"2\";\n}",
+      "expected": "number",
+      "syntax_mode": "completion",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt_tokens": 32
+    },
+    {
+      "task_id": "probe-multifile-consistency-001",
+      "kind": "repository_engineering",
+      "language": "text",
+      "prompt": "Given these files, name one cross-file consistency risk before merging:\n\nfrontend/login.ts calls POST /login\nbackend/auth.py handles /login and returns a token\nschema.sql defines users(id, email, password_hash)",
+      "expected": "login",
+      "syntax_mode": null,
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt_tokens": 69
+    },
+    {
+      "task_id": "probe-multifile-order-001",
+      "kind": "repository_engineering",
+      "language": "text",
+      "prompt": "Given these files, what is the correct initialization order?\n\nconfig.py defines DATABASE_URL\ndb.py imports config and opens a connection\nmain.py imports both",
+      "expected": "config",
+      "syntax_mode": null,
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt_tokens": 44
+    }
+  ]
+}

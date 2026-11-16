@@ -1,0 +1,22 @@
+{
+  "algorithm": "byte_level_bpe",
+  "add_prefix_space": false,
+  "min_frequency": 1,
+  "normalization": "identity",
+  "special_tokens": [
+    "<pad>",
+    "<unk>",
+    "<bos>",
+    "<eos>",
+    "<system>",
+    "<user>",
+    "<assistant>",
+    "<tool>",
+    "<code>",
+    "</code>",
+    "<image>"
+  ],
+  "unk_token": "<unk>",
+  "version": "0.1.0",
+  "vocab_size": 512
+}

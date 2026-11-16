@@ -1,0 +1,28 @@
+{"id":"en-requirement-001","category":"english","language":"en","text":"Build a secure login flow with email verification, rate limiting, and clear error messages."}
+{"id":"en-requirement-002","category":"english","language":"en","text":"Please explain why this function returns an empty list when the database contains matching rows."}
+{"id":"en-error-001","category":"english","language":"en","text":"The request timed out after 30 seconds; retry with exponential backoff and preserve the original error."}
+{"id":"en-markdown-001","category":"markdown","language":"en","text":"## API contract\n\n- `POST /v1/projects/{project_id}/tokens`\n- Returns JSON with `token_id` and `expires_at`."}
+{"id":"hinglish-001","category":"hinglish","language":"hinglish","text":"Mujhe ek login page banana hai jisme OTP verification bhi ho."}
+{"id":"hinglish-002","category":"hinglish","language":"hinglish","text":"Is error ko fix karo aur existing tests ko break mat karna."}
+{"id":"hinglish-003","category":"hinglish","language":"hinglish","text":"Mere project mein API integration add karo, lekin secret key code mein hard-code nahi honi chahiye."}
+{"id":"hinglish-004","category":"hinglish","language":"hinglish","text":"Ye function properly kaam nahi kar raha; problem kahan hai?"}
+{"id":"hindi-001","category":"hindi","language":"hi","text":"मुझे एक सुरक्षित लॉगिन पृष्ठ बनाना है जिसमें ईमेल सत्यापन हो।"}
+{"id":"hindi-002","category":"hindi","language":"hi","text":"इस फ़ंक्शन को पढ़कर बताइए कि त्रुटि क्यों आ रही है।"}
+{"id":"hindi-003","category":"hindi","language":"hi","text":"कृपया उपयोगकर्ता की अनुमति के बिना फ़ाइलों को न बदलें।"}
+{"id":"mixed-001","category":"mixed-script","language":"hi-en","text":"Mujhe Python में एक API बनानी है जो JSON response लौटाए।"}
+{"id":"mixed-002","category":"mixed-script","language":"hi-en","text":"इस function को optimize करो और React component mein CSS add karo."}
+{"id":"mixed-003","category":"mixed-script","language":"hi-en","text":"Ye error क्यों आ रहा है? Check the stack trace before changing code."}
+{"id":"python-001","category":"code","language":"python","text":"def normalize_path(value: str) -> str:\n    return value.strip().replace('\\\\', '/')\n"}
+{"id":"javascript-001","category":"code","language":"javascript","text":"const response = await fetch(`/api/projects/${projectId}`, { method: 'GET' });\n"}
+{"id":"typescript-001","category":"code","language":"typescript","text":"type Result<T> = { ok: true; value: T } | { ok: false; error: Error };\n"}
+{"id":"cpp-001","category":"code","language":"cpp","text":"std::unordered_map<std::string, int> counts;\nfor (const auto& item : items) { ++counts[item.name]; }\n"}
+{"id":"rust-001","category":"code","language":"rust","text":"fn parse_id(input: &str) -> Result<u64, ParseIntError> { input.parse::<u64>() }\n"}
+{"id":"go-001","category":"code","language":"go","text":"if err := json.NewDecoder(r.Body).Decode(&payload); err != nil { return err }\n"}
+{"id":"sql-001","category":"code","language":"sql","text":"SELECT user_id, COUNT(*) AS total FROM orders WHERE created_at >= :since GROUP BY user_id;\n"}
+{"id":"html-css-001","category":"code","language":"html-css","text":"<button class=\"primary-action\" aria-label=\"Save changes\">Save</button>\n.grid { display: grid; gap: 1rem; }\n"}
+{"id":"data-001","category":"data","language":"json-yaml","text":"{\"project_id\":\"nyxo-demo\",\"enabled\":true,\"limits\":{\"requests_per_minute\":60}}\nfeatures:\n  - tokenizer\n  - evaluation\n"}
+{"id":"shell-001","category":"shell","language":"shell","text":"python -m pytest tests/tokenizer -q && git diff --check\n"}
+{"id":"unicode-001","category":"unicode","language":"mixed","text":"Unicode checks: café, naïve, संयोजन, नमस्ते, emoji 🚀, combining é, and symbols ← → ≠."}
+{"id":"identifier-001","category":"code","language":"mixed","text":"very_long_identifier_name_for_repository_level_refactoring_v2_with_HTTPStatus429_and_UUID_7f3a"}
+{"id":"whitespace-001","category":"whitespace","language":"mixed","text":"tabs:\tvalue\nspaces:    value\nblank line follows\n\nend"}
+{"id":"paths-001","category":"paths","language":"mixed","text":"C:\\Users\\developer\\NYXO-CODE\\src\\tokenizer\\config.py and https://example.invalid/api/v2?limit=20"}

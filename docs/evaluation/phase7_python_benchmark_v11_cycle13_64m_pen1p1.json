@@ -1,0 +1,5124 @@
+{
+  "suite": "phase7-python-benchmark-v2",
+  "task_count": 39,
+  "categories": [
+    "algorithms",
+    "arithmetic_strings",
+    "async_python",
+    "basic_functions",
+    "classes_oop",
+    "conditions_loops",
+    "debugging",
+    "exception_handling",
+    "file_handling",
+    "lists_dicts",
+    "multi_file_projects",
+    "natural_language_instructions",
+    "recursion",
+    "refactoring",
+    "stdlib",
+    "type_hints",
+    "unit_tests"
+  ],
+  "decoding": {
+    "add_bos": false,
+    "repetition_penalty": 1.1,
+    "temperature": 0.0,
+    "max_new_tokens": 120
+  },
+  "checkpoints": [
+    {
+      "label": "phase7-python-cycle13-64m-sft-v11-084cfaf604c7/checkpoint_best_step_00000500",
+      "path": "studio\\workspace\\runs\\phase7-python-cycle13-64m-sft-v11-084cfaf604c7\\checkpoint_best_step_00000500.pt",
+      "sha256": "0f290dd524e65f3de42a60aae04e9aac0cfccca882229d2dcd1146172924d9b2",
+      "add_bos": false,
+      "repetition_penalty": 1.1,
+      "tasks": 39,
+      "non_empty": {
+        "checked": 39,
+        "passed": 39,
+        "rate": 1.0
+      },
+      "substantive": {
+        "checked": 39,
+        "passed": 39,
+        "rate": 1.0
+      },
+      "syntax": {
+        "checked": 39,
+        "passed": 17,
+        "rate": 0.4359
+      },
+      "expected_contained": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "first_line_match": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "exact": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "immediate_eos": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "first_token_eos": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "mean_eos_probability": 0.00617,
+      "mean_completion_tokens": 79.05,
+      "repetition": {
+        "checked": 39,
+        "passed": 11,
+        "rate": 0.2821
+      },
+      "mean_repeated_line_rate": 0.126,
+      "functional_pass_rate": null,
+      "functional_unavailable_reason": "no_isolated_sandbox; generated code is not executed",
+      "categories": {
+        "algorithms": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "arithmetic_strings": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 1,
+            "rate": 0.3333
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "async_python": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "basic_functions": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "classes_oop": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "conditions_loops": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 1,
+            "rate": 0.3333
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "debugging": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "exception_handling": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "file_handling": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "lists_dicts": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "multi_file_projects": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "natural_language_instructions": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "recursion": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "refactoring": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "stdlib": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "type_hints": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "unit_tests": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "duration_seconds": 154.45,
+      "records": [
+        {
+          "task_id": "py-basic-001",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.000368,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 24,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def bit(a, b):\n    if a == 0:\n        return 1\n    else:\n        return 1\n",
+          "lines": 5,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-basic-002",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.000356,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 29,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def multiply_kthan(a, b):\n    if a == 0:\n        return 1\n    else:\n        return True\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-basic-003",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 6,
+          "eos_probability": 6e-06,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\n    \"\"\"Returns a list of the list.\n\n    Parameters\n    ----------\n    name : array\n        Input array-like array-like\n        The list of array-like array-like array-like array-like array-like array-like array-like array-like array-like array-like array-like array-like array-like array-like.\n\n    Returns\n    --------\n    is_like : ndarray\n        Input array-like\n        Output array of arrays.\n\n    Examples\n    --------\n    >>> from numpy as n",
+          "lines": 14,
+          "unique_line_rate": 0.9286,
+          "repeated_line_rate": 0.0714
+        },
+        {
+          "task_id": "py-arith-001",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 49,
+          "eos_probability": 0.000252,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 62,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def median_sort(values):\n    # Check if the array is a middle than 1\n    if len(values) == 0:\n        return False\n\n    # Check if the middle is not None\n    if len(values) < 2:\n        return True\n    else:\n        return True\n",
+          "lines": 9,
+          "unique_line_rate": 0.8889,
+          "repeated_line_rate": 0.1111
+        },
+        {
+          "task_id": "py-arith-002",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 51,
+          "eos_probability": 0.00037,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 83,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def solve_to_th(heit):\n    # Check if the number is a number\n    if not isinstance(heit, int) or (int, float)) and number == 0:\n        return False\n\n    # Check if number is a number is a number is a number is a number\n    if not isinstance(heit, int):\n        return False\n    else:\n        return True\n",
+          "lines": 9,
+          "unique_line_rate": 0.8889,
+          "repeated_line_rate": 0.1111
+        },
+        {
+          "task_id": "py-arith-003",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.000118,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 75,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def parse_patterns(text):\n    \"\"\"\n    Return the string to lowercase.\"\"\"\n    if not isinstance(text, str):\n        return \"\"\n\n    for i in range(len(text)-1):\n        if (str(text[i] == ord('a') and text[i] == '\\b'):\n            return False\n    return True\n",
+          "lines": 9,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-list-001",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.00028,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_prime(n):\n    if n == 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return True\n    return True\n\ndef is_prime(n):\n    if n < 2 or n % 3 == 0:\n        return False\n    if n % 2 == 0:\n        return True\n    for i in range(2, int(n**0.5) + 1) + 1) + 1) + 1) + 1):\n        if n",
+          "lines": 14,
+          "unique_line_rate": 0.7143,
+          "repeated_line_rate": 0.2857
+        },
+        {
+          "task_id": "py-list-002",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000183,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 42,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def remove_words(words):\n    words = []\n    for char in words:\n        if char.isalpha():\n            return False\n        else:\n            return True\n    return True\n",
+          "lines": 8,
+          "unique_line_rate": 0.875,
+          "repeated_line_rate": 0.125
+        },
+        {
+          "task_id": "py-list-003",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 32,
+          "eos_probability": 0.000278,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 69,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def unique_elements(arr):\n    # Check if the list is a list\n    for i in range(len(arr)-1):\n        # Check if the list is a list\n        return False\n\n    # Check if the array is a list\n    if len(arr) < 2:\n        return True\n    else:\n        return True\n",
+          "lines": 10,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-cond-001",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 57,
+          "eos_probability": 0.000262,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 25,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def fuzz_f(n):\n    if n == 1:\n        return 1\n    else:\n        return 1\n",
+          "lines": 5,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-cond-002",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 28,
+          "eos_probability": 0.000133,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return True\n    return True\n\n\n# Test the function\nprint(is_prime(10))  # Output: 3\nprint(is_prime(100))  # Output: 5\nprint(is_prime(is_prime(is_prime(5))  # Output: 4)  # Output",
+          "lines": 11,
+          "unique_line_rate": 0.9091,
+          "repeated_line_rate": 0.0909
+        },
+        {
+          "task_id": "py-cond-003",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 13,
+          "eos_probability": 0.0,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\n    \"\"\"\n    Find the number of numbers.\n\n    This is a numbers.\n\n    Parameters\n    ----------\n    array : array\n        Input array.\n\n    Returns\n    -------\n    ndarray : ndarray\n        Input array of shape of darray\n        Input array.\n\n    Examples\n    >>> import numpy as np\n    >>> from numpy as np\n    >>> import np\n    >>> np\n    >>> np\n    >>> import np\n    >>> np\n    >>> np\n    >>> n",
+          "lines": 22,
+          "unique_line_rate": 0.7727,
+          "repeated_line_rate": 0.2273
+        },
+        {
+          "task_id": "py-rec-001",
+          "category": "recursion",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.000258,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 35,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def sum_list(numbers):\n    total = 0\n    for num in numbers:\n        if num % 2 == 0:\n            total += num\n    return total\n",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-rec-002",
+          "category": "recursion",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.00026,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def power(base, exponent):\n    \"\"\"\n    Returns the input array of a positive integers.\n\n    Parameters\n    ----------\n    x : ndarray\n        The input array of the input array.\n\n    Returns\n    --------\n    y : ndarray\n        Input array.\n\n    Examples\n    >>> import numpy as npower(base)\n    >>> power(base)\n    >>> power(base)\n    >>> power(base)\n    >>> power(base)\n    >>> power(base)\n    >",
+          "lines": 19,
+          "unique_line_rate": 0.7895,
+          "repeated_line_rate": 0.2105
+        },
+        {
+          "task_id": "py-algo-001",
+          "category": "algorithms",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.000136,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 65,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def binary_search(items, target):\n    result = []\n    for i in range(len(len(items)):\n        if (arr[i] == target):\n            result.append(arr[i], target])\n        else:\n            result.append((arr[i], target))\n    return result\n",
+          "lines": 8,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-algo-002",
+          "category": "algorithms",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 46,
+          "eos_probability": 0.000101,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 74,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_sum(numbers):\n    # Check if the number is a dictionary\n    if numbers[0] == 0:\n        return False\n\n    # Check if the number is a positive integer\n    for i in range(len(numbers)-1,-1):\n        if num % 2 == 0:\n            return True\n    return True\n",
+          "lines": 9,
+          "unique_line_rate": 0.8889,
+          "repeated_line_rate": 0.1111
+        },
+        {
+          "task_id": "py-oop-001",
+          "category": "classes_oop",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.000664,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 54,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "class BankAccount(Base):\n    def __init__(self, name):\n        self.name = name\n        self.age = name\n        self.next = name\n        self.next = None\n\n    def __str__(self):\n        return \"Both\"\n",
+          "lines": 8,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-oop-002",
+          "category": "classes_oop",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 45,
+          "eos_probability": 0.000387,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "class Book:\n    def __init__(self, name):\n        self.name = name\n        self.title = name\n        self.age = name\n        self.name = name\n        self.name = name\n        self.name = name\n        self.name = name\n        self.name = name\n        self.name = name\n        self.name = name\n        self.name = name\n        self.name = name\n        self.name = name\n        self.age = name\n        self.name = name\n        self.name = name\n        self.name = name\n        self.name =",
+          "lines": 20,
+          "unique_line_rate": 0.3,
+          "repeated_line_rate": 0.7
+        },
+        {
+          "task_id": "py-exc-001",
+          "category": "exception_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.00016,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 25,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def find_index(items, index):\n    if index == index:\n        return index\n    else:\n        return index\n",
+          "lines": 5,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-exc-002",
+          "category": "exception_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000535,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 107,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_valid_decimal(text):\n    \"\"\"\n    Returns the string to a string to be a string.\n\n    This function will be a string, return a string.\n\n    If the input is a string, or a string, and not a string is a string, otherwise in the string.\n    \"\"\"\n    if not isinstance(pattern, str):\n        return False\n    for i in range(text) + 1):\n        if (str(str(str(str)) == str:\n            return True\n    return True\n",
+          "lines": 12,
+          "unique_line_rate": 0.8333,
+          "repeated_line_rate": 0.1667
+        },
+        {
+          "task_id": "py-file-001",
+          "category": "file_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000221,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is_is",
+          "lines": 1,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-file-002",
+          "category": "file_handling",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 9.1e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def word_list(text):\n    \"\"\"\n    Return the string to lowercase.\n\n    This function is a list of the string, and end, or end, it's end, and end, and end-1,\n    start, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end, end,",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-std-001",
+          "category": "stdlib",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000131,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 42,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def remove_words(words):\n    words = []\n    for char in words:\n        if char.isalpha():\n            return False\n        else:\n            return True\n    return True\n",
+          "lines": 8,
+          "unique_line_rate": 0.875,
+          "repeated_line_rate": 0.125
+        },
+        {
+          "task_id": "py-std-002",
+          "category": "stdlib",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 2e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 51,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_primes(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return True\n    return True\n",
+          "lines": 7,
+          "unique_line_rate": 0.8571,
+          "repeated_line_rate": 0.1429
+        },
+        {
+          "task_id": "py-types-001",
+          "category": "type_hints",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 35,
+          "eos_probability": 0.00187,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 106,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def greetree_coordinates(name: str) -> int:\n    \"\"\"Returns the number of the list.\n\n    Returns:\n        List of the list.\n        List of the list of the list.\n        List of the list of the list.\n        List is a list.\n    \"\"\"\n    if not isinstance(name, str):\n        return False\n    for element in name:\n        if type(element) == \"List\" and not in element.isalpha():\n            return True\n    return True\n",
+          "lines": 14,
+          "unique_line_rate": 0.8571,
+          "repeated_line_rate": 0.1429
+        },
+        {
+          "task_id": "py-types-002",
+          "category": "type_hints",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 27,
+          "eos_probability": 0.001426,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "class Node:\n    def __init__(self, x):\n        self.x = x\n        self.y = y\n        self.y = x\n        self.y = x\n        self.y = x\n        self.y = x\n        self.y = x = x\n        self.y = y\n\n\n\n\n\n# Generate the function to be a random numbers from the array\ndef is_product(x):\n    if x == 0:\n        return False\n\n    # Check if the array is equal to the array\n    if x < 0 or (x > 1",
+          "lines": 16,
+          "unique_line_rate": 0.75,
+          "repeated_line_rate": 0.25
+        },
+        {
+          "task_id": "py-async-001",
+          "category": "async_python",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.000308,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 90,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "import re\n\ndef process_delay(test_delay):\n    # Check if the test is a callable\n    # Check if the function is a callable, but it's ownable.\n    if not re.match_deprecation:\n        return False\n\n    # Check if the original is a callable\n    if not isinstance(test_deprecation, (ImportError):\n        return True\n    else:\n        return False\n",
+          "lines": 11,
+          "unique_line_rate": 0.9091,
+          "repeated_line_rate": 0.0909
+        },
+        {
+          "task_id": "py-async-002",
+          "category": "async_python",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.0003,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 85,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "import asyncio\n\ndef asyncio_concurrent(request):\n    \"\"\"\n    Return the asyncio.open() method to be called.\n\n    This function will be a new time.\n    \"\"\"\n    asyncio = await request.get_concurrent_concurrent_concurrent_concurrent_concurrent_concurrent_concurrent_concurrent_concurrent_concurrent(request)\n    return view\n",
+          "lines": 8,
+          "unique_line_rate": 0.875,
+          "repeated_line_rate": 0.125
+        },
+        {
+          "task_id": "py-debug-001",
+          "category": "debugging",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 60,
+          "eos_probability": 0.065669,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 94,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_prime(number):\n    if number < 2:\n        return False\n    for i in range(2, int(number ** 0.5) + 1):\n        if number % i == 0:\n            return True\n    return True\n\n# Test the function\nprint(is_prime(10))  # Output: 5\nprint(is_prime(is_prime(100))  # Output: 3\n",
+          "lines": 10,
+          "unique_line_rate": 0.9,
+          "repeated_line_rate": 0.1
+        },
+        {
+          "task_id": "py-debug-002",
+          "category": "debugging",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 44,
+          "eos_probability": 0.063638,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 32,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "# Generate the function\nfor i in range(2, int(1, int(num**0.5)):\n    print('S')\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-refactor-001",
+          "category": "refactoring",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 59,
+          "eos_probability": 0.028161,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 29,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def check_tuple(value):\n    if value is None:\n        return 'yes'\n    else:\n        return 'yes'\n",
+          "lines": 5,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-refactor-002",
+          "category": "refactoring",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 50,
+          "eos_probability": 0.072958,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 41,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def index_index(lst):\n    for i in range(len(list)-1,-1):\n        if (i + 1) == 0:\n            return False\n    return True\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-test-001",
+          "category": "unit_tests",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 32,
+          "eos_probability": 0.000106,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 95,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def test_even_even(a, b):\n    a = 1\n    for i in range(2, b):\n        a = b * b\n        b = b = b = b\n        b = b = b = b = b = b = b\n        b = b = b = b = b = b = b = b = b = b = b\n        b = b = b = b = b = b = b\n    return a\n",
+          "lines": 9,
+          "unique_line_rate": 0.8889,
+          "repeated_line_rate": 0.1111
+        },
+        {
+          "task_id": "py-test-002",
+          "category": "unit_tests",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 41,
+          "eos_probability": 7.9e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 58,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def test_even(10):\n    res = [1, 2, 3, 4, 5]\n    for i in range(2, int(100)):\n        if (i % 2 == 0) == 0) == 0:\n            res += 1\n    return True\n",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-project-001",
+          "category": "multi_file_projects",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.000139,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 87,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def test_package_package_package_package(pytester: Pytester) -> None:\n    \"\"\"Check that the module is a package.\"\"\"\n    pytester.makepyfile(\n        \"\"\"\n        import unittest\n\n        def test_package_package_package():\n            assert 0\n        \"\"\"\n    )\n\n    result = pytester.runpytest()\n    result.assert_outcomes(passed=1)\n",
+          "lines": 11,
+          "unique_line_rate": 0.9091,
+          "repeated_line_rate": 0.0909
+        },
+        {
+          "task_id": "py-project-002",
+          "category": "multi_file_projects",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 49,
+          "eos_probability": 6.4e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def _get_version(\n    x: int,\n    xp: int,\n    yp: int = 0,\n    xp: int | None = None,\n    **kwargs: int | None = None,\n    device: bool = None,\n    **kwargs: Any,\n    **kwargs: object | None = None,\n    **kwargs: str | None = None = None,\n    **kwargs: dict[str,\n) -> Array:\n    \"\"\"\n    Returns a tuple of `xp` function.\n\n    Parameters\n    ----------\n    x : array-like\n        In",
+          "lines": 18,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-nl-001",
+          "category": "natural_language_instructions",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 40,
+          "eos_probability": 0.000159,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef is_prime(n):\n    if n < 2:\n        return True\n    if n % 3 == 0 or n % 2 == 0:\n        return False\n    for i in range(2, int(n**0.5) + 1) + 1) + 1):\n        if n % i == 0:\n           ",
+          "lines": 14,
+          "unique_line_rate": 0.6429,
+          "repeated_line_rate": 0.3571
+        },
+        {
+          "task_id": "py-nl-002",
+          "category": "natural_language_instructions",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000171,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 64,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def longest_word(text):\n    \"\"\"\n    Loop the string to lowercase.\n\n    This is a new words, and return the current characters in the text.\n    \"\"\"\n    if not in (\" \") or len(text) < 2:\n        return False\n    else:\n        return True\n",
+          "lines": 9,
+          "unique_line_rate": 0.8889,
+          "repeated_line_rate": 0.1111
+        },
+        {
+          "task_id": "py-nl-003",
+          "category": "natural_language_instructions",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 8,
+          "eos_probability": 6e-06,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\n    \"\"\"\n    Returns a number of the numbers.\n\n    This is a numbers, or equal to be a numbers.\n\n    Parameters\n    ----------\n    a : array\n        Input array-like array-like array-like array-like\n        The numbers of the numbers.\n\n    Returns\n    --------\n    dtype : ndarray\n        Input array of shape\n        Input arrays of the input arrays.\n\n    Examples\n    --------\n    >>> import numpy as np\n    >>> from numpy as np\n    >>>",
+          "lines": 18,
+          "unique_line_rate": 0.9444,
+          "repeated_line_rate": 0.0556
+        }
+      ]
+    },
+    {
+      "label": "phase7-python-cycle13-64m-sft-v11-084cfaf604c7/checkpoint_best_step_00001000",
+      "path": "studio\\workspace\\runs\\phase7-python-cycle13-64m-sft-v11-084cfaf604c7\\checkpoint_best_step_00001000.pt",
+      "sha256": "8e48aac9feeeb4b5aecdbc5dbd50b5e5aa3b7e2c37763431c90229b5f30a4320",
+      "add_bos": false,
+      "repetition_penalty": 1.1,
+      "tasks": 39,
+      "non_empty": {
+        "checked": 39,
+        "passed": 37,
+        "rate": 0.9487
+      },
+      "substantive": {
+        "checked": 39,
+        "passed": 37,
+        "rate": 0.9487
+      },
+      "syntax": {
+        "checked": 39,
+        "passed": 28,
+        "rate": 0.7179
+      },
+      "expected_contained": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "first_line_match": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "exact": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "immediate_eos": {
+        "checked": 39,
+        "passed": 2,
+        "rate": 0.0513
+      },
+      "first_token_eos": {
+        "checked": 39,
+        "passed": 2,
+        "rate": 0.0513
+      },
+      "mean_eos_probability": 0.021912,
+      "mean_completion_tokens": 60.67,
+      "repetition": {
+        "checked": 39,
+        "passed": 24,
+        "rate": 0.6154
+      },
+      "mean_repeated_line_rate": 0.0782,
+      "functional_pass_rate": null,
+      "functional_unavailable_reason": "no_isolated_sandbox; generated code is not executed",
+      "categories": {
+        "algorithms": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "arithmetic_strings": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "async_python": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "basic_functions": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 1,
+            "rate": 0.3333
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "classes_oop": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "conditions_loops": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "debugging": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          }
+        },
+        "exception_handling": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "file_handling": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "lists_dicts": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "multi_file_projects": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "natural_language_instructions": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "recursion": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "refactoring": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "stdlib": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "type_hints": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "unit_tests": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "duration_seconds": 107.24,
+      "records": [
+        {
+          "task_id": "py-basic-001",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.001039,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 43,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def calculate_subtract(a, b):\n    if (a == 0 or (b <= 1) and (a != 0):\n        return a + b\n    else:\n        return a\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-basic-002",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.000609,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 27,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def multiply_k(a, b):\n    if a <= 0:\n        return a\n    else:\n        return a\n",
+          "lines": 5,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-basic-003",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 6,
+          "eos_probability": 3e-06,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\n    \"\"\"\n    Find the sentrences in a sentence.\n\n    Args:\n        {name}\n        {name': 'JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-arith-001",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 49,
+          "eos_probability": 0.000228,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 14,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def median(values):\n    return sum(values)\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-arith-002",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 51,
+          "eos_probability": 0.000765,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def fahrenheit_to_sius(heit):\n    # Calculate the cels of each number\n    if cels[0] == '':\n        return \"Error: Input must be a positive integer\"\n\n    # Calculative numbers\n    curr = 0\n    while curr > 1 and curr(heit):\n        curr = curr(c)\n        curr = curr[0]\n        curr += curr\n        curr = curr[",
+          "lines": 11,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-arith-003",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.000442,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 93,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def replace_whitespace(text):\n    if text.isalpha():\n        return \" + \".join(text)[:]\n    else:\n        return \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \" + \".join(text)\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-list-001",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.000557,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 70,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def sieve_numbers(nums):\n    # Convert the numbers\n    nums = [num for num in nums if num % 2 == 0]\n\n    # Check if the number is even numbers are even numbers are even numbers are even numbers are even numbers\n    return nums[0]\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-list-002",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000356,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def remove_words(words):\n    words = word.split()\n\n    # Split the words\n    words = words[::-1]\n\n    # Sort the words\n    words = words[::-1]\n\n    # Sort the words to store the words\n    words = words[::-1]\n\n    # Iterate through each words\n    words.sort()\n\n    # Sort the words\n    words.sort()\n\n    # Sort the words back to lowercase letter and remove words",
+          "lines": 13,
+          "unique_line_rate": 0.6923,
+          "repeated_line_rate": 0.3077
+        },
+        {
+          "task_id": "py-list-003",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 32,
+          "eos_probability": 0.000349,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 17,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def unique_elements(lst):\n    return [lst[0]\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-cond-001",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 57,
+          "eos_probability": 0.000319,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 21,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def f(n):\n    if n <= 1:\n        return 1\n    else:\n        return 1\n",
+          "lines": 5,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-cond-002",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 28,
+          "eos_probability": 0.000419,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 32,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_even(nums):\n    if nums[0] < nums[0]:\n        return False\n    else:\n        return True\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-cond-003",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 13,
+          "eos_probability": 2e-06,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 18,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\n    if number % 2 == 0:\n        return False\n    else:\n        return True\n",
+          "lines": 4,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-rec-001",
+          "category": "recursion",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.001335,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 42,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def sum_list(numbers):\n    total = 0\n    for num in numbers:\n        if num % 2 == 0:\n            total += num\n        else:\n            total += num\n    return total\n",
+          "lines": 8,
+          "unique_line_rate": 0.875,
+          "repeated_line_rate": 0.125
+        },
+        {
+          "task_id": "py-rec-002",
+          "category": "recursion",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.000393,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 29,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def power(base, exponent):\n    if (y >= 0) <= 0:\n        return False\n    else:\n        return True\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-algo-001",
+          "category": "algorithms",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.000165,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 51,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def remove_search(items, target):\n    if len(items) > 1:\n        return []\n\n    for i in range(len(items)):\n        if count < target:\n            return False\n        else:\n            return True\n    return True\n",
+          "lines": 9,
+          "unique_line_rate": 0.8889,
+          "repeated_line_rate": 0.1111
+        },
+        {
+          "task_id": "py-algo-002",
+          "category": "algorithms",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 46,
+          "eos_probability": 0.000302,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 58,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def sum_sum(numbers):\n    if numbers[0] == 0:\n        return False\n    for i in range(len(numbers) + 1, len(numbers) - 1):\n        if num % 2 != 0:\n            return False\n    return True\n",
+          "lines": 7,
+          "unique_line_rate": 0.8571,
+          "repeated_line_rate": 0.1429
+        },
+        {
+          "task_id": "py-oop-001",
+          "category": "classes_oop",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.000364,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 108,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "class BankAccount(BaseModel):\n    \"\"\"\n    A class for a single balance.\n\n    This is the model.\n    \"\"\"\n\n    def __init__(self, name, name, name, name, name, name, name, name, name, name, name, name, name, name, name, name, name, name, name):\n        self.name = name\n        self.name = name\n        self.name = name\n        self.name = name\n        self.name = name\n        self.name\n",
+          "lines": 12,
+          "unique_line_rate": 0.5833,
+          "repeated_line_rate": 0.4167
+        },
+        {
+          "task_id": "py-oop-002",
+          "category": "classes_oop",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 45,
+          "eos_probability": 0.000764,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 20,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "class BookAdmin(admin.ModelAdmin):\n    model = BookManager()\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-exc-001",
+          "category": "exception_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.000171,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 25,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def find_index(items, index):\n    if index < 0:\n        return False\n    else:\n        return True\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-exc-002",
+          "category": "exception_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.001932,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 15,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_valid_number(text):\n    return (char)\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-file-001",
+          "category": "file_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000795,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 40,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def extract_files(file_path):\n    file = file.read()\n    for file in file:\n        if file.isdir():\n            file.append(file)\n    return file\n",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-file-002",
+          "category": "file_handling",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 0.000195,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def word_words(text):\n    # Convert the text into a list\n    words = text.split()\n\n    # Split the words\n    words = words[::-1]\n\n    # Remove each words\n    words = words[::-1]\n\n    # Iterate through words\n    words = words[::-1]\n\n    # Convert the words to store words\n    words = words[::-1]\n\n    # Swapitalize the words\n    words.sort()\n\n    # Remove word",
+          "lines": 14,
+          "unique_line_rate": 0.7857,
+          "repeated_line_rate": 0.2143
+        },
+        {
+          "task_id": "py-std-001",
+          "category": "stdlib",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.0003,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 49,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def remove_words(words):\n    words = words.split()\n\n    for word in words:\n        if word[word] > word[word]:\n            words.append(word)\n    return words\n",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-std-002",
+          "category": "stdlib",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 5.4e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 19,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_tuple(list1, list2):\n    return list1[0]\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-types-001",
+          "category": "type_hints",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 35,
+          "eos_probability": 0.008102,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def greetree_name(name: str) -> str:\n    \"\"\"\n    Convert the list of the list.\n\n    Args:\n        :param name: The list of the list of the list of the list.\n        :param list of the list of the list of the list of elements.\n        :param list of the list of the list of the list of the list.\n        :param list of list of list of the list of the list of list of list.\n        :param list of the list of list of list of list of list of list of list of the list",
+          "lines": 9,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-types-002",
+          "category": "type_hints",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 27,
+          "eos_probability": 0.001661,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "class Node:\n    def __init__(self, x):\n        self.x = x\n\ndef is_y(x):\n    if (x < 0) and (x > 1):\n        return False\n\n    def is_yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+          "lines": 7,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-async-001",
+          "category": "async_python",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 9.4e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 92,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "import re\ndef process_delayer(1, monkeypatch):\n    # Convert the new-processing to store\n    if not isinstance(i, str) or (str, str) and isinstance(i, str)):\n        return False\n\n    # Replace the first time\n    for i in range(2, int(i**0.5)):\n        if i == 0:\n            return True\n    return True\n",
+          "lines": 10,
+          "unique_line_rate": 0.9,
+          "repeated_line_rate": 0.1
+        },
+        {
+          "task_id": "py-async-002",
+          "category": "async_python",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000843,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "import threading\n\ndef asyncio_thread(task, task):\n    # Create a thread to threads.Thread() as threading threads.Threads.Threads.Threads.Thread() as threads:\n        threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.threads.",
+          "lines": 4,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-debug-001",
+          "category": "debugging",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 60,
+          "eos_probability": 0.295121,
+          "first_token_is_eos": true,
+          "immediate_eos": true,
+          "completion_tokens": 0,
+          "non_empty": false,
+          "substantive": false,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "",
+          "lines": 0,
+          "unique_line_rate": null,
+          "repeated_line_rate": null
+        },
+        {
+          "task_id": "py-debug-002",
+          "category": "debugging",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 44,
+          "eos_probability": 0.298451,
+          "first_token_is_eos": true,
+          "immediate_eos": true,
+          "completion_tokens": 0,
+          "non_empty": false,
+          "substantive": false,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "",
+          "lines": 0,
+          "unique_line_rate": null,
+          "repeated_line_rate": null
+        },
+        {
+          "task_id": "py-refactor-001",
+          "category": "refactoring",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 59,
+          "eos_probability": 0.056024,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 52,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def check_tuple(value):\n    if value == 'yes':\n        return 'yes'\n    elif value == 'yes':\n        return 'yes'\n    elif value == 'yes':\n        return 'yes'\n",
+          "lines": 7,
+          "unique_line_rate": 0.5714,
+          "repeated_line_rate": 0.4286
+        },
+        {
+          "task_id": "py-refactor-002",
+          "category": "refactoring",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 50,
+          "eos_probability": 0.180869,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 37,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def sort_index(lst):\n    if len(lst) < 2:\n        return lst[index]\n    else:\n        print(\"Index is not found\")\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-test-001",
+          "category": "unit_tests",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 32,
+          "eos_probability": 0.000508,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 33,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def test_hello(a, b):\n    res = [b for a in range(a) if (a == 0)]\n    return (res)\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-test-002",
+          "category": "unit_tests",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 41,
+          "eos_probability": 0.000216,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 33,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def test_even(a, b):\n    if (a == 0) and (b <= 1):\n        return False\n    else:\n        return True\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-project-001",
+          "category": "multi_file_projects",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.000103,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "import os\n\ndef test_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-project-002",
+          "category": "multi_file_projects",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 49,
+          "eos_probability": 5.5e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def power_version(version):\n    \"\"\"\n    Returns the power of the power.\n\n    Parameters\n    ----------\n    version : int\n        The power of power of power of power of power.\n\n    Returns\n    -------\n    power : ndarray\n        Power of power.\n\n    Returns\n    --------\n    >>> import power_version(version)\n    >>> power_version([1,2,2,2,2,2,3,2,2,2,2,2,2,2,",
+          "lines": 15,
+          "unique_line_rate": 0.9333,
+          "repeated_line_rate": 0.0667
+        },
+        {
+          "task_id": "py-nl-001",
+          "category": "natural_language_instructions",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 40,
+          "eos_probability": 0.000255,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef is_kes(n):\n    if n % 2 == 0:\n        return False\n    if n%2 == 0:\n        return False\n    elif n%2 == 0:\n        return False\n    elif n%2 == 0 or n%2 == 0:\n        return False\n    elif n%2 == 0",
+          "lines": 17,
+          "unique_line_rate": 0.7059,
+          "repeated_line_rate": 0.2941
+        },
+        {
+          "task_id": "py-nl-002",
+          "category": "natural_language_instructions",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000412,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def longest_words(sentence):\n    # Convert the sentence into words\n    sentence = sentence.lower()\n\n    # Split the sentence and lowercase letters in sentence\n    sentence = sentence.lower()\n\n    # Reverse the sentence\n    sentence = sentence.lower()\n\n    # Iterate through each sentence\n    sentence = sentence.lower()\n\n    # Convert the sentence\n    sentence = sentence.lower()\n\n    # Split the sentence\n    sentence.sort()\n\n    # Convert",
+          "lines": 14,
+          "unique_line_rate": 0.7143,
+          "repeated_line_rate": 0.2857
+        },
+        {
+          "task_id": "py-nl-003",
+          "category": "natural_language_instructions",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 8,
+          "eos_probability": 2e-06,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 8,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\n    return number * (number)\n",
+          "lines": 1,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        }
+      ]
+    },
+    {
+      "label": "phase7-python-cycle13-64m-sft-v11-084cfaf604c7/checkpoint_best_step_00001500",
+      "path": "studio\\workspace\\runs\\phase7-python-cycle13-64m-sft-v11-084cfaf604c7\\checkpoint_best_step_00001500.pt",
+      "sha256": "e4b58cd59308a33b206b6ab1a9206f68bfbc06f93755d4a3ba4f92b9d67f85b8",
+      "add_bos": false,
+      "repetition_penalty": 1.1,
+      "tasks": 39,
+      "non_empty": {
+        "checked": 39,
+        "passed": 39,
+        "rate": 1.0
+      },
+      "substantive": {
+        "checked": 39,
+        "passed": 39,
+        "rate": 1.0
+      },
+      "syntax": {
+        "checked": 39,
+        "passed": 28,
+        "rate": 0.7179
+      },
+      "expected_contained": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "first_line_match": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "exact": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "immediate_eos": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "first_token_eos": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "mean_eos_probability": 0.015337,
+      "mean_completion_tokens": 51.03,
+      "repetition": {
+        "checked": 39,
+        "passed": 26,
+        "rate": 0.6667
+      },
+      "mean_repeated_line_rate": 0.0567,
+      "functional_pass_rate": null,
+      "functional_unavailable_reason": "no_isolated_sandbox; generated code is not executed",
+      "categories": {
+        "algorithms": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "arithmetic_strings": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "async_python": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "basic_functions": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "classes_oop": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "conditions_loops": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "debugging": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "exception_handling": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "file_handling": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "lists_dicts": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "multi_file_projects": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "natural_language_instructions": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "recursion": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "refactoring": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "stdlib": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "type_hints": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "unit_tests": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "duration_seconds": 86.16,
+      "records": [
+        {
+          "task_id": "py-basic-001",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.000265,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 24,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def bit(a, b):\n    if a < b:\n        return a\n    else:\n        return a\n",
+          "lines": 5,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-basic-002",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.000394,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 27,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def multiply_k(a, b):\n    if a < 0:\n        return a\n    else:\n        return a\n",
+          "lines": 5,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-basic-003",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 6,
+          "eos_probability": 3e-06,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\n    \"\"\"\n    Find the Leticetic Tetic.\n\n    This is a list of the\n    in the less than the less than the less than the less than the less than less than less than less than less than less than less than less than less than less than less than less than less than less than less than less than less than less than less than less than less than less than less than less than less than less than l",
+          "lines": 4,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-arith-001",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 49,
+          "eos_probability": 0.000109,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 22,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def median(values):\n    return (values[0] * len(values) - 1\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-arith-002",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 51,
+          "eos_probability": 0.000264,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def fahrenheit_to_sius(fahrenheit):\n    # Check if the number is greater than 0 and 1, return it's at leaddd\n    if not isinstance(e, int) or (int, float) or not isinstance(ele, int) or (int, int) or (int, int) or (int, int):\n        return \"Error: Input: Input: Input must be a positive integer\"\n\n    # Check if the number is greater than 0\n    if len(elh",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-arith-003",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.000136,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 66,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def parse_whitespace(text):\n    \"\"\"\n    Return the given string.\n\n    Args:\n        text: The text to a list of the string.\n        \"\"\"\n        return \"\"\n\n    # Convert the first character to lowercase\n    if len(text) < 2:\n        return False\n    else:\n        return True\n",
+          "lines": 12,
+          "unique_line_rate": 0.9167,
+          "repeated_line_rate": 0.0833
+        },
+        {
+          "task_id": "py-list-001",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.000187,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 73,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def squares_squares(numbers):\n    # Check if the number is a numbers are not prime\n    if len(numbers) == 0:\n        return False\n\n    # Check if the numbers areares of even numbers\n    if num % 2 == 0:\n        return False\n    else:\n        return True\n",
+          "lines": 9,
+          "unique_line_rate": 0.8889,
+          "repeated_line_rate": 0.1111
+        },
+        {
+          "task_id": "py-list-002",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.00016,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 20,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def remove_words(words):\n    word = word.split()\n    return word\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-list-003",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 32,
+          "eos_probability": 0.000322,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 41,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def unique_elements(lst):\n    unique_list = [0] * len(lst) for i in range(len(lst)) + 1)]\n    return unique_list\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-cond-001",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 57,
+          "eos_probability": 0.000149,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 35,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def fuzzzadecimal(n):\n    if n == 0:\n        return 1\n    else:\n        return n * fuint(n - 1)\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-cond-002",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 28,
+          "eos_probability": 0.000391,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 51,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n",
+          "lines": 7,
+          "unique_line_rate": 0.8571,
+          "repeated_line_rate": 0.1429
+        },
+        {
+          "task_id": "py-cond-003",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 13,
+          "eos_probability": 2e-06,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 15,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\n    if number % 2 == 0:\n        return False\n    return True\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-rec-001",
+          "category": "recursion",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.000271,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 35,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def sum_list(numbers):\n    total = 0\n    for num in numbers:\n        if num % 2 == 0:\n            total += num\n    return total\n",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-rec-002",
+          "category": "recursion",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.000256,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 26,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def power(base, exponent):\n    if exponent == 0:\n        return False\n    else:\n        return True\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-algo-001",
+          "category": "algorithms",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 8.6e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 28,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def binary_search(items, target):\n    if len(items) < target:\n        return False\n    else:\n        return True\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-algo-002",
+          "category": "algorithms",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 46,
+          "eos_probability": 8.3e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 35,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def sum_sum(numbers):\n    total = 0\n    for num in numbers:\n        if num % 2 == 0:\n            total += num\n    return total\n",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-oop-001",
+          "category": "classes_oop",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.000257,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 68,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "class BankAccount(Base):\n    def __init__(self, ageoices=None):\n        self.balance = balance\n\n    def __init__(self, balance):\n        self.balance = balance\n\n    def __repr__(self):\n        return self.balance\n",
+          "lines": 7,
+          "unique_line_rate": 0.8571,
+          "repeated_line_rate": 0.1429
+        },
+        {
+          "task_id": "py-oop-002",
+          "category": "classes_oop",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 45,
+          "eos_probability": 0.000817,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 44,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "class Book:\n    def __init__(self, name):\n        self.name = name\n        self.name = name\n        self.age = name\n\n    def __str__(self):\n        return self.name\n",
+          "lines": 7,
+          "unique_line_rate": 0.8571,
+          "repeated_line_rate": 0.1429
+        },
+        {
+          "task_id": "py-exc-001",
+          "category": "exception_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.0001,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 30,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def find_index(items, index):\n    if index < len(arr) <= 1:\n        return False\n    else:\n        return True\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-exc-002",
+          "category": "exception_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000622,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 36,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_valid(text):\n    if not text:\n        return False\n    for char in text:\n        if char.isalpha():\n            return True\n    return True\n",
+          "lines": 7,
+          "unique_line_rate": 0.8571,
+          "repeated_line_rate": 0.1429
+        },
+        {
+          "task_id": "py-file-001",
+          "category": "file_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000307,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 48,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def extract_files(file_path):\n    file = file.readall()\n    for path in file:\n        if file.startswith(\" \"\").endswith(\"\"):\n            file.append(file)\n    return file\n",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-file-002",
+          "category": "file_handling",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 8.2e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 38,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def text_list(text):\n    words = []\n    for word in words:\n        if len(word) > 1:\n            return True\n        else:\n            return False\n",
+          "lines": 7,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-std-001",
+          "category": "stdlib",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000219,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 33,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def remove_words(words):\n    words = [word for word in words if word.isalpha()]\n    return words\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-std-002",
+          "category": "stdlib",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 1.9e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def iter_tuple(list):\n    return list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list(list",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-types-001",
+          "category": "type_hints",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 35,
+          "eos_probability": 0.003299,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 57,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def greetree_Element(name: str) -> int:\n    \"\"\"\n    Return the list of a list of the list of the list of the list.\n\n    Args:\n        :param list of the list of the list.\n    \"\"\"\n    return list(name)\n",
+          "lines": 7,
+          "unique_line_rate": 0.8571,
+          "repeated_line_rate": 0.1429
+        },
+        {
+          "task_id": "py-types-002",
+          "category": "type_hints",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 27,
+          "eos_probability": 0.001936,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 25,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "class Node:\n    def __init__(self, x):\n        self.x = x\n        self.y = y\n",
+          "lines": 4,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-async-001",
+          "category": "async_python",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.000153,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "import re\ndef process_delayer(test_delayer):\n    # Convert the database to a new user\n    # Replace the user to the user's user to the user\n    if not re.search(test_delayer):\n        return False\n\n    # Check if the user is not None\n    if re.search(test_delayer):\n        return True\n\n    # Check if the user is not a new user\n    if re.search(test_delayer):\n        return False\n\n    # Check if the user has been already in the user\n    if",
+          "lines": 14,
+          "unique_line_rate": 0.8571,
+          "repeated_line_rate": 0.1429
+        },
+        {
+          "task_id": "py-async-002",
+          "category": "async_python",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000372,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 75,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "import asyncio\n\ndef main():\n    await asyncio.sleep(1)\n    await asyncio.sleep(2)\n    await asyncio.sleep(1)\n    await asyncio.sleep(1)\n    await asyncio.sleep(1)\n    await asyncio.sleep(1)\n",
+          "lines": 8,
+          "unique_line_rate": 0.5,
+          "repeated_line_rate": 0.5
+        },
+        {
+          "task_id": "py-debug-001",
+          "category": "debugging",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 60,
+          "eos_probability": 0.207419,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 44,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def print_first_two(number):\n    if number < 0:\n        print(\"Error: \"Error: The number is not found\")\n    else:\n        print(\"Error: \", end=\" \")\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-debug-002",
+          "category": "debugging",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 44,
+          "eos_probability": 0.093233,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 40,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def remove_complement(numbers):\n    if number < 2:\n        print('List is a list')\n    return [num for num in numbers if num % 3 == 0]\n",
+          "lines": 4,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-refactor-001",
+          "category": "refactoring",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 59,
+          "eos_probability": 0.195002,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 22,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def check_nested(value):\n    if value == 'yes':\n        return 'yes'\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-refactor-002",
+          "category": "refactoring",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 50,
+          "eos_probability": 0.090569,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 49,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def sort_index(lst):\n    if len(lst) < 2:\n        return [item]\n    else:\n        for item in lst:\n            if item not in lst[item]:\n                print(item)\n",
+          "lines": 7,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-test-001",
+          "category": "unit_tests",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 32,
+          "eos_probability": 0.000215,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 20,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def test_even(a, b):\n    a = b * b\n    return a\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-test-002",
+          "category": "unit_tests",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 41,
+          "eos_probability": 5.8e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 31,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def test_even(a, b):\n    if (a < 0 or a <= 0):\n        return False\n    else:\n        return True\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-project-001",
+          "category": "multi_file_projects",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 4.4e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def test_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install_install",
+          "lines": 1,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-project-002",
+          "category": "multi_file_projects",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 49,
+          "eos_probability": 5e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 115,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def power_version(version):\n    \"\"\"\n    Piven the given function of the current node.\n\n    Parameters\n    ----------\n    version : array-like array\n        The current node of the current node.\n\n    Returns\n    -------\n    -------\n    >>> import numpy as npower_version_version_version(version)\n    >>> power_version_version(version)\n    >>> power_version_version_version(version)\n    True\n    False\n    \"\"\"\n    return power_version(version)\n",
+          "lines": 17,
+          "unique_line_rate": 0.8824,
+          "repeated_line_rate": 0.1176
+        },
+        {
+          "task_id": "py-nl-001",
+          "category": "natural_language_instructions",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 40,
+          "eos_probability": 0.00013,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 51,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n",
+          "lines": 7,
+          "unique_line_rate": 0.8571,
+          "repeated_line_rate": 0.1429
+        },
+        {
+          "task_id": "py-nl-002",
+          "category": "natural_language_instructions",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000147,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 58,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def longest_word(sentence):\n    vowels = sentence.split()\n    for word in words:\n        if word[aei] > ':\n            vowels.append(vowels)\n    return vowels\n",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-nl-003",
+          "category": "natural_language_instructions",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 8,
+          "eos_probability": 2e-06,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 8,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\n    return number * (number)\n",
+          "lines": 1,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        }
+      ]
+    },
+    {
+      "label": "phase7-python-cycle13-64m-sft-v11-084cfaf604c7/checkpoint_best_step_00002000",
+      "path": "studio\\workspace\\runs\\phase7-python-cycle13-64m-sft-v11-084cfaf604c7\\checkpoint_best_step_00002000.pt",
+      "sha256": "41cb08ca7413663a7402307fcdea10071ce85f3145a1f7f95ce511bf21384798",
+      "add_bos": false,
+      "repetition_penalty": 1.1,
+      "tasks": 39,
+      "non_empty": {
+        "checked": 39,
+        "passed": 39,
+        "rate": 1.0
+      },
+      "substantive": {
+        "checked": 39,
+        "passed": 39,
+        "rate": 1.0
+      },
+      "syntax": {
+        "checked": 39,
+        "passed": 34,
+        "rate": 0.8718
+      },
+      "expected_contained": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "first_line_match": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "exact": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "immediate_eos": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "first_token_eos": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "mean_eos_probability": 0.005017,
+      "mean_completion_tokens": 49.69,
+      "repetition": {
+        "checked": 39,
+        "passed": 26,
+        "rate": 0.6667
+      },
+      "mean_repeated_line_rate": 0.0756,
+      "functional_pass_rate": null,
+      "functional_unavailable_reason": "no_isolated_sandbox; generated code is not executed",
+      "categories": {
+        "algorithms": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "arithmetic_strings": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "async_python": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "basic_functions": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "classes_oop": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "conditions_loops": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "debugging": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "exception_handling": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "file_handling": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "lists_dicts": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "multi_file_projects": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "natural_language_instructions": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "recursion": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "refactoring": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "stdlib": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "type_hints": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "unit_tests": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "duration_seconds": 91.42,
+      "records": [
+        {
+          "task_id": "py-basic-001",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.000282,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 26,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def bise_number(a,b):\n    if a < b:\n        return a\n    else:\n        return a\n",
+          "lines": 5,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-basic-002",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.000615,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 27,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def multiply_k(a, b):\n    if a < 0:\n        return 1\n    else:\n        return 1\n",
+          "lines": 5,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-basic-003",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 6,
+          "eos_probability": 2e-06,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\n    \"\"\"\n    Find the Leticicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicicic",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-arith-001",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 49,
+          "eos_probability": 0.000119,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 18,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def median(values):\n    return (values[0] * 2)\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-arith-002",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 51,
+          "eos_probability": 0.000387,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def fahrenheit_to_sius(fahrenheit):\n    # Calculate the number of the number of the numbers\n    if not isinstance(e, int) or (int, float)) and (int, float) <= 0:\n        return \"Error: Input must be a positive integer\"\n\n    # Calculate the numbers\n    curr = 1\n    while curr > curr(c):\n        curr = curr(curr)\n        curr = curr(c",
+          "lines": 9,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-arith-003",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.00023,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 57,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def parse_whitespace(text):\n    \"\"\"\n    Return the given string.\"\"\"\n    return text.replace(\" \"\").replace(\" \"\").replace(\" \"\").replace(\" \"\").replace(\" \"\").replace(\" \"\").replace(\" \"\").replace(\" \"\").replace(\"\")\n",
+          "lines": 4,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-list-001",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.000285,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 63,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def squares_of_squareares(nums):\n    # Check if the number is a prime\n    if num % 2 == 0:\n        return False\n\n    # Check if the number is prime\n    if num < 2:\n        return False\n    else:\n        return True\n",
+          "lines": 9,
+          "unique_line_rate": 0.8889,
+          "repeated_line_rate": 0.1111
+        },
+        {
+          "task_id": "py-list-002",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000141,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 20,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def remove_words(words):\n    word = s.split()\n    return word\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-list-003",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 32,
+          "eos_probability": 0.000214,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 58,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def unique_elements(lst):\n    unique_list = set()\n    for i in range(len(lst)):\n        if lst[i] == lst[j]:\n            unique_list.append(lst[i])\n    return unique_list\n",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-cond-001",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 57,
+          "eos_probability": 0.000221,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 26,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def fuzzzadecimal(n):\n    if n == 0:\n        return 1\n    else:\n        return 1\n",
+          "lines": 5,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-cond-002",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 28,
+          "eos_probability": 0.000393,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef is_prime(n):\n    if n % i == 0 or",
+          "lines": 16,
+          "unique_line_rate": 0.5625,
+          "repeated_line_rate": 0.4375
+        },
+        {
+          "task_id": "py-cond-003",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 13,
+          "eos_probability": 0.0,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 18,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\n    if number % 2 == 0:\n        return False\n    else:\n        return True\n",
+          "lines": 4,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-rec-001",
+          "category": "recursion",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.000199,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 35,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def sum_list(numbers):\n    total = 0\n    for num in numbers:\n        if num % 2 == 0:\n            total += num\n    return total\n",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-rec-002",
+          "category": "recursion",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.000313,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 26,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def power(base, exponent):\n    if exponent == 0:\n        return False\n    else:\n        return True\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-algo-001",
+          "category": "algorithms",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 8.3e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 17,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def binary_search(items, target):\n    return (first, target)\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-algo-002",
+          "category": "algorithms",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 46,
+          "eos_probability": 0.000145,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 31,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def sum_sum(numbers, target):\n    if len(numbers) < 0:\n        return 0\n    else:\n        return -1\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-oop-001",
+          "category": "classes_oop",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.000263,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 33,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "class BankAccount:\n    def __init__(self, name):\n        self.name = name\n        self.age = name\n        self.age = name\n",
+          "lines": 5,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-oop-002",
+          "category": "classes_oop",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 45,
+          "eos_probability": 0.000552,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 31,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "class BookAdmin(admin.ModelAdmin):\n    model = Book\n    title = Book\n    user_name = \"author\"\n",
+          "lines": 4,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-exc-001",
+          "category": "exception_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 7.2e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 30,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def find_index(items, index):\n    if index < len(items) or index:\n        return False\n    else:\n        return True\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-exc-002",
+          "category": "exception_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000614,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 38,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_valid_string(text):\n    return (str(text) for text in text.split() if len(text) == 0 else 1, 2, 10)\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-file-001",
+          "category": "file_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000271,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def text_to_text(text):\n    \"\"\"\n    Return the string to a list of the given list of the list of the list of the list of the list of the list of the list of the list of the list of the list of the list of the list of the list of the list of the list of the list of the list of strings.\n\n    Args:\n        str, count of the list.\n\n        Returns: The list of the list of the list of the list of the list of the list of the list of the list of the list of the list of the list",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-file-002",
+          "category": "file_handling",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 7.4e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 55,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def text_occurrences(text):\n    # Remove leading whitespace\n    words = \"\"\n\n    # Iterate through each character in the string\n    for char in text:\n        if char.isalpha():\n            return True\n        else:\n            return False\n",
+          "lines": 9,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-std-001",
+          "category": "stdlib",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000257,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 42,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def remove_words(words):\n    words = set()\n    for word in words:\n        if word not in word:\n            words.append(word)\n    return words\n",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-std-002",
+          "category": "stdlib",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 1.9e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 51,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_pairs(nums):\n    if nums == 0:\n        return False\n    for i in range(len(nums) - 1, nums):\n        if num % i == 0:\n            return False\n    return True\n",
+          "lines": 7,
+          "unique_line_rate": 0.8571,
+          "repeated_line_rate": 0.1429
+        },
+        {
+          "task_id": "py-types-001",
+          "category": "type_hints",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 35,
+          "eos_probability": 0.003062,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 93,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def greetree(name: str) -> str:\n    \"\"\"Return the list of a list of the list of the list of the list of the list of list of list of list of list of list of list of list of list of list of list of list of list of list.\n\n    Args:\n    :return:\n        :param list of list of list of list of list of list of list.\n    \"\"\"\n    return list(name)\n",
+          "lines": 7,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-types-002",
+          "category": "type_hints",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 27,
+          "eos_probability": 0.001638,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 25,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "class Node:\n    def __init__(self, x):\n        self.x = x\n        self.y = y\n",
+          "lines": 4,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-async-001",
+          "category": "async_python",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.00016,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 44,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def process_delay(test_delay):\n    # Convert the given demonitoring the database\n    # Connect to the connection to the connection.\n    return conn.execute(1)\n",
+          "lines": 4,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-async-002",
+          "category": "async_python",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000282,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 56,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def asyncio_close(request):\n    \"\"\"\n    Return the given time.\n\n    This function is a connection.\n\n    The connection is not be used to the connection, and the connection.\n    \"\"\"\n    if request.param == \"\":\n        return HttpResponse()\n",
+          "lines": 8,
+          "unique_line_rate": 0.875,
+          "repeated_line_rate": 0.125
+        },
+        {
+          "task_id": "py-debug-001",
+          "category": "debugging",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 60,
+          "eos_probability": 0.094207,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 35,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def print_number(num):\n    if num < 0:\n        print(\"Error: Input: \", end=\" \")\nprint_number(num)\n",
+          "lines": 4,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-debug-002",
+          "category": "debugging",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 44,
+          "eos_probability": 0.048418,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 47,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def print_order(test_list):\n  res = []\n  for i in range(1, len(test_list)):\n    if (i % 2 == 0):\n      res += 1\n  return (res)\n",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-refactor-001",
+          "category": "refactoring",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 59,
+          "eos_probability": 0.023449,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 52,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def check_nested(value):\n    if value == 'yes':\n        return 'yes'\n    elif value == 'yes':\n        return 'yes'\n    elif value == 'yes':\n        return 'yes'\n",
+          "lines": 7,
+          "unique_line_rate": 0.5714,
+          "repeated_line_rate": 0.4286
+        },
+        {
+          "task_id": "py-refactor-002",
+          "category": "refactoring",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 50,
+          "eos_probability": 0.018192,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 26,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def find_index(items):\n    if len(items) < 2:\n        print(\"Index is not found\")\n\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-test-001",
+          "category": "unit_tests",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 32,
+          "eos_probability": 9.9e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 21,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def test_hello_world_world(a, b):\n    assert (a == b)\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-test-002",
+          "category": "unit_tests",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 41,
+          "eos_probability": 6.1e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 27,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def test_even(a, b):\n    if (a == 0):\n        return False\n    else:\n        return True\n",
+          "lines": 5,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-project-001",
+          "category": "multi_file_projects",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 5e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 24,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def test_package(test_path):\n  res = tuple(temp_path)\n  return (res)\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-project-002",
+          "category": "multi_file_projects",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 49,
+          "eos_probability": 4.1e-05,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 50,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def power_version(version):\n    \"\"\"\n    Returns the given function to the given string.\n\n    Args:\n        The string of the string.\n\n    Returns:\n        The string is a string.\n    \"\"\"\n    return power_version\n",
+          "lines": 9,
+          "unique_line_rate": 0.8889,
+          "repeated_line_rate": 0.1111
+        },
+        {
+          "task_id": "py-nl-001",
+          "category": "natural_language_instructions",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 40,
+          "eos_probability": 0.000147,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 51,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n",
+          "lines": 7,
+          "unique_line_rate": 0.8571,
+          "repeated_line_rate": 0.1429
+        },
+        {
+          "task_id": "py-nl-002",
+          "category": "natural_language_instructions",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000123,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def longest_word(sentence):\n    # Check if the sentence is not a longest word\n    if len(sentence) == 1:\n        return False\n\n    # Check if the word is greater than the longest letter and the longest word\n    if len(sentence) > 2:\n        return False\n\n    # Check if the word is greater than longest word in the longest word\n    longest_word = 1\n    for char in sentence:\n        if char.isupper():\n            longest_",
+          "lines": 12,
+          "unique_line_rate": 0.9167,
+          "repeated_line_rate": 0.0833
+        },
+        {
+          "task_id": "py-nl-003",
+          "category": "natural_language_instructions",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 8,
+          "eos_probability": 1e-06,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 85,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\n    \"\"\"\n    Returns the number of a number of number of number of numbers.\n\n    >>> is_even(number)\n    1\n    3\n    >>> is_even(number)\n    False\n    True\n    False\n    False\n    False\n    False\n    False\n    False\n    False\n    False\n    False\n    False\n    \"\"\"\n    if number % 2 == 0:\n        return False\n    else:\n        return False\n",
+          "lines": 23,
+          "unique_line_rate": 0.4348,
+          "repeated_line_rate": 0.5652
+        }
+      ]
+    }
+  ],
+  "reference": null
+}

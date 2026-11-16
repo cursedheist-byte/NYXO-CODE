@@ -1,0 +1,138 @@
+{
+  "dataset": "C:\\Users\\Antplay\\NYXO-CODE\\studio\\workspace\\datasets\\9510e2bbd569455f800192021b8b498e",
+  "dataset_version": "nyxo-code-coding-corpus-v2",
+  "split_id": "16da5d8546f0b37ce62f",
+  "manifest_id": "c0fc8ddc1e2f487fa1e0519e802456b1",
+  "source_isolation_requested": true,
+  "source_isolation_applied": true,
+  "split_mode": "source",
+  "sources_with_multiple_splits": [],
+  "records": 196200,
+  "split_counts_observed": {
+    "test": 19620,
+    "validation": 19620,
+    "train": 156960
+  },
+  "split_counts_declared": {
+    "test": 19620,
+    "train": 156960,
+    "validation": 19620
+  },
+  "actual_ratios": {
+    "test": 0.1,
+    "train": 0.8,
+    "validation": 0.1
+  },
+  "source_count": 60,
+  "sources_per_split": {
+    "test": 18,
+    "train": 24,
+    "validation": 18
+  },
+  "vocab_size": 512,
+  "max_sequence_length": 256,
+  "roundtrip_checked": 20,
+  "roundtrip_failures": 0,
+  "splits": {
+    "train": {
+      "batches": [
+        {
+          "batch_size": 2,
+          "sequence_lengths": [
+            170,
+            58
+          ],
+          "max_token_id": 484,
+          "min_token_id": 2
+        },
+        {
+          "batch_size": 2,
+          "sequence_lengths": [
+            88,
+            207
+          ],
+          "max_token_id": 491,
+          "min_token_id": 2
+        },
+        {
+          "batch_size": 2,
+          "sequence_lengths": [
+            138,
+            226
+          ],
+          "max_token_id": 474,
+          "min_token_id": 2
+        }
+      ],
+      "unique_sample_ids_in_first_batches": 6,
+      "assigned_records": 156960
+    },
+    "validation": {
+      "batches": [
+        {
+          "batch_size": 2,
+          "sequence_lengths": [
+            237,
+            48
+          ],
+          "max_token_id": 481,
+          "min_token_id": 2
+        },
+        {
+          "batch_size": 2,
+          "sequence_lengths": [
+            87,
+            133
+          ],
+          "max_token_id": 510,
+          "min_token_id": 2
+        },
+        {
+          "batch_size": 2,
+          "sequence_lengths": [
+            189,
+            77
+          ],
+          "max_token_id": 482,
+          "min_token_id": 2
+        }
+      ],
+      "unique_sample_ids_in_first_batches": 6,
+      "assigned_records": 19620
+    },
+    "test": {
+      "batches": [
+        {
+          "batch_size": 2,
+          "sequence_lengths": [
+            211,
+            144
+          ],
+          "max_token_id": 510,
+          "min_token_id": 2
+        },
+        {
+          "batch_size": 2,
+          "sequence_lengths": [
+            145,
+            96
+          ],
+          "max_token_id": 471,
+          "min_token_id": 2
+        },
+        {
+          "batch_size": 2,
+          "sequence_lengths": [
+            116,
+            76
+          ],
+          "max_token_id": 510,
+          "min_token_id": 2
+        }
+      ],
+      "unique_sample_ids_in_first_batches": 6,
+      "assigned_records": 19620
+    }
+  },
+  "training_steps_started": 0
+}

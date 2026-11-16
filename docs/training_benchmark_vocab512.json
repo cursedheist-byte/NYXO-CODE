@@ -1,0 +1,46 @@
+{
+  "measurement_type": "synthetic_benchmark",
+  "optimizer_step_applied": false,
+  "parameter_count": 4935680,
+  "vocab_size": 512,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5070",
+  "results": [
+    {
+      "batch_size": 8,
+      "sequence_length": 256,
+      "tokens_per_step": 2048,
+      "mean_step_seconds": 0.053721,
+      "tokens_per_second": 38123.2,
+      "peak_allocated_bytes": 401609216,
+      "peak_reserved_bytes": 427819008
+    },
+    {
+      "batch_size": 16,
+      "sequence_length": 256,
+      "tokens_per_step": 4096,
+      "mean_step_seconds": 0.04683,
+      "tokens_per_second": 87465.4,
+      "peak_allocated_bytes": 743674368,
+      "peak_reserved_bytes": 803209216
+    },
+    {
+      "batch_size": 32,
+      "sequence_length": 256,
+      "tokens_per_step": 8192,
+      "mean_step_seconds": 0.066698,
+      "tokens_per_second": 122821.7,
+      "peak_allocated_bytes": 1428392960,
+      "peak_reserved_bytes": 1562378240
+    },
+    {
+      "batch_size": 64,
+      "sequence_length": 256,
+      "tokens_per_step": 16384,
+      "mean_step_seconds": 0.080178,
+      "tokens_per_second": 204345.9,
+      "peak_allocated_bytes": 2798816256,
+      "peak_reserved_bytes": 2889875456
+    }
+  ]
+}

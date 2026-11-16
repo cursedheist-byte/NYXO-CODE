@@ -1,0 +1,52 @@
+{
+  "approved_for_training": true,
+  "created_at": "2026-11-03T00:00:00+05:30",
+  "dataset_version": "phase4-synthetic-v0.1.0",
+  "license_records": [
+    {
+      "commercial_training_permitted": true,
+      "locator": "internal://nyxo-code/original-synthetic-fixture",
+      "modification_permitted": true,
+      "name": "Original NYXO-CODE synthetic fixture",
+      "record_id": "license-original-synthetic-v1",
+      "redistribution_permitted": false,
+      "restrictions": [
+        "Phase 4 pipeline validation only",
+        "Not a production corpus approval"
+      ],
+      "review_status": "approved",
+      "rights_status": "original-project-authored",
+      "version": "1.0"
+    }
+  ],
+  "manifest_id": "phase4-synthetic-manifest-v0.1.0",
+  "owner_approval_reference": "PHASE4-AUTHORIZED-SYNTHETIC-FIXTURE",
+  "preprocessing_version": "phase4-preprocess-0.1",
+  "purpose": "Small original fixture for data-pipeline and restartable-training tests; not a production dataset.",
+  "schema_version": 1,
+  "sources": [
+    {
+      "acquisition_timestamp": "2026-11-03T00:00:00+05:30",
+      "content_hash": "9cba6467bf634ad71459be5780448420460ab2f6d012785614c86974cc449fba",
+      "file_or_sample_count": 16,
+      "inclusion_or_exclusion_reason": "Included because it is original, small, synthetic, and limited to Phase 4 pipeline validation.",
+      "language_or_modality": [
+        "english",
+        "hindi",
+        "hinglish",
+        "code-switched",
+        "source-code",
+        "text"
+      ],
+      "license_record_id": "license-original-synthetic-v1",
+      "owner_approval_reference": "PHASE4-AUTHORIZED-SYNTHETIC-FIXTURE",
+      "preprocessing_version": "phase4-preprocess-0.1",
+      "privacy_review_status": "approved",
+      "snapshot_or_version": "v0.1.0",
+      "source_id": "phase4-original-synthetic",
+      "source_locator": "tests/fixtures/phase4_synthetic_samples.jsonl",
+      "source_name": "NYXO-CODE original Phase 4 synthetic samples",
+      "status": "approved"
+    }
+  ]
+}

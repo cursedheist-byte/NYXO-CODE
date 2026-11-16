@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-void text-slate-200 font-sans antialiased;
+  background-image:
+    radial-gradient(1100px 600px at 12% -10%, rgba(56, 189, 248, 0.09), transparent 60%),
+    radial-gradient(900px 520px at 88% 0%, rgba(167, 139, 250, 0.08), transparent 55%),
+    linear-gradient(180deg, #060a13 0%, #070d18 100%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(125, 211, 252, 0.28);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2b45;
+  border-radius: 999px;
+  border: 2px solid #070d18;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2c3c5e;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-edge/70 bg-panel/60 shadow-glass backdrop-blur;
+  }
+  .card-pad {
+    @apply p-5;
+  }
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-mute;
+  }
+  .input {
+    @apply w-full rounded-lg border border-edge bg-ink/80 px-3 py-2 text-sm text-slate-200 placeholder:text-slate-600 focus:border-ice/60 focus:outline-none focus:ring-2 focus:ring-ice/15;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-ice/15 text-ice ring-1 ring-inset ring-ice/35 hover:bg-ice/25;
+  }
+  .btn-ghost {
+    @apply btn text-slate-300 ring-1 ring-inset ring-edge hover:bg-white/5;
+  }
+  .btn-danger {
+    @apply btn bg-rose-500/10 text-rose-300 ring-1 ring-inset ring-rose-500/30 hover:bg-rose-500/20;
+  }
+  .btn-subtle {
+    @apply btn text-slate-400 hover:text-slate-100;
+  }
+  .th {
+    @apply px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-mute;
+  }
+  .td {
+    @apply px-3 py-2.5 text-sm text-slate-300;
+  }
+  .mono {
+    @apply font-mono text-[12px];
+  }
+  .divider {
+    @apply border-t border-edge/60;
+  }
+  .kbd {
+    @apply rounded border border-edge bg-ink px-1.5 py-0.5 font-mono text-[10px] text-mute;
+  }
+}

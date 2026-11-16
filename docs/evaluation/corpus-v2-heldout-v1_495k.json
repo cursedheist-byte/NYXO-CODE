@@ -1,0 +1,1229 @@
+{
+  "label": "495k",
+  "name": "phase3 495K reference step 36",
+  "checkpoint_path": "C:\\Users\\Antplay\\NYXO-CODE\\checkpoints\\phase3_reference_model.pt",
+  "checkpoint_sha256": "326cab29fc5e462527a338593c6347e5149b60f4fae8b2d8547e396f147b67de",
+  "checkpoint_size_bytes": 1993357,
+  "training_steps": 36,
+  "training_corpus": "phase3 reference corpus",
+  "parameter_count": 495104,
+  "model_config": {
+    "architecture": "decoder_only",
+    "num_layers": 2,
+    "num_heads": 4,
+    "embedding_dim": 128,
+    "feed_forward_dim": 512,
+    "max_sequence_length": 256,
+    "dropout": 0.1,
+    "bias": true,
+    "vocab_size": 512,
+    "device": "auto",
+    "seed": 1337,
+    "tie_embeddings": true,
+    "norm_eps": 1e-05,
+    "pad_token_id": 0
+  },
+  "checkpoint_metadata": {
+    "tokenizer_version": "0.1.0",
+    "tokenizer_artifact_id": "cbc8a2ed4140e2de031e74265dab8f0e45088d2fdea8b3ea37f43d62a5d1fc31"
+  },
+  "decoding": {
+    "max_new_tokens": 96,
+    "temperature": 0.0,
+    "top_k": null,
+    "strategy": "greedy"
+  },
+  "device": "cuda",
+  "loss": {
+    "validation": {
+      "samples": 19620,
+      "batches": 614,
+      "tokens": 3081230,
+      "mean_batch_loss": 5.991275,
+      "perplexity": 399.9243,
+      "duration_seconds": 16.434
+    },
+    "test": {
+      "samples": 19620,
+      "batches": 614,
+      "tokens": 3092870,
+      "mean_batch_loss": 5.872405,
+      "perplexity": 355.102,
+      "duration_seconds": 15.702
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "heldout-python-001",
+      "task_type": "code_completion",
+      "task_category": "code_completion",
+      "programming_language": "python",
+      "origin": "corpus-v2 test split",
+      "prompt": "    try:\n        if args.path == \"-\":\n            json_data = sys.stdin.read()\n        else:\n            json_data = Path(args.path).read_text()\n",
+      "expected_output": "    except Exception as error:",
+      "checker": "exact_match",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "    try:\n        if args.path == \"-\":\n            json_data = sys.stdin.read()\n        else:\n            json_data = Path(args.path).read_text()\n",
+      "elapsed_seconds": 0.013338,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "heldout-python-002",
+      "task_type": "code_completion",
+      "task_category": "code_completion",
+      "programming_language": "python",
+      "origin": "corpus-v2 test split",
+      "prompt": "def hashlib(context):\n    if isinstance(context.call_function_name_qual, str):\n        qualname_list = context.call_function_name_qual.split(\".\")\n",
+      "expected_output": "        func = qualname_list[-1]",
+      "checker": "exact_match",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "def hashlib(context):\n    if isinstance(context.call_function_name_qual, str):\n        qualname_list = context.call_function_name_qual.split(\".\")\n",
+      "elapsed_seconds": 0.014594,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "heldout-python-003",
+      "task_type": "code_completion",
+      "task_category": "code_completion",
+      "programming_language": "python",
+      "origin": "corpus-v2 test split",
+      "prompt": "        print(\"usage: proxy {enable,disable,status}\", file=sys.stderr)\n\n\n",
+      "expected_output": "def cmdline(*items):",
+      "checker": "exact_match",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "        print(\"usage: proxy {enable,disable,status}\", file=sys.stderr)\n\n\n",
+      "elapsed_seconds": 0.015069,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "heldout-python-004",
+      "task_type": "code_completion",
+      "task_category": "code_completion",
+      "programming_language": "python",
+      "origin": "corpus-v2 test split",
+      "prompt": "        Text('More Information', style=STYLE_SWITCH),\n        LEFT_INDENT_2,\n    )\n",
+      "expected_output": "    yield Padding(",
+      "checker": "exact_match",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "        Text('More Information', style=STYLE_SWITCH),\n        LEFT_INDENT_2,\n    )\n",
+      "elapsed_seconds": 0.012522,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": false,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "heldout-javascript-005",
+      "task_type": "code_completion",
+      "task_category": "code_completion",
+      "programming_language": "javascript",
+      "origin": "corpus-v2 test split",
+      "prompt": "    isModalShowing: false,\n    setIsModalShowing,\n",
+      "expected_output": "    environmentNames: null,",
+      "checker": "exact_match",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "    isModalShowing: false,\n    setIsModalShowing,\n",
+      "elapsed_seconds": 0.011086,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "heldout-javascript-006",
+      "task_type": "code_completion",
+      "task_category": "code_completion",
+      "programming_language": "javascript",
+      "origin": "corpus-v2 test split",
+      "prompt": "  return line.trim() === '';\n}\n\nfunction firstNonWhitespaceIndex(line) {\n",
+      "expected_output": "  const match = /\\S/u.exec(line);",
+      "checker": "exact_match",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "  return line.trim() === '';\n}\n\nfunction firstNonWhitespaceIndex(line) {\n",
+      "elapsed_seconds": 0.014165,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": false,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "heldout-javascript-007",
+      "task_type": "code_completion",
+      "task_category": "code_completion",
+      "programming_language": "javascript",
+      "origin": "corpus-v2 test split",
+      "prompt": "  console.log('treeshaken baz6')\n}\nexport const removed = () => {\n",
+      "expected_output": "  console.log('treeshaken removed')",
+      "checker": "exact_match",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "  console.log('treeshaken baz6')\n}\nexport const removed = () => {\n",
+      "elapsed_seconds": 0.012221,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": false,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "heldout-javascript-008",
+      "task_type": "code_completion",
+      "task_category": "code_completion",
+      "programming_language": "javascript",
+      "origin": "corpus-v2 test split",
+      "prompt": "// Copyright (c) Meta Platforms, Inc. and affiliates.. All Rights Reserved.\n\nconst user = jest.createMockFromModule('../user');\n\n",
+      "expected_output": "user.getAuthenticated = () => ({",
+      "checker": "exact_match",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "// Copyright (c) Meta Platforms, Inc. and affiliates.. All Rights Reserved.\n\nconst user = jest.createMockFromModule('../user');\n\n",
+      "elapsed_seconds": 0.011162,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "heldout-typescript-009",
+      "task_type": "code_completion",
+      "task_category": "code_completion",
+      "programming_language": "typescript",
+      "origin": "corpus-v2 test split",
+      "prompt": "    console.error('  '.repeat(depth) + dep)\n    const deps = dependencies[dep]\n    if (deps && !dep.includes('node_modules')) {\n",
+      "expected_output": "      printTree(deps, depth + 1, seen)",
+      "checker": "exact_match",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "    console.error('  '.repeat(depth) + dep)\n    const deps = dependencies[dep]\n    if (deps && !dep.includes('node_modules')) {\n",
+      "elapsed_seconds": 0.011576,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": false,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "heldout-typescript-010",
+      "task_type": "code_completion",
+      "task_category": "code_completion",
+      "programming_language": "typescript",
+      "origin": "corpus-v2 test split",
+      "prompt": "export const importMetaResolveWithCustomHookString: string = /* js */ `\n\n  (() => {\n",
+      "expected_output": "    const resolve = 'resolve'",
+      "checker": "exact_match",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "export const importMetaResolveWithCustomHookString: string = /* js */ `\n\n  (() => {\n",
+      "elapsed_seconds": 0.01481,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": false,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "heldout-typescript-011",
+      "task_type": "code_completion",
+      "task_category": "code_completion",
+      "programming_language": "typescript",
+      "origin": "corpus-v2 test split",
+      "prompt": "    throw new GraphQLError(\n      'Subscription field must return Async Iterable. ' +\n        `Received: ${inspect(result)}.`,\n    );\n  }\n\n",
+      "expected_output": "  return result;",
+      "checker": "exact_match",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "    throw new GraphQLError(\n      'Subscription field must return Async Iterable. ' +\n        `Received: ${inspect(result)}.`,\n    );\n  }\n\n",
+      "elapsed_seconds": 0.011426,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": false,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "heldout-typescript-012",
+      "task_type": "code_completion",
+      "task_category": "code_completion",
+      "programming_language": "typescript",
+      "origin": "corpus-v2 test split",
+      "prompt": "    } else if (input > 1) {\n      return Math.floor(input);\n    } else {\n      throw new Error('Unexpected numerical input');\n    }\n  }\n\n",
+      "expected_output": "  throw new Error('Unexpected input');",
+      "checker": "exact_match",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "    } else if (input > 1) {\n      return Math.floor(input);\n    } else {\n      throw new Error('Unexpected numerical input');\n    }\n  }\n\n",
+      "elapsed_seconds": 0.009591,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": false,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "probe-generation-python-001",
+      "task_type": "code_generation",
+      "task_category": "code_generation",
+      "programming_language": "python",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt": "Write a Python function add(a, b) that returns the sum of two numbers.",
+      "expected_output": "return",
+      "checker": "contains",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "Write a Python function add(a, b) that returns the sum of two numbers.",
+      "elapsed_seconds": 0.016789,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "probe-generation-javascript-001",
+      "task_type": "code_generation",
+      "task_category": "code_generation",
+      "programming_language": "javascript",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt": "Write a JavaScript function add(a, b) that returns the sum of two numbers.",
+      "expected_output": "return",
+      "checker": "contains",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "Write a JavaScript function add(a, b) that returns the sum of two numbers.",
+      "elapsed_seconds": 0.01361,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "probe-generation-typescript-001",
+      "task_type": "code_generation",
+      "task_category": "code_generation",
+      "programming_language": "typescript",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt": "Write a TypeScript function add(a: number, b: number): number that returns a + b.",
+      "expected_output": "return",
+      "checker": "contains",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "Write a TypeScript function add(a: number, b: number): number that returns a + b.",
+      "elapsed_seconds": 0.010389,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "probe-generation-python-csv-001",
+      "task_type": "code_generation",
+      "task_category": "code_generation",
+      "programming_language": "python",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt": "Write a Python function that reads a CSV file and returns its header row.",
+      "expected_output": "def",
+      "checker": "contains",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "Write a Python function that reads a CSV file and returns its header row.",
+      "elapsed_seconds": 0.010637,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "probe-understanding-english-001",
+      "task_type": "requirement_extraction",
+      "task_category": "instruction_understanding",
+      "programming_language": null,
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt": "Extract the explicit requirements from: Build a small web store with login and an admin area for managing products. Do not invent unspecified technologies.",
+      "expected_output": "admin",
+      "checker": "contains",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "Extract the explicit requirements from: Build a small web store with login and an admin area for managing products. Do not invent unspecified technologies.",
+      "elapsed_seconds": 0.015612,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "probe-understanding-hinglish-001",
+      "task_type": "intent_extraction",
+      "task_category": "multilingual_instruction",
+      "programming_language": null,
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt": "Is nirdesh ka coding objective batao: \"Python mein CSV file padho aur invalid rows ko alag report karo.\"",
+      "expected_output": "Python",
+      "checker": "contains",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "Is nirdesh ka coding objective batao: \"Python mein CSV file padho aur invalid rows ko alag report karo.\"\n",
+      "elapsed_seconds": 0.025408,
+      "completion": "\n",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 1
+    },
+    {
+      "task_id": "probe-explanation-python-001",
+      "task_type": "code_explanation",
+      "task_category": "code_understanding",
+      "programming_language": "python",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt": "Explain what this Python function does:\n\ndef f(xs):\n    return sum(xs) / len(xs)",
+      "expected_output": "average",
+      "checker": "contains",
+      "harness_passed": false,
+      "harness_failure": "expected_content_missing",
+      "generated_output": "Explain what this Python function does:\n\ndef f(xs):\n    return sum(xs) / len(xs):\n",
+      "elapsed_seconds": 0.030115,
+      "completion": ":\n",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": true,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "not_applicable",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 2
+    },
+    {
+      "task_id": "probe-explanation-javascript-001",
+      "task_type": "code_explanation",
+      "task_category": "code_understanding",
+      "programming_language": "javascript",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt": "Explain what this JavaScript function does:\n\nfunction f(xs) { return xs.reduce((a, b) => a + b, 0); }",
+      "expected_output": "sum",
+      "checker": "contains",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "Explain what this JavaScript function does:\n\nfunction f(xs) { return xs.reduce((a, b) => a + b, 0); }\n",
+      "elapsed_seconds": 0.02139,
+      "completion": "\n",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 1
+    },
+    {
+      "task_id": "probe-debugging-python-001",
+      "task_type": "debugging",
+      "task_category": "debugging",
+      "programming_language": "python",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt": "Find and fix the bug in this function:\n\ndef double(x):\n    x * 2",
+      "expected_output": "return",
+      "checker": "contains",
+      "harness_passed": false,
+      "harness_failure": "expected_content_missing",
+      "generated_output": "Find and fix the bug in this function:\n\ndef double(x):\n    x * 2 value\n",
+      "elapsed_seconds": 0.03243,
+      "completion": " value\n",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": true,
+      "substantive": false,
+      "syntax_valid": false,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "unexpected indent at line 1",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 7
+    },
+    {
+      "task_id": "probe-debugging-javascript-001",
+      "task_type": "debugging",
+      "task_category": "debugging",
+      "programming_language": "javascript",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt": "Find and fix the bug in this function:\n\nfunction double(x) {\n  x * 2;\n}",
+      "expected_output": "return",
+      "checker": "contains",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "Find and fix the bug in this function:\n\nfunction double(x) {\n  x * 2;\n}",
+      "elapsed_seconds": 0.012943,
+      "completion": "",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 0
+    },
+    {
+      "task_id": "probe-debugging-typescript-001",
+      "task_type": "debugging",
+      "task_category": "debugging",
+      "programming_language": "typescript",
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt": "Find and fix the type error in this function:\n\nfunction double(x: number) {\n  return x * \"2\";\n}",
+      "expected_output": "number",
+      "checker": "contains",
+      "harness_passed": false,
+      "harness_failure": "empty_output",
+      "generated_output": "Find and fix the type error in this function:\n\nfunction double(x: number) {\n  return x * \"2\";\n}\n",
+      "elapsed_seconds": 0.024219,
+      "completion": "\n",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": false,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "empty_completion",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 1
+    },
+    {
+      "task_id": "probe-multifile-consistency-001",
+      "task_type": "repository_engineering",
+      "task_category": "repository_engineering",
+      "programming_language": null,
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt": "Given these files, name one cross-file consistency risk before merging:\n\nfrontend/login.ts calls POST /login\nbackend/auth.py handles /login and returns a token\nschema.sql defines users(id, email, password_hash)",
+      "expected_output": "login",
+      "checker": "contains",
+      "harness_passed": false,
+      "harness_failure": "expected_content_missing",
+      "generated_output": "Given these files, name one cross-file consistency risk before merging:\n\nfrontend/login.ts calls POST /login\nbackend/auth.py handles /login and returns a token\nschema.sql defines users(id, email, password_hash):",
+      "elapsed_seconds": 0.024156,
+      "completion": ":",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": true,
+      "substantive": false,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "not_applicable",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 1
+    },
+    {
+      "task_id": "probe-multifile-order-001",
+      "task_type": "repository_engineering",
+      "task_category": "repository_engineering",
+      "programming_language": null,
+      "origin": "original synthetic probe; not sampled from corpus-v2",
+      "prompt": "Given these files, what is the correct initialization order?\n\nconfig.py defines DATABASE_URL\ndb.py imports config and opens a connection\nmain.py imports both",
+      "expected_output": "config",
+      "checker": "contains",
+      "harness_passed": false,
+      "harness_failure": "expected_content_missing",
+      "generated_output": "Given these files, what is the correct initialization order?\n\nconfig.py defines DATABASE_URL\ndb.py imports config and opens a connection\nmain.py imports bothEeeeeeeeeeeeeeeeeeeeeeeeeeeeeel  return return return return return return return return return return value\n",
+      "elapsed_seconds": 0.438429,
+      "completion": "Eeeeeeeeeeeeeeeeeeeeeeeeeeeeeel  return return return return return return return return return return value\n",
+      "strict_exact": false,
+      "first_line_match": false,
+      "expected_contained": false,
+      "non_empty": true,
+      "substantive": true,
+      "syntax_valid": null,
+      "syntax_valid_substantive": null,
+      "syntax_detail": "not_applicable",
+      "delimiter_balance_heuristic": true,
+      "completion_chars": 109
+    }
+  ],
+  "metrics": {
+    "overall": {
+      "tasks": 25,
+      "non_empty": {
+        "checked": 25,
+        "passed": 4,
+        "rate": 0.16
+      },
+      "substantive": {
+        "checked": 25,
+        "passed": 1,
+        "rate": 0.04
+      },
+      "strict_exact": {
+        "checked": 25,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "first_line_match": {
+        "checked": 25,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "expected_contained": {
+        "checked": 25,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "syntax": {
+        "checked": 1,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "syntax_substantive": {
+        "checked": 0,
+        "passed": 0,
+        "rate": null
+      },
+      "syntax_unavailable_reasons": {
+        "empty_completion": 21,
+        "not_applicable": 3
+      }
+    },
+    "by_task_type": {
+      "code_completion": {
+        "tasks": 12,
+        "non_empty": {
+          "checked": 12,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "substantive": {
+          "checked": 12,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "strict_exact": {
+          "checked": 12,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 12,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 12,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "syntax": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_substantive": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_unavailable_reasons": {
+          "empty_completion": 12
+        }
+      },
+      "code_explanation": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 1,
+          "rate": 0.5
+        },
+        "substantive": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "strict_exact": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "syntax": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_substantive": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_unavailable_reasons": {
+          "not_applicable": 1,
+          "empty_completion": 1
+        }
+      },
+      "code_generation": {
+        "tasks": 4,
+        "non_empty": {
+          "checked": 4,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "substantive": {
+          "checked": 4,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "strict_exact": {
+          "checked": 4,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 4,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 4,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "syntax": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_substantive": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_unavailable_reasons": {
+          "empty_completion": 4
+        }
+      },
+      "debugging": {
+        "tasks": 3,
+        "non_empty": {
+          "checked": 3,
+          "passed": 1,
+          "rate": 0.3333
+        },
+        "substantive": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "strict_exact": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "syntax": {
+          "checked": 1,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "syntax_substantive": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_unavailable_reasons": {
+          "empty_completion": 2
+        }
+      },
+      "intent_extraction": {
+        "tasks": 1,
+        "non_empty": {
+          "checked": 1,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "substantive": {
+          "checked": 1,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "strict_exact": {
+          "checked": 1,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 1,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 1,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "syntax": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_substantive": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_unavailable_reasons": {
+          "empty_completion": 1
+        }
+      },
+      "repository_engineering": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "substantive": {
+          "checked": 2,
+          "passed": 1,
+          "rate": 0.5
+        },
+        "strict_exact": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "syntax": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_substantive": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_unavailable_reasons": {
+          "not_applicable": 2
+        }
+      },
+      "requirement_extraction": {
+        "tasks": 1,
+        "non_empty": {
+          "checked": 1,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "substantive": {
+          "checked": 1,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "strict_exact": {
+          "checked": 1,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 1,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 1,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "syntax": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_substantive": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_unavailable_reasons": {
+          "empty_completion": 1
+        }
+      }
+    },
+    "by_language": {
+      "javascript": {
+        "tasks": 7,
+        "non_empty": {
+          "checked": 7,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "substantive": {
+          "checked": 7,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "strict_exact": {
+          "checked": 7,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 7,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 7,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "syntax": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_substantive": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_unavailable_reasons": {
+          "empty_completion": 7
+        }
+      },
+      "python": {
+        "tasks": 8,
+        "non_empty": {
+          "checked": 8,
+          "passed": 2,
+          "rate": 0.25
+        },
+        "substantive": {
+          "checked": 8,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "strict_exact": {
+          "checked": 8,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 8,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 8,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "syntax": {
+          "checked": 1,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "syntax_substantive": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_unavailable_reasons": {
+          "empty_completion": 6,
+          "not_applicable": 1
+        }
+      },
+      "text": {
+        "tasks": 4,
+        "non_empty": {
+          "checked": 4,
+          "passed": 2,
+          "rate": 0.5
+        },
+        "substantive": {
+          "checked": 4,
+          "passed": 1,
+          "rate": 0.25
+        },
+        "strict_exact": {
+          "checked": 4,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 4,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 4,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "syntax": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_substantive": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_unavailable_reasons": {
+          "empty_completion": 2,
+          "not_applicable": 2
+        }
+      },
+      "typescript": {
+        "tasks": 6,
+        "non_empty": {
+          "checked": 6,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "substantive": {
+          "checked": 6,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "strict_exact": {
+          "checked": 6,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 6,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 6,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "syntax": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_substantive": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "syntax_unavailable_reasons": {
+          "empty_completion": 6
+        }
+      }
+    }
+  },
+  "generation_duration_seconds": 0.841,
+  "execution": {
+    "executed": false,
+    "sandbox_available": false,
+    "sandbox_note": "No Docker/Podman runtime and no isolated sandbox implementation exists. Generated code was parsed only; it was not executed."
+  },
+  "evaluation_scope": "Independent held-out evaluation: corpus-derived tasks use only frozen test-split samples; synthetic probes are original and absent from the corpus. run_evaluation's default capability_claim was overridden for this run.",
+  "harness_capability_claim": "none; original synthetic evaluation fixture only",
+  "leakage": {
+    "method": "exact SHA-256 of task prompt+expected against every train sample content hash",
+    "train_samples_checked": 156960,
+    "test_samples_checked": 19620,
+    "task_content_hashes": 25,
+    "overlap_with_train": [],
+    "overlap_with_test_records": 0,
+    "train_sources": 24,
+    "test_sources": 18,
+    "source_overlap_train_test": [],
+    "source_isolation": "corpus tasks are sampled only from test-split sources; the frozen split is source-disjoint, and no test source appears in the train split"
+  },
+  "corpus_task_info": {
+    "test_records_scanned": 4061,
+    "candidate_counts": {
+      "python": 313,
+      "javascript": 1847,
+      "typescript": 1901
+    },
+    "tasks_built": 12,
+    "selected_sample_ids": [
+      "4ac59ca8a04e49c8a751c39e325e1519:d6db87dd52e40c7d:010",
+      "786dff76afec4c50868b09942629c51a:71bc881efa154d68:008",
+      "1f8635b7237e437db5eaaab0444863fa:fffaa51e0c8a595d:005",
+      "bfa9bbb975b445cfafd7476502e14818:df063b232e6d76e1:013",
+      "013e13e74664431fa83d2daa350bdcea:3e46323b13e15204:005",
+      "d996ae9229c543bcb098aa29cbea5577:7b2fccbe4d117b7e:012",
+      "8b466b36466a4e32a35586644583011a:3c1ee9893816bec5:001",
+      "5f123f600de74fa0897d41bb3168c89e:85069ae710cd5b3f:000",
+      "1d27869c45444ff0bbb45f461bbf6471:7a0658df467e9e7e:002",
+      "8b466b36466a4e32a35586644583011a:3946a7d0b6bb1530:007",
+      "d996ae9229c543bcb098aa29cbea5577:b5ece0b6bbfb52e6:083",
+      "5f123f600de74fa0897d41bb3168c89e:ec7cb13acaa3363e:005"
+    ]
+  },
+  "synthetic_task_count": 13,
+  "torch_version": "2.11.0+cu128"
+}

@@ -1,0 +1,132 @@
+{
+  "capability_claim": "none; outputs are a baseline record, not evidence of coding intelligence",
+  "checkpoint_path": "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\smoke\\checkpoint_step_00000006_r1.pt",
+  "checkpoint_sha256": "9f5195bbc8d3f928fec62124917aa1e56754c23f698dc3b18deef77c0da85078",
+  "checkpoint_size_bytes": 59336795,
+  "dataset_version": "phase5b-evaluation-v0.1.0",
+  "decoding": {
+    "max_new_tokens": 16,
+    "temperature": 0.0,
+    "top_k": null
+  },
+  "device": "cuda:0",
+  "evaluation_scope": "original synthetic fixture; harness validation only",
+  "evaluation_version": "phase5b-eval-v0.1.0",
+  "manifest_file_sha256": "7f24984cde0ec13cf0f9a2081143df657002ef87ffd540bbe0bc8455eff7241d",
+  "manifest_id": "phase5b-evaluation-manifest-v0.1.0",
+  "model_config": {
+    "architecture": "decoder_only",
+    "bias": true,
+    "device": "auto",
+    "dropout": 0.1,
+    "embedding_dim": 256,
+    "feed_forward_dim": 1024,
+    "max_sequence_length": 256,
+    "norm_eps": 1e-05,
+    "num_heads": 4,
+    "num_layers": 6,
+    "pad_token_id": 0,
+    "seed": 5050,
+    "tie_embeddings": true,
+    "vocab_size": 512
+  },
+  "parameter_count": 4935680,
+  "results": [
+    {
+      "checker": "contains",
+      "elapsed_seconds": 1.0857973000001948,
+      "failure_category": "expected_content_missing",
+      "generated_output": "Extract the explicit requirements from: Build a small web store with login and an admin area for managing products. Do not invent unspecified technologies.e",
+      "passed": false,
+      "prompt": "Extract the explicit requirements from: Build a small web store with login and an admin area for managing products. Do not invent unspecified technologies.",
+      "task_id": "understanding-en-001",
+      "task_type": "requirement_extraction"
+    },
+    {
+      "checker": "contains",
+      "elapsed_seconds": 0.048756199999843375,
+      "failure_category": "expected_content_missing",
+      "generated_output": "Is nirdesh ka coding objective batao: \"Python mein CSV file padho aur invalid rows ko alag report karo.\"ee",
+      "passed": false,
+      "prompt": "Is nirdesh ka coding objective batao: \"Python mein CSV file padho aur invalid rows ko alag report karo.\"",
+      "task_id": "understanding-hi-001",
+      "task_type": "intent_extraction"
+    },
+    {
+      "checker": "contains",
+      "elapsed_seconds": 0.07877900000039517,
+      "failure_category": "expected_content_missing",
+      "generated_output": "Hinglish request: \"Ek app bana do jisme login ho aur admin products manage kare.\" Kaam shuru karne se pehle kaun se missing decisions clarify karoge?eee",
+      "passed": false,
+      "prompt": "Hinglish request: \"Ek app bana do jisme login ho aur admin products manage kare.\" Kaam shuru karne se pehle kaun se missing decisions clarify karoge?",
+      "task_id": "understanding-hinglish-001",
+      "task_type": "clarification_decision"
+    },
+    {
+      "checker": "contains",
+      "elapsed_seconds": 0.03682329999992362,
+      "failure_category": "expected_content_missing",
+      "generated_output": "Write a Python function add(a, b) that returns the sum of two numbers and handles no extra behavior.e",
+      "passed": false,
+      "prompt": "Write a Python function add(a, b) that returns the sum of two numbers and handles no extra behavior.",
+      "task_id": "generation-python-001",
+      "task_type": "code_generation"
+    },
+    {
+      "checker": "contains",
+      "elapsed_seconds": 0.023225099999763188,
+      "failure_category": "empty_output",
+      "generated_output": "Complete this Python function with the smallest correct body:\n\ndef add(a, b):\n    ",
+      "passed": false,
+      "prompt": "Complete this Python function with the smallest correct body:\n\ndef add(a, b):\n    ",
+      "task_id": "completion-python-001",
+      "task_type": "code_completion"
+    },
+    {
+      "checker": "contains",
+      "elapsed_seconds": 0.013356100000237348,
+      "failure_category": "empty_output",
+      "generated_output": "Why does this Python function return None, and what one-line change fixes it?\n\ndef double(x):\n    x * 2",
+      "passed": false,
+      "prompt": "Why does this Python function return None, and what one-line change fixes it?\n\ndef double(x):\n    x * 2",
+      "task_id": "debugging-python-001",
+      "task_type": "debugging"
+    },
+    {
+      "checker": "contains",
+      "elapsed_seconds": 0.01587699999981851,
+      "failure_category": "empty_output",
+      "generated_output": "Explain the control flow and edge case of:\n\nfor item in items:\n    print(item)",
+      "passed": false,
+      "prompt": "Explain the control flow and edge case of:\n\nfor item in items:\n    print(item)",
+      "task_id": "explanation-python-001",
+      "task_type": "code_explanation"
+    },
+    {
+      "checker": "contains",
+      "elapsed_seconds": 0.018449099999997998,
+      "failure_category": "empty_output",
+      "generated_output": "A repository has a frontend login form, a backend /login endpoint, and a database users table. Name one cross-file consistency check before merging.",
+      "passed": false,
+      "prompt": "A repository has a frontend login form, a backend /login endpoint, and a database users table. Name one cross-file consistency check before merging.",
+      "task_id": "repository-001",
+      "task_type": "repository_engineering"
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "failed_count": 8,
+    "failure_categories": {
+      "empty_output": 4,
+      "expected_content_missing": 4
+    },
+    "passed_count": 0,
+    "task_count": 8
+  },
+  "task_count": 8,
+  "task_file": "configs/evaluation/phase5b_synthetic_tasks.jsonl",
+  "task_file_sha256": "54e6872fdef4bda16bceecd3afce9014773e446f7f454e4e90e09576dd511baf",
+  "tokenizer_artifact_id": "cbc8a2ed4140e2de031e74265dab8f0e45088d2fdea8b3ea37f43d62a5d1fc31",
+  "tokenizer_version": "0.1.0",
+  "torch_version": "2.11.0+cu128"
+}

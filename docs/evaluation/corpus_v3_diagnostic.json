@@ -1,0 +1,717 @@
+{
+  "dataset": "nyxo-code-corpus-v3-8k",
+  "tokenizer": {
+    "version": "phase7-8k-v1",
+    "vocab_size": 8192,
+    "bos_id": 2,
+    "eos_id": 3,
+    "pad_id": 0
+  },
+  "created_at": "2026-11-06T11:00:33.936067+00:00",
+  "elapsed_seconds": 74.3,
+  "passed": true,
+  "checks": {
+    "repo_split_matches_24_18_18": {
+      "passed": true,
+      "observed": {
+        "test": 18,
+        "train": 24,
+        "validation": 18
+      },
+      "expected": {
+        "train": 24,
+        "validation": 18,
+        "test": 18
+      }
+    },
+    "no_source_spans_splits": {
+      "passed": true,
+      "sources_with_records": 51,
+      "sources_assigned": 60,
+      "sources_without_records": [
+        "3aabdc93ed9c4bdd8a0f96b9e5562e93",
+        "5a6229bdc27c4c309e2ddb34fe024cee",
+        "5e3caf10fb2e4c65a4e1e789d0c0c717",
+        "70bdfd3366634c9fa79e61355974c4b7",
+        "880efe15f0514aaba6471fa01105b22e",
+        "913b1b5f079c444ea69b66dd6ef390f2",
+        "95057a1dd02f4cbb85e3e9cf0491b479",
+        "e7fc93987ece43aba84a1f5677048da1",
+        "ee81eaf3504b4cfcb269d8db8c2b5e04"
+      ],
+      "spanning": {}
+    },
+    "repo_counts_match_split_assignment": {
+      "passed": true,
+      "observed": {
+        "test": 18,
+        "train": 24,
+        "validation": 18
+      },
+      "recorded": {
+        "test": 18,
+        "train": 24,
+        "validation": 18
+      }
+    },
+    "train_records": {
+      "passed": true,
+      "records": 266758
+    },
+    "validation_records": {
+      "passed": true,
+      "records": 63245
+    },
+    "test_records": {
+      "passed": true,
+      "records": 30668
+    },
+    "token_sample": {
+      "passed": true,
+      "sampled": 56940,
+      "bos_eos_ok": 56940,
+      "roundtrip_ok": 56927,
+      "metadata_token_count_match": 56940
+    },
+    "no_internal_eos": {
+      "passed": true,
+      "internal_special_samples": 0
+    },
+    "python_units_reparse": {
+      "passed": true,
+      "parsed": 113023,
+      "total": 113153,
+      "rate": 0.998851
+    },
+    "js_ts_units_complete": {
+      "passed": true,
+      "complete": 247518,
+      "total": 247518,
+      "rate": 1.0
+    },
+    "source_span_sample": {
+      "passed": true,
+      "failures": 0,
+      "sampled": 3000,
+      "sample_failures": []
+    },
+    "split_consistency": {
+      "passed": true,
+      "mismatches": 0,
+      "duplicate_sample_ids": 0
+    },
+    "boundary_endings": {
+      "passed": true,
+      "suspicious_end": 321,
+      "not_newline_end": 0,
+      "total": 360671,
+      "rate": 0.00089
+    },
+    "fit_rate": {
+      "passed": true,
+      "trainable_records": 360671,
+      "oversize_records": 111581,
+      "fit_rate": 0.763726,
+      "warning": false
+    },
+    "record_counts_match_split_assignment": {
+      "passed": true,
+      "observed": {
+        "train": 266758,
+        "validation": 63245,
+        "test": 30668
+      },
+      "expected": {
+        "test": 30668,
+        "train": 266758,
+        "validation": 63245
+      }
+    },
+    "python_indentation_preserved": {
+      "passed": true,
+      "indented_units": 113144,
+      "total_python_units": 113153,
+      "rate": 0.99992
+    },
+    "no_mixed_scope_context": {
+      "passed": true,
+      "units_with_context_on_indented_or_member_unit": 0
+    }
+  },
+  "metrics": {
+    "repo_level_split": {
+      "test": 18,
+      "train": 24,
+      "validation": 18
+    },
+    "record_level_split": {
+      "train": 266758,
+      "validation": 63245,
+      "test": 30668
+    },
+    "records_including_oversize": 472252,
+    "trainable_tokens": 33876312,
+    "token_length_with_special": {
+      "count": 360671,
+      "median": 80,
+      "p90": 195,
+      "p99": 249,
+      "max": 256
+    },
+    "eos_density_per_1k_tokens": 10.6467,
+    "units_by_language": {
+      "python": 113153,
+      "javascript": 64697,
+      "typescript": 182821
+    },
+    "units_by_kind": {
+      "function": 116824,
+      "async_function": 1661,
+      "method": 161807,
+      "class": 29591,
+      "arrow_function": 26612,
+      "constructor": 10789,
+      "getter": 11288,
+      "function_expression": 876,
+      "setter": 1223
+    },
+    "docstring_coverage": {
+      "units_with_docstring": 43364,
+      "units_checked": 360671,
+      "rate": 0.1202
+    },
+    "context_prefixed_indented_python_units": 0,
+    "context_prefixed_indented_python_rate": 0.0,
+    "indentation": {
+      "javascript:arrow_function": {
+        "with_indented_lines": 2395,
+        "total": 3084,
+        "rate": 0.7766
+      },
+      "javascript:class": {
+        "with_indented_lines": 3242,
+        "total": 3334,
+        "rate": 0.9724
+      },
+      "javascript:constructor": {
+        "with_indented_lines": 1319,
+        "total": 1345,
+        "rate": 0.9807
+      },
+      "javascript:function": {
+        "with_indented_lines": 38692,
+        "total": 40273,
+        "rate": 0.9607
+      },
+      "javascript:function_expression": {
+        "with_indented_lines": 737,
+        "total": 780,
+        "rate": 0.9449
+      },
+      "javascript:getter": {
+        "with_indented_lines": 1922,
+        "total": 2082,
+        "rate": 0.9232
+      },
+      "javascript:method": {
+        "with_indented_lines": 13235,
+        "total": 13520,
+        "rate": 0.9789
+      },
+      "javascript:setter": {
+        "with_indented_lines": 254,
+        "total": 279,
+        "rate": 0.9104
+      },
+      "python:all": {
+        "with_indented_lines": 113144,
+        "total": 113153,
+        "rate": 0.9999
+      },
+      "python:async_function": {
+        "with_indented_lines": 1655,
+        "total": 1661,
+        "rate": 0.9964
+      },
+      "python:class": {
+        "with_indented_lines": 20950,
+        "total": 20950,
+        "rate": 1.0
+      },
+      "python:function": {
+        "with_indented_lines": 26002,
+        "total": 26005,
+        "rate": 0.9999
+      },
+      "python:method": {
+        "with_indented_lines": 64537,
+        "total": 64537,
+        "rate": 1.0
+      },
+      "typescript:arrow_function": {
+        "with_indented_lines": 19664,
+        "total": 23528,
+        "rate": 0.8358
+      },
+      "typescript:class": {
+        "with_indented_lines": 5270,
+        "total": 5307,
+        "rate": 0.993
+      },
+      "typescript:constructor": {
+        "with_indented_lines": 9403,
+        "total": 9444,
+        "rate": 0.9957
+      },
+      "typescript:function": {
+        "with_indented_lines": 50508,
+        "total": 50546,
+        "rate": 0.9992
+      },
+      "typescript:function_expression": {
+        "with_indented_lines": 93,
+        "total": 96,
+        "rate": 0.9688
+      },
+      "typescript:getter": {
+        "with_indented_lines": 6753,
+        "total": 9206,
+        "rate": 0.7335
+      },
+      "typescript:method": {
+        "with_indented_lines": 80118,
+        "total": 83750,
+        "rate": 0.9566
+      },
+      "typescript:setter": {
+        "with_indented_lines": 819,
+        "total": 944,
+        "rate": 0.8676
+      }
+    },
+    "oversize": {
+      "records": 111581,
+      "tokens_median": 450,
+      "tokens_max": 179441,
+      "nested_fit_unit_recoverable": 32428,
+      "nested_fit_unit_rate": 0.2906,
+      "sample": [
+        {
+          "sample_id": "73163601b0124c0785885a80ac2b6744:6cf749c45ace:23-52",
+          "language": "python",
+          "kind": "function",
+          "path": "audio_filters/butterworth_filter.py",
+          "start_line": 23,
+          "end_line": 52,
+          "token_count_with_special": 450
+        },
+        {
+          "sample_id": "73163601b0124c0785885a80ac2b6744:22f71df71b12:55-83",
+          "language": "python",
+          "kind": "function",
+          "path": "audio_filters/butterworth_filter.py",
+          "start_line": 55,
+          "end_line": 83,
+          "token_count_with_special": 406
+        },
+        {
+          "sample_id": "73163601b0124c0785885a80ac2b6744:12eef80c8f6d:86-114",
+          "language": "python",
+          "kind": "function",
+          "path": "audio_filters/butterworth_filter.py",
+          "start_line": 86,
+          "end_line": 114,
+          "token_count_with_special": 403
+        },
+        {
+          "sample_id": "73163601b0124c0785885a80ac2b6744:a34429a9a17b:117-146",
+          "language": "python",
+          "kind": "function",
+          "path": "audio_filters/butterworth_filter.py",
+          "start_line": 117,
+          "end_line": 146,
+          "token_count_with_special": 392
+        },
+        {
+          "sample_id": "73163601b0124c0785885a80ac2b6744:406e3e00ca4e:149-174",
+          "language": "python",
+          "kind": "function",
+          "path": "audio_filters/butterworth_filter.py",
+          "start_line": 149,
+          "end_line": 174,
+          "token_count_with_special": 381
+        }
+      ]
+    },
+    "statistics_document_fit_rate": 0.763726
+  },
+  "failures": {
+    "tokenizer": [
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:cd33957b1235:57-72",
+        "error": "roundtrip",
+        "expected_tail": ".XViewCallableObject/\">'\n            \"/xview/callable_object_without_xview/</a></h3>\",\n            html=True,\n        )\n",
+        "decoded_tail": ".XViewCallableObject/\">'\n            \"/xview/callable_object_without_xview/</a></h3>\",\n            html=True,\n        )\n"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:ba1b4edd4f0e:154-167",
+        "error": "roundtrip",
+        "expected_tail": "s</code>, didn\u2019t match any \"\n            \"of these.</p>\",\n            status_code=404,\n            html=True,\n        )\n",
+        "decoded_tail": "-in-urls, didn\u2019t match any \"\n            \"of these.</p>\",\n            status_code=404,\n            html=True,\n        )\n"
+      },
+      {
+        "sample_id": "0735f596578b45f7901c0021fa5e27cc:0589b178d153:39-61",
+        "error": "roundtrip",
+        "expected_tail": "ght-2 top-2\"\n      >\n        {icon}\n      </Button>\n      <code className=\"text-xs p-3\">{code}</code>\n    </pre>\n  );\n}\n",
+        "decoded_tail": "lute right-2 top-2\"\n      >\n        {icon}\n      </Button>\n      <code className=\"text-xs p-3\">{code}\n    </pre>\n  );\n}\n"
+      },
+      {
+        "sample_id": "0735f596578b45f7901c0021fa5e27cc:336da54ea84d:12-23",
+        "error": "roundtrip",
+        "expected_tail": "}\n        <code>{`ensureStatic`}</code>, because it blocks the shell.\n      </p>\n      <Navigation />\n    </main>\n  )\n}\n",
+        "decoded_tail": "rdless of{' '}\n        {`ensureStatic`}, because it blocks the shell.\n      </p>\n      <Navigation />\n    </main>\n  )\n}\n"
+      },
+      {
+        "sample_id": "0735f596578b45f7901c0021fa5e27cc:d90a49111718:8-18",
+        "error": "roundtrip",
+        "expected_tail": "bleDevValidation: true</code>, so\n        validation is disabled in dev but runs in build.\n      </p>\n    </main>\n  )\n}\n",
+        "decoded_tail": "le_disableDevValidation: true, so\n        validation is disabled in dev but runs in build.\n      </p>\n    </main>\n  )\n}\n"
+      },
+      {
+        "sample_id": "0735f596578b45f7901c0021fa5e27cc:8c528ae59fcb:13-29",
+        "error": "roundtrip",
+        "expected_tail": "a in the page itself, because a static page\n        with a dynamic vieport is not allowed.\n      </p>\n    </main>\n  )\n}\n",
+        "decoded_tail": "a in the page itself, because a static page\n        with a dynamic vieport is not allowed.\n      </p>\n    </main>\n  )\n}\n"
+      },
+      {
+        "sample_id": "0735f596578b45f7901c0021fa5e27cc:cebe344ae192:41-58",
+        "error": "roundtrip",
+        "expected_tail": "'}\n        <span id=\"explicit-low-expire\">{`explicit-low-expire: ${await lowExpire()}`}</span>\n      </p>\n    </>\n  )\n}\n",
+        "decoded_tail": "'}\n        <span id=\"explicit-low-expire\">{`explicit-low-expire: ${await lowExpire()}`}</span>\n      </p>\n    </>\n  )\n}\n"
+      },
+      {
+        "sample_id": "18e05c96346b40d6950c60ecc5e86d9b:762278db5cf7:1803-1813",
+        "error": "roundtrip",
+        "expected_tail": "ser}\"\n\n    rv = client.get(\"/\", \"http://mitsuhiko.localhost.localdomain/\")\n    assert rv.data == b\"index for mitsuhiko\"\n",
+        "decoded_tail": "ser}\"\n\n    rv = client.get(\"/\", \"http://mitsuhiko.localhost.localdomain/\")\n    assert rv.data == b\"index for mitsuhiko\"\n"
+      },
+      {
+        "sample_id": "18e05c96346b40d6950c60ecc5e86d9b:01ba93b1a88c:1816-1826",
+        "error": "roundtrip",
+        "expected_tail": "\n\n    rv = client.get(\"/\", \"http://mitsuhiko.localhost.localdomain:3000/\")\n    assert rv.data == b\"index for mitsuhiko\"\n",
+        "decoded_tail": "\n\n    rv = client.get(\"/\", \"http://mitsuhiko.localhost.localdomain:3000/\")\n    assert rv.data == b\"index for mitsuhiko\"\n"
+      },
+      {
+        "sample_id": "18e05c96346b40d6950c60ecc5e86d9b:ecb3855c8ab2:1808-1810",
+        "error": "roundtrip",
+        "expected_tail": "    @app.route(\"/\", subdomain=\"<user>\")\n    def index(user):\n        return f\"index for {user}\"\n",
+        "decoded_tail": "    @app.route(\"/\", subdomain=\"\")\n    def index(user):\n        return f\"index for {user}\"\n"
+      },
+      {
+        "sample_id": "d996ae9229c543bcb098aa29cbea5577:4ff0ff1383a7:23-25",
+        "error": "roundtrip",
+        "expected_tail": " { parts: ReadonlyArray<ApiPart> }) {\n  return <code className=\"api-type roboto-mono\">{renderApiParts(parts)}</code>;\n}\n",
+        "decoded_tail": "arts }: { parts: ReadonlyArray<ApiPart> }) {\n  return <code className=\"api-type roboto-mono\">{renderApiParts(parts)};\n}\n"
+      },
+      {
+        "sample_id": "5f123f600de74fa0897d41bb3168c89e:aff4fd60f3db:12-26",
+        "error": "roundtrip",
+        "expected_tail": "tro}>\n          To get started, edit <code>src/App.js</code> and save to reload.\n        </p>\n      </div>\n    );\n  }\n}\n",
+        "decoded_tail": "me={styles.intro}>\n          To get started, edit src/App.js and save to reload.\n        </p>\n      </div>\n    );\n  }\n}\n"
+      },
+      {
+        "sample_id": "013e13e74664431fa83d2daa350bdcea:3af2ad5a11df:67-73",
+        "error": "roundtrip",
+        "expected_tail": "function Greeting() {\r\n  return (\r\n    <p>\r\n      Hello from within an <code>&lt;iframe&gt;</code>!\r\n    </p>\r\n  );\r\n}\n",
+        "decoded_tail": "function Greeting() {\r\n  return (\r\n    <p>\r\n      Hello from within an &lt;iframe&gt;!\r\n    </p>\r\n  );\r\n}\n"
+      }
+    ],
+    "boundary": [
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:9c944ec70dbe:5-19",
+        "language": "python",
+        "kind": "function",
+        "path": "django/contrib/admin/views/decorators.py",
+        "last_line": "    return actual_decorator"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:17616ff592a4:74-88",
+        "language": "python",
+        "kind": "function",
+        "path": "django/contrib/auth/decorators.py",
+        "last_line": "    return actual_decorator"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:28d3d2bf8f9a:98-109",
+        "language": "python",
+        "kind": "method",
+        "path": "django/contrib/gis/db/backends/base/features.py",
+        "last_line": "        raise AttributeError"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:a1791eec99d5:181-186",
+        "language": "python",
+        "kind": "method",
+        "path": "django/contrib/gis/gdal/raster/band.py",
+        "last_line": "        return color"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:c9cc5d09ade2:81-96",
+        "language": "python",
+        "kind": "method",
+        "path": "django/contrib/sessions/backends/cache.py",
+        "last_line": "            raise CreateError"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:4b0bb96e7457:98-113",
+        "language": "python",
+        "kind": "method",
+        "path": "django/contrib/sessions/backends/cache.py",
+        "last_line": "            raise CreateError"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:3bc44486f7ce:305-308",
+        "language": "python",
+        "kind": "method",
+        "path": "django/core/paginator.py",
+        "last_line": "        self.paginator = paginator"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:b9e323e3be29:135-141",
+        "language": "python",
+        "kind": "function",
+        "path": "django/core/checks/model_checks.py",
+        "last_line": "        return model_error"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:903db0a72410:489-511",
+        "language": "python",
+        "kind": "method",
+        "path": "django/core/management/commands/migrate.py",
+        "last_line": "        return prefix + operation.describe() + truncated.chars(40), is_error"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:c0d4c8d63502:37-39",
+        "language": "python",
+        "kind": "method",
+        "path": "django/db/backends/utils.py",
+        "last_line": "            yield from self.cursor"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:92079d0eed95:283-292",
+        "language": "python",
+        "kind": "method",
+        "path": "django/db/backends/base/base.py",
+        "last_line": "        return wrapped_cursor"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:626c1e2df7f3:73-74",
+        "language": "python",
+        "kind": "method",
+        "path": "django/db/backends/mysql/base.py",
+        "last_line": "        self.cursor = cursor"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:b7cbf36eba03:564-565",
+        "language": "python",
+        "kind": "class",
+        "path": "django/db/backends/sqlite3/_functions.py",
+        "last_line": "    bit_operator = operator.xor"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:12d330e0b79f:412-413",
+        "language": "python",
+        "kind": "method",
+        "path": "django/db/backends/sqlite3/operations.py",
+        "last_line": "        return \"[#%s]\" % num if num < 0 else super().format_json_path_numeric_index(num)"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:746a8342c769:121-130",
+        "language": "python",
+        "kind": "function",
+        "path": "django/db/models/fields/related_descriptors.py",
+        "last_line": "        current_instance = ancestor"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:de3f9a151efd:536-558",
+        "language": "python",
+        "kind": "function",
+        "path": "django/dispatch/dispatcher.py",
+        "last_line": "    return _decorator"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:962092e7d250:196-200",
+        "language": "python",
+        "kind": "method",
+        "path": "django/forms/utils.py",
+        "last_line": "        return error"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:8be00e4502f1:45-69",
+        "language": "python",
+        "kind": "function",
+        "path": "django/template/smartif.py",
+        "last_line": "    return Operator"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:052c3663ff93:72-92",
+        "language": "python",
+        "kind": "function",
+        "path": "django/template/smartif.py",
+        "last_line": "    return Operator"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:88eec59a6427:1837-1852",
+        "language": "python",
+        "kind": "method",
+        "path": "django/test/testcases.py",
+        "last_line": "            raise cls.server_thread.error"
+      }
+    ],
+    "python_parse": [
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:29dcedabe120:210-224",
+        "kind": "method",
+        "path": "django/test/runner.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "ubtest: {}\n\nUnfortunately, the subtest that failed cannot be pickled, so the parallel\ntest runner cannot handle it cleanly. Here is the pickling error:\n\n> {}\n\nYou should re-run this test with --parallel=1 to reproduce the failure\nwith a cleaner failure message.\n\"\"\".format(test, subtest, pickle_exc))"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:aade62f757d7:347-365",
+        "kind": "method",
+        "path": "tests/admin_views/test_actions.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "ction)</option>\n<option value=\"download\">Download selected subscriptions</option>\n<option value=\"no_perm\">No permission to run</option>\n<option value=\"custom_action\">Custom action</option>\n<option value=\"no_decorator_action\">No decorator action</option>\n</select>\"\"\",\n            html=True,\n        )"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:cf2ef3d98bcb:518-530",
+        "kind": "method",
+        "path": "tests/forms_tests/tests/test_forms.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "input type=\"text\" name=\"first_name\" id=\"first_name\" required></li>\n<li><label for=\"last_name\">Last name:</label>\n<input type=\"text\" name=\"last_name\" id=\"last_name\" required></li>\n<li><label for=\"birthday\">Birthday:</label>\n<input type=\"text\" name=\"birthday\" id=\"birthday\" required></li>\"\"\",\n        )"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:1e8c3960365a:532-541",
+        "kind": "method",
+        "path": "tests/forms_tests/tests/test_forms.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "erson(auto_id=False)\n        self.assertHTMLEqual(\n            p.as_ul(),\n            \"\"\"<li>First name: <input type=\"text\" name=\"first_name\" required></li>\n<li>Last name: <input type=\"text\" name=\"last_name\" required></li>\n<li>Birthday: <input type=\"text\" name=\"birthday\" required></li>\"\"\",\n        )"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:6ff8ccde1213:543-554",
+        "kind": "method",
+        "path": "tests/forms_tests/tests/test_forms.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "         p.as_ul(),\n            \"\"\"<li><label for=\"first_name_id\">First name:</label>\n<input type=\"text\" id=\"first_name_id\" name=\"first_name\" required></li>\n<li>Last name: <input type=\"text\" name=\"last_name\" required></li>\n<li>Birthday: <input type=\"text\" name=\"birthday\" required></li>\"\"\",\n        )"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:88d51e93cffa:556-568",
+        "kind": "method",
+        "path": "tests/forms_tests/tests/test_forms.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "ut type=\"text\" id=\"first_name_id\" name=\"first_name\" required></li>\n<li><label for=\"last_name\">Last name:</label>\n<input type=\"text\" name=\"last_name\" id=\"last_name\" required></li>\n<li><label for=\"birthday\">Birthday:</label>\n<input type=\"text\" name=\"birthday\" id=\"birthday\" required></li>\"\"\",\n        )"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:73e6a3337220:1019-1030",
+        "kind": "method",
+        "path": "tests/forms_tests/tests/test_formsets.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "\"\\n\".join(str(form) for form in formset.forms),\n            \"\"\"<div><label for=\"id_form-0-name\">Name:</label>\n<input type=\"text\" name=\"form-0-name\" id=\"id_form-0-name\"></div>\n<div><label for=\"id_form-1-name\">Name:</label>\n<input type=\"text\" name=\"form-1-name\" id=\"id_form-1-name\"></div>\"\"\",\n        )"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:d0f0282ffad3:1032-1042",
+        "kind": "method",
+        "path": "tests/forms_tests/tests/test_formsets.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": ", max_num=2\n        )\n        formset = LimitedFavoriteDrinkFormSet()\n        self.assertHTMLEqual(\n            \"\\n\".join(str(form) for form in formset.forms),\n            \"\"\"<div><label for=\"id_form-0-name\">Name:</label>\n<input type=\"text\" name=\"form-0-name\" id=\"id_form-0-name\"></div>\"\"\",\n        )"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:6595355232e7:317-329",
+        "kind": "method",
+        "path": "tests/forms_tests/tests/test_media.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": " Media(\n            css={\"all\": (\"/path/to/css1\", \"/path/to/css1\")},\n            js=(\"/path/to/js1\", \"/path/to/js1\"),\n        )\n        self.assertEqual(\n            str(media),\n            \"\"\"<link href=\"/path/to/css1\" media=\"all\" rel=\"stylesheet\">\n<script src=\"/path/to/js1\"></script>\"\"\",\n        )"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:66d6c7e69bf8:585-596",
+        "kind": "method",
+        "path": "tests/logging_tests/tests.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "lf):\n        super().setUp()\n        log_config = \"\"\"{\n    'version': 1,\n    'handlers': {\n        'custom_handler': {\n            'level': 'INFO',\n            'class': 'logging_tests.logconfig.MyHandler',\n        }\n    }\n}\"\"\"\n        self.write_settings(\"settings.py\", sdict={\"LOGGING\": log_config})"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:d19f0122691e:723-751",
+        "kind": "method",
+        "path": "tests/logging_tests/tests.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "conf.encode())\n        temp_file.flush()\n        self.addCleanup(temp_file.close)\n        self.write_settings(\n            \"settings.py\",\n            sdict={\n                \"LOGGING_CONFIG\": '\"logging.config.fileConfig\"',\n                \"LOGGING\": 'r\"%s\"' % temp_file.name,\n            },\n        )"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:1e9653c2ee63:1506-1513",
+        "kind": "method",
+        "path": "tests/model_forms/tests.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "       self.assertHTMLEqual(\n            str(f.as_ul()),\n            \"\"\"<li>Name: <input type=\"text\" name=\"name\" maxlength=\"20\" required></li>\n<li>Slug: <input type=\"text\" name=\"slug\" maxlength=\"20\" required></li>\n<li>The URL: <input type=\"text\" name=\"url\" maxlength=\"40\" required></li>\"\"\",\n        )"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:7ad5c6e3420d:107-138",
+        "kind": "method",
+        "path": "tests/serializers/test_deserialization.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "      stream = test_string.encode(\"utf-8\")\n        deserializer = YamlDeserializer(stream_or_string=stream)\n\n        first_item = next(deserializer)\n        second_item = next(deserializer)\n\n        self.assertEqual(first_item.object, self.jane)\n        self.assertEqual(second_item.object, self.joe)"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:934bc97cc962:85-92",
+        "kind": "method",
+        "path": "tests/sitemaps_tests/test_generic.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "\"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<sitemap><loc>http://example.com/simple/sitemap-generic.xml</loc><lastmod>2013-03-13T10:00:00</lastmod></sitemap>\n</sitemapindex>\"\"\"\n        self.assertXMLEqual(response.text, expected_content)"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:cb6f7a79ca9b:21-32",
+        "kind": "method",
+        "path": "tests/sitemaps_tests/test_http.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<sitemap><loc>%s/simple/sitemap-simple.xml</loc><lastmod>%s</lastmod></sitemap>\n</sitemapindex>\n\"\"\" % (\n            self.base_url,\n            date.today(),\n        )\n        self.assertXMLEqual(response.text, expected_content)"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:a9f07abf276d:34-45",
+        "kind": "method",
+        "path": "tests/sitemaps_tests/test_http.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<sitemap><loc>%s/simple/sitemap-simple.xml</loc><lastmod>%s</lastmod></sitemap>\n</sitemapindex>\n\"\"\" % (\n            self.base_url,\n            date.today(),\n        )\n        self.assertXMLEqual(response.text, expected_content)"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:11df66e402df:47-55",
+        "kind": "method",
+        "path": "tests/sitemaps_tests/test_http.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "as/sitemap/0.9\">\n<sitemap><loc>{0}/simple/sitemap-simple.xml</loc><lastmod>{1}</lastmod></sitemap><sitemap><loc>{0}/simple/sitemap-simple.xml?p=2</loc><lastmod>{1}</lastmod></sitemap>\n</sitemapindex>\n\"\"\".format(self.base_url, date.today())\n        self.assertXMLEqual(response.text, expected_content)"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:4e70df12983e:304-317",
+        "kind": "method",
+        "path": "tests/sitemaps_tests/test_http.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<sitemap><loc>%s/cached/sitemap-simple.xml</loc><lastmod>%s</lastmod></sitemap>\n</sitemapindex>\n\"\"\" % (\n            self.base_url,\n            date.today(),\n        )\n        self.assertXMLEqual(response.text, expected_content)"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:91222d1e4c70:12-23",
+        "kind": "method",
+        "path": "tests/sitemaps_tests/test_https.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<sitemap><loc>%s/secure/sitemap-simple.xml</loc><lastmod>%s</lastmod></sitemap>\n</sitemapindex>\n\"\"\" % (\n            self.base_url,\n            date.today(),\n        )\n        self.assertXMLEqual(response.text, expected_content)"
+      },
+      {
+        "sample_id": "92a59ed1906845c68dbd36b4f734ef76:c8f7f71799e2:46-57",
+        "kind": "method",
+        "path": "tests/sitemaps_tests/test_https.py",
+        "error": "IndentationError: unexpected indent (<unknown>, line 1)",
+        "excerpt": "://www.sitemaps.org/schemas/sitemap/0.9\">\n<sitemap><loc>%s/simple/sitemap-simple.xml</loc><lastmod>%s</lastmod></sitemap>\n</sitemapindex>\n\"\"\" % (\n            self.base_url.replace(\"http://\", \"https://\"),\n            date.today(),\n        )\n        self.assertXMLEqual(response.text, expected_content)"
+      }
+    ],
+    "source_span": [],
+    "split": [],
+    "duplicate_sample_ids": []
+  }
+}

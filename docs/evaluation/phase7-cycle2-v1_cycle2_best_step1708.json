@@ -1,0 +1,3419 @@
+{
+  "label": "cycle2_best_step1708",
+  "checkpoint_path": "studio/workspace/runs/phase7-cycle2-instruct-5b7ff4bc45c0/checkpoint_best_step_00001708.pt",
+  "checkpoint_sha256": "9aa0d41a343962113f54cdb1d80ac1e71f29bc5614f789807326e0991d64fd3e",
+  "parameter_count": 6901760,
+  "decoding": {
+    "temperature": 0.0,
+    "top_k": null,
+    "max_new_tokens": 96,
+    "add_bos_token": true,
+    "repetition_penalty": 1.1
+  },
+  "loss": {
+    "corpus_validation": {
+      "samples": 5000,
+      "mean_batch_loss": 4.128928,
+      "perplexity": 62.1113
+    },
+    "corpus_test": {
+      "samples": 5000,
+      "mean_batch_loss": 3.785177,
+      "perplexity": 44.0435
+    },
+    "instruction_validation": {
+      "samples": 2302,
+      "mean_batch_loss": 3.893027,
+      "perplexity": 49.0591
+    },
+    "instruction_train_sample": {
+      "samples": 9634,
+      "mean_batch_loss": 3.873807,
+      "perplexity": 48.1252
+    },
+    "response_validation": {
+      "examples": 2302,
+      "response_tokens": 34835,
+      "response_token_loss": 2.276596,
+      "response_token_perplexity": 9.7435,
+      "response_token_accuracy": 0.5732
+    },
+    "response_train_sample": {
+      "examples": 2000,
+      "response_tokens": 31125,
+      "response_token_loss": 2.226204,
+      "response_token_perplexity": 9.2646,
+      "response_token_accuracy": 0.5682
+    }
+  },
+  "instruction": {
+    "records": [
+      {
+        "task_id": "completion-8b466b36466a4e32a35586644583011a:0b3aab14d920e3b8:000-870ebaceb431",
+        "kind": "completion",
+        "language": "javascript",
+        "prompt": "### Instruction:\nComplete the following JavaScript code. Return only the next line.\n### Input:\n```javascript\nconst val = 'a0'\nglobalThis.__HMR__['.importing-reloaded'] ??= ''\nglobalThis.__HMR__['.importing-reloaded'] += `a.js: ${val}<br>`\n\nexport default val\n\nif (import.meta.hot) {\n```\n### Response:\n",
+        "expected": "import.meta.hot.accept()",
+        "prompt_tokens": 104,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.3088,
+        "completion": "return null\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-8b466b36466a4e32a35586644583011a:95bac646f5b586ed:000-22350d1322b3",
+        "kind": "completion",
+        "language": "javascript",
+        "prompt": "### Instruction:\nContinue this JavaScript code with the next line.\n### Input:\n```javascript\nimport { defineConfig } from 'vite'\nimport baseConfig from './vite.config.js'\n\nexport default defineConfig({\n  ...baseConfig,\n  build: {\n    ...baseConfig.build,\n```\n### Response:\n",
+        "expected": "outDir: 'dist/no-css-minify',",
+        "prompt_tokens": 77,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.2189,
+        "completion": "configConfig: {\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-013e13e74664431fa83d2daa350bdcea:94e9ded423dbecb6:001-580ddc2eb4f7",
+        "kind": "completion",
+        "language": "javascript",
+        "prompt": "### Instruction:\nContinue this JavaScript code with the next line.\n### Input:\n```javascript\n  // Error: reading ref during render\n  const value = ref.current;\n\n  // Error: mutating frozen props\n  props.items = [];\n```\n### Response:\n",
+        "expected": "return <div>{value}</div>;",
+        "prompt_tokens": 62,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.2367,
+        "completion": "return {\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-013e13e74664431fa83d2daa350bdcea:29dc25af9c4a38d7:159-747a1bcd34ab",
+        "kind": "completion",
+        "language": "javascript",
+        "prompt": "### Instruction:\nContinue this JavaScript code with the next line.\n### Input:\n```javascript\n        </Suspense>\n      );\n    }\n\n    const root = ReactNoop.createRoot();\n    await act(() => {\n      root.render(<App />);\n    });\n```\n### Response:\n",
+        "expected": "assertLog(['Hi']);",
+        "prompt_tokens": 68,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.3324,
+        "completion": "await server.close();\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-013e13e74664431fa83d2daa350bdcea:de95a9bb6a11a1e3:000-19ccd8c1bfe0",
+        "kind": "completion",
+        "language": "javascript",
+        "prompt": "### Instruction:\nContinue this JavaScript code with the next line.\n### Input:\n```javascript\nfunction Component(props) {\n  const x = [props.a];\n  let y;\n  if (x) {\n    y = props.b;\n  } else {\n    y = props.c;\n  }\n  return y;\n}\n```\n### Response:\n",
+        "expected": "export const FIXTURE_ENTRYPOINT = {",
+        "prompt_tokens": 84,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.3372,
+        "completion": "if (x === null) {\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-013e13e74664431fa83d2daa350bdcea:5e1c59f495c36408:000-a0e8b97bea02",
+        "kind": "completion",
+        "language": "javascript",
+        "prompt": "### Instruction:\nContinue this JavaScript code with the next line.\n### Input:\n```javascript\n// @enableNewMutationAliasingModel\nfunction ReactiveRefInEffect(props) {\n  const ref1 = useRef('initial value');\n  const ref2 = useRef('initial value');\n  let ref;\n  if (props.foo) {\n    ref = ref1;\n  } else {\n    ref = ref2;\n  }\n```\n### Response:\n",
+        "expected": "useEffect(() => print(ref));",
+        "prompt_tokens": 104,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.3158,
+        "completion": "if (props.foo) {\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-bfa9bbb975b445cfafd7476502e14818:bdc6c271659da9ef:020-1422b0fd2e0d",
+        "kind": "completion",
+        "language": "python",
+        "prompt": "### Instruction:\nIs Python code ko complete karo. Sirf next line return karo.\n### Input:\n```python\n                http('--download', httpbin + '/redirect/1')\n                assert os.listdir('.') == [expected_filename]\n```\n### Response:\n",
+        "expected": "finally:",
+        "prompt_tokens": 71,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 1.6432,
+        "completion": "assert os.match(path, 'utf8') != [expected_name='redirect') === 'redirect' && 'redirect' in 'redirect'\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-4ac59ca8a04e49c8a751c39e325e1519:4dba01b73b2ff938:177-c67f875d55fb",
+        "kind": "completion",
+        "language": "python",
+        "prompt": "### Instruction:\nComplete the following Python code. Return only the next line.\n### Input:\n```python\n        \"\"\"Generate HTML from console contents (requires record=True argument in constructor).\n\n        Args:\n```\n### Response:\n",
+        "expected": "theme (TerminalTheme, optional): TerminalTheme object containing console colors.",
+        "prompt_tokens": 55,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 1.6205,
+        "completion": "This is a bug where the bug where the bug where the bug where the parser option is not defined on the parser option, and set of the parser option.\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.28,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-e44b3474d9d049ceb4cd58b9f58e25aa:34126ce96280ef7e:011-aaf67b77152e",
+        "kind": "completion",
+        "language": "python",
+        "prompt": "### Instruction:\nIs Python code ko complete karo. Sirf next line return karo.\n### Input:\n```python\ndef test_errors():\n    runner = CliRunner()\n    result = runner.invoke(httpx.main, [\"invalid://example.org\"])\n```\n### Response:\n",
+        "expected": "assert result.exit_code == 1",
+        "prompt_tokens": 75,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 1.1661,
+        "completion": "assert self.assertIs(http.get(\"div\", \"invalid-argument-type\")\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-4ac59ca8a04e49c8a751c39e325e1519:ac5591f6125ce55b:004-4c5596b8de7f",
+        "kind": "completion",
+        "language": "python",
+        "prompt": "### Instruction:\nContinue this Python code with the next line.\n### Input:\n```python\n    text = Text.from_ansi(ansi_text)\n\n    console = Console(\n        force_terminal=True, legacy_windows=False, color_system=\"truecolor\"\n    )\n    with console.capture() as capture:\n```\n### Response:\n",
+        "expected": "console.print(text)",
+        "prompt_tokens": 84,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.6216,
+        "completion": "if __name__ == \"__main__\":\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-786dff76afec4c50868b09942629c51a:c2a7e33898b6b89c:000-220edfb6e6c4",
+        "kind": "completion",
+        "language": "python",
+        "prompt": "### Instruction:\nContinue this Python code with the next line.\n### Input:\n```python\nfrom Cryptodome.Cipher import AES\nfrom Cryptodome import Random\n\nfrom . import CryptoMaterialsCacheEntry\n\n\ndef test_pycrypto():\n```\n### Response:\n",
+        "expected": "key = b'Sixteen byte key'",
+        "prompt_tokens": 76,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.5231,
+        "completion": "class CryptoError extends Error {\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-786dff76afec4c50868b09942629c51a:13ecaadb05255587:022-08bf4801addc",
+        "kind": "completion",
+        "language": "python",
+        "prompt": "### Instruction:\nComplete the following Python code. Return only the next line.\n### Input:\n```python\n        # Replace backslashes with slashes.\n        posix_path = pure_path.as_posix()\n```\n### Response:\n",
+        "expected": "# %-encode special characters.",
+        "prompt_tokens": 62,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.5415,
+        "completion": "if __name__ == \"__main__\":\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-5f123f600de74fa0897d41bb3168c89e:7fcde72a54a4a2c4:007-1fe017e92b05",
+        "kind": "completion",
+        "language": "typescript",
+        "prompt": "### Instruction:\nComplete the following TypeScript code. Return only the next line.\n### Input:\n```typescript\n  on<Name extends keyof TestEvents>(\n    eventName: string,\n    listener: (eventData: TestEvents[Name]) => void | Promise<void>,\n```\n### Response:\n",
+        "expected": "): UnsubscribeFn {",
+        "prompt_tokens": 68,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.4794,
+        "completion": "): Promise<R> => void>\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-91b32309b7f14798a179b87f9eeb1138:d501f2501c07751d:010-9377bfa5fb27",
+        "kind": "completion",
+        "language": "typescript",
+        "prompt": "### Instruction:\nContinue this TypeScript code with the next line.\n### Input:\n```typescript\n        return \"Nieprawidłowe dane wejściowe\";\n      case \"invalid_element\":\n        return `Nieprawidłowa wartość w ${issue.origin}`;\n      default:\n```\n### Response:\n",
+        "expected": "return `Nieprawidłowe dane wejściowe`;",
+        "prompt_tokens": 89,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.2167,
+        "completion": "return {\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-1d27869c45444ff0bbb45f461bbf6471:500c7604fee56fa8:000-d0a0ff9c2e90",
+        "kind": "completion",
+        "language": "typescript",
+        "prompt": "### Instruction:\nIs TypeScript code ko complete karo. Sirf next line return karo.\n### Input:\n```typescript\nimport { defineConfig } from 'vitest/config'\n\nexport default defineConfig({\n  test: {\n```\n### Response:\n",
+        "expected": "include: ['./**.test.ts'],",
+        "prompt_tokens": 64,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.6429,
+        "completion": "type: 'test/unit/exports-types',\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-5f123f600de74fa0897d41bb3168c89e:a4dfe8e6b8061d86:003-12daa5e33fb2",
+        "kind": "completion",
+        "language": "typescript",
+        "prompt": "### Instruction:\nIs TypeScript code ko complete karo. Sirf next line return karo.\n### Input:\n```typescript\n      }\n      return options;\n    },\n    {},\n  );\n\n  return {\n    ...options,\n    ...(isJSONString(argv.config) ? JSON.parse(argv.config) : null),\n```\n### Response:\n",
+        "expected": "...argvToOptions,",
+        "prompt_tokens": 83,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.4849,
+        "completion": "...(argv[0].config ?? {})\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-1d27869c45444ff0bbb45f461bbf6471:b0cf4ef61b60db89:000-90c7bded742e",
+        "kind": "completion",
+        "language": "typescript",
+        "prompt": "### Instruction:\nIs TypeScript code ko complete karo. Sirf next line return karo.\n### Input:\n```typescript\nimport { expect, test } from 'vitest'\n\ntest('runs a test from a file whose path contains a plus sign', () => {\n```\n### Response:\n",
+        "expected": "expect(true).toBe(true)",
+        "prompt_tokens": 75,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.6284,
+        "completion": "expect(test('runs a test', () => {\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "completion-8b466b36466a4e32a35586644583011a:4c8894fb44b7316e:000-70cfe25ecb98",
+        "kind": "completion",
+        "language": "typescript",
+        "prompt": "### Instruction:\nContinue this TypeScript code with the next line.\n### Input:\n```typescript\nfunction html(strings: TemplateStringsArray, ...values: unknown[]) {\n  return strings.join('')\n}\n```\n### Response:\n",
+        "expected": "export const result = html`<script>",
+        "prompt_tokens": 58,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.3923,
+        "completion": "return strings.join('\\n')\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-5f123f600de74fa0897d41bb3168c89e:174ee2b7c2aff66c:000-743a820c6701",
+        "kind": "debugging",
+        "language": "javascript",
+        "prompt": "### Instruction:\nIs JavaScript code me bug hai. Sirf sahi line return karo.\n### Input:\n```javascript\n/**\n * Copyright (c) Meta Platforms, Inc. or affiliates.\n *\n * This source code is licensed under the MIT license found in the\n * LICENSE file in the root directory of this source tree.\n */\n```\n### Response:\n",
+        "expected": "* Copyright (c) Meta Platforms, Inc. and affiliates.",
+        "prompt_tokens": 107,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.7652,
+        "completion": "* The code languages is license is license to be a string.\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-5f123f600de74fa0897d41bb3168c89e:051f26207acd9b45:000-d51b8677194a",
+        "kind": "debugging",
+        "language": "javascript",
+        "prompt": "### Instruction:\nFix the bug in this JavaScript code. Return only the corrected line.\n### Input:\n```javascript\n/**\n * Copyright (c) Meta Platforms, Inc. or affiliates.\n *\n * This source code is licensed under the MIT license found in the\n * LICENSE file in the root directory of this source tree.\n */\n```\n### Response:\n",
+        "expected": "* Copyright (c) Meta Platforms, Inc. and affiliates.",
+        "prompt_tokens": 102,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.7864,
+        "completion": "* The code-level code languagess are not supported by the project's\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-013e13e74664431fa83d2daa350bdcea:fe556fcc00f08145:000-91dafeca5c6a",
+        "kind": "debugging",
+        "language": "javascript",
+        "prompt": "### Instruction:\nThis JavaScript code has a bug. Return the fixed line.\n### Input:\n```javascript\nfunction f(a, b) {\n  let x = []; // <- x starts being mutable here.\n  if (a.length == 1) {\n    if (b) {\n      x.push(b); // <- x stops being mutable here.\n    }\n  }\n```\n### Response:\n",
+        "expected": "if (a.length === 1) {",
+        "prompt_tokens": 96,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.4691,
+        "completion": "if (a.length === 0) {\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-013e13e74664431fa83d2daa350bdcea:2b175d21e997b7bc:001-15a0a787e130",
+        "kind": "debugging",
+        "language": "javascript",
+        "prompt": "### Instruction:\nFix the bug in this JavaScript code. Return only the corrected line.\n### Input:\n```javascript\nas: ?string,\n  input: ?string,\n): ?CrossOriginString {\n  if (as === 'font') {\n    return '';\n  }\n  if (typeof input == 'string') {\n    return input === 'use-credentials' ? input : '';\n  }\n  return undefined;\n}\n```\n### Response:\n",
+        "expected": "if (typeof input === 'string') {",
+        "prompt_tokens": 103,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.3657,
+        "completion": "if (is !== 'undefined') {\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-013e13e74664431fa83d2daa350bdcea:b38a1fb8237e825b:000-49f98d6948b6",
+        "kind": "debugging",
+        "language": "javascript",
+        "prompt": "### Instruction:\nIs JavaScript code me bug hai. Sirf sahi line return karo.\n### Input:\n```javascript\n/**\n * Copyright (c) Meta Platforms, Inc. or affiliates.\n *\n * This source code is licensed under the MIT license found in the\n * LICENSE file in the root directory of this source tree.\n *\n```\n### Response:\n",
+        "expected": "* Copyright (c) Meta Platforms, Inc. and affiliates.",
+        "prompt_tokens": 107,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.4861,
+        "completion": "* The command is the user's configuration.\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-013e13e74664431fa83d2daa350bdcea:a61d4735334eccf5:021-dccef1e899c0",
+        "kind": "debugging",
+        "language": "javascript",
+        "prompt": "### Instruction:\nThis JavaScript code has a bug. Return the fixed line.\n### Input:\n```javascript\nfunction detectUpdateOnUnmountedFiber(sourceFiber: Fiber, parent: Fiber) {\n  if (__DEV__) {\n    const alternate = parent.alternate;\n    if (\n      alternate == null &&\n      (parent.flags & (Placement | Hydrating)) !== NoFlags\n    ) {\n      warnAboutUpdateOnNotYetMountedFiberInDEV(sourceFiber);\n    }\n```\n### Response:\n",
+        "expected": "alternate === null &&",
+        "prompt_tokens": 141,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.4651,
+        "completion": "if (parent === undefined) {\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-18e05c96346b40d6950c60ecc5e86d9b:251791963771cc55:018-2a61d73948ef",
+        "kind": "debugging",
+        "language": "python",
+        "prompt": "### Instruction:\nThis Python code has a bug. Return the fixed line.\n### Input:\n```python\ndef test_html_method():\n    class ObjectWithHTML:\n        def __html__(self):\n            return \"<p>test</p>\"\n\n    result = json.dumps(ObjectWithHTML())\n    assert result = '\"<p>test</p>\"'\n```\n### Response:\n",
+        "expected": "assert result == '\"<p>test</p>\"'",
+        "prompt_tokens": 92,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.2765,
+        "completion": "assert result == null\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-4ac59ca8a04e49c8a751c39e325e1519:2b7a9f94b2b70fdd:001-6e0dc9212f66",
+        "kind": "debugging",
+        "language": "python",
+        "prompt": "### Instruction:\nIs Python code me bug hai. Sirf sahi line return karo.\n### Input:\n```python\nusers = json.loads(urlopen(\"https://randomuser.me/api/?results=30\").read())[\"results\"]\nconsole.print(users, overflow=\"ignore\", crop=False)\nuser_renderables = [Panel(get_content(user), expand=False) for user in users]\nconsole.print(Columns(user_renderables))\n```\n### Response:\n",
+        "expected": "user_renderables = [Panel(get_content(user), expand=True) for user in users]",
+        "prompt_tokens": 128,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 2.822,
+        "completion": "user_search = json.replace(\"https://github/user/user/user/user/user/user/user/user/username/user/user/user/user/user/user/user/user/user/user/user/user/user/user/user/user/user/user/username/user/username/user/user/username/user/user/user/user/user/user/user/user/user/",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-4ac59ca8a04e49c8a751c39e325e1519:fbb051083e1e4b37:002-6793f15cd9f0",
+        "kind": "debugging",
+        "language": "python",
+        "prompt": "### Instruction:\nThis Python code has a bug. Return the fixed line.\n### Input:\n```python\niter_values = iter(values)\n    try:\n        previous_value = next(iter_values)\n    except StopIteration:\n        return\n    first = True\n    for value in iter_values:\n        yield first, True, previous_value\n        first = False\n        previous_value = value\n    yield first, True, previous_value\n```\n### Response:\n",
+        "expected": "yield first, False, previous_value",
+        "prompt_tokens": 105,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.314,
+        "completion": "yield a_value = True\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-4ac59ca8a04e49c8a751c39e325e1519:fde14b5d000223a2:001-83d96a573f55",
+        "kind": "debugging",
+        "language": "python",
+        "prompt": "### Instruction:\nThis Python code has a bug. Return the fixed line.\n### Input:\n```python\nwidth=100, file=io.StringIO(), color_system=\"truecolor\", legacy_windows=True\n    )\n    console.print(renderable, no_wrap=no_wrap)\n    output = replace_link_ids(console.file.getvalue())\n    return output\n```\n### Response:\n",
+        "expected": "width=100, file=io.StringIO(), color_system=\"truecolor\", legacy_windows=False",
+        "prompt_tokens": 96,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.5173,
+        "completion": "if __name__ == \"__main__\":\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-4ac59ca8a04e49c8a751c39e325e1519:708e8501c1cfde3e:034-f07e94209486",
+        "kind": "debugging",
+        "language": "python",
+        "prompt": "### Instruction:\nThis Python code has a bug. Return the fixed line.\n### Input:\n```python\nDefaults to \"\".\n            footer (RenderableType, optional): Text and renderable for the footer.\n                Defaults to \"\".\n            header_style (Union[str, Style], optional): Style for the header, or None for default. Defaults to None.\n            highlight (bool, optional): Whether to highlight the text. The default of None uses the value of the table (self) object.\n```\n### Response:\n",
+        "expected": "footer (RenderableType, optional): Text or renderable for the footer.",
+        "prompt_tokens": 127,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.7974,
+        "completion": "print(Some(False, private, private_name, private_class=True),\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-786dff76afec4c50868b09942629c51a:56a916dac806bff9:043-641d498582dc",
+        "kind": "debugging",
+        "language": "python",
+        "prompt": "### Instruction:\nFix the bug in this Python code. Return only the corrected line.\n### Input:\n```python\nb_mgr.results_count(sev_filter=sev_level, conf_filter=conf_level) > 0\n        or not args.exit_zero\n    ):\n        sys.exit(1)\n    else:\n        sys.exit(0)\n```\n### Response:\n",
+        "expected": "and not args.exit_zero",
+        "prompt_tokens": 94,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.4728,
+        "completion": "if __name__ == \"__main__\":\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-013e13e74664431fa83d2daa350bdcea:db656756717067e4:002-ba1336a2805c",
+        "kind": "debugging",
+        "language": "typescript",
+        "prompt": "### Instruction:\nThis TypeScript code has a bug. Return the fixed line.\n### Input:\n```typescript\nthis.visitHirFunction(value.loweredFunc.func, state);\n    } else if (value.kind == 'LoadGlobal') {\n      state.add(value.binding.name);\n    }\n  }\n```\n### Response:\n",
+        "expected": "} else if (value.kind === 'LoadGlobal') {",
+        "prompt_tokens": 82,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.5814,
+        "completion": "if (value.type === 'TestGlobalScope') {\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-013e13e74664431fa83d2daa350bdcea:e3db3e8e21f078a0:003-340506d337c5",
+        "kind": "debugging",
+        "language": "typescript",
+        "prompt": "### Instruction:\nIs TypeScript code me bug hai. Sirf sahi line return karo.\n### Input:\n```typescript\ncase 'switch': {\n          if (isControlVariable(controlBlock.terminal.test)) {\n            return true;\n          }\n          for (const case_ of controlBlock.terminal.cases) {\n            if (case_.test != null && isControlVariable(case_.test)) {\n              return true;\n            }\n          }\n          break;\n```\n### Response:\n",
+        "expected": "if (case_.test !== null && isControlVariable(case_.test)) {",
+        "prompt_tokens": 115,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.394,
+        "completion": "if (case.testFunction) {\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-5f123f600de74fa0897d41bb3168c89e:3e379db7fd77df54:005-acff9dab3468",
+        "kind": "debugging",
+        "language": "typescript",
+        "prompt": "### Instruction:\nFix the bug in this TypeScript code. Return only the corrected line.\n### Input:\n```typescript\nif (template === null) return 'null';\n  if (template == undefined) return 'undefined';\n  if (!head || !Object.prototype.hasOwnProperty.call(template, head))\n    return template;\n  return getPath(template[head] as Template, tail);\n}\n```\n### Response:\n",
+        "expected": "if (template === undefined) return 'undefined';",
+        "prompt_tokens": 101,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.5253,
+        "completion": "if (template === undefined) return undefined;\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-1d27869c45444ff0bbb45f461bbf6471:84cf0ddea41a37e7:018-b3de0f884f86",
+        "kind": "debugging",
+        "language": "typescript",
+        "prompt": "### Instruction:\nIs TypeScript code me bug hai. Sirf sahi line return karo.\n### Input:\n```typescript\n}\n  return `data:application/json;base64,${Buffer.from(map).toString('base64')}`\n}\n\nfunction getNativeMocker() {\n  const mocker: NativeModuleMocker | undefined =\n    // @ts-expect-error untyped global\n    typeof __vitest_mocker__ != 'undefined' ? __vitest_mocker__ : undefined\n  return mocker\n}\n```\n### Response:\n",
+        "expected": "typeof __vitest_mocker__ !== 'undefined' ? __vitest_mocker__ : undefined",
+        "prompt_tokens": 133,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 1.1815,
+        "completion": "return new NOCK_test(new URL(new URL(new URL('base64') === 'base64');\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-8b466b36466a4e32a35586644583011a:c7f38a6183181d48:036-376331beda17",
+        "kind": "debugging",
+        "language": "typescript",
+        "prompt": "### Instruction:\nFix the bug in this TypeScript code. Return only the corrected line.\n### Input:\n```typescript\nexport function getModuleTypeFromId(id: string): ModuleType | undefined {\n  let pos = -1\n  while ((pos = id.indexOf('.', pos + 1)) > 0) {\n    const ext = id.slice(pos + 1)\n    const moduleType = defaultModuleTypes[ext]\n    if (moduleType) {\n      return moduleType\n```\n### Response:\n",
+        "expected": "while ((pos = id.indexOf('.', pos + 1)) >= 0) {",
+        "prompt_tokens": 113,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.5775,
+        "completion": "if (pkgType === ModuleType.from) {\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "debugging-1d27869c45444ff0bbb45f461bbf6471:730429de47e5ef4b:035-28a8b6c9dd6e",
+        "kind": "debugging",
+        "language": "typescript",
+        "prompt": "### Instruction:\nIs TypeScript code me bug hai. Sirf sahi line return karo.\n### Input:\n```typescript\n}\n\n  if (!condition) {\n    return true\n  }\n\n  if (condition instanceof RegExp) {\n    return condition.test(error.message && '')\n  } else if (typeof condition === 'function') {\n    return condition(error)\n  }\n```\n### Response:\n",
+        "expected": "return condition.test(error.message || '')",
+        "prompt_tokens": 96,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.3435,
+        "completion": "if (element instanceof RegExp) {\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-013e13e74664431fa83d2daa350bdcea:099e6c1bb39d2696:000-e2133f730c65",
+        "kind": "explanation",
+        "language": "javascript",
+        "prompt": "### Instruction:\nExplain what this JavaScript function does.\n### Input:\n```javascript\nexport function showErrorDialog(): boolean {\n  return true;\n}\n```\n### Response:\n",
+        "expected": "LICENSE file in the root directory of this source tree.\n@flow",
+        "prompt_tokens": 46,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.1787,
+        "completion": "return false;\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-5f123f600de74fa0897d41bb3168c89e:1732bb07dfe980e2:000-57c8abb9556f",
+        "kind": "explanation",
+        "language": "javascript",
+        "prompt": "### Instruction:\nExplain what this JavaScript function does.\n### Input:\n```javascript\nexport function bump() {\n  counter += 1;\n}\nexport default 'live';\n```\n### Response:\n",
+        "expected": "LICENSE file in the root directory of this source tree.",
+        "prompt_tokens": 51,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.5015,
+        "completion": "export const css = require('./dist/lib');\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-5f123f600de74fa0897d41bb3168c89e:5e0b129bfd29dab3:000-2fcafb94c12b",
+        "kind": "explanation",
+        "language": "javascript",
+        "prompt": "### Instruction:\nIs JavaScript function ka kaam samjhao.\n### Input:\n```javascript\nfunction getMain() {\n  return require.main;\n}\n\nfunction requireFromMain(pkg) {\n  return getMain().require(pkg);\n}\n```\n### Response:\n",
+        "expected": "LICENSE file in the root directory of this source tree.",
+        "prompt_tokens": 71,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.2179,
+        "completion": "return getTest();\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-013e13e74664431fa83d2daa350bdcea:7876acc8149fa5fc:000-b9cf63a049cb",
+        "kind": "explanation",
+        "language": "javascript",
+        "prompt": "### Instruction:\nIs JavaScript function ka kaam samjhao.\n### Input:\n```javascript\nfunction useObserver(IntersectionObserver) {\n  const ref = useRef(null);\n  return new IntersectionObserver(() => ref.current);\n}\n```\n### Response:\n",
+        "expected": "// @validateRefAccessDuringRender",
+        "prompt_tokens": 72,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 1.9471,
+        "completion": "return ref.getObserver(undefined, null, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined);\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.81,
+        "degenerate": true
+      },
+      {
+        "task_id": "explanation-013e13e74664431fa83d2daa350bdcea:ac21a6cd17b29f08:000-e04820c78a37",
+        "kind": "explanation",
+        "language": "javascript",
+        "prompt": "### Instruction:\nExplain what this JavaScript function does.\n### Input:\n```javascript\nconst f = () => {\n    const x = {\n      outer() {\n        const g = () => {\n          const y = {\n            inner() {\n              return useFoo();\n            },\n          };\n          return y;\n        };\n      },\n```\n### Response:\n",
+        "expected": "// @compilationMode:\"infer\"",
+        "prompt_tokens": 79,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.1414,
+        "completion": "return {\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-013e13e74664431fa83d2daa350bdcea:6acb9a17e359d858:000-9717735a6e90",
+        "kind": "explanation",
+        "language": "javascript",
+        "prompt": "### Instruction:\nIs JavaScript function ka kaam samjhao.\n### Input:\n```javascript\nfunction Component(props) {\n  let el;\n  try {\n    let value;\n    try {\n      value = identity(props.foo);\n    } catch {\n      el = <div value={value} />;\n    }\n  } finally {\n    console.log(el);\n  }\n```\n### Response:\n",
+        "expected": "// @validateNoJSXInTryStatements @outputMode:\"lint\"",
+        "prompt_tokens": 95,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.1636,
+        "completion": "return el;\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-4ac59ca8a04e49c8a751c39e325e1519:f91054f16eaf585f:000-74d1bd24f522",
+        "kind": "explanation",
+        "language": "python",
+        "prompt": "### Instruction:\nIs Python class ka kaam samjhao.\n### Input:\n```python\nclass Region(NamedTuple):\n    \"\"\"Defines a rectangular region of the screen.\"\"\"\n\n    x: int\n```\n### Response:\n",
+        "expected": "Defines a rectangular region of the screen.",
+        "prompt_tokens": 65,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.2221,
+        "completion": "def f():\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-4ac59ca8a04e49c8a751c39e325e1519:51a84b417b59c4fa:000-b5e0c77704fa",
+        "kind": "explanation",
+        "language": "python",
+        "prompt": "### Instruction:\nExplain what this Python function does.\n### Input:\n```python\ndef pick_bool(*values: Optional[bool]) -> bool:\n    \"\"\"Pick the first non-none bool or return the last value.\n\n    Args:\n        *values (bool): Any number of boolean or None values.\n\n    Returns:\n        bool: First non-none boolean.\n    \"\"\"\n    assert values, \"1 or more values required\"\n    for value in values:\n```\n### Response:\n",
+        "expected": "Pick the first non-none bool or return the last value.\n\nArgs:\n*values (bool): Any number of boolean or None values.\n\nReturns:\nbool: First non-none boolean.",
+        "prompt_tokens": 110,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.2177,
+        "completion": "if True:\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-4ac59ca8a04e49c8a751c39e325e1519:2d7d5056bd6cd854:001-c5dd7a39efc4",
+        "kind": "explanation",
+        "language": "python",
+        "prompt": "### Instruction:\nIs Python class ka kaam samjhao.\n### Input:\n```python\nclass NoAltScreen(ConsoleError):\n    \"\"\"Alt screen mode was required.\"\"\"\n```\n### Response:\n",
+        "expected": "Alt screen mode was required.",
+        "prompt_tokens": 59,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.1854,
+        "completion": "Alt,\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-18e05c96346b40d6950c60ecc5e86d9b:ed79c1b387ade8c5:002-e956f5e7c133",
+        "kind": "explanation",
+        "language": "python",
+        "prompt": "### Instruction:\nExplain what this Python function does.\n### Input:\n```python\ndef init_app(app):\n    \"\"\"Register database functions with the Flask app. This is called by\n    the application factory.\n    \"\"\"\n    app.teardown_appcontext(close_db)\n    app.cli.add_command(init_db_command)\n```\n### Response:\n",
+        "expected": "Register database functions with the Flask app. This is called by\nthe application factory.",
+        "prompt_tokens": 90,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.3806,
+        "completion": "self.write_app.get()\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-bfa9bbb975b445cfafd7476502e14818:c19d7da64fc67d90:002-ef6b78826c03",
+        "kind": "explanation",
+        "language": "python",
+        "prompt": "### Instruction:\nIs Python function ka kaam samjhao.\n### Input:\n```python\ndef display_for(env: Environment, program: str) -> None:\n    \"\"\"\n    Open the system man page for the given command (http/https/httpie).\n\n    \"\"\"\n    subprocess.run(\n        [MAN_COMMAND, MAN_PAGE_SECTION, program],\n```\n### Response:\n",
+        "expected": "Open the system man page for the given command (http/https/httpie).",
+        "prompt_tokens": 103,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.5044,
+        "completion": "[MANCE_SEPARATOR]:\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-1f8635b7237e437db5eaaab0444863fa:de30fa544ecae5a6:000-e9d81bd5ee04",
+        "kind": "explanation",
+        "language": "python",
+        "prompt": "### Instruction:\nIs Python function ka kaam samjhao.\n### Input:\n```python\ndef get_tagname_or_hash():\n    \"\"\"return tagname if exists else hash\"\"\"\n    # get hash\n    hash_cmd = ['git', 'rev-parse', '--short', 'HEAD']\n```\n### Response:\n",
+        "expected": "return tagname if exists else hash",
+        "prompt_tokens": 83,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 3.0789,
+        "completion": "if file_path == 'npm' and python_version != '1.0' and sys_platform != 'win32' and sys_platform != 'win32' and sys_platform != 'win32' and sys_platform != 'win32' and sys_platform != 'win32' or sys_platform != 'win32' and sys_platform != 'win32' and sys_platform != 'win32' and sys_platform != '",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.615,
+        "degenerate": true
+      },
+      {
+        "task_id": "explanation-013e13e74664431fa83d2daa350bdcea:9c3e3db2519fa1e0:000-2d60cddd7aff",
+        "kind": "explanation",
+        "language": "typescript",
+        "prompt": "### Instruction:\nIs TypeScript function ka kaam samjhao.\n### Input:\n```typescript\nfunction useHook() {\n  useIdentity(foo);\n  return;\n}\n```\n### Response:\n",
+        "expected": "// @validateBlocklistedImports:[\"DangerousImport\"]",
+        "prompt_tokens": 53,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.5079,
+        "completion": "const use = useState('foo', 'bar');\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-013e13e74664431fa83d2daa350bdcea:9546dc604e59c725:000-f9f64f0ff6ea",
+        "kind": "explanation",
+        "language": "typescript",
+        "prompt": "### Instruction:\nIs TypeScript function ka kaam samjhao.\n### Input:\n```typescript\nfunction Component() {\n  const x = useMemo(makeArray, []);\n  return x;\n}\n\nexport const FIXTURE_ENTRYPOINT = {\n  fn: Component,\n  params: [{}],\n};\n```\n### Response:\n",
+        "expected": "// @validateNoSetStateInRender:false @enablePreserveExistingMemoizationGuarantees:false",
+        "prompt_tokens": 90,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.2064,
+        "completion": "return (\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-013e13e74664431fa83d2daa350bdcea:d622b722ac2cf32e:000-56a58151f120",
+        "kind": "explanation",
+        "language": "typescript",
+        "prompt": "### Instruction:\nExplain what this TypeScript function does.\n### Input:\n```typescript\nfunction Component({propA, propB}) {\n  return useMemo(() => {\n    return {\n      value: propB?.x.y,\n      other: propA,\n    };\n  }, [propA, propB.x.y]);\n}\n\nexport const FIXTURE_ENTRYPOINT = {\n  fn: Component,\n  params: [{propA: 2, propB: {x: {y: []}}}],\n```\n### Response:\n",
+        "expected": "// @validatePreserveExistingMemoizationGuarantees",
+        "prompt_tokens": 131,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.793,
+        "completion": "value: propBY.y.y.y.y,\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-8b466b36466a4e32a35586644583011a:740ceed31f8ab11a:007-e859ed511d98",
+        "kind": "explanation",
+        "language": "typescript",
+        "prompt": "### Instruction:\nIs TypeScript function ka kaam samjhao.\n### Input:\n```typescript\nexport function decodeSourceURL(url: string): string {\n  return url.replace(percentEncodedRE, (match) => {\n    let decoded: string\n    try {\n      decoded = decodeURIComponent(match)\n    } catch {\n      return match\n    }\n    return whitespaceOnlyRE.test(decoded) ? decoded : match\n  })\n}\n```\n### Response:\n",
+        "expected": "Reverses {@link encodeSourceURL}.",
+        "prompt_tokens": 115,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.2067,
+        "completion": "return parsed\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-013e13e74664431fa83d2daa350bdcea:39e7fbf0eb51cfdb:000-b10f5153e9ed",
+        "kind": "explanation",
+        "language": "typescript",
+        "prompt": "### Instruction:\nExplain what this TypeScript function does.\n### Input:\n```typescript\nfunction useFoo(cond) {\n  let s = null;\n  if (cond) {\n    s = {};\n  } else {\n    return null;\n  }\n  mutate(s);\n  return s;\n}\n\nexport const FIXTURE_ENTRYPOINT = {\n```\n### Response:\n",
+        "expected": "Similar fixture to `align-scopes-nested-block-structure`, but\na simpler case.",
+        "prompt_tokens": 94,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.3432,
+        "completion": "if (cond) {\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "explanation-013e13e74664431fa83d2daa350bdcea:75fe55c588315a1f:000-21b2afd75c8d",
+        "kind": "explanation",
+        "language": "typescript",
+        "prompt": "### Instruction:\nIs TypeScript function ka kaam samjhao.\n### Input:\n```typescript\nfunction useFoo({a}) {\n  return <Stringify fn={() => a.b.c} shouldInvokeFns={true} />;\n}\n\nexport const FIXTURE_ENTRYPOINT = {\n  fn: useFoo,\n  params: [{a: null}],\n  sequentialRenders: [{a: null}, {a: {b: {c: 4}}}],\n};\n```\n### Response:\n",
+        "expected": "// @enablePropagateDepsInHIR",
+        "prompt_tokens": 131,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 2.1894,
+        "completion": "return { z: true, b: 1, b: 1, b: 2, b: 1, b: 1, b: 1 }, c: 1, b: 1, b: 1, b: 1, b: 1 }, b: 1, b: 1, b: 1 });\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.233,
+        "degenerate": false
+      }
+    ],
+    "metrics": {
+      "overall": {
+        "tasks": 54,
+        "non_empty": {
+          "checked": 54,
+          "passed": 54,
+          "rate": 1.0
+        },
+        "substantive": {
+          "checked": 54,
+          "passed": 33,
+          "rate": 0.6111
+        },
+        "exact": {
+          "checked": 54,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 54,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 54,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "contract_followed": {
+          "checked": 54,
+          "passed": 38,
+          "rate": 0.7037
+        },
+        "syntax": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "degenerate": {
+          "checked": 54,
+          "passed": 2,
+          "rate": 0.037
+        },
+        "delimiter_balance": {
+          "checked": 54,
+          "passed": 27,
+          "rate": 0.5
+        },
+        "mean_completion_chars": 46.6
+      },
+      "by_kind": {
+        "completion": {
+          "tasks": 18,
+          "non_empty": {
+            "checked": 18,
+            "passed": 18,
+            "rate": 1.0
+          },
+          "substantive": {
+            "checked": 18,
+            "passed": 11,
+            "rate": 0.6111
+          },
+          "exact": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 18,
+            "passed": 18,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 18,
+            "passed": 8,
+            "rate": 0.4444
+          },
+          "mean_completion_chars": 35.9
+        },
+        "debugging": {
+          "tasks": 18,
+          "non_empty": {
+            "checked": 18,
+            "passed": 18,
+            "rate": 1.0
+          },
+          "substantive": {
+            "checked": 18,
+            "passed": 15,
+            "rate": 0.8333
+          },
+          "exact": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 18,
+            "passed": 17,
+            "rate": 0.9444
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 18,
+            "passed": 6,
+            "rate": 0.3333
+          },
+          "mean_completion_chars": 51.3
+        },
+        "explanation": {
+          "tasks": 18,
+          "non_empty": {
+            "checked": 18,
+            "passed": 18,
+            "rate": 1.0
+          },
+          "substantive": {
+            "checked": 18,
+            "passed": 7,
+            "rate": 0.3889
+          },
+          "exact": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 18,
+            "passed": 3,
+            "rate": 0.1667
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 18,
+            "passed": 2,
+            "rate": 0.1111
+          },
+          "delimiter_balance": {
+            "checked": 18,
+            "passed": 13,
+            "rate": 0.7222
+          },
+          "mean_completion_chars": 52.7
+        }
+      },
+      "by_language": {
+        "javascript": {
+          "tasks": 18,
+          "non_empty": {
+            "checked": 18,
+            "passed": 18,
+            "rate": 1.0
+          },
+          "substantive": {
+            "checked": 18,
+            "passed": 8,
+            "rate": 0.4444
+          },
+          "exact": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 18,
+            "passed": 13,
+            "rate": 0.7222
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 18,
+            "passed": 1,
+            "rate": 0.0556
+          },
+          "delimiter_balance": {
+            "checked": 18,
+            "passed": 8,
+            "rate": 0.4444
+          },
+          "mean_completion_chars": 40.4
+        },
+        "python": {
+          "tasks": 18,
+          "non_empty": {
+            "checked": 18,
+            "passed": 18,
+            "rate": 1.0
+          },
+          "substantive": {
+            "checked": 18,
+            "passed": 12,
+            "rate": 0.6667
+          },
+          "exact": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 18,
+            "passed": 12,
+            "rate": 0.6667
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 18,
+            "passed": 1,
+            "rate": 0.0556
+          },
+          "delimiter_balance": {
+            "checked": 18,
+            "passed": 12,
+            "rate": 0.6667
+          },
+          "mean_completion_chars": 65.8
+        },
+        "typescript": {
+          "tasks": 18,
+          "non_empty": {
+            "checked": 18,
+            "passed": 18,
+            "rate": 1.0
+          },
+          "substantive": {
+            "checked": 18,
+            "passed": 13,
+            "rate": 0.7222
+          },
+          "exact": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 18,
+            "passed": 13,
+            "rate": 0.7222
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 18,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 18,
+            "passed": 7,
+            "rate": 0.3889
+          },
+          "mean_completion_chars": 33.6
+        }
+      }
+    },
+    "duration_seconds": 34.87
+  },
+  "regression": {
+    "records": [
+      {
+        "task_id": "heldout-python-001",
+        "kind": "code_completion",
+        "language": "python",
+        "prompt": "    try:\n        if args.path == \"-\":\n            json_data = sys.stdin.read()\n        else:\n",
+        "expected": "            json_data = Path(args.path).read_text()",
+        "prompt_tokens": 29,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.03,
+        "completion": "",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "combined_snippet_not_parsed",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "heldout-python-002",
+        "kind": "code_completion",
+        "language": "python",
+        "prompt": "        ('https', core_options, {}),\n        ('httpie', manager_options, {'is_top_level_cmd': True}),\n    ]:\n        with open((MAN_PAGE_PATH / program_name).with_suffix('.1'), 'w') as stream:\n",
+        "expected": "            stream.write(to_man_page(program_name, spec, **config))",
+        "prompt_tokens": 68,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0436,
+        "completion": "",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "combined_snippet_not_parsed",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "heldout-python-003",
+        "kind": "code_completion",
+        "language": "python",
+        "prompt": "                confidence=bandit.HIGH,\n                cwe=issue.Cwe.CLEARTEXT_TRANSMISSION,\n",
+        "expected": "                text=\"You should not use SNMPv3 without encryption. \"",
+        "prompt_tokens": 39,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0365,
+        "completion": "",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "combined_snippet_not_parsed",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "heldout-python-004",
+        "kind": "code_completion",
+        "language": "python",
+        "prompt": "        print(\"usage: proxy {enable,disable,status}\", file=sys.stderr)\n\n\ndef cmdline(*items):\n",
+        "expected": "    print(list2cmdline(items))",
+        "prompt_tokens": 31,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0453,
+        "completion": "",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "combined_snippet_not_parsed",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "heldout-javascript-005",
+        "kind": "code_completion",
+        "language": "javascript",
+        "prompt": "    isModalShowing: false,\n    setIsModalShowing,\n    environmentNames: null,\n",
+        "expected": "    hookSettings: null,",
+        "prompt_tokens": 26,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.1,
+        "completion": "});\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "combined_snippet_not_parsed",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "heldout-javascript-006",
+        "kind": "code_completion",
+        "language": "javascript",
+        "prompt": "  return line.trim() === '';\n}\n\nfunction firstNonWhitespaceIndex(line) {\n  const match = /\\S/u.exec(line);\n",
+        "expected": "  return match == null ? 0 : match.index;",
+        "prompt_tokens": 39,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.1312,
+        "completion": "}\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "combined_snippet_not_parsed",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "heldout-javascript-007",
+        "kind": "code_completion",
+        "language": "javascript",
+        "prompt": "  console.log('treeshaken baz6')\n}\nexport const removed = () => {\n  console.log('treeshaken removed')\n}\n",
+        "expected": "export default () => {",
+        "prompt_tokens": 38,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0356,
+        "completion": "",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "combined_snippet_not_parsed",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "heldout-javascript-008",
+        "kind": "code_completion",
+        "language": "javascript",
+        "prompt": "              </p>\n            </div>\n            <div className=\"padding-top--md\">\n              <GridBlock contents={supportLinks} layout=\"threeColumn\" />\n            </div>\n          </div>\n        </Container>\n      </div>\n    );\n  }\n}\n\n",
+        "expected": "export default function HelpPage(props) {",
+        "prompt_tokens": 63,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0441,
+        "completion": "",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "combined_snippet_not_parsed",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "heldout-typescript-009",
+        "kind": "code_completion",
+        "language": "typescript",
+        "prompt": "    console.error('  '.repeat(depth) + dep)\n    const deps = dependencies[dep]\n",
+        "expected": "    if (deps && !dep.includes('node_modules')) {",
+        "prompt_tokens": 27,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.1065,
+        "completion": "}\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "combined_snippet_not_parsed",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "heldout-typescript-010",
+        "kind": "code_completion",
+        "language": "typescript",
+        "prompt": "export const importMetaResolveWithCustomHookString: string = /* js */ `\n\n  (() => {\n    const resolve = 'resolve'\n",
+        "expected": "    return (specifier, importer) =>",
+        "prompt_tokens": 31,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0888,
+        "completion": "}\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "combined_snippet_not_parsed",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "heldout-typescript-011",
+        "kind": "code_completion",
+        "language": "typescript",
+        "prompt": "// the CommonJS entrypoint settles its re-export accessors into data properties, so callers do not read every API through a getter\nconst validateDescriptor = Object.getOwnPropertyDescriptor(z1, \"validate\");\n",
+        "expected": "if (typeof validateDescriptor?.value !== \"function\") {",
+        "prompt_tokens": 52,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 1.3016,
+        "completion": "const _metadata = Object.createObjectInstance(null);\nconst _metadata = Object.createObject(null, null, null);\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "combined_snippet_not_parsed",
+        "delimiter_balance": true,
+        "lines": 2,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "heldout-typescript-012",
+        "kind": "code_completion",
+        "language": "typescript",
+        "prompt": "    throw new GraphQLError(\n      'Subscription field must return Async Iterable. ' +\n        `Received: ${inspect(result)}.`,\n    );\n  }\n\n",
+        "expected": "  return result;",
+        "prompt_tokens": 40,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 1.1007,
+        "completion": "\nexport function createReceived(value: unknown): string {\n  return new Error('Unceived');\n}\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "combined_snippet_not_parsed",
+        "delimiter_balance": true,
+        "lines": 3,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "probe-generation-python-001",
+        "kind": "code_generation",
+        "language": "python",
+        "prompt": "Write a Python function add(a, b) that returns the sum of two numbers.",
+        "expected": "return",
+        "prompt_tokens": 21,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0556,
+        "completion": "\n",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": false,
+        "syntax_detail": "empty",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "probe-generation-javascript-001",
+        "kind": "code_generation",
+        "language": "javascript",
+        "prompt": "Write a JavaScript function add(a, b) that returns the sum of two numbers.",
+        "expected": "return",
+        "prompt_tokens": 21,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0572,
+        "completion": "\n",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": false,
+        "syntax_detail": "empty",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "probe-generation-typescript-001",
+        "kind": "code_generation",
+        "language": "typescript",
+        "prompt": "Write a TypeScript function add(a: number, b: number): number that returns a + b.",
+        "expected": "return",
+        "prompt_tokens": 23,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0971,
+        "completion": "x;\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "not_applicable",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "probe-generation-python-csv-001",
+        "kind": "code_generation",
+        "language": "python",
+        "prompt": "Write a Python function that reads a CSV file and returns its header row.",
+        "expected": "def",
+        "prompt_tokens": 19,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0608,
+        "completion": "\n",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": false,
+        "syntax_detail": "empty",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "probe-understanding-english-001",
+        "kind": "requirement_extraction",
+        "language": "text",
+        "prompt": "Extract the explicit requirements from: Build a small web store with login and an admin area for managing products. Do not invent unspecified technologies.",
+        "expected": "admin",
+        "prompt_tokens": 41,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0945,
+        "completion": "\n",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "not_applicable",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "probe-understanding-hinglish-001",
+        "kind": "intent_extraction",
+        "language": "text",
+        "prompt": "Is nirdesh ka coding objective batao: \"Python mein CSV file padho aur invalid rows ko alag report karo.\"",
+        "expected": "Python",
+        "prompt_tokens": 41,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0694,
+        "completion": "\n",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "not_applicable",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "probe-explanation-python-001",
+        "kind": "code_explanation",
+        "language": "python",
+        "prompt": "Explain what this Python function does:\n\ndef f(xs):\n    return sum(xs) / len(xs)",
+        "expected": "average",
+        "prompt_tokens": 31,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0541,
+        "completion": "\n",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "not_applicable",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "probe-explanation-javascript-001",
+        "kind": "code_explanation",
+        "language": "javascript",
+        "prompt": "Explain what this JavaScript function does:\n\nfunction f(xs) { return xs.reduce((a, b) => a + b, 0); }",
+        "expected": "sum",
+        "prompt_tokens": 38,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0636,
+        "completion": "\n",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "not_applicable",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "probe-debugging-python-001",
+        "kind": "debugging",
+        "language": "python",
+        "prompt": "Find and fix the bug in this function:\n\ndef double(x):\n    x * 2",
+        "expected": "return",
+        "prompt_tokens": 23,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.1608,
+        "completion": "\n    y = 1\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": false,
+        "syntax_detail": "unexpected indent at line 2",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "probe-debugging-javascript-001",
+        "kind": "debugging",
+        "language": "javascript",
+        "prompt": "Find and fix the bug in this function:\n\nfunction double(x) {\n  x * 2;\n}",
+        "expected": "return",
+        "prompt_tokens": 27,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 2.2149,
+        "completion": "\n\n//// [index.d.ts]\ndeclare var i: number;\ndeclare var i: string;\ndeclare var i: number;\ndeclare var i: number;\ndeclare var i: number;\ndeclare var i: number;\ndeclare var i: number;\ndeclare var i: number;\ndeclare var i: number;\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": false,
+        "syntax_detail": "C:\\Users\\Antplay\\AppData\\Local\\Temp\\nyxo-eval-1v81ocrw\\376414e740ba004b.mjs:4\ndeclare var i: number;\n        ^^^\n\nSyntaxError: Unexpected token 'var'\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.21.0",
+        "delimiter_balance": true,
+        "lines": 10,
+        "distinct_line_ratio": 0.3,
+        "max_line_repeat": 8,
+        "repeat_6gram_ratio": 0.758,
+        "degenerate": true
+      },
+      {
+        "task_id": "probe-debugging-typescript-001",
+        "kind": "debugging",
+        "language": "typescript",
+        "prompt": "Find and fix the type error in this function:\n\nfunction double(x: number) {\n  return x * \"2\";\n}",
+        "expected": "number",
+        "prompt_tokens": 32,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0599,
+        "completion": "\n",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "not_applicable",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "probe-multifile-consistency-001",
+        "kind": "repository_engineering",
+        "language": "text",
+        "prompt": "Given these files, name one cross-file consistency risk before merging:\n\nfrontend/login.ts calls POST /login\nbackend/auth.py handles /login and returns a token\nschema.sql defines users(id, email, password_hash)",
+        "expected": "login",
+        "prompt_tokens": 69,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.0897,
+        "completion": "\n",
+        "non_empty": false,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "not_applicable",
+        "delimiter_balance": true,
+        "lines": 0,
+        "distinct_line_ratio": null,
+        "max_line_repeat": 0,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "probe-multifile-order-001",
+        "kind": "repository_engineering",
+        "language": "text",
+        "prompt": "Given these files, what is the correct initialization order?\n\nconfig.py defines DATABASE_URL\ndb.py imports config and opens a connection\nmain.py imports both",
+        "expected": "config",
+        "prompt_tokens": 44,
+        "max_new_tokens": 96,
+        "elapsed_seconds": 0.1491,
+        "completion": " modules.\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "not_applicable",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      }
+    ],
+    "metrics": {
+      "overall": {
+        "tasks": 25,
+        "non_empty": {
+          "checked": 25,
+          "passed": 10,
+          "rate": 0.4
+        },
+        "substantive": {
+          "checked": 25,
+          "passed": 3,
+          "rate": 0.12
+        },
+        "exact": {
+          "checked": 25,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 25,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 25,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "contract_followed": {
+          "checked": 25,
+          "passed": 9,
+          "rate": 0.36
+        },
+        "syntax": {
+          "checked": 5,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "degenerate": {
+          "checked": 25,
+          "passed": 1,
+          "rate": 0.04
+        },
+        "delimiter_balance": {
+          "checked": 25,
+          "passed": 21,
+          "rate": 0.84
+        },
+        "mean_completion_chars": 18.9
+      },
+      "by_kind": {
+        "code_completion": {
+          "tasks": 12,
+          "non_empty": {
+            "checked": 12,
+            "passed": 6,
+            "rate": 0.5
+          },
+          "substantive": {
+            "checked": 12,
+            "passed": 2,
+            "rate": 0.1667
+          },
+          "exact": {
+            "checked": 12,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 12,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 12,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 12,
+            "passed": 6,
+            "rate": 0.5
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 12,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 12,
+            "passed": 8,
+            "rate": 0.6667
+          },
+          "mean_completion_chars": 17.7
+        },
+        "code_explanation": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "substantive": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "exact": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "mean_completion_chars": 1.0
+        },
+        "code_generation": {
+          "tasks": 4,
+          "non_empty": {
+            "checked": 4,
+            "passed": 1,
+            "rate": 0.25
+          },
+          "substantive": {
+            "checked": 4,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "exact": {
+            "checked": 4,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 4,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 4,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 4,
+            "passed": 1,
+            "rate": 0.25
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "degenerate": {
+            "checked": 4,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 4,
+            "passed": 4,
+            "rate": 1.0
+          },
+          "mean_completion_chars": 1.5
+        },
+        "debugging": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "substantive": {
+            "checked": 3,
+            "passed": 1,
+            "rate": 0.3333
+          },
+          "exact": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 3,
+            "passed": 1,
+            "rate": 0.3333
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "degenerate": {
+            "checked": 3,
+            "passed": 1,
+            "rate": 0.3333
+          },
+          "delimiter_balance": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "mean_completion_chars": 79.7
+        },
+        "intent_extraction": {
+          "tasks": 1,
+          "non_empty": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "substantive": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "exact": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 1,
+            "passed": 1,
+            "rate": 1.0
+          },
+          "mean_completion_chars": 1.0
+        },
+        "repository_engineering": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "substantive": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "exact": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "mean_completion_chars": 5.5
+        },
+        "requirement_extraction": {
+          "tasks": 1,
+          "non_empty": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "substantive": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "exact": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 1,
+            "passed": 1,
+            "rate": 1.0
+          },
+          "mean_completion_chars": 1.0
+        }
+      },
+      "by_language": {
+        "javascript": {
+          "tasks": 7,
+          "non_empty": {
+            "checked": 7,
+            "passed": 3,
+            "rate": 0.4286
+          },
+          "substantive": {
+            "checked": 7,
+            "passed": 1,
+            "rate": 0.1429
+          },
+          "exact": {
+            "checked": 7,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 7,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 7,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 7,
+            "passed": 2,
+            "rate": 0.2857
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "degenerate": {
+            "checked": 7,
+            "passed": 1,
+            "rate": 0.1429
+          },
+          "delimiter_balance": {
+            "checked": 7,
+            "passed": 5,
+            "rate": 0.7143
+          },
+          "mean_completion_chars": 33.6
+        },
+        "python": {
+          "tasks": 8,
+          "non_empty": {
+            "checked": 8,
+            "passed": 1,
+            "rate": 0.125
+          },
+          "substantive": {
+            "checked": 8,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "exact": {
+            "checked": 8,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 8,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 8,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 8,
+            "passed": 1,
+            "rate": 0.125
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "degenerate": {
+            "checked": 8,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 8,
+            "passed": 8,
+            "rate": 1.0
+          },
+          "mean_completion_chars": 1.8
+        },
+        "text": {
+          "tasks": 4,
+          "non_empty": {
+            "checked": 4,
+            "passed": 1,
+            "rate": 0.25
+          },
+          "substantive": {
+            "checked": 4,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "exact": {
+            "checked": 4,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 4,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 4,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 4,
+            "passed": 1,
+            "rate": 0.25
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 4,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 4,
+            "passed": 4,
+            "rate": 1.0
+          },
+          "mean_completion_chars": 3.2
+        },
+        "typescript": {
+          "tasks": 6,
+          "non_empty": {
+            "checked": 6,
+            "passed": 5,
+            "rate": 0.8333
+          },
+          "substantive": {
+            "checked": 6,
+            "passed": 2,
+            "rate": 0.3333
+          },
+          "exact": {
+            "checked": 6,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 6,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 6,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 6,
+            "passed": 5,
+            "rate": 0.8333
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 6,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 6,
+            "passed": 4,
+            "rate": 0.6667
+          },
+          "mean_completion_chars": 35.0
+        }
+      }
+    },
+    "duration_seconds": 8.39
+  },
+  "instruction_validation_generation": {
+    "records": [
+      {
+        "task_id": "val-completion-592f933a19dd44f7881eab2bac53308c:807a5917b683ad76:4161-f38e885d711a",
+        "kind": "completion",
+        "language": "typescript",
+        "prompt": "### Instruction:\nIs TypeScript code ko complete karo. Sirf next line return karo.\n### Input:\n```typescript\n * The **`SVGRectElement`** interface provides access to the properties of <rect> elements, as well as methods to manipulate them.\n *\n```\n### Response:\n",
+        "expected": "* [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGRectElement)",
+        "origin": "instruction validation split (never trained on)",
+        "completion": "* The **`SVGRectors`** interface is used by the HTMLRectors interface.\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "val-completion-a2601bee7aaa414db3337661d3f19ad8:da34c8cdd74efe04:010-f2b744fe352f",
+        "kind": "completion",
+        "language": "typescript",
+        "prompt": "### Instruction:\nContinue this TypeScript code with the next line.\n### Input:\n```typescript\n              signal,\n              \"V8 Inspector resources\",\n            ).then(projectCliAnalysisResult);\n          },\n        ),\n      ),\n  });\n};\n\nconst cliError = (\n```\n### Response:\n",
+        "expected": "error: Parameters<typeof projectAnalysisError>[0],",
+        "origin": "instruction validation split (never trained on)",
+        "completion": "return {\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "val-debugging-a2601bee7aaa414db3337661d3f19ad8:8dc9e3b80479d8b3:026-49a8e0e48c86",
+        "kind": "debugging",
+        "language": "typescript",
+        "prompt": "### Instruction:\nThis TypeScript code has a bug. Return the fixed line.\n### Input:\n```typescript\n\"Every record is decoded before selection; no partial success is returned on malformed input and a resource limit.\",\n          \"Known authentication headers/cookies and explicitly marked literal values are excluded. Unknown extension names do not establish sensitivity.\",\n```\n### Response:\n",
+        "expected": "\"Every record is decoded before selection; no partial success is returned on malformed input or a resource limit.\",",
+        "origin": "instruction validation split (never trained on)",
+        "completion": "\"Every value is not supported by the source.\"\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "val-debugging-592f933a19dd44f7881eab2bac53308c:235c400bc99ee09a:006-dfd3ee405df2",
+        "kind": "debugging",
+        "language": "javascript",
+        "prompt": "### Instruction:\nThis JavaScript code has a bug. Return the fixed line.\n### Input:\n```javascript\nlet m6;\n                (function (m6) {\n                    function f1() {\n                        return new C();\n                    }\n                })(m6 = m5.m6 && (m5.m6 = {}));\n            })(m5 || (m5 = {}));\n        })(m4 || (m4 = {}));\n    })(m3 = m2.m3 || (m2.m3 = {}));\n})(m2 || (m2 = {}));\n```\n### Response:\n",
+        "expected": "})(m6 = m5.m6 || (m5.m6 = {}));",
+        "origin": "instruction validation split (never trained on)",
+        "completion": "test4 = m6 || (m4 = {}));\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": true,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "val-explanation-a2601bee7aaa414db3337661d3f19ad8:bfdde4b918dc09ff:000-4dd5c00448c9",
+        "kind": "explanation",
+        "language": "typescript",
+        "prompt": "### Instruction:\nExplain what this TypeScript function does.\n### Input:\n```typescript\nexport function verifyPackedBridge(input: {\n  readonly tarball: string;\n  readonly packedFiles: readonly string[];\n  readonly commands: PackageVerifierCommands;\n}): Promise<void>;\n```\n### Response:\n",
+        "expected": "Validate required shipped bridges and parse packed Python without extraction.",
+        "origin": "instruction validation split (never trained on)",
+        "completion": "return {\n",
+        "non_empty": true,
+        "substantive": false,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": false,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      },
+      {
+        "task_id": "val-explanation-592f933a19dd44f7881eab2bac53308c:3ba18a01b5b6b204:022-6fa83a493e1e",
+        "kind": "explanation",
+        "language": "typescript",
+        "prompt": "### Instruction:\nIs TypeScript function ka kaam samjhao.\n### Input:\n```typescript\nfunction tsCreateChecker() {\n        tsProgram.getTypeChecker();\n    }\n\n    async function getDebugTS() {\n```\n### Response:\n",
+        "expected": "// checker is created lazily, for measuring symbol time in a loop\n// we need to create it first.",
+        "origin": "instruction validation split (never trained on)",
+        "completion": "return ts.createDebug(new Debug());\n",
+        "non_empty": true,
+        "substantive": true,
+        "exact": false,
+        "first_line_match": false,
+        "expected_contained": false,
+        "contract_followed": false,
+        "syntax_valid": null,
+        "syntax_detail": "instruction_response_not_a_program",
+        "delimiter_balance": true,
+        "lines": 1,
+        "distinct_line_ratio": 1.0,
+        "max_line_repeat": 1,
+        "repeat_6gram_ratio": 0.0,
+        "degenerate": false
+      }
+    ],
+    "metrics": {
+      "overall": {
+        "tasks": 6,
+        "non_empty": {
+          "checked": 6,
+          "passed": 6,
+          "rate": 1.0
+        },
+        "substantive": {
+          "checked": 6,
+          "passed": 3,
+          "rate": 0.5
+        },
+        "exact": {
+          "checked": 6,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "first_line_match": {
+          "checked": 6,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 6,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "contract_followed": {
+          "checked": 6,
+          "passed": 4,
+          "rate": 0.6667
+        },
+        "syntax": {
+          "checked": 0,
+          "passed": 0,
+          "rate": null
+        },
+        "degenerate": {
+          "checked": 6,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "delimiter_balance": {
+          "checked": 6,
+          "passed": 3,
+          "rate": 0.5
+        },
+        "mean_completion_chars": 32.8
+      },
+      "by_kind": {
+        "completion": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "substantive": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "exact": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "mean_completion_chars": 40.0
+        },
+        "debugging": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "substantive": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "exact": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "mean_completion_chars": 36.0
+        },
+        "explanation": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "substantive": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "exact": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "mean_completion_chars": 22.5
+        }
+      },
+      "by_language": {
+        "javascript": {
+          "tasks": 1,
+          "non_empty": {
+            "checked": 1,
+            "passed": 1,
+            "rate": 1.0
+          },
+          "substantive": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "exact": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 1,
+            "passed": 1,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "mean_completion_chars": 26.0
+        },
+        "typescript": {
+          "tasks": 5,
+          "non_empty": {
+            "checked": 5,
+            "passed": 5,
+            "rate": 1.0
+          },
+          "substantive": {
+            "checked": 5,
+            "passed": 3,
+            "rate": 0.6
+          },
+          "exact": {
+            "checked": 5,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 5,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 5,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 5,
+            "passed": 3,
+            "rate": 0.6
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 5,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 5,
+            "passed": 3,
+            "rate": 0.6
+          },
+          "mean_completion_chars": 34.2
+        }
+      }
+    }
+  }
+}

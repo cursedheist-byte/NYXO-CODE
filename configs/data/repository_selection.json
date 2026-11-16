@@ -1,0 +1,744 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-04T21:08:54.443495+00:00",
+  "policy": "Only repositories with an approved permissive-licence screen are listed for import; existing imports are reused, not re-downloaded.",
+  "target_repository_count": 60,
+  "new_imports": [
+    {
+      "url": "https://github.com/django/django",
+      "category": "python_backend",
+      "origin": "owner_named",
+      "rationale": "Full-stack Python framework, ORM, middleware, admin, migrations.",
+      "spdx": "BSD-3-Clause",
+      "commit": "82dcd4693877348df739559d3c8c14b136cf4442",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/django__django"
+    },
+    {
+      "url": "https://github.com/pydantic/pydantic",
+      "category": "python_backend",
+      "origin": "owner_named",
+      "rationale": "Runtime validation, type-driven parsing, error modelling.",
+      "spdx": "MIT",
+      "commit": "a1752092ad4dc6123814e22cd58786f9e7ec6cda",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/pydantic__pydantic"
+    },
+    {
+      "url": "https://github.com/sqlalchemy/sqlalchemy",
+      "category": "python_backend",
+      "origin": "owner_named",
+      "rationale": "SQL toolkit and ORM, query construction, transactions, dialects.",
+      "spdx": "MIT",
+      "commit": "9a77da02712315f27baa6952be289631e60c65d5",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/sqlalchemy__sqlalchemy"
+    },
+    {
+      "url": "https://github.com/pytest-dev/pytest",
+      "category": "python_backend",
+      "origin": "owner_named",
+      "rationale": "Testing framework internals, fixtures, assertion rewriting.",
+      "spdx": "MIT",
+      "commit": "08017d9ada4c72a7b6a78f7873c238070e24c982",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/pytest-dev__pytest"
+    },
+    {
+      "url": "https://github.com/encode/httpx",
+      "category": "python_backend",
+      "origin": "owner_named",
+      "rationale": "Synchronous and asynchronous HTTP client design.",
+      "spdx": "BSD-3-Clause",
+      "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "branch": "master",
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/encode__httpx"
+    },
+    {
+      "url": "https://github.com/psf/requests",
+      "category": "python_backend",
+      "origin": "owner_named",
+      "rationale": "Widely used HTTP client, session and adapter patterns.",
+      "spdx": "Apache-2.0",
+      "commit": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "branch": "main",
+      "license_files": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/psf__requests"
+    },
+    {
+      "url": "https://github.com/astral-sh/ruff",
+      "category": "python_backend",
+      "origin": "owner_named",
+      "rationale": "Fast Rust-based Python linter and formatter architecture.",
+      "spdx": "MIT",
+      "commit": "0a159ee1a3ed3966bbd7ef7ac6bc31343da18871",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/astral-sh__ruff"
+    },
+    {
+      "url": "https://github.com/psf/black",
+      "category": "python_backend",
+      "origin": "owner_named",
+      "rationale": "Deterministic code formatting, CST transformation.",
+      "spdx": "MIT",
+      "commit": "b4f1fcae48826790b6f93ca9226d20003bce0eaa",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/psf__black"
+    },
+    {
+      "url": "https://github.com/python-poetry/poetry",
+      "category": "python_backend",
+      "origin": "owner_named",
+      "rationale": "Dependency resolution, packaging, lockfile handling.",
+      "spdx": "MIT",
+      "commit": "6ecadf5b71309b1da4f00949cc349a79884cff8f",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/python-poetry__poetry"
+    },
+    {
+      "url": "https://github.com/astral-sh/uv",
+      "category": "python_backend",
+      "origin": "owner_named",
+      "rationale": "High-performance package installer and resolver written in Rust.",
+      "spdx": "MIT",
+      "commit": "4470c33bd7115dfb75922a59280e445d05cc181e",
+      "branch": "main",
+      "license_files": [
+        "LICENSE-MIT",
+        "LICENSE-APACHE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/astral-sh__uv"
+    },
+    {
+      "url": "https://github.com/Textualize/rich",
+      "category": "python_backend",
+      "origin": "owner_named",
+      "rationale": "Terminal rendering, layout, Unicode-aware formatting.",
+      "spdx": "MIT",
+      "commit": "9d8f9a372cc5916fd4781fec207ced7ddac2f08f",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/Textualize__rich"
+    },
+    {
+      "url": "https://github.com/facebook/react",
+      "category": "javascript_typescript",
+      "origin": "owner_named",
+      "rationale": "Component model, reconciliation, hooks, rendering architecture.",
+      "spdx": "MIT",
+      "commit": "76baa3b5434fad315ece9cfd4d20d7a8d6c34a25",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/facebook__react"
+    },
+    {
+      "url": "https://github.com/vitejs/vite",
+      "category": "javascript_typescript",
+      "origin": "owner_named",
+      "rationale": "Dev server, module graph, plugin pipeline, production bundling.",
+      "spdx": "MIT",
+      "commit": "1f60d62b83e2ba3d2ca600eac5cf790e84080843",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/vitejs__vite"
+    },
+    {
+      "url": "https://github.com/vercel/next.js",
+      "category": "javascript_typescript",
+      "origin": "owner_named",
+      "rationale": "Full-stack React framework, routing, rendering modes, build pipeline.",
+      "spdx": "MIT",
+      "commit": "d51a84ecf73af751586565f5fe9934bf9a35b137",
+      "branch": "canary",
+      "license_files": [
+        "license.md"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/vercel__next.js"
+    },
+    {
+      "url": "https://github.com/expressjs/express",
+      "category": "javascript_typescript",
+      "origin": "owner_named",
+      "rationale": "Minimal Node HTTP framework, middleware composition.",
+      "spdx": "MIT",
+      "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "branch": "master",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/expressjs__express"
+    },
+    {
+      "url": "https://github.com/prisma/prisma",
+      "category": "javascript_typescript",
+      "origin": "owner_named",
+      "rationale": "Type-safe database client, schema language, query engine.",
+      "spdx": "Apache-2.0",
+      "commit": "bb69b5cc061fd7cde924353104168156675db359",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/prisma__prisma"
+    },
+    {
+      "url": "https://github.com/microsoft/TypeScript",
+      "category": "javascript_typescript",
+      "origin": "owner_named",
+      "rationale": "Type checker and compiler implementation.",
+      "spdx": "Apache-2.0",
+      "commit": "e1a9b0b84997afa3757edd9d079bb499669ed20d",
+      "branch": "main",
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/microsoft__TypeScript"
+    },
+    {
+      "url": "https://github.com/nodejs/node",
+      "category": "javascript_typescript",
+      "origin": "owner_named",
+      "rationale": "JavaScript runtime, event loop, native bindings, standard library.",
+      "spdx": "MIT",
+      "commit": "bea4d26011cdea85f125b06fbf7124fb38c9f591",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/nodejs__node"
+    },
+    {
+      "url": "https://github.com/axios/axios",
+      "category": "javascript_typescript",
+      "origin": "owner_named",
+      "rationale": "Promise-based HTTP client, interceptors, adapters.",
+      "spdx": "MIT",
+      "commit": "fb88a1b133c1a2d774713070b8ca25f7bcd382ac",
+      "branch": "v1.x",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/axios__axios"
+    },
+    {
+      "url": "https://github.com/tailwindlabs/tailwindcss",
+      "category": "javascript_typescript",
+      "origin": "owner_named",
+      "rationale": "Utility-first CSS engine, design tokens, build integration.",
+      "spdx": "MIT",
+      "commit": "04d5331622c0ddda2f5659cb5a7aab51e44ad67f",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/tailwindlabs__tailwindcss"
+    },
+    {
+      "url": "https://github.com/vuejs/core",
+      "category": "javascript_typescript",
+      "origin": "owner_named",
+      "rationale": "Reactive component framework, compiler and runtime.",
+      "spdx": "MIT",
+      "commit": "70599b52fbf1a9e91ee2bf112090c7e520937b56",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/vuejs__core"
+    },
+    {
+      "url": "https://github.com/microsoft/vscode",
+      "category": "developer_tools",
+      "origin": "owner_named",
+      "rationale": "Large TypeScript application: editor, extensions, services, IPC.",
+      "spdx": "MIT",
+      "commit": "8fce712387222adf25c8b9cd054b834cc06ddf30",
+      "branch": "main",
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/microsoft__vscode"
+    },
+    {
+      "url": "https://github.com/ohmyzsh/ohmyzsh",
+      "category": "developer_tools",
+      "origin": "owner_named",
+      "rationale": "Shell configuration, plugins, developer ergonomics.",
+      "spdx": "MIT",
+      "commit": "b509b1c6ed0c1ba37de12cbd37f30b2b2f61193a",
+      "branch": "master",
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/ohmyzsh__ohmyzsh"
+    },
+    {
+      "url": "https://github.com/cli/cli",
+      "category": "developer_tools",
+      "origin": "owner_named",
+      "rationale": "GitHub CLI: Go command architecture, API client, terminal UX.",
+      "spdx": "MIT",
+      "commit": "eeb44bc432c0107de002dadd34a61b4e2bd15882",
+      "branch": "trunk",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/cli__cli"
+    },
+    {
+      "url": "https://github.com/containers/podman",
+      "category": "developer_tools",
+      "origin": "owner_named",
+      "rationale": "Container engine, OCI integration, daemonless architecture.",
+      "spdx": "Apache-2.0",
+      "commit": "0e9e3005aae0b5d863da0df41d31b4471ddc35c6",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/containers__podman"
+    },
+    {
+      "url": "https://github.com/rust-lang/rustlings",
+      "category": "rust",
+      "origin": "discovered",
+      "rationale": "Progressive Rust exercises with compiler-guided feedback.",
+      "spdx": "MIT",
+      "commit": "f7b9b3c5882a1a43275130b95142d94f847526f5",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/rust-lang__rustlings"
+    },
+    {
+      "url": "https://github.com/tokio-rs/tokio",
+      "category": "rust",
+      "origin": "discovered",
+      "rationale": "Async runtime, task scheduling, I/O drivers.",
+      "spdx": "MIT",
+      "commit": "695a07dd5e5baae82eb8b6931afa61029cd9b854",
+      "branch": "master",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/tokio-rs__tokio"
+    },
+    {
+      "url": "https://github.com/BurntSushi/ripgrep",
+      "category": "rust",
+      "origin": "discovered",
+      "rationale": "High-performance search tool, regex and filesystem traversal.",
+      "spdx": "MIT",
+      "commit": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b",
+      "branch": "master",
+      "license_files": [
+        "COPYING",
+        "LICENSE-MIT",
+        "UNLICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/BurntSushi__ripgrep"
+    },
+    {
+      "url": "https://github.com/gin-gonic/gin",
+      "category": "go",
+      "origin": "discovered",
+      "rationale": "HTTP router and middleware framework.",
+      "spdx": "MIT",
+      "commit": "0f09c3a9b4626d9fe9979cf4d0521d6ae32ab646",
+      "branch": "master",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/gin-gonic__gin"
+    },
+    {
+      "url": "https://github.com/spf13/cobra",
+      "category": "go",
+      "origin": "discovered",
+      "rationale": "Composable CLI command trees, flags, documentation generation.",
+      "spdx": "Apache-2.0",
+      "commit": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+      "branch": "main",
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/spf13__cobra"
+    },
+    {
+      "url": "https://github.com/junegunn/fzf",
+      "category": "go",
+      "origin": "discovered",
+      "rationale": "Interactive fuzzy finder, terminal UI, streaming input.",
+      "spdx": "MIT",
+      "commit": "99bfd5aa0f66133d7dcfbf18f8044eb765f04649",
+      "branch": "master",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/junegunn__fzf"
+    },
+    {
+      "url": "https://github.com/nlohmann/json",
+      "category": "c_cpp",
+      "origin": "discovered",
+      "rationale": "Header-only JSON library with modern C++ API design.",
+      "spdx": "MIT",
+      "commit": "a49242f0880b5e1163ac89a2163c787ad6aca0eb",
+      "branch": "develop",
+      "license_files": [
+        "LICENSE.MIT"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/nlohmann__json"
+    },
+    {
+      "url": "https://github.com/fmtlib/fmt",
+      "category": "c_cpp",
+      "origin": "discovered",
+      "rationale": "Type-safe formatting library and compile-time format strings.",
+      "spdx": "MIT",
+      "commit": "4ed3535092a96ac9f56fab80df83416d51bcc78e",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/fmtlib__fmt"
+    },
+    {
+      "url": "https://github.com/google/googletest",
+      "category": "c_cpp",
+      "origin": "discovered",
+      "rationale": "C++ testing framework, assertions, fixtures.",
+      "spdx": "BSD-3-Clause",
+      "commit": "a8380b01a25ebdb130097b607b3afed2a58d04ba",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/google__googletest"
+    },
+    {
+      "url": "https://github.com/TheAlgorithms/Go",
+      "category": "algorithms",
+      "origin": "discovered",
+      "rationale": "Algorithms and data structures with Go idioms.",
+      "spdx": "MIT",
+      "commit": "5ba447ec5ff3d1213de65b92e726ee74c5d5cc19",
+      "branch": "master",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/TheAlgorithms__Go"
+    },
+    {
+      "url": "https://github.com/TheAlgorithms/Rust",
+      "category": "algorithms",
+      "origin": "discovered",
+      "rationale": "Algorithms and data structures with ownership-aware Rust.",
+      "spdx": "MIT",
+      "commit": "fed66cb0c74c4a939ec5163648458a8c2b46fd4c",
+      "branch": "master",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/TheAlgorithms__Rust"
+    },
+    {
+      "url": "https://github.com/encode/starlette",
+      "category": "api",
+      "origin": "discovered",
+      "rationale": "ASGI framework primitives: routing, middleware, WebSockets.",
+      "spdx": "BSD-3-Clause",
+      "commit": "0f08970e5cce0aec4fc1cea7447c262d741795eb",
+      "branch": "main",
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/encode__starlette"
+    },
+    {
+      "url": "https://github.com/graphql/graphql-js",
+      "category": "api",
+      "origin": "discovered",
+      "rationale": "GraphQL reference implementation, schema and execution.",
+      "spdx": "MIT",
+      "commit": "a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6",
+      "branch": "17.x.x",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/graphql__graphql-js"
+    },
+    {
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "category": "architecture_fullstack",
+      "origin": "discovered",
+      "rationale": "Polyglot microservice system with deployment and observability examples.",
+      "spdx": "Apache-2.0",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/GoogleCloudPlatform__microservices-demo"
+    },
+    {
+      "url": "https://github.com/lark-parser/lark",
+      "category": "compilers_interpreters",
+      "origin": "discovered",
+      "rationale": "Grammar-based parser and interpreter construction.",
+      "spdx": "MIT",
+      "commit": "9a4fb9c7458e8155636773a3cded0016d52516da",
+      "branch": "master",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/lark-parser__lark"
+    },
+    {
+      "url": "https://github.com/tree-sitter/tree-sitter",
+      "category": "compilers_interpreters",
+      "origin": "discovered",
+      "rationale": "Incremental parsing, syntax trees, editor integration.",
+      "spdx": "MIT",
+      "commit": "9632b561db2f647e9c0be9e61cf91f10671a6491",
+      "branch": "master",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/tree-sitter__tree-sitter"
+    },
+    {
+      "url": "https://github.com/knex/knex",
+      "category": "databases",
+      "origin": "discovered",
+      "rationale": "SQL query builder and migration tooling.",
+      "spdx": "MIT",
+      "commit": "e25d54bcb707714a17f5a5744eba5c4246bb4d1d",
+      "branch": "master",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/knex__knex"
+    },
+    {
+      "url": "https://github.com/sqlalchemy/alembic",
+      "category": "databases",
+      "origin": "discovered",
+      "rationale": "Database migration scripts and revision graph.",
+      "spdx": "MIT",
+      "commit": "1bcba93ea0473c69b48e704f842ca96e9e5348f5",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/sqlalchemy__alembic"
+    },
+    {
+      "url": "https://github.com/pre-commit/pre-commit",
+      "category": "developer_tools",
+      "origin": "discovered",
+      "rationale": "Git hook framework and reproducible tool environments.",
+      "spdx": "MIT",
+      "commit": "ec9aad4a339ea705adbc782659e1bcbdd531e4da",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/pre-commit__pre-commit"
+    },
+    {
+      "url": "https://github.com/httpie/cli",
+      "category": "developer_tools",
+      "origin": "discovered",
+      "rationale": "HTTP client CLI with rich request/response handling.",
+      "spdx": "BSD-3-Clause",
+      "commit": "5b604c37c6c67e18e7c3e9aee6c88a8c22b98345",
+      "branch": "master",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/httpie__cli"
+    },
+    {
+      "url": "https://github.com/mkdocs/mkdocs",
+      "category": "documentation_tooling",
+      "origin": "discovered",
+      "rationale": "Static documentation generator, plugin architecture.",
+      "spdx": "BSD-2-Clause",
+      "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+      "branch": "master",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/mkdocs__mkdocs"
+    },
+    {
+      "url": "https://github.com/sveltejs/svelte",
+      "category": "frontend",
+      "origin": "discovered",
+      "rationale": "Compiler-first reactive UI framework.",
+      "spdx": "MIT",
+      "commit": "7775f73b7cbe32de3bb566f3515113208887e961",
+      "branch": "main",
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/sveltejs__svelte"
+    },
+    {
+      "url": "https://github.com/colinhacks/zod",
+      "category": "frontend",
+      "origin": "discovered",
+      "rationale": "TypeScript-first schema validation with inference.",
+      "spdx": "MIT",
+      "commit": "93b7a62a64bc62561590e81f4fed4cbdca507692",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/colinhacks__zod"
+    },
+    {
+      "url": "https://github.com/pnpm/pnpm",
+      "category": "package_managers_build",
+      "origin": "discovered",
+      "rationale": "Content-addressable package manager, workspace linking.",
+      "spdx": "MIT",
+      "commit": "34e09e94e48180b7b7d068ff4729bc35cea51ed7",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/pnpm__pnpm"
+    },
+    {
+      "url": "https://github.com/evanw/esbuild",
+      "category": "package_managers_build",
+      "origin": "discovered",
+      "rationale": "Fast bundler and minifier architecture in Go.",
+      "spdx": "MIT",
+      "commit": "f6058f8364fe7ab91ca57a83e02577ed74c9cae4",
+      "branch": "main",
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/evanw__esbuild"
+    },
+    {
+      "url": "https://github.com/pallets/click",
+      "category": "python_backend",
+      "origin": "discovered",
+      "rationale": "Composable command-line interfaces and parameter types.",
+      "spdx": "BSD-3-Clause",
+      "commit": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "branch": "main",
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/pallets__click"
+    },
+    {
+      "url": "https://github.com/PyCQA/bandit",
+      "category": "security",
+      "origin": "discovered",
+      "rationale": "Static security analysis for Python with plugin checks.",
+      "spdx": "Apache-2.0",
+      "commit": "48ef27bd1bbc32f4e585c92310f7a574e87f6b04",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/PyCQA__bandit"
+    },
+    {
+      "url": "https://github.com/jestjs/jest",
+      "category": "testing_debugging",
+      "origin": "discovered",
+      "rationale": "Test runner architecture, matchers, mocking, snapshots.",
+      "spdx": "MIT",
+      "commit": "72614448ecb9d16c58d6474b3091247c14a5c090",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/jestjs__jest"
+    },
+    {
+      "url": "https://github.com/vitest-dev/vitest",
+      "category": "testing_debugging",
+      "origin": "discovered",
+      "rationale": "Vite-native test runner, workers, mocking, coverage.",
+      "spdx": "MIT",
+      "commit": "1b2380c880f920d0dc35f1f2e76f3edb3f8aa319",
+      "branch": "main",
+      "license_files": [
+        "LICENSE"
+      ],
+      "screening_evidence": "studio/workspace/license_screen/vitest-dev__vitest"
+    }
+  ],
+  "reused_existing": [
+    {
+      "url": "https://github.com/tiangolo/fastapi",
+      "note": "Imported before this acquisition round; retained."
+    },
+    {
+      "url": "https://github.com/pallets/flask",
+      "note": "Imported before this acquisition round; retained."
+    },
+    {
+      "url": "https://github.com/TheAlgorithms/Python",
+      "note": "Imported before this acquisition round; retained."
+    },
+    {
+      "url": "https://github.com/pallets/itsdangerous",
+      "note": "Imported earlier; not part of the screened candidate pool."
+    },
+    {
+      "url": "https://github.com/fastapi/full-stack-fastapi-template",
+      "note": "Imported earlier; not part of the screened candidate pool."
+    },
+    {
+      "url": "https://github.com/morluto/rea",
+      "note": "Imported earlier; not part of the screened candidate pool."
+    }
+  ],
+  "counts": {
+    "new_imports": 54,
+    "reused_existing": 6
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "capability_claim": "none; synthetic validation only",
+  "comparison_type": "same approved validation split and tokenizer",
+  "dataset_version": "phase4-synthetic-v0.1.0",
+  "device": "cuda",
+  "manifest_id": "phase4-synthetic-manifest-v0.1.0",
+  "pilot_5m": {
+    "generation": "def add(a, b):\n    eeeeeeee",
+    "generation_seconds": 0.09287849999964237,
+    "parameter_count": 4935680,
+    "validation_loss": 6.108358860015869,
+    "validation_seconds": 0.02160340000045835
+  },
+  "reference_495k": {
+    "generation": "def add(a, b):\n    � c c c c c,\",\"",
+    "generation_seconds": 0.08907230000022537,
+    "parameter_count": 495104,
+    "validation_loss": 6.281648635864258,
+    "validation_seconds": 0.5868409000004249
+  },
+  "schema_version": 1,
+  "split_id": "e04a314f2fd6df4ed75b",
+  "tokenizer_version": "0.1.0"
+}

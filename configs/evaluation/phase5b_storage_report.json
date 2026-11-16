@@ -1,0 +1,77 @@
+{
+  "available_disk_bytes_at_report": 53893619712,
+  "checkpoint_bytes_used": 59336795,
+  "data_acquired": false,
+  "measurement_type": "analytical_estimate",
+  "notes": [
+    "Raw corpus sizes are planning scenarios, not downloaded data.",
+    "Multipliers must be replaced by measured corpus/shard ratios after owner-approved acquisition.",
+    "Checkpoint count assumes eight retained model/optimizer checkpoints."
+  ],
+  "scenarios": [
+    {
+      "assumptions": {
+        "checkpoint_count": 8,
+        "measurement_type": "analytical_estimate",
+        "processed_multiplier": 1.25,
+        "temporary_multiplier_of_raw_processed_tokenized": 0.5,
+        "test_fraction_of_tokenized": 0.05,
+        "tokenized_multiplier": 1.5,
+        "validation_fraction_of_tokenized": 0.05
+      },
+      "checkpoint_bytes": 474694360,
+      "logs_bytes": 536870912,
+      "processed_dataset_bytes": 1342177280,
+      "raw_dataset_bytes": 1073741824,
+      "scenario": "1 GiB raw corpus",
+      "temporary_bytes": 2013265920,
+      "test_bytes": 80530636,
+      "tokenized_shard_bytes": 1610612736,
+      "total_bytes": 7212424304,
+      "validation_bytes": 80530636
+    },
+    {
+      "assumptions": {
+        "checkpoint_count": 8,
+        "measurement_type": "analytical_estimate",
+        "processed_multiplier": 1.25,
+        "temporary_multiplier_of_raw_processed_tokenized": 0.5,
+        "test_fraction_of_tokenized": 0.05,
+        "tokenized_multiplier": 1.5,
+        "validation_fraction_of_tokenized": 0.05
+      },
+      "checkpoint_bytes": 474694360,
+      "logs_bytes": 536870912,
+      "processed_dataset_bytes": 13421772800,
+      "raw_dataset_bytes": 10737418240,
+      "scenario": "10 GiB raw corpus",
+      "temporary_bytes": 20132659200,
+      "test_bytes": 805306368,
+      "tokenized_shard_bytes": 16106127360,
+      "total_bytes": 63020155608,
+      "validation_bytes": 805306368
+    },
+    {
+      "assumptions": {
+        "checkpoint_count": 8,
+        "measurement_type": "analytical_estimate",
+        "processed_multiplier": 1.25,
+        "temporary_multiplier_of_raw_processed_tokenized": 0.5,
+        "test_fraction_of_tokenized": 0.05,
+        "tokenized_multiplier": 1.5,
+        "validation_fraction_of_tokenized": 0.05
+      },
+      "checkpoint_bytes": 474694360,
+      "logs_bytes": 536870912,
+      "processed_dataset_bytes": 67108864000,
+      "raw_dataset_bytes": 53687091200,
+      "scenario": "50 GiB raw corpus",
+      "temporary_bytes": 100663296000,
+      "test_bytes": 4026531840,
+      "tokenized_shard_bytes": 80530636800,
+      "total_bytes": 311054516952,
+      "validation_bytes": 4026531840
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,1352 @@
+{
+  "schema_version": 1,
+  "evaluation_version": "phase7-cycle2-v1",
+  "task_counts": {
+    "instruction": 54,
+    "regression": 25
+  },
+  "leakage": {
+    "instruction_suite_split": "test",
+    "instruction_suite_sources_are_train_disjoint": true,
+    "instruction_training_used_train_split_only": true,
+    "test_records_scanned": 9128,
+    "candidate_buckets": {
+      "completion/javascript": 3257,
+      "completion/python": 301,
+      "completion/typescript": 3010,
+      "debugging/javascript": 1193,
+      "debugging/python": 231,
+      "debugging/typescript": 852,
+      "explanation/javascript": 312,
+      "explanation/python": 34,
+      "explanation/typescript": 158
+    },
+    "train_sources": 24,
+    "validation_sources": 2,
+    "test_sources": 18,
+    "note": "Cycle 1 fine-tuning read only train.jsonl built from the frozen train split."
+  },
+  "corpus_task_info": {
+    "test_records_scanned": 4061,
+    "candidate_counts": {
+      "python": 313,
+      "javascript": 1847,
+      "typescript": 1901
+    },
+    "tasks_built": 12,
+    "selected_sample_ids": [
+      "4ac59ca8a04e49c8a751c39e325e1519:d6db87dd52e40c7d:010",
+      "bfa9bbb975b445cfafd7476502e14818:6214aa4dc6aa82c8:012",
+      "786dff76afec4c50868b09942629c51a:27b8ec2654a269bf:007",
+      "1f8635b7237e437db5eaaab0444863fa:fffaa51e0c8a595d:005",
+      "013e13e74664431fa83d2daa350bdcea:3e46323b13e15204:005",
+      "d996ae9229c543bcb098aa29cbea5577:7b2fccbe4d117b7e:012",
+      "8b466b36466a4e32a35586644583011a:3c1ee9893816bec5:001",
+      "5f123f600de74fa0897d41bb3168c89e:f406d23cbdd3aa60:005",
+      "1d27869c45444ff0bbb45f461bbf6471:7a0658df467e9e7e:002",
+      "8b466b36466a4e32a35586644583011a:3946a7d0b6bb1530:007",
+      "91b32309b7f14798a179b87f9eeb1138:34437da0be5673da:003",
+      "d996ae9229c543bcb098aa29cbea5577:b5ece0b6bbfb52e6:083"
+    ]
+  },
+  "sandbox": {
+    "available": false,
+    "checked": [
+      "docker",
+      "podman"
+    ],
+    "note": "No isolated sandbox; no generated code was executed."
+  },
+  "checkpoints": [
+    {
+      "label": "cycle2_best_step1708",
+      "checkpoint_sha256": "9aa0d41a343962113f54cdb1d80ac1e71f29bc5614f789807326e0991d64fd3e",
+      "decoding": {
+        "temperature": 0.0,
+        "top_k": null,
+        "max_new_tokens": 96,
+        "add_bos_token": true,
+        "repetition_penalty": 1.1
+      },
+      "loss": {
+        "corpus_validation": {
+          "samples": 5000,
+          "mean_batch_loss": 4.128928,
+          "perplexity": 62.1113
+        },
+        "corpus_test": {
+          "samples": 5000,
+          "mean_batch_loss": 3.785177,
+          "perplexity": 44.0435
+        },
+        "instruction_validation": {
+          "samples": 2302,
+          "mean_batch_loss": 3.893027,
+          "perplexity": 49.0591
+        },
+        "instruction_train_sample": {
+          "samples": 9634,
+          "mean_batch_loss": 3.873807,
+          "perplexity": 48.1252
+        },
+        "response_validation": {
+          "examples": 2302,
+          "response_tokens": 34835,
+          "response_token_loss": 2.276596,
+          "response_token_perplexity": 9.7435,
+          "response_token_accuracy": 0.5732
+        },
+        "response_train_sample": {
+          "examples": 2000,
+          "response_tokens": 31125,
+          "response_token_loss": 2.226204,
+          "response_token_perplexity": 9.2646,
+          "response_token_accuracy": 0.5682
+        }
+      },
+      "instruction": {
+        "overall": {
+          "tasks": 54,
+          "non_empty": {
+            "checked": 54,
+            "passed": 54,
+            "rate": 1.0
+          },
+          "substantive": {
+            "checked": 54,
+            "passed": 33,
+            "rate": 0.6111
+          },
+          "exact": {
+            "checked": 54,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 54,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 54,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 54,
+            "passed": 38,
+            "rate": 0.7037
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 54,
+            "passed": 2,
+            "rate": 0.037
+          },
+          "delimiter_balance": {
+            "checked": 54,
+            "passed": 27,
+            "rate": 0.5
+          },
+          "mean_completion_chars": 46.6
+        },
+        "by_kind": {
+          "completion": {
+            "tasks": 18,
+            "non_empty": {
+              "checked": 18,
+              "passed": 18,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 18,
+              "passed": 11,
+              "rate": 0.6111
+            },
+            "exact": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 18,
+              "passed": 18,
+              "rate": 1.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 18,
+              "passed": 8,
+              "rate": 0.4444
+            },
+            "mean_completion_chars": 35.9
+          },
+          "debugging": {
+            "tasks": 18,
+            "non_empty": {
+              "checked": 18,
+              "passed": 18,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 18,
+              "passed": 15,
+              "rate": 0.8333
+            },
+            "exact": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 18,
+              "passed": 17,
+              "rate": 0.9444
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 18,
+              "passed": 6,
+              "rate": 0.3333
+            },
+            "mean_completion_chars": 51.3
+          },
+          "explanation": {
+            "tasks": 18,
+            "non_empty": {
+              "checked": 18,
+              "passed": 18,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 18,
+              "passed": 7,
+              "rate": 0.3889
+            },
+            "exact": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 18,
+              "passed": 3,
+              "rate": 0.1667
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 18,
+              "passed": 2,
+              "rate": 0.1111
+            },
+            "delimiter_balance": {
+              "checked": 18,
+              "passed": 13,
+              "rate": 0.7222
+            },
+            "mean_completion_chars": 52.7
+          }
+        },
+        "by_language": {
+          "javascript": {
+            "tasks": 18,
+            "non_empty": {
+              "checked": 18,
+              "passed": 18,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 18,
+              "passed": 8,
+              "rate": 0.4444
+            },
+            "exact": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 18,
+              "passed": 13,
+              "rate": 0.7222
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 18,
+              "passed": 1,
+              "rate": 0.0556
+            },
+            "delimiter_balance": {
+              "checked": 18,
+              "passed": 8,
+              "rate": 0.4444
+            },
+            "mean_completion_chars": 40.4
+          },
+          "python": {
+            "tasks": 18,
+            "non_empty": {
+              "checked": 18,
+              "passed": 18,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 18,
+              "passed": 12,
+              "rate": 0.6667
+            },
+            "exact": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 18,
+              "passed": 12,
+              "rate": 0.6667
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 18,
+              "passed": 1,
+              "rate": 0.0556
+            },
+            "delimiter_balance": {
+              "checked": 18,
+              "passed": 12,
+              "rate": 0.6667
+            },
+            "mean_completion_chars": 65.8
+          },
+          "typescript": {
+            "tasks": 18,
+            "non_empty": {
+              "checked": 18,
+              "passed": 18,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 18,
+              "passed": 13,
+              "rate": 0.7222
+            },
+            "exact": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 18,
+              "passed": 13,
+              "rate": 0.7222
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 18,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 18,
+              "passed": 7,
+              "rate": 0.3889
+            },
+            "mean_completion_chars": 33.6
+          }
+        }
+      },
+      "regression": {
+        "overall": {
+          "tasks": 25,
+          "non_empty": {
+            "checked": 25,
+            "passed": 10,
+            "rate": 0.4
+          },
+          "substantive": {
+            "checked": 25,
+            "passed": 3,
+            "rate": 0.12
+          },
+          "exact": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 25,
+            "passed": 9,
+            "rate": 0.36
+          },
+          "syntax": {
+            "checked": 5,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "degenerate": {
+            "checked": 25,
+            "passed": 1,
+            "rate": 0.04
+          },
+          "delimiter_balance": {
+            "checked": 25,
+            "passed": 21,
+            "rate": 0.84
+          },
+          "mean_completion_chars": 18.9
+        },
+        "by_kind": {
+          "code_completion": {
+            "tasks": 12,
+            "non_empty": {
+              "checked": 12,
+              "passed": 6,
+              "rate": 0.5
+            },
+            "substantive": {
+              "checked": 12,
+              "passed": 2,
+              "rate": 0.1667
+            },
+            "exact": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 12,
+              "passed": 6,
+              "rate": 0.5
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 12,
+              "passed": 8,
+              "rate": 0.6667
+            },
+            "mean_completion_chars": 17.7
+          },
+          "code_explanation": {
+            "tasks": 2,
+            "non_empty": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "substantive": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "exact": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 2,
+              "passed": 2,
+              "rate": 1.0
+            },
+            "mean_completion_chars": 1.0
+          },
+          "code_generation": {
+            "tasks": 4,
+            "non_empty": {
+              "checked": 4,
+              "passed": 1,
+              "rate": 0.25
+            },
+            "substantive": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "exact": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 4,
+              "passed": 1,
+              "rate": 0.25
+            },
+            "syntax": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "degenerate": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 4,
+              "passed": 4,
+              "rate": 1.0
+            },
+            "mean_completion_chars": 1.5
+          },
+          "debugging": {
+            "tasks": 3,
+            "non_empty": {
+              "checked": 3,
+              "passed": 2,
+              "rate": 0.6667
+            },
+            "substantive": {
+              "checked": 3,
+              "passed": 1,
+              "rate": 0.3333
+            },
+            "exact": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 3,
+              "passed": 1,
+              "rate": 0.3333
+            },
+            "syntax": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "degenerate": {
+              "checked": 3,
+              "passed": 1,
+              "rate": 0.3333
+            },
+            "delimiter_balance": {
+              "checked": 3,
+              "passed": 3,
+              "rate": 1.0
+            },
+            "mean_completion_chars": 79.7
+          },
+          "intent_extraction": {
+            "tasks": 1,
+            "non_empty": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "substantive": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "exact": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "mean_completion_chars": 1.0
+          },
+          "repository_engineering": {
+            "tasks": 2,
+            "non_empty": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "substantive": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "exact": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 2,
+              "passed": 2,
+              "rate": 1.0
+            },
+            "mean_completion_chars": 5.5
+          },
+          "requirement_extraction": {
+            "tasks": 1,
+            "non_empty": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "substantive": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "exact": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "mean_completion_chars": 1.0
+          }
+        },
+        "by_language": {
+          "javascript": {
+            "tasks": 7,
+            "non_empty": {
+              "checked": 7,
+              "passed": 3,
+              "rate": 0.4286
+            },
+            "substantive": {
+              "checked": 7,
+              "passed": 1,
+              "rate": 0.1429
+            },
+            "exact": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 7,
+              "passed": 2,
+              "rate": 0.2857
+            },
+            "syntax": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "degenerate": {
+              "checked": 7,
+              "passed": 1,
+              "rate": 0.1429
+            },
+            "delimiter_balance": {
+              "checked": 7,
+              "passed": 5,
+              "rate": 0.7143
+            },
+            "mean_completion_chars": 33.6
+          },
+          "python": {
+            "tasks": 8,
+            "non_empty": {
+              "checked": 8,
+              "passed": 1,
+              "rate": 0.125
+            },
+            "substantive": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "exact": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 8,
+              "passed": 1,
+              "rate": 0.125
+            },
+            "syntax": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "degenerate": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 8,
+              "passed": 8,
+              "rate": 1.0
+            },
+            "mean_completion_chars": 1.8
+          },
+          "text": {
+            "tasks": 4,
+            "non_empty": {
+              "checked": 4,
+              "passed": 1,
+              "rate": 0.25
+            },
+            "substantive": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "exact": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 4,
+              "passed": 1,
+              "rate": 0.25
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 4,
+              "passed": 4,
+              "rate": 1.0
+            },
+            "mean_completion_chars": 3.2
+          },
+          "typescript": {
+            "tasks": 6,
+            "non_empty": {
+              "checked": 6,
+              "passed": 5,
+              "rate": 0.8333
+            },
+            "substantive": {
+              "checked": 6,
+              "passed": 2,
+              "rate": 0.3333
+            },
+            "exact": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 6,
+              "passed": 5,
+              "rate": 0.8333
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 6,
+              "passed": 4,
+              "rate": 0.6667
+            },
+            "mean_completion_chars": 35.0
+          }
+        }
+      },
+      "instruction_validation_generation": {
+        "overall": {
+          "tasks": 6,
+          "non_empty": {
+            "checked": 6,
+            "passed": 6,
+            "rate": 1.0
+          },
+          "substantive": {
+            "checked": 6,
+            "passed": 3,
+            "rate": 0.5
+          },
+          "exact": {
+            "checked": 6,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 6,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 6,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "contract_followed": {
+            "checked": 6,
+            "passed": 4,
+            "rate": 0.6667
+          },
+          "syntax": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "degenerate": {
+            "checked": 6,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "delimiter_balance": {
+            "checked": 6,
+            "passed": 3,
+            "rate": 0.5
+          },
+          "mean_completion_chars": 32.8
+        },
+        "by_kind": {
+          "completion": {
+            "tasks": 2,
+            "non_empty": {
+              "checked": 2,
+              "passed": 2,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "exact": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 2,
+              "passed": 2,
+              "rate": 1.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "mean_completion_chars": 40.0
+          },
+          "debugging": {
+            "tasks": 2,
+            "non_empty": {
+              "checked": 2,
+              "passed": 2,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "exact": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 2,
+              "passed": 2,
+              "rate": 1.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "mean_completion_chars": 36.0
+          },
+          "explanation": {
+            "tasks": 2,
+            "non_empty": {
+              "checked": 2,
+              "passed": 2,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "exact": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "mean_completion_chars": 22.5
+          }
+        },
+        "by_language": {
+          "javascript": {
+            "tasks": 1,
+            "non_empty": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "exact": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "mean_completion_chars": 26.0
+          },
+          "typescript": {
+            "tasks": 5,
+            "non_empty": {
+              "checked": 5,
+              "passed": 5,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 5,
+              "passed": 3,
+              "rate": 0.6
+            },
+            "exact": {
+              "checked": 5,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 5,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 5,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "contract_followed": {
+              "checked": 5,
+              "passed": 3,
+              "rate": 0.6
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "degenerate": {
+              "checked": 5,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "delimiter_balance": {
+              "checked": 5,
+              "passed": 3,
+              "rate": 0.6
+            },
+            "mean_completion_chars": 34.2
+          }
+        }
+      }
+    }
+  ]
+}

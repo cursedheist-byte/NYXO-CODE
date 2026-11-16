@@ -1,0 +1,19 @@
+{
+  "benchmark": "docs\\evaluation\\phase7_python_benchmark.json",
+  "benchmark_suite": "phase7-python-benchmark-v2",
+  "dataset": "studio\\workspace\\datasets\\nyxo-code-python-curriculum-v1-r1",
+  "splits": {
+    "train": {
+      "records": 62978
+    },
+    "validation": {
+      "records": 4292
+    }
+  },
+  "expected_answers_checked": 39,
+  "exact_response_matches": 0,
+  "instruction_prompt_matches": 0,
+  "exact_match_examples": [],
+  "instruction_match_examples": [],
+  "passed": true
+}

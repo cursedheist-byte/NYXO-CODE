@@ -1,0 +1,2121 @@
+{
+  "schema_version": 1,
+  "evaluation_version": "corpus-v2-heldout-v1",
+  "dataset_id": "9510e2bbd569455f800192021b8b498e",
+  "dataset_version": "nyxo-code-coding-corpus-v2",
+  "manifest_id": "c0fc8ddc1e2f487fa1e0519e802456b1",
+  "split_id": "16da5d8546f0b37ce62f",
+  "split_counts": {
+    "test": 19620,
+    "train": 156960,
+    "validation": 19620
+  },
+  "tokenizer_version": "0.1.0",
+  "tokenizer_artifact_id": "cbc8a2ed4140e2de031e74265dab8f0e45088d2fdea8b3ea37f43d62a5d1fc31",
+  "decoding": {
+    "max_new_tokens": 96,
+    "temperature": 0.0,
+    "strategy": "greedy"
+  },
+  "task_count": 25,
+  "corpus_task_count": 12,
+  "synthetic_task_count": 13,
+  "corpus_task_info": {
+    "test_records_scanned": 4061,
+    "candidate_counts": {
+      "python": 313,
+      "javascript": 1847,
+      "typescript": 1901
+    },
+    "tasks_built": 12,
+    "selected_sample_ids": [
+      "4ac59ca8a04e49c8a751c39e325e1519:d6db87dd52e40c7d:010",
+      "786dff76afec4c50868b09942629c51a:71bc881efa154d68:008",
+      "1f8635b7237e437db5eaaab0444863fa:fffaa51e0c8a595d:005",
+      "bfa9bbb975b445cfafd7476502e14818:df063b232e6d76e1:013",
+      "013e13e74664431fa83d2daa350bdcea:3e46323b13e15204:005",
+      "d996ae9229c543bcb098aa29cbea5577:7b2fccbe4d117b7e:012",
+      "8b466b36466a4e32a35586644583011a:3c1ee9893816bec5:001",
+      "5f123f600de74fa0897d41bb3168c89e:85069ae710cd5b3f:000",
+      "1d27869c45444ff0bbb45f461bbf6471:7a0658df467e9e7e:002",
+      "8b466b36466a4e32a35586644583011a:3946a7d0b6bb1530:007",
+      "d996ae9229c543bcb098aa29cbea5577:b5ece0b6bbfb52e6:083",
+      "5f123f600de74fa0897d41bb3168c89e:ec7cb13acaa3363e:005"
+    ]
+  },
+  "leakage": {
+    "method": "exact SHA-256 of task prompt+expected against every train sample content hash",
+    "train_samples_checked": 156960,
+    "test_samples_checked": 19620,
+    "task_content_hashes": 25,
+    "overlap_with_train": [],
+    "overlap_with_test_records": 0,
+    "train_sources": 24,
+    "test_sources": 18,
+    "source_overlap_train_test": [],
+    "source_isolation": "corpus tasks are sampled only from test-split sources; the frozen split is source-disjoint, and no test source appears in the train split"
+  },
+  "sandbox": {
+    "available": false,
+    "checked": [
+      "docker",
+      "podman"
+    ],
+    "note": "No isolated execution environment is installed; no generated code was executed."
+  },
+  "checkpoints": [
+    {
+      "label": "v2_4905",
+      "name": "corpus-v2 phase6 step 4905 (new)",
+      "training_steps": 4905,
+      "training_corpus": "nyxo-code-coding-corpus-v2 train split",
+      "parameter_count": 4935680,
+      "validation_loss": 2.981569,
+      "validation_perplexity": 19.7187,
+      "test_loss": 2.685737,
+      "test_perplexity": 14.669,
+      "metrics": {
+        "overall": {
+          "tasks": 25,
+          "non_empty": {
+            "checked": 25,
+            "passed": 23,
+            "rate": 0.92
+          },
+          "substantive": {
+            "checked": 25,
+            "passed": 19,
+            "rate": 0.76
+          },
+          "strict_exact": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax": {
+            "checked": 12,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax_substantive": {
+            "checked": 12,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax_unavailable_reasons": {
+            "typescript_compiler_unavailable": 5,
+            "not_applicable": 6,
+            "empty_completion": 2
+          }
+        },
+        "by_task_type": {
+          "code_completion": {
+            "tasks": 12,
+            "non_empty": {
+              "checked": 12,
+              "passed": 12,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 12,
+              "passed": 10,
+              "rate": 0.8333
+            },
+            "strict_exact": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_substantive": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_unavailable_reasons": {
+              "typescript_compiler_unavailable": 4
+            }
+          },
+          "code_explanation": {
+            "tasks": 2,
+            "non_empty": {
+              "checked": 2,
+              "passed": 2,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "strict_exact": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 2
+            }
+          },
+          "code_generation": {
+            "tasks": 4,
+            "non_empty": {
+              "checked": 4,
+              "passed": 4,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 4,
+              "passed": 4,
+              "rate": 1.0
+            },
+            "strict_exact": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_substantive": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_unavailable_reasons": {
+              "typescript_compiler_unavailable": 1
+            }
+          },
+          "debugging": {
+            "tasks": 3,
+            "non_empty": {
+              "checked": 3,
+              "passed": 1,
+              "rate": 0.3333
+            },
+            "substantive": {
+              "checked": 3,
+              "passed": 1,
+              "rate": 0.3333
+            },
+            "strict_exact": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_substantive": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 2
+            }
+          },
+          "intent_extraction": {
+            "tasks": 1,
+            "non_empty": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "strict_exact": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 1
+            }
+          },
+          "repository_engineering": {
+            "tasks": 2,
+            "non_empty": {
+              "checked": 2,
+              "passed": 2,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "strict_exact": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 2
+            }
+          },
+          "requirement_extraction": {
+            "tasks": 1,
+            "non_empty": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "strict_exact": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 1
+            }
+          }
+        },
+        "by_language": {
+          "javascript": {
+            "tasks": 7,
+            "non_empty": {
+              "checked": 7,
+              "passed": 6,
+              "rate": 0.8571
+            },
+            "substantive": {
+              "checked": 7,
+              "passed": 5,
+              "rate": 0.7143
+            },
+            "strict_exact": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 5,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_substantive": {
+              "checked": 5,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 1,
+              "empty_completion": 1
+            }
+          },
+          "python": {
+            "tasks": 8,
+            "non_empty": {
+              "checked": 8,
+              "passed": 8,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 8,
+              "passed": 8,
+              "rate": 1.0
+            },
+            "strict_exact": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_substantive": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 1
+            }
+          },
+          "text": {
+            "tasks": 4,
+            "non_empty": {
+              "checked": 4,
+              "passed": 4,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 4,
+              "passed": 3,
+              "rate": 0.75
+            },
+            "strict_exact": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 4
+            }
+          },
+          "typescript": {
+            "tasks": 6,
+            "non_empty": {
+              "checked": 6,
+              "passed": 5,
+              "rate": 0.8333
+            },
+            "substantive": {
+              "checked": 6,
+              "passed": 3,
+              "rate": 0.5
+            },
+            "strict_exact": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "typescript_compiler_unavailable": 5,
+              "empty_completion": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "5m_420",
+      "name": "phase5b 5M step 420",
+      "training_steps": 420,
+      "training_corpus": "phase5b corpus",
+      "parameter_count": 4935680,
+      "validation_loss": 4.53177,
+      "validation_perplexity": 92.9229,
+      "test_loss": 4.225885,
+      "test_perplexity": 68.435,
+      "metrics": {
+        "overall": {
+          "tasks": 25,
+          "non_empty": {
+            "checked": 25,
+            "passed": 17,
+            "rate": 0.68
+          },
+          "substantive": {
+            "checked": 25,
+            "passed": 6,
+            "rate": 0.24
+          },
+          "strict_exact": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax": {
+            "checked": 8,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax_substantive": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax_unavailable_reasons": {
+            "empty_completion": 8,
+            "typescript_compiler_unavailable": 4,
+            "not_applicable": 5
+          }
+        },
+        "by_task_type": {
+          "code_completion": {
+            "tasks": 12,
+            "non_empty": {
+              "checked": 12,
+              "passed": 7,
+              "rate": 0.5833
+            },
+            "substantive": {
+              "checked": 12,
+              "passed": 3,
+              "rate": 0.25
+            },
+            "strict_exact": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_substantive": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 5,
+              "typescript_compiler_unavailable": 3
+            }
+          },
+          "code_explanation": {
+            "tasks": 2,
+            "non_empty": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "substantive": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "strict_exact": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 1,
+              "empty_completion": 1
+            }
+          },
+          "code_generation": {
+            "tasks": 4,
+            "non_empty": {
+              "checked": 4,
+              "passed": 4,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "typescript_compiler_unavailable": 1
+            }
+          },
+          "debugging": {
+            "tasks": 3,
+            "non_empty": {
+              "checked": 3,
+              "passed": 1,
+              "rate": 0.3333
+            },
+            "substantive": {
+              "checked": 3,
+              "passed": 1,
+              "rate": 0.3333
+            },
+            "strict_exact": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_substantive": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 2
+            }
+          },
+          "intent_extraction": {
+            "tasks": 1,
+            "non_empty": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 1
+            }
+          },
+          "repository_engineering": {
+            "tasks": 2,
+            "non_empty": {
+              "checked": 2,
+              "passed": 2,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 2
+            }
+          },
+          "requirement_extraction": {
+            "tasks": 1,
+            "non_empty": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "strict_exact": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 1
+            }
+          }
+        },
+        "by_language": {
+          "javascript": {
+            "tasks": 7,
+            "non_empty": {
+              "checked": 7,
+              "passed": 2,
+              "rate": 0.2857
+            },
+            "substantive": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 5
+            }
+          },
+          "python": {
+            "tasks": 8,
+            "non_empty": {
+              "checked": 8,
+              "passed": 7,
+              "rate": 0.875
+            },
+            "substantive": {
+              "checked": 8,
+              "passed": 3,
+              "rate": 0.375
+            },
+            "strict_exact": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_substantive": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 1,
+              "not_applicable": 1
+            }
+          },
+          "text": {
+            "tasks": 4,
+            "non_empty": {
+              "checked": 4,
+              "passed": 4,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 4,
+              "passed": 1,
+              "rate": 0.25
+            },
+            "strict_exact": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 4
+            }
+          },
+          "typescript": {
+            "tasks": 6,
+            "non_empty": {
+              "checked": 6,
+              "passed": 4,
+              "rate": 0.6667
+            },
+            "substantive": {
+              "checked": 6,
+              "passed": 2,
+              "rate": 0.3333
+            },
+            "strict_exact": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "typescript_compiler_unavailable": 4,
+              "empty_completion": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "5m_smoke",
+      "name": "phase5a 5M smoke step 6",
+      "training_steps": 6,
+      "training_corpus": "phase5a smoke corpus",
+      "parameter_count": 4935680,
+      "validation_loss": 5.771131,
+      "validation_perplexity": 320.9003,
+      "test_loss": 5.761273,
+      "test_perplexity": 317.7526,
+      "metrics": {
+        "overall": {
+          "tasks": 25,
+          "non_empty": {
+            "checked": 25,
+            "passed": 5,
+            "rate": 0.2
+          },
+          "substantive": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "strict_exact": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax_substantive": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "syntax_unavailable_reasons": {
+            "empty_completion": 20,
+            "not_applicable": 3
+          }
+        },
+        "by_task_type": {
+          "code_completion": {
+            "tasks": 12,
+            "non_empty": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "substantive": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 12
+            }
+          },
+          "code_explanation": {
+            "tasks": 2,
+            "non_empty": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "substantive": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 2
+            }
+          },
+          "code_generation": {
+            "tasks": 4,
+            "non_empty": {
+              "checked": 4,
+              "passed": 1,
+              "rate": 0.25
+            },
+            "substantive": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 3
+            }
+          },
+          "debugging": {
+            "tasks": 3,
+            "non_empty": {
+              "checked": 3,
+              "passed": 1,
+              "rate": 0.3333
+            },
+            "substantive": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 2
+            }
+          },
+          "intent_extraction": {
+            "tasks": 1,
+            "non_empty": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 1
+            }
+          },
+          "repository_engineering": {
+            "tasks": 2,
+            "non_empty": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "substantive": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 1,
+              "not_applicable": 1
+            }
+          },
+          "requirement_extraction": {
+            "tasks": 1,
+            "non_empty": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 1
+            }
+          }
+        },
+        "by_language": {
+          "javascript": {
+            "tasks": 7,
+            "non_empty": {
+              "checked": 7,
+              "passed": 1,
+              "rate": 0.1429
+            },
+            "substantive": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 6
+            }
+          },
+          "python": {
+            "tasks": 8,
+            "non_empty": {
+              "checked": 8,
+              "passed": 1,
+              "rate": 0.125
+            },
+            "substantive": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 1,
+              "passed": 1,
+              "rate": 1.0
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 7
+            }
+          },
+          "text": {
+            "tasks": 4,
+            "non_empty": {
+              "checked": 4,
+              "passed": 3,
+              "rate": 0.75
+            },
+            "substantive": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 3,
+              "empty_completion": 1
+            }
+          },
+          "typescript": {
+            "tasks": 6,
+            "non_empty": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "substantive": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 6
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "495k",
+      "name": "phase3 495K reference step 36",
+      "training_steps": 36,
+      "training_corpus": "phase3 reference corpus",
+      "parameter_count": 495104,
+      "validation_loss": 5.991275,
+      "validation_perplexity": 399.9243,
+      "test_loss": 5.872405,
+      "test_perplexity": 355.102,
+      "metrics": {
+        "overall": {
+          "tasks": 25,
+          "non_empty": {
+            "checked": 25,
+            "passed": 4,
+            "rate": 0.16
+          },
+          "substantive": {
+            "checked": 25,
+            "passed": 1,
+            "rate": 0.04
+          },
+          "strict_exact": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "first_line_match": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 25,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax": {
+            "checked": 1,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "syntax_substantive": {
+            "checked": 0,
+            "passed": 0,
+            "rate": null
+          },
+          "syntax_unavailable_reasons": {
+            "empty_completion": 21,
+            "not_applicable": 3
+          }
+        },
+        "by_task_type": {
+          "code_completion": {
+            "tasks": 12,
+            "non_empty": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "substantive": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 12,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 12
+            }
+          },
+          "code_explanation": {
+            "tasks": 2,
+            "non_empty": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "substantive": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 1,
+              "empty_completion": 1
+            }
+          },
+          "code_generation": {
+            "tasks": 4,
+            "non_empty": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "substantive": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 4
+            }
+          },
+          "debugging": {
+            "tasks": 3,
+            "non_empty": {
+              "checked": 3,
+              "passed": 1,
+              "rate": 0.3333
+            },
+            "substantive": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 3,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 2
+            }
+          },
+          "intent_extraction": {
+            "tasks": 1,
+            "non_empty": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "substantive": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 1
+            }
+          },
+          "repository_engineering": {
+            "tasks": 2,
+            "non_empty": {
+              "checked": 2,
+              "passed": 2,
+              "rate": 1.0
+            },
+            "substantive": {
+              "checked": 2,
+              "passed": 1,
+              "rate": 0.5
+            },
+            "strict_exact": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 2,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "not_applicable": 2
+            }
+          },
+          "requirement_extraction": {
+            "tasks": 1,
+            "non_empty": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "substantive": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 1
+            }
+          }
+        },
+        "by_language": {
+          "javascript": {
+            "tasks": 7,
+            "non_empty": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "substantive": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 7,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 7
+            }
+          },
+          "python": {
+            "tasks": 8,
+            "non_empty": {
+              "checked": 8,
+              "passed": 2,
+              "rate": 0.25
+            },
+            "substantive": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 8,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 1,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 6,
+              "not_applicable": 1
+            }
+          },
+          "text": {
+            "tasks": 4,
+            "non_empty": {
+              "checked": 4,
+              "passed": 2,
+              "rate": 0.5
+            },
+            "substantive": {
+              "checked": 4,
+              "passed": 1,
+              "rate": 0.25
+            },
+            "strict_exact": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 4,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 2,
+              "not_applicable": 2
+            }
+          },
+          "typescript": {
+            "tasks": 6,
+            "non_empty": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "substantive": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "strict_exact": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "first_line_match": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "expected_contained": {
+              "checked": 6,
+              "passed": 0,
+              "rate": 0.0
+            },
+            "syntax": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_substantive": {
+              "checked": 0,
+              "passed": 0,
+              "rate": null
+            },
+            "syntax_unavailable_reasons": {
+              "empty_completion": 6
+            }
+          }
+        }
+      }
+    }
+  ]
+}

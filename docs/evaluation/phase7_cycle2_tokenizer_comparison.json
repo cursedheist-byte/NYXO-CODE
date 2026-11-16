@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "purpose": "select the tokenizer for Phase 7 Cycle 2 by measured quality",
+  "context_tokens": 256,
+  "sample_per_split": 2000,
+  "identifier_sample": 500,
+  "tokenizers": {
+    "active_512": {
+      "path": "configs/tokenizer/phase2_byte_level_bpe_v0_1",
+      "version": "0.1.0",
+      "vocab_size": 512,
+      "artifact_id": "cbc8a2ed4140e2de031e74265dab8f0e45088d2fdea8b3ea37f43d62a5d1fc31",
+      "splits": {
+        "train": {
+          "samples": 2000,
+          "chars_per_token": 1.4627,
+          "median_tokens": 182,
+          "p90_tokens": 248,
+          "p99_tokens": 256,
+          "fit_256": 1.0,
+          "tokens_per_identifier": 6.52,
+          "identifiers": 500,
+          "roundtrip_exact": 0.9995,
+          "unk_tokens": 0
+        },
+        "validation": {
+          "samples": 2000,
+          "chars_per_token": 1.4092,
+          "median_tokens": 162,
+          "p90_tokens": 246,
+          "p99_tokens": 256,
+          "fit_256": 1.0,
+          "tokens_per_identifier": 6.52,
+          "identifiers": 500,
+          "roundtrip_exact": 1.0,
+          "unk_tokens": 0
+        },
+        "test": {
+          "samples": 2000,
+          "chars_per_token": 1.4556,
+          "median_tokens": 168,
+          "p90_tokens": 243,
+          "p99_tokens": 255,
+          "fit_256": 1.0,
+          "tokens_per_identifier": 6.52,
+          "identifiers": 500,
+          "roundtrip_exact": 0.9995,
+          "unk_tokens": 0
+        }
+      },
+      "probe": {
+        "text": "def add(a, b):\n    return a + b  # Hinglish: yeh function do numbers ko add karta hai\n",
+        "tokens": 51,
+        "roundtrip": true
+      },
+      "model_params_with_vocab": 4935680
+    },
+    "phase7_8k": {
+      "path": "configs/tokenizer/phase7_byte_level_bpe_8k_v1",
+      "version": "phase7-8k-v1",
+      "vocab_size": 8192,
+      "artifact_id": "799eb62e2b53c08d2609674323fbd14a67e1d6d4372cbeecd55b3e96efe659f7",
+      "splits": {
+        "train": {
+          "samples": 2000,
+          "chars_per_token": 3.3663,
+          "median_tokens": 77,
+          "p90_tokens": 110,
+          "p99_tokens": 139,
+          "fit_256": 1.0,
+          "tokens_per_identifier": 2.69,
+          "identifiers": 500,
+          "roundtrip_exact": 0.9995,
+          "unk_tokens": 0
+        },
+        "validation": {
+          "samples": 2000,
+          "chars_per_token": 2.7524,
+          "median_tokens": 79,
+          "p90_tokens": 124,
+          "p99_tokens": 195,
+          "fit_256": 0.9935,
+          "tokens_per_identifier": 2.69,
+          "identifiers": 500,
+          "roundtrip_exact": 1.0,
+          "unk_tokens": 0
+        },
+        "test": {
+          "samples": 2000,
+          "chars_per_token": 3.1225,
+          "median_tokens": 77,
+          "p90_tokens": 115,
+          "p99_tokens": 141,
+          "fit_256": 1.0,
+          "tokens_per_identifier": 2.69,
+          "identifiers": 500,
+          "roundtrip_exact": 0.9995,
+          "unk_tokens": 0
+        }
+      },
+      "probe": {
+        "text": "def add(a, b):\n    return a + b  # Hinglish: yeh function do numbers ko add karta hai\n",
+        "tokens": 34,
+        "roundtrip": true
+      },
+      "model_params_with_vocab": 6901760
+    }
+  },
+  "selection": {
+    "rule": "highest test-split fit at 256 tokens with the best chars/token, excluding any tokenizer trained on test text",
+    "active_512_training_split": "phase2 fixture / corpus chunks",
+    "phase7_8k_training_split": "nyxo-code-coding-corpus-v2 train split only"
+  }
+}

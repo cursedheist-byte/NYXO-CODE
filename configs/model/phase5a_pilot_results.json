@@ -1,0 +1,267 @@
+{
+  "data": {
+    "dataset_version": "phase4-synthetic-v0.1.0",
+    "fixture_limitation": "16 original synthetic samples; validates mechanics only and cannot establish coding intelligence",
+    "manifest_id": "phase4-synthetic-manifest-v0.1.0",
+    "production_corpus": false
+  },
+  "environment": {
+    "cuda_available": true,
+    "disk_free_bytes_after_pilot": 52084191232,
+    "disk_total_bytes": 536055115776,
+    "gpu_free_bytes_at_report": 11247026176,
+    "gpu_name": "NVIDIA GeForce RTX 5070",
+    "gpu_total_bytes": 12820480000,
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.10",
+    "ram_available_bytes": 13127856128,
+    "ram_total_bytes": 25727832064,
+    "torch_cuda_version": "12.8",
+    "torch_version": "2.11.0+cu128"
+  },
+  "experiment_id": "phase5a-5m-technical-pilot-v0.1",
+  "external_data_acquired": false,
+  "initialization_measurement": {
+    "backward_optimizer_step_seconds": 0.7485731999995551,
+    "batch_size": 2,
+    "device": "cuda",
+    "finite_gradients": true,
+    "forward_seconds": 0.5306470999994417,
+    "gpu_free_bytes_after_step": 11288969216,
+    "gpu_peak_allocated_bytes": 116938752,
+    "gpu_peak_reserved_bytes": 123731968,
+    "gradient_tensor_count": 76,
+    "initialization_seconds": 0.5716728999996121,
+    "input_tokens": 66,
+    "loss": 6.244994163513184,
+    "measurement_type": "measured",
+    "sequence_length": 33
+  },
+  "large_scale_training_started": false,
+  "model": {
+    "config": {
+      "architecture": "decoder_only",
+      "bias": true,
+      "device": "auto",
+      "dropout": 0.1,
+      "embedding_dim": 256,
+      "feed_forward_dim": 1024,
+      "max_sequence_length": 256,
+      "norm_eps": 1e-05,
+      "num_heads": 4,
+      "num_layers": 6,
+      "pad_token_id": 0,
+      "seed": 5050,
+      "tie_embeddings": true,
+      "vocab_size": 512
+    },
+    "config_path": "configs/model/phase5a_5m.json",
+    "initialization": "independent random initialization via ModelConfig.seed and forked Torch RNG",
+    "parameter_breakdown": {
+      "attention_biases": 6144,
+      "attention_output_weights": 393216,
+      "attention_qkv_weights": 1179648,
+      "decoder_block_layer_norms": 6144,
+      "feed_forward_biases": 7680,
+      "feed_forward_weights": 3145728,
+      "final_layer_norm": 512,
+      "positional_embeddings": 65536,
+      "token_embeddings": 131072,
+      "total_from_breakdown": 4935680,
+      "untied_lm_head": 0
+    },
+    "parameter_count": 4935680,
+    "precision": "torch.float32",
+    "seed": 5050,
+    "trainable_parameter_count": 4935680
+  },
+  "pretrained_weights_used": false,
+  "recovery_test": {
+    "exact_tensor_comparison": "passed",
+    "final_resumed_checkpoint": "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\recovery\\checkpoint_step_00000006_r1.pt",
+    "final_smoke_checkpoint": "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\smoke\\checkpoint_step_00000006_r1.pt",
+    "interrupted": {
+      "checkpoint_paths": [
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\recovery\\checkpoint_step_00000001.pt",
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\recovery\\checkpoint_step_00000002.pt"
+      ],
+      "completed": false,
+      "epochs_completed": 0,
+      "error": null,
+      "global_step": 2,
+      "resumed_from": null,
+      "run_dir": "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\recovery",
+      "run_id": "phase5a-5m-recovery",
+      "status": "interrupted",
+      "tokens_seen": 125,
+      "train_loss_history": [
+        {
+          "epoch": 1,
+          "step": 1,
+          "train_loss": 6.244994163513184
+        },
+        {
+          "epoch": 1,
+          "step": 2,
+          "train_loss": 5.879307270050049
+        }
+      ],
+      "validation_loss_history": []
+    },
+    "resumed": {
+      "checkpoint_paths": [
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\recovery\\checkpoint_step_00000003.pt",
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\recovery\\checkpoint_step_00000004.pt",
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\recovery\\checkpoint_step_00000005.pt",
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\recovery\\checkpoint_step_00000006.pt",
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\recovery\\checkpoint_step_00000006_r1.pt"
+      ],
+      "completed": true,
+      "epochs_completed": 1,
+      "error": null,
+      "global_step": 6,
+      "resumed_from": "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\recovery\\checkpoint_step_00000002.pt",
+      "run_dir": "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\recovery",
+      "run_id": "phase5a-5m-recovery",
+      "status": "completed",
+      "tokens_seen": 402,
+      "train_loss_history": [
+        {
+          "epoch": 1,
+          "step": 3,
+          "train_loss": 5.876037120819092
+        },
+        {
+          "epoch": 1,
+          "step": 4,
+          "train_loss": 6.007577896118164
+        },
+        {
+          "epoch": 1,
+          "step": 5,
+          "train_loss": 6.211460113525391
+        },
+        {
+          "epoch": 1,
+          "step": 6,
+          "train_loss": 6.065234661102295
+        }
+      ],
+      "validation_loss_history": [
+        {
+          "epoch": 1,
+          "step": 6,
+          "validation_loss": 6.108358860015869
+        }
+      ]
+    },
+    "status": "passed"
+  },
+  "reference_comparison": {
+    "parameter_ratio": 9.968976215098243,
+    "pilot_parameter_count": 4935680,
+    "reference_config": {
+      "architecture": "decoder_only",
+      "bias": true,
+      "device": "auto",
+      "dropout": 0.1,
+      "embedding_dim": 128,
+      "feed_forward_dim": 512,
+      "max_sequence_length": 256,
+      "norm_eps": 1e-05,
+      "num_heads": 4,
+      "num_layers": 2,
+      "pad_token_id": 0,
+      "seed": 1337,
+      "tie_embeddings": true,
+      "vocab_size": 512
+    },
+    "reference_parameter_count": 495104
+  },
+  "schema_version": 1,
+  "scope": "technical synthetic-fixture pilot only",
+  "smoke_test": {
+    "duration_seconds": 8.04550350000045,
+    "final_checkpoint": "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\smoke\\checkpoint_step_00000006_r1.pt",
+    "final_checkpoint_size_bytes": 59336795,
+    "final_validation_loss": 6.108358860015869,
+    "generation": "def add(a, b):\n    eeeeeeee",
+    "peak_gpu_allocated_bytes": 116938752,
+    "peak_gpu_reserved_bytes": 123731968,
+    "result": {
+      "checkpoint_paths": [
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\smoke\\checkpoint_step_00000001.pt",
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\smoke\\checkpoint_step_00000002.pt",
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\smoke\\checkpoint_step_00000003.pt",
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\smoke\\checkpoint_step_00000004.pt",
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\smoke\\checkpoint_step_00000005.pt",
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\smoke\\checkpoint_step_00000006.pt",
+        "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\smoke\\checkpoint_step_00000006_r1.pt"
+      ],
+      "completed": true,
+      "epochs_completed": 1,
+      "error": null,
+      "global_step": 6,
+      "resumed_from": null,
+      "run_dir": "C:\\Users\\Antplay\\NYXO-CODE\\runs\\phase5a_5m\\smoke",
+      "run_id": "phase5a-5m-smoke",
+      "status": "completed",
+      "tokens_seen": 402,
+      "train_loss_history": [
+        {
+          "epoch": 1,
+          "step": 1,
+          "train_loss": 6.244994163513184
+        },
+        {
+          "epoch": 1,
+          "step": 2,
+          "train_loss": 5.879307270050049
+        },
+        {
+          "epoch": 1,
+          "step": 3,
+          "train_loss": 5.876037120819092
+        },
+        {
+          "epoch": 1,
+          "step": 4,
+          "train_loss": 6.007577896118164
+        },
+        {
+          "epoch": 1,
+          "step": 5,
+          "train_loss": 6.211460113525391
+        },
+        {
+          "epoch": 1,
+          "step": 6,
+          "train_loss": 6.065234661102295
+        }
+      ],
+      "validation_loss_history": [
+        {
+          "epoch": 1,
+          "step": 6,
+          "validation_loss": 6.108358860015869
+        }
+      ]
+    }
+  },
+  "status": "completed",
+  "training_configuration": {
+    "batch_size": 2,
+    "checkpoint_interval_steps": 1,
+    "device": "cuda",
+    "epochs": 1,
+    "gradient_accumulation_steps": 1,
+    "keep_last_checkpoints": 10,
+    "learning_rate": 0.001,
+    "max_grad_norm": 1.0,
+    "scheduler": "linear",
+    "seed": 5050,
+    "terminal_logging": true,
+    "warmup_steps": 0,
+    "weight_decay": 0.01
+  }
+}

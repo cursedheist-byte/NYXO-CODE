@@ -1,0 +1,109 @@
+{
+  "cuda_available": true,
+  "device": "cuda",
+  "epochs": 12,
+  "fixture_path": "tests/fixtures/reference_training_samples.jsonl",
+  "history": [
+    {
+      "epoch": 1,
+      "step": 3,
+      "train_loss": 6.127252578735352,
+      "validation_loss": 6.042849540710449
+    },
+    {
+      "epoch": 2,
+      "step": 6,
+      "train_loss": 5.356130441029866,
+      "validation_loss": 6.046555042266846
+    },
+    {
+      "epoch": 3,
+      "step": 9,
+      "train_loss": 4.844541549682617,
+      "validation_loss": 6.210995674133301
+    },
+    {
+      "epoch": 4,
+      "step": 12,
+      "train_loss": 4.565575281778972,
+      "validation_loss": 6.281200885772705
+    },
+    {
+      "epoch": 5,
+      "step": 15,
+      "train_loss": 4.341286659240723,
+      "validation_loss": 5.963252067565918
+    },
+    {
+      "epoch": 6,
+      "step": 18,
+      "train_loss": 4.132368961970012,
+      "validation_loss": 6.012511253356934
+    },
+    {
+      "epoch": 7,
+      "step": 21,
+      "train_loss": 3.8833568890889487,
+      "validation_loss": 5.980112075805664
+    },
+    {
+      "epoch": 8,
+      "step": 24,
+      "train_loss": 3.622809092203776,
+      "validation_loss": 6.284451007843018
+    },
+    {
+      "epoch": 9,
+      "step": 27,
+      "train_loss": 3.434145927429199,
+      "validation_loss": 6.158987998962402
+    },
+    {
+      "epoch": 10,
+      "step": 30,
+      "train_loss": 3.1368655363718667,
+      "validation_loss": 6.2048659324646
+    },
+    {
+      "epoch": 11,
+      "step": 33,
+      "train_loss": 2.905837376912435,
+      "validation_loss": 6.302330493927002
+    },
+    {
+      "epoch": 12,
+      "step": 36,
+      "train_loss": 2.623397429784139,
+      "validation_loss": 6.271241188049316
+    }
+  ],
+  "model_config": {
+    "architecture": "decoder_only",
+    "bias": true,
+    "device": "auto",
+    "dropout": 0.1,
+    "embedding_dim": 128,
+    "feed_forward_dim": 512,
+    "max_sequence_length": 256,
+    "norm_eps": 1e-05,
+    "num_heads": 4,
+    "num_layers": 2,
+    "pad_token_id": 0,
+    "seed": 1337,
+    "tie_embeddings": true,
+    "vocab_size": 512
+  },
+  "parameter_count": 495104,
+  "perplexity_final": 529.1337249242373,
+  "seed": 1337,
+  "steps": 36,
+  "tokenizer_version": "0.1.0",
+  "tokenizer_vocab_size": 512,
+  "torch_cuda_version": "12.8",
+  "torch_version": "2.11.0+cu128",
+  "train_loss_final": 2.623397429784139,
+  "train_loss_initial": 6.127252578735352,
+  "train_sample_count": 12,
+  "validation_loss_final": 6.271241188049316,
+  "validation_sample_count": 4
+}

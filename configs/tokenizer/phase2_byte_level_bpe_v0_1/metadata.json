@@ -1,0 +1,40 @@
+{
+  "algorithm": "byte_level_bpe",
+  "artifact_schema_version": 1,
+  "determinism": {
+    "input_order_preserved": true,
+    "normalization": "identity",
+    "seed": null
+  },
+  "project": "NYXO-CODE",
+  "special_token_ids": {
+    "</code>": 9,
+    "<assistant>": 6,
+    "<bos>": 2,
+    "<code>": 8,
+    "<eos>": 3,
+    "<image>": 10,
+    "<pad>": 0,
+    "<system>": 4,
+    "<tool>": 7,
+    "<unk>": 1,
+    "<user>": 5
+  },
+  "tokenizer_version": "0.1.0",
+  "tokenizers_version": "0.23.3",
+  "tool": "scripts/train_tokenizer.py",
+  "training_input": {
+    "format": "jsonl",
+    "license_status": "original project-authored fixture or owner-approved local input; review required for external data",
+    "paths": [
+      "tests/fixtures/tokenizer_samples.jsonl"
+    ],
+    "sample_count": 28,
+    "sha256": {
+      "tests/fixtures/tokenizer_samples.jsonl": "b027fc34196a7e5944c06d2ea5d22dfa72e320ace22bb5be2d36f802449b5fa9"
+    },
+    "source_kind": "local synthetic fixture",
+    "text_field": "text"
+  },
+  "vocab_size": 512
+}

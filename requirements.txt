@@ -1,0 +1,30 @@
+# NYXO-CODE Phase 0 dependency proposal
+#
+# This file is documentation for a future environment. It has not been
+# installed. Resolve versions only after the Phase 1 Python/CUDA compatibility
+# check and after the owner approves implementation.
+
+# Core numerical and configuration utilities
+numpy>=2.0
+pyyaml>=6.0
+
+# Tokenization and dataset tooling; use only with approved, manifested data.
+tokenizers>=0.21
+datasets>=3.0
+
+# Evaluation, image handling, and experiment reporting utilities.
+pytest>=8.0
+pillow>=10.0
+tensorboard>=2.18
+
+# Future service boundary; not used during Phase 0.
+fastapi>=0.115
+uvicorn>=0.30
+
+# Checkpoint serialization candidate.
+safetensors>=0.4
+
+# PyTorch is intentionally not pinned here because the correct wheel depends
+# on the verified operating system, Python version, GPU driver, and CUDA
+# compatibility. Install it from the appropriate official channel only after
+# those facts are confirmed.

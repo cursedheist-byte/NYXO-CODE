@@ -1,0 +1,9 @@
+# NYXO-CODE Phase 3 reference-model environment
+# Python: 3.12.10 / Windows x64
+# PyTorch was installed from the official CUDA 12.8 wheel index:
+# .venv/Scripts/python.exe -m pip install torch==2.11.0+cu128 --index-url https://download.pytorch.org/whl/cu128
+
+numpy==2.5.4
+pytest==9.1.1
+tokenizers==0.23.3
+torch==2.11.0+cu128

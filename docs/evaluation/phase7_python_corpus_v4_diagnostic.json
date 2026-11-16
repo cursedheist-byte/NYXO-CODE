@@ -1,0 +1,228 @@
+{
+  "dataset_version": "nyxo-code-python-corpus-v4",
+  "dataset_id": "6f037ef806dc2831e255fe1f9aef8886",
+  "context_tokens": 512,
+  "checks": {
+    "train": {
+      "split": "train",
+      "records_checked": 114894,
+      "records_in_manifest": 114894,
+      "tokens_in_manifest": 24160746,
+      "sha256": "f36114d5a08109568843f3eaae8ad33c95eba377011d5e1ce9a096393b0e48bb",
+      "sha256_matches_manifest": true,
+      "counts": {
+        "task:algorithm": 130,
+        "pool:instruction": 46271,
+        "origin:sourced_external": 44538,
+        "category:algorithms": 130,
+        "task:explanation": 30,
+        "origin:generated": 233,
+        "category:exceptions": 7,
+        "category:decorators": 4,
+        "category:unit_tests": 1,
+        "category:refactoring": 9,
+        "category:variables_types": 6,
+        "category:complexity": 3,
+        "category:encapsulation": 4,
+        "category:files": 5,
+        "category:sort": 4,
+        "category:debugging": 22,
+        "category:packaging": 2,
+        "category:type_hints": 5,
+        "category:dunder": 5,
+        "category:recursion": 5,
+        "category:context_managers": 4,
+        "category:comprehensions": 6,
+        "category:config": 3,
+        "category:arithmetic_strings": 14,
+        "category:http": 4,
+        "category:stdlib": 6,
+        "category:classes_oop": 8,
+        "category:inheritance": 5,
+        "category:lists_dicts": 11,
+        "category:iterators_generators": 4,
+        "category:logging": 3,
+        "category:memory_performance": 4,
+        "task:exercise": 174,
+        "category:conditions_loops": 8,
+        "category:json_csv": 5,
+        "task:debug": 21,
+        "category:hash_maps": 4,
+        "category:trees_graphs": 5,
+        "category:automation": 5,
+        "task:project": 8,
+        "category:async_python": 4,
+        "category:sqlite": 5,
+        "category:cli": 4,
+        "category:basic_functions": 6,
+        "category:stacks_queues": 3,
+        "category:search": 3,
+        "category:arrays_strings": 3,
+        "category:file_processing": 6,
+        "category:lambda": 4,
+        "category:sets": 2,
+        "category:dynamic_programming": 3,
+        "category:dicts": 2,
+        "category:concurrency": 3,
+        "category:modules": 1,
+        "category:project_structure": 1,
+        "category:real_problems": 2,
+        "task:instruction": 45908,
+        "category:instruction_code": 44408,
+        "origin:derived": 1500,
+        "category:docstring_instruction": 1500,
+        "task:pretrain_code": 42127,
+        "pool:code": 68623,
+        "origin:sourced": 68623,
+        "category:source_code": 42127,
+        "task:test_code": 26496,
+        "category:test_code": 26496
+      },
+      "token_lengths": {
+        "algorithm": {
+          "count": 130,
+          "median": 417,
+          "p90": 501,
+          "max": 510
+        },
+        "debug": {
+          "count": 21,
+          "median": 81,
+          "p90": 88,
+          "max": 99
+        },
+        "exercise": {
+          "count": 174,
+          "median": 90,
+          "p90": 146,
+          "max": 231
+        },
+        "explanation": {
+          "count": 30,
+          "median": 103,
+          "p90": 149,
+          "max": 190
+        },
+        "instruction": {
+          "count": 45908,
+          "median": 322,
+          "p90": 470,
+          "max": 510
+        },
+        "pretrain_code": {
+          "count": 42127,
+          "median": 110,
+          "p90": 244,
+          "max": 510
+        },
+        "project": {
+          "count": 8,
+          "median": 252,
+          "p90": 256,
+          "max": 256
+        },
+        "test_code": {
+          "count": 26496,
+          "median": 125,
+          "p90": 341,
+          "max": 510
+        }
+      },
+      "failures": [],
+      "failure_count": 0,
+      "passed": true
+    },
+    "validation": {
+      "split": "validation",
+      "records_checked": 3689,
+      "records_in_manifest": 3689,
+      "tokens_in_manifest": 819304,
+      "sha256": "f00ffbaa452a290f4dd770bbd02e5b27fa053326e50aca587586e7f2cd5e7bcb",
+      "sha256_matches_manifest": true,
+      "counts": {
+        "task:algorithm": 7,
+        "pool:instruction": 1865,
+        "origin:sourced_external": 1852,
+        "category:algorithms": 7,
+        "task:explanation": 2,
+        "origin:generated": 13,
+        "category:files": 1,
+        "category:async_python": 1,
+        "task:exercise": 10,
+        "category:modules": 2,
+        "category:automation": 1,
+        "category:file_processing": 1,
+        "category:arithmetic_strings": 1,
+        "category:basic_functions": 1,
+        "category:arrays_strings": 1,
+        "task:project": 1,
+        "category:cli": 1,
+        "category:iterators_generators": 1,
+        "category:stacks_queues": 1,
+        "category:project": 1,
+        "task:instruction": 1845,
+        "category:instruction_code": 1845,
+        "task:pretrain_code": 1325,
+        "pool:code": 1824,
+        "origin:sourced": 1824,
+        "category:source_code": 1325,
+        "task:test_code": 499,
+        "category:test_code": 499
+      },
+      "token_lengths": {
+        "algorithm": {
+          "count": 7,
+          "median": 351,
+          "p90": 467,
+          "max": 467
+        },
+        "exercise": {
+          "count": 10,
+          "median": 94,
+          "p90": 209,
+          "max": 209
+        },
+        "explanation": {
+          "count": 2,
+          "median": 160,
+          "p90": 160,
+          "max": 160
+        },
+        "instruction": {
+          "count": 1845,
+          "median": 322,
+          "p90": 468,
+          "max": 510
+        },
+        "pretrain_code": {
+          "count": 1325,
+          "median": 110,
+          "p90": 222,
+          "max": 483
+        },
+        "project": {
+          "count": 1,
+          "median": 236,
+          "p90": 236,
+          "max": 236
+        },
+        "test_code": {
+          "count": 499,
+          "median": 113,
+          "p90": 289,
+          "max": 491
+        }
+      },
+      "failures": [],
+      "failure_count": 0,
+      "passed": true
+    },
+    "sample_id_overlap": [],
+    "sample_id_overlap_count": 0,
+    "shared_text_across_splits": 0,
+    "duplicate_keys": 0,
+    "benchmark_expected_matches": 0,
+    "benchmark_overlap_examples": []
+  },
+  "passed": true
+}

@@ -1,0 +1,487 @@
+{
+  "benchmark": "docs\\evaluation\\phase7_python_benchmark.json",
+  "benchmark_sha256": "ba803f47351068ceb16d7fde6035d8a5cb790dd919bc0136980dbaba35769aac",
+  "predictions": "docs\\evaluation\\phase7_python_benchmark_v11_cycle14_ext_pen1p1.json",
+  "predictions_sha256": "800515ac7961e1393647a0a8b3f34b2d25a18a976b7d36fe2967b52100e4bd6a",
+  "checkpoint_label": "phase7-python-cycle14-29m-sft-v11-ext-b2eb467ac652/checkpoint_best_step_00003000",
+  "checkpoint_path": "studio\\workspace\\runs\\phase7-python-cycle14-29m-sft-v11-ext-b2eb467ac652\\checkpoint_best_step_00003000.pt",
+  "checkpoint_sha256": "d14fe2102dbe4450957e5a5ea9e1684cfa4237709d6b6a9da72572bdff8f959d",
+  "add_bos": false,
+  "repetition_penalty": 1.1,
+  "sandbox": {
+    "engine": "WSL2",
+    "distro": "Ubuntu-24.04",
+    "python": "Python 3.12.3",
+    "user": "nobody (65534)",
+    "network": "private network namespace; loopback only",
+    "mounts": "/mnt masked with tmpfs; code runs from /tmp copy",
+    "address_space_limit_mb": 512,
+    "process_limit": 128,
+    "file_size_limit_mb": 2,
+    "per_task_timeout_seconds": 12,
+    "host_execution": false,
+    "diagnostics": {
+      "exit_code": 0,
+      "stderr_tail": ""
+    }
+  },
+  "test_source": {
+    "path": "scripts/python_sandbox_tests.py",
+    "sha256": "83804f45616fb27a6436b0b16f467f28b4f2f8a7d64bf915eb46bcdadeac3547",
+    "provenance": "Authored from benchmark prompts and expected behaviour before evaluation; never derived from model output."
+  },
+  "task_count": 39,
+  "executed": 39,
+  "passed": 3,
+  "functional_pass_rate": 0.0769,
+  "by_category": {
+    "algorithms": {
+      "tasks": 2,
+      "passed": 1,
+      "rate": 0.5
+    },
+    "arithmetic_strings": {
+      "tasks": 3,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "async_python": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "basic_functions": {
+      "tasks": 3,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "classes_oop": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "conditions_loops": {
+      "tasks": 3,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "debugging": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "exception_handling": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "file_handling": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "lists_dicts": {
+      "tasks": 3,
+      "passed": 1,
+      "rate": 0.3333
+    },
+    "multi_file_projects": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "natural_language_instructions": {
+      "tasks": 3,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "recursion": {
+      "tasks": 2,
+      "passed": 1,
+      "rate": 0.5
+    },
+    "refactoring": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "stdlib": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "type_hints": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "unit_tests": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    }
+  },
+  "failure_stages": {
+    "test": 28,
+    "exec": 5,
+    "parse": 3
+  },
+  "records": [
+    {
+      "task_id": "py-basic-001",
+      "category": "basic_functions",
+      "level": 1,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-basic-002",
+      "category": "basic_functions",
+      "level": 1,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "NameError: name 'multiply' is not defined"
+    },
+    {
+      "task_id": "py-basic-003",
+      "category": "basic_functions",
+      "level": 1,
+      "mode": "completion",
+      "passed": false,
+      "stage": "test",
+      "error": "TypeError: replace expected at least 2 arguments, got 1"
+    },
+    {
+      "task_id": "py-arith-001",
+      "category": "arithmetic_strings",
+      "level": 1,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "TypeError: 'int' object is not subscriptable"
+    },
+    {
+      "task_id": "py-arith-002",
+      "category": "arithmetic_strings",
+      "level": 1,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-arith-003",
+      "category": "arithmetic_strings",
+      "level": 1,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-list-001",
+      "category": "lists_dicts",
+      "level": 2,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "exec",
+      "error": "NameError: name 'number' is not defined"
+    },
+    {
+      "task_id": "py-list-002",
+      "category": "lists_dicts",
+      "level": 2,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "NameError: name 'counts' is not defined"
+    },
+    {
+      "task_id": "py-list-003",
+      "category": "lists_dicts",
+      "level": 2,
+      "mode": "instruction",
+      "passed": true,
+      "stage": "done",
+      "error": null
+    },
+    {
+      "task_id": "py-cond-001",
+      "category": "conditions_loops",
+      "level": 1,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "NameError: name 'fizzbuzz' is not defined"
+    },
+    {
+      "task_id": "py-cond-002",
+      "category": "conditions_loops",
+      "level": 1,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: 1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98"
+    },
+    {
+      "task_id": "py-cond-003",
+      "category": "conditions_loops",
+      "level": 1,
+      "mode": "completion",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-rec-001",
+      "category": "recursion",
+      "level": 2,
+      "mode": "instruction",
+      "passed": true,
+      "stage": "done",
+      "error": null
+    },
+    {
+      "task_id": "py-rec-002",
+      "category": "recursion",
+      "level": 2,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "RecursionError: maximum recursion depth exceeded"
+    },
+    {
+      "task_id": "py-algo-001",
+      "category": "algorithms",
+      "level": 4,
+      "mode": "instruction",
+      "passed": true,
+      "stage": "done",
+      "error": null
+    },
+    {
+      "task_id": "py-algo-002",
+      "category": "algorithms",
+      "level": 4,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "NameError: name 'two_sum' is not defined"
+    },
+    {
+      "task_id": "py-oop-001",
+      "category": "classes_oop",
+      "level": 3,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "TypeError: BankAccount.__init__() missing 1 required positional argument: 'amount'"
+    },
+    {
+      "task_id": "py-oop-002",
+      "category": "classes_oop",
+      "level": 3,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "TypeError: Book.__init__() takes 2 positional arguments but 3 were given"
+    },
+    {
+      "task_id": "py-exc-001",
+      "category": "exception_handling",
+      "level": 2,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "NameError: name 'safe_index' is not defined"
+    },
+    {
+      "task_id": "py-exc-002",
+      "category": "exception_handling",
+      "level": 2,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "NameError: name 'parse_int' is not defined"
+    },
+    {
+      "task_id": "py-file-001",
+      "category": "file_handling",
+      "level": 2,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "exec",
+      "error": "EOFError: EOF when reading a line"
+    },
+    {
+      "task_id": "py-file-002",
+      "category": "file_handling",
+      "level": 6,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "exec",
+      "error": "NameError: name 'line' is not defined"
+    },
+    {
+      "task_id": "py-std-001",
+      "category": "stdlib",
+      "level": 3,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: no top-words function"
+    },
+    {
+      "task_id": "py-std-002",
+      "category": "stdlib",
+      "level": 3,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "exec",
+      "error": "TypeError: 'int' object is not iterable"
+    },
+    {
+      "task_id": "py-types-001",
+      "category": "type_hints",
+      "level": 2,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-types-002",
+      "category": "type_hints",
+      "level": 3,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "parse",
+      "error": "SyntaxError: invalid syntax (<unknown>, line 20)"
+    },
+    {
+      "task_id": "py-async-001",
+      "category": "async_python",
+      "level": 3,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "parse",
+      "error": "SyntaxError: unmatched ')' (<unknown>, line 4)"
+    },
+    {
+      "task_id": "py-async-002",
+      "category": "async_python",
+      "level": 3,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "exec",
+      "error": "EOFError: EOF when reading a line"
+    },
+    {
+      "task_id": "py-debug-001",
+      "category": "debugging",
+      "level": 5,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: ('1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n', 'None')"
+    },
+    {
+      "task_id": "py-debug-002",
+      "category": "debugging",
+      "level": 5,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-refactor-001",
+      "category": "refactoring",
+      "level": 5,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "NameError: name 'check' is not defined"
+    },
+    {
+      "task_id": "py-refactor-002",
+      "category": "refactoring",
+      "level": 5,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: Index 0 is 0\nIndex 1 is 1\n"
+    },
+    {
+      "task_id": "py-test-001",
+      "category": "unit_tests",
+      "level": 5,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: no TestCase subclass"
+    },
+    {
+      "task_id": "py-test-002",
+      "category": "unit_tests",
+      "level": 5,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: no test_is_even function"
+    },
+    {
+      "task_id": "py-project-001",
+      "category": "multi_file_projects",
+      "level": 6,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-project-002",
+      "category": "multi_file_projects",
+      "level": 6,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AttributeError: module 'mypkg' has no attribute 'add'"
+    },
+    {
+      "task_id": "py-nl-001",
+      "category": "natural_language_instructions",
+      "level": 4,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "parse",
+      "error": "SyntaxError: expected '(' (<unknown>, line 18)"
+    },
+    {
+      "task_id": "py-nl-002",
+      "category": "natural_language_instructions",
+      "level": 4,
+      "mode": "instruction",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-nl-003",
+      "category": "natural_language_instructions",
+      "level": 1,
+      "mode": "completion",
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    }
+  ],
+  "limitations": [
+    "The 12 s timeout and 512 MB limit are generous for these short tasks but can fail pathological completions.",
+    "Tests check the behaviour stated in each benchmark prompt; alternative valid designs that rename unnamed helpers may fail.",
+    "Completion-mode tasks are tested by concatenating the prompt prefix with the generated continuation."
+  ]
+}

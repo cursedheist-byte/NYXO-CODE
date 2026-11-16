@@ -1,0 +1,7 @@
+{
+  "max_characters": 100000,
+  "reject_empty": true,
+  "reject_explicitly_truncated": true,
+  "require_source_id": true,
+  "version": "phase4-preprocess-0.1"
+}

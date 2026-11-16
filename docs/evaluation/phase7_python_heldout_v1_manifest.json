@@ -1,0 +1,62 @@
+{
+  "benchmark_version": "phase7-python-heldout-v1",
+  "created_at": "2026-11-11",
+  "output": "docs\\evaluation\\phase7_python_heldout_v1.jsonl",
+  "sha256": "d026fbf3c72eefd9a48620f5c7d7bb4fb945aa78aa4b3fb6e7c51203cec3b4f4",
+  "total_tasks": 322,
+  "visible_tasks": 302,
+  "hidden_tasks": 20,
+  "hidden_task_ids": [
+    "auth-v1-a32",
+    "auth-v1-d05",
+    "auth-v1-e01",
+    "auth-v1-e05",
+    "auth-v1-e07",
+    "auth-v1-e08",
+    "auth-v1-e10",
+    "auth-v1-f01",
+    "auth-v1-f06",
+    "auth-v1-f11",
+    "auth-v1-f21",
+    "auth-v1-f23",
+    "auth-v1-f25",
+    "auth-v1-f27",
+    "auth-v1-n01",
+    "auth-v1-o01",
+    "auth-v1-o03",
+    "auth-v1-o05",
+    "auth-v1-o06",
+    "auth-v1-o08"
+  ],
+  "by_source": {
+    "mbpp": 90,
+    "human-eval": 164,
+    "authored": 68
+  },
+  "by_category": {
+    "mbpp": 90,
+    "human_eval": 164,
+    "fundamentals": 12,
+    "functions": 8,
+    "algorithms": 14,
+    "oop": 9,
+    "engineering": 13,
+    "debugging": 6,
+    "software_development": 4,
+    "natural_language": 2
+  },
+  "authored_verified": 68,
+  "authored_rejected": [],
+  "leakage": {
+    "exact_match_records": 0,
+    "max_jaccard": 0.3718,
+    "above_limit": [],
+    "checked_train_records": 136922
+  },
+  "licenses": {
+    "mbpp": "CC-BY-4.0 (google-research/datasets, commit 0eebfd403ba438bfd14cb70b9b24a7745c997083)",
+    "human-eval": "MIT (openai/human-eval)",
+    "authored": "LicenseRef-Authored-NYXO (written for this program; no external source)"
+  },
+  "usage_rule": "authored hidden tasks are reserved for final mastery runs and must not guide training or checkpoint selection"
+}

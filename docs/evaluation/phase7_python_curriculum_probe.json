@@ -1,0 +1,497 @@
+{
+  "suite": "phase7-python-curriculum-probe-v1",
+  "source_dataset": "studio\\workspace\\datasets\\nyxo-code-python-curriculum-v1",
+  "source_split": "validation",
+  "seed": 4242,
+  "task_count": 60,
+  "categories": [
+    "arithmetic_strings",
+    "async_python",
+    "debugging",
+    "docstring_instruction",
+    "unit_tests"
+  ],
+  "notes": "In-distribution probe: prompts and expected answers come from the curriculum validation split, never used for training. Expected answers are not executed.",
+  "tasks": [
+    {
+      "task_id": "pycur-doc:9da26231d64c2731",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `SpatiaLiteAdapter` that sQLite adapter for geometry objects.\n### Input:\n### Response:\n",
+      "expected": "from django.contrib.gis.db.backends.base.adapter import WKTAdapter\nfrom django.db.backends.sqlite3.base import Database\n\nclass SpatiaLiteAdapter(WKTAdapter):\n    \"SQLite adapter for geometry objects.\"\n\n    def __conform__(self, protocol):\n        if protocol is Database.PrepareProtocol:\n            return str(self)\n"
+    },
+    {
+      "task_id": "pycur-doc:f864522a1f162163",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `BaseCreateView` that base view for creating a new object instance.\n### Input:\n### Response:\n",
+      "expected": "class BaseCreateView(ModelFormMixin, ProcessFormView):\n    \"\"\"\n    Base view for creating a new object instance.\n\n    This requires subclassing to provide a response mixin.\n    \"\"\"\n\n    def get(self, request, *args, **kwargs):\n        self.object = None\n        return super().get(request, *args, **kwargs)\n\n    def post(self, request, *args, **kwargs):\n        self.object = None\n        return super().post(request, *args, **kwargs)\n"
+    },
+    {
+      "task_id": "pycur-doc:5cd3cd570aa73bb7",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `Main` that run the stats counter.\n### Input:\n### Response:\n",
+      "expected": "def Main(data_file, name_filter):\n  \"\"\"Run the stats counter.\n\n  Args:\n    data_file: The counters file to monitor.\n    name_filter: The regexp filter to apply to counter names.\n  \"\"\"\n  StatsViewer(data_file, name_filter).Run()\n"
+    },
+    {
+      "task_id": "pycur-doc:e3d0db5fdb5096d8",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `strip_spaces_between_tags` that return the given HTML with spaces between tags removed.\n### Input:\n### Response:\n",
+      "expected": "import re\n\n@keep_lazy_text\ndef strip_spaces_between_tags(value):\n    \"\"\"Return the given HTML with spaces between tags removed.\"\"\"\n    return re.sub(r\">\\s+<\", \"><\", str(value))\n"
+    },
+    {
+      "task_id": "pycur-doc:32f605337f93ea98",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `debug` that add a message with the ``DEBUG`` level.\n### Input:\n### Response:\n",
+      "expected": "from django.contrib.messages import constants\n\ndef debug(request, message, extra_tags=\"\", fail_silently=False):\n    \"\"\"Add a message with the ``DEBUG`` level.\"\"\"\n    add_message(\n        request,\n        constants.DEBUG,\n        message,\n        extra_tags=extra_tags,\n        fail_silently=fail_silently,\n    )\n"
+    },
+    {
+      "task_id": "pycur-doc:bf2b799bd0d747a9",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `Cache_makedir` that return a directory path object with the given name.\n### Input:\n### Response:\n",
+      "expected": "from _pytest.cacheprovider import Cache\nfrom _pytest.compat import LEGACY_PATH\nfrom _pytest.compat import legacy_path\n\ndef Cache_makedir(self: Cache, name: str) -> LEGACY_PATH:\n    \"\"\"Return a directory path object with the given name.\n\n    Same as :func:`mkdir`, but returns a legacy py path instance.\n    \"\"\"\n    return legacy_path(self.mkdir(name))\n"
+    },
+    {
+      "task_id": "pycur-doc:4eaea2d3ec63feeb",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `localize` that force a value to be rendered as a localized value.\n### Input:\n### Response:\n",
+      "expected": "from django.utils import formats\n\n@register.filter(is_safe=False)\ndef localize(value):\n    \"\"\"\n    Force a value to be rendered as a localized value.\n    \"\"\"\n    return str(formats.localize(value, use_l10n=True))\n"
+    },
+    {
+      "task_id": "pycur-doc:4a9b73d955da2298",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `DependencyFinderVisitor` that a visitor that collects filter and test calls.\n### Input:\n### Response:\n",
+      "expected": "from jinja2.visitor import NodeVisitor\n\nclass DependencyFinderVisitor(NodeVisitor):\n    \"\"\"A visitor that collects filter and test calls.\"\"\"\n\n    def __init__(self):\n        self.filters = set()\n        self.tests = set()\n\n    def visit_Filter(self, node):\n        self.generic_visit(node)\n        self.filters.add(node.name)\n\n    def visit_Test(self, node):\n        self.generic_visit(node)\n        self.tests.add(node.name)\n\n    def visit_Block(self, node):\n        \"\"\"Stop visiting at blocks.\"\"\"\n"
+    },
+    {
+      "task_id": "pycur-doc:27b2e340fced3c10",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `apnumber` that for numbers 1-9, return the number spelled out.\n### Input:\n### Response:\n",
+      "expected": "@register.filter(is_safe=True)\ndef apnumber(value):\n    \"\"\"\n    For numbers 1-9, return the number spelled out. Otherwise, return the\n    number. This follows Associated Press style.\n    \"\"\"\n    try:\n        value = int(value)\n    except (TypeError, ValueError):\n        return value\n    if not 0 < value < 10:\n        return value\n    return (\n        _(\"one\"),\n        _(\"two\"),\n        _(\"three\"),\n        _(\"four\"),\n        _(\"five\"),\n        _(\"six\"),\n        _(\"seven\"),\n        _(\"eight\"),\n        _(\"nine\"),\n    )[value - 1]\n"
+    },
+    {
+      "task_id": "pycur-gen:c1505e164c3563d0",
+      "category": "async_python",
+      "level": 3,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite an async function with a timeout that raises TimeoutError when the inner coroutine is too slow.\n### Input:\n### Response:\n",
+      "expected": "import asyncio\n\nasync def with_timeout(coro, seconds):\n    try:\n        return await asyncio.wait_for(coro, timeout=seconds)\n    except asyncio.TimeoutError:\n        return None"
+    },
+    {
+      "task_id": "pycur-gen:fbe40a5dc2d97e2a",
+      "category": "debugging",
+      "level": 5,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nFix the identity comparison that sometimes fails for equal strings.\nThe current code fails with: is_same('hello', ''.join(['he', 'llo'])) returns False\n### Input:\n```python\ndef is_same(left, right):\n    if left is right:\n        return True\n    return False\n```\n### Response:\n",
+      "expected": "def is_same(left, right):\n    return left == right"
+    },
+    {
+      "task_id": "pycur-doc:808aab5ea03181cf",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `debug` that output a whole load of debugging information, including the current context and imported modules.\n### Input:\n### Response:\n",
+      "expected": "@register.tag\ndef debug(parser, token):\n    \"\"\"\n    Output a whole load of debugging information, including the current\n    context and imported modules.\n\n    Sample usage::\n\n        <pre>\n            {% debug %}\n        </pre>\n    \"\"\"\n    return DebugNode()\n"
+    },
+    {
+      "task_id": "pycur-doc:d93eab22d60fc120",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `TestSingleEnclosureAtomFeed` that a feed to test that Atom feeds work with a single enclosure.\n### Input:\n### Response:\n",
+      "expected": "class TestSingleEnclosureAtomFeed(TestAtomFeed):\n    \"\"\"\n    A feed to test that Atom feeds work with a single enclosure.\n    \"\"\"\n\n    def item_enclosure_url(self, item):\n        return \"http://example.com\"\n\n    def item_enclosure_size(self, item):\n        return 0\n\n    def item_mime_type(self, item):\n        return \"image/png\"\n"
+    },
+    {
+      "task_id": "pycur-doc:ea90eb4d22672f75",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `_resolve_bridge_max_request_bytes` that prefer the bootstrap injection, then the process environment, then 16 MiB.\n### Input:\n### Response:\n",
+      "expected": "import os\n\ndef _resolve_bridge_max_request_bytes():\n    \"\"\"Prefer the bootstrap injection, then the process environment, then 16 MiB.\"\"\"\n    injected = globals().get(_BRIDGE_MAX_REQUEST_BYTES_SETTING)\n    if injected is not None:\n        return _parse_bridge_max_request_bytes(injected), \"setting\"\n    raw = os.environ.get(_BRIDGE_MAX_REQUEST_BYTES_SETTING)\n    if raw is None:\n        return DEFAULT_BRIDGE_MAX_REQUEST_BYTES, \"default\"\n    return _parse_bridge_max_request_bytes(raw), \"setting\"\n"
+    },
+    {
+      "task_id": "pycur-doc:c3735d492eb576c2",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `flatten_fieldsets` that return a list of field names from an admin fieldsets structure.\n### Input:\n### Response:\n",
+      "expected": "def flatten_fieldsets(fieldsets):\n    \"\"\"Return a list of field names from an admin fieldsets structure.\"\"\"\n    field_names = []\n    for name, opts in fieldsets:\n        field_names.extend(flatten(opts[\"fields\"]))\n    return field_names\n"
+    },
+    {
+      "task_id": "pycur-doc:a670d695030b96f6",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `instrumented_test_render` that an instrumented Template render method, providing a signal that can be intercepted by the test Client.\n### Input:\n### Response:\n",
+      "expected": "def instrumented_test_render(self, context):\n    \"\"\"\n    An instrumented Template render method, providing a signal that can be\n    intercepted by the test Client.\n    \"\"\"\n    template_rendered.send(sender=self, template=self, context=context)\n    return self.nodelist.render(context)\n"
+    },
+    {
+      "task_id": "pycur-doc:d1e829bef4abac2f",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `jtt` that print the complete transition tree starting at the given v8 map\n### Input:\n### Response:\n",
+      "expected": "@lldbCommand\ndef jtt(debugger, param, *args):\n  \"\"\"Print the complete transition tree starting at the given v8 map\"\"\"\n  CMD = \"_v8_internal_Print_TransitionTree((void*)({}), false)\"\n  # Allow for Tagged<T>, containing a ptr_.\n  ptr_arg_cmd(debugger, 'jtt', param, CMD, [\".ptr_\"])\n"
+    },
+    {
+      "task_id": "pycur-doc:f20656fcb53a1860",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `Origin` that a container to hold debug information as described in the template API documentation.\n### Input:\n### Response:\n",
+      "expected": "from django.template import TemplateDoesNotExist, TemplateSyntaxError\n\nclass Origin:\n    \"\"\"\n    A container to hold debug information as described in the template API\n    documentation.\n    \"\"\"\n\n    def __init__(self, name, template_name):\n        self.name = name\n        self.template_name = template_name\n"
+    },
+    {
+      "task_id": "pycur-doc:2e7b4436a02d0ddc",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `ExtensionAttribute` that returns the attribute of an extension bound to the environment.\n### Input:\n### Response:\n",
+      "expected": "from jinja2.utils import Markup\nfrom jinja2._compat import izip, with_metaclass, text_type, PY2\n\nclass ExtensionAttribute(Expr):\n    \"\"\"Returns the attribute of an extension bound to the environment.\n    The identifier is the identifier of the :class:`Extension`.\n\n    This node is usually constructed by calling the\n    :meth:`~jinja2.ext.Extension.attr` method on an extension.\n    \"\"\"\n    fields = ('identifier', 'name')\n"
+    },
+    {
+      "task_id": "pycur-doc:9a7622d3d6c6136a",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `test_odd` that return true if the variable is odd.\n### Input:\n### Response:\n",
+      "expected": "def test_odd(value):\n    \"\"\"Return true if the variable is odd.\"\"\"\n    return value % 2 == 1\n"
+    },
+    {
+      "task_id": "pycur-doc:003abc9c040ce6ad",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `test_importorskip_module_level` that `importorskip` must be able to skip entire modules when used at module level.\n### Input:\n### Response:\n",
+      "expected": "def test_importorskip_module_level(pytester: Pytester) -> None:\n    \"\"\"`importorskip` must be able to skip entire modules when used at module level.\"\"\"\n    pytester.makepyfile(\n        \"\"\"\n        import pytest\n        foobarbaz = pytest.importorskip(\"foobarbaz\")\n\n        def test_foo():\n            pass\n    \"\"\"\n    )\n    result = pytester.runpytest()\n    result.stdout.fnmatch_lines([\"*collected 0 items / 1 skipped*\"])\n"
+    },
+    {
+      "task_id": "pycur-doc:e1df65aa4035b7c2",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `test_assertion_failure_when_terminalreporter_is_disabled` that assertion rewriting doesn't crash when the terminalreporter plugin is disabled (#14378).\n### Input:\n### Response:\n",
+      "expected": "def test_assertion_failure_when_terminalreporter_is_disabled(\n    pytester: Pytester,\n) -> None:\n    \"\"\"Assertion rewriting doesn't crash when the terminalreporter plugin is\n    disabled (#14378).\"\"\"\n    pytester.makepyfile(\n        \"\"\"\n        import pytest\n\n        def test():\n            with pytest.raises(AssertionError) as excinfo:\n                assert 0 == 1\n            assert excinfo.value.args[0] == 'assert 0 == 1'\n        \"\"\"\n    )\n    reprec = pytester.inline_run(\"-p\", \"no:terminalreporter\")\n    reprec.assertoutcome(passed=1)\n"
+    },
+    {
+      "task_id": "pycur-doc:c58920cd752262b1",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `MergeGlobalXcodeSettingsToSpec` that merges the global xcode_settings dictionary into each configuration of the target represented by spec.\n### Input:\n### Response:\n",
+      "expected": "import copy\n\ndef MergeGlobalXcodeSettingsToSpec(global_dict, spec):\n    \"\"\"Merges the global xcode_settings dictionary into each configuration of the\n    target represented by spec. For keys that are both in the global and the local\n    xcode_settings dict, the local key gets precedence.\n    \"\"\"\n    # The xcode generator special-cases global xcode_settings and does something\n    # that amounts to merging in the global xcode_settings into each local\n    # xcode_settings dict.\n    global_xcode_settings = global_dict.get(\"xcode_settings\", {})\n    for config in spec[\"configurations\"].values():\n        if \"xcode_settings\" in config:\n            new_settings = global_xcode_settings.copy()\n            new_settings.update(config[\"xcode_settings\"])\n            config[\"xcode_settings\"] = new_settings\n"
+    },
+    {
+      "task_id": "pycur-doc:9ee5211fc789231a",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `test_asynctest_support` that check asynctest support (#7110)\n### Input:\n### Response:\n",
+      "expected": "import sys\nfrom _pytest.pytester import Pytester\nimport pytest\n\n@pytest.mark.skipif(\n    sys.version_info >= (3, 11), reason=\"asynctest is not compatible with Python 3.11+\"\n)\ndef test_asynctest_support(pytester: Pytester) -> None:\n    \"\"\"Check asynctest support (#7110)\"\"\"\n    pytest.importorskip(\"asynctest\")\n    pytester.copy_example(\"unittest/test_unittest_asynctest.py\")\n    reprec = pytester.inline_run()\n    reprec.assertoutcome(failed=1, passed=2)\n"
+    },
+    {
+      "task_id": "pycur-doc:5c781bc9e33ecad2",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `Pair` that a key, value pair for dicts.\n### Input:\n### Response:\n",
+      "expected": "class Pair(Helper):\n    \"\"\"A key, value pair for dicts.\"\"\"\n    fields = ('key', 'value')\n\n    def as_const(self, eval_ctx=None):\n        eval_ctx = get_eval_context(self, eval_ctx)\n        return self.key.as_const(eval_ctx), self.value.as_const(eval_ctx)\n"
+    },
+    {
+      "task_id": "pycur-doc:946ecf92fe39048f",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `_get_maxsize_for_saferepr` that get `maxsize` configuration for saferepr based on the given config object.\n### Input:\n### Response:\n",
+      "expected": "def _get_maxsize_for_saferepr(config: Config | None) -> int | None:\n    \"\"\"Get `maxsize` configuration for saferepr based on the given config object.\"\"\"\n    if config is None:\n        verbosity = 0\n    else:\n        verbosity = config.get_verbosity(Config.VERBOSITY_ASSERTIONS)\n    if verbosity >= 2:\n        return None\n    if verbosity >= 1:\n        return DEFAULT_REPR_MAX_SIZE * 10\n    return DEFAULT_REPR_MAX_SIZE\n"
+    },
+    {
+      "task_id": "pycur-doc:b12c039d2a1cb3a6",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `MonthArchiveView` that list of objects published in a given month.\n### Input:\n### Response:\n",
+      "expected": "from django.views.generic.list import (\n    MultipleObjectMixin,\n    MultipleObjectTemplateResponseMixin,\n)\n\nclass MonthArchiveView(MultipleObjectTemplateResponseMixin, BaseMonthArchiveView):\n    \"\"\"List of objects published in a given month.\"\"\"\n\n    template_name_suffix = \"_archive_month\"\n"
+    },
+    {
+      "task_id": "pycur-doc:0798979a8fe36ad6",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `Template` that node that represents a template.\n### Input:\n### Response:\n",
+      "expected": "class Template(Node):\n    \"\"\"Node that represents a template.  This must be the outermost node that\n    is passed to the compiler.\n    \"\"\"\n    fields = ('body',)\n"
+    },
+    {
+      "task_id": "pycur-doc:574e42cda18f3371",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `FooWithoutUrl` that fake model not defining ``get_absolute_url`` for ContentTypesTests.test_shortcut_view_without_get_absolute_url()\n### Input:\n### Response:\n",
+      "expected": "from django.contrib.contenttypes.models import ContentType\nfrom django.contrib.sites.models import SiteManager\nfrom django.db import models\n\nclass FooWithoutUrl(models.Model):\n    \"\"\"\n    Fake model not defining ``get_absolute_url`` for\n    ContentTypesTests.test_shortcut_view_without_get_absolute_url()\n    \"\"\"\n\n    name = models.CharField(max_length=30, unique=True)\n"
+    },
+    {
+      "task_id": "pycur-doc:a1df3c81b8fe8d56",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `IsErrorSuppressedByNolint` that returns true if the specified error category is suppressed on this line.\n### Input:\n### Response:\n",
+      "expected": "def IsErrorSuppressedByNolint(category, linenum):\n    \"\"\"Returns true if the specified error category is suppressed on this line.\n\n    Consults the global error_suppressions map populated by\n    ParseNolintSuppressions/ProcessGlobalSuppressions/ResetNolintSuppressions.\n\n    Args:\n      category: str, the category of the error.\n      linenum: int, the current line number.\n    Returns:\n      bool, True iff the error should be suppressed due to a NOLINT comment,\n      block suppression or global suppression.\n    \"\"\"\n    return _error_suppressions.IsSuppressed(category, linenum)\n"
+    },
+    {
+      "task_id": "pycur-doc:d1496c9e1185f05f",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `psql_escape` that replace chars not fit for use in search queries with a single space.\n### Input:\n### Response:\n",
+      "expected": "def psql_escape(query):\n    \"\"\"Replace chars not fit for use in search queries with a single space.\"\"\"\n    query = spec_chars_re.sub(\" \", query)\n    return normalize_spaces(query)\n"
+    },
+    {
+      "task_id": "pycur-doc:892a94359f128f93",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `csrf` that context processor that provides a CSRF token, or the string 'NOTPROVIDED' if it has not been provided by either a view decorator or the middleware\n### Input:\n### Response:\n",
+      "expected": "from django.middleware.csp import get_nonce\nfrom django.middleware.csrf import get_token\nfrom django.utils.functional import SimpleLazyObject, lazy\n\ndef csrf(request):\n    \"\"\"\n    Context processor that provides a CSRF token, or the string 'NOTPROVIDED'\n    if it has not been provided by either a view decorator or the middleware\n    \"\"\"\n\n    def _get_val():\n        token = get_token(request)\n        if token is None:\n            # In order to be able to provide debugging info in the\n            # case of misconfiguration, we use a sentinel value\n            # instead of returning an empty dict.\n            return \"NOTPROVIDED\"\n        else:\n            return token\n\n    return {\"csrf_token\": SimpleLazyObject(_get_val)}\n"
+    },
+    {
+      "task_id": "pycur-doc:9ebf5d9fc4db0d93",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `i18n_patterns` that add the language code prefix to every URL pattern within this function.\n### Input:\n### Response:\n",
+      "expected": "from django.conf import settings\nfrom django.urls import LocalePrefixPattern, URLResolver, get_resolver, path\n\ndef i18n_patterns(*urls, prefix_default_language=True):\n    \"\"\"\n    Add the language code prefix to every URL pattern within this function.\n    This may only be used in the root URLconf, not in an included URLconf.\n    \"\"\"\n    if not settings.USE_I18N:\n        return list(urls)\n    return [\n        URLResolver(\n            LocalePrefixPattern(prefix_default_language=prefix_default_language),\n            list(urls),\n        )\n    ]\n"
+    },
+    {
+      "task_id": "pycur-doc:611c11022ae9b597",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `test_module_level_skip_with_allow_module_level` that verify that using pytest.skip(allow_module_level=True) is allowed.\n### Input:\n### Response:\n",
+      "expected": "from _pytest.pytester import Pytester\nimport pytest\n\ndef test_module_level_skip_with_allow_module_level(pytester: Pytester) -> None:\n    \"\"\"Verify that using pytest.skip(allow_module_level=True) is allowed.\"\"\"\n    pytester.makepyfile(\n        \"\"\"\n        import pytest\n        pytest.skip(\"skip_module_level\", allow_module_level=True)\n\n        def test_func():\n            assert 0\n    \"\"\"\n    )\n    result = pytester.runpytest(\"-rxs\")\n    result.stdout.fnmatch_lines([\"*SKIP*skip_module_level\"])\n"
+    },
+    {
+      "task_id": "pycur-doc:fc96a2ddc24f268a",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `set_urlconf` that set the URLconf for the current thread or asyncio task (overriding the default one in settings).\n### Input:\n### Response:\n",
+      "expected": "def set_urlconf(urlconf_name):\n    \"\"\"\n    Set the URLconf for the current thread or asyncio task (overriding the\n    default one in settings). If urlconf_name is None, revert back to the\n    default.\n    \"\"\"\n    if urlconf_name:\n        _urlconfs.value = urlconf_name\n    else:\n        if hasattr(_urlconfs, \"value\"):\n            del _urlconfs.value\n"
+    },
+    {
+      "task_id": "pycur-doc:bd0aef483e3324f2",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `_coerce_field_name` that coerce a field_name (which may be a callable) to a string.\n### Input:\n### Response:\n",
+      "expected": "def _coerce_field_name(field_name, field_index):\n    \"\"\"\n    Coerce a field_name (which may be a callable) to a string.\n    \"\"\"\n    if callable(field_name):\n        if field_name.__name__ == \"<lambda>\":\n            return \"lambda\" + str(field_index)\n        else:\n            return field_name.__name__\n    return field_name\n"
+    },
+    {
+      "task_id": "pycur-gen:b6f50be1c9fdb7b6",
+      "category": "unit_tests",
+      "level": 5,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite pytest tests for a function that counts words in a string.\n### Input:\n```python\ndef word_count(text):\n    return len(text.split())\n```\n### Response:\n",
+      "expected": "from example import word_count\n\ndef test_empty_string():\n    assert word_count(\"\") == 0\n\ndef test_single_word():\n    assert word_count(\"hello\") == 1\n\ndef test_multiple_spaces():\n    assert word_count(\"  one   two  \") == 2"
+    },
+    {
+      "task_id": "pycur-doc:0c98839d1b08a14b",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `RequestFixtureDef` that a custom FixtureDef for the special \"request\" fixture.\n### Input:\n### Response:\n",
+      "expected": "from collections.abc import Callable\n\nclass RequestFixtureDef(FixtureDef[FixtureRequest]):\n    \"\"\"A custom FixtureDef for the special \"request\" fixture.\n\n    A new one is generated on-demand whenever \"request\" is requested.\n    \"\"\"\n\n    def __init__(self, request: FixtureRequest) -> None:\n        super().__init__(\n            config=request.config,\n            baseid=NOTSET,\n            argname=\"request\",\n            func=lambda: request,\n            scope=Scope.Function,\n            params=None,\n            node=request.node,\n            _ispytest=True,\n        )\n        self.cached_result = (request, [0], None)\n\n    def addfinalizer(self, finalizer: Callable[[], object]) -> None:\n        pass\n"
+    },
+    {
+      "task_id": "pycur-doc:b22a3acda2d8ec85",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `pre_release` that generates new docs, release announcements and creates a local tag.\n### Input:\n### Response:\n",
+      "expected": "from subprocess import check_call\nfrom colorama import Fore\n\ndef pre_release(\n    version: str, template_name: str, doc_version: str, *, skip_check_links: bool\n) -> None:\n    \"\"\"Generates new docs, release announcements and creates a local tag.\"\"\"\n    announce(version, template_name, doc_version)\n    regen(version)\n    changelog(version, write_out=True)\n    fix_formatting()\n    if not skip_check_links:\n        check_links()\n\n    msg = f\"Prepare release version {version}\"\n    check_call([\"git\", \"commit\", \"-a\", \"-m\", msg])\n\n    print()\n    print(f\"{Fore.CYAN}[generate.pre_release] {Fore.GREEN}All done!\")\n    print()\n    print(\"Please push your branch and open a PR.\")\n"
+    },
+    {
+      "task_id": "pycur-doc:6ca1e345db69e794",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `get_installed_libraries` that return the built-in template tag libraries and those from installed applications.\n### Input:\n### Response:\n",
+      "expected": "from django.apps import apps\nfrom django.conf import settings\nfrom django.core.checks import Error, Warning\nfrom django.template import TemplateDoesNotExist\nfrom django.template.context import make_context\nfrom django.template.engine import Engine\nfrom django.template.library import InvalidTemplateLibrary\n\ndef get_installed_libraries():\n    \"\"\"\n    Return the built-in template tag libraries and those from installed\n    applications. Libraries are stored in a dictionary where keys are the\n    individual module names, not the full module paths. Example:\n    django.templatetags.i18n is stored as i18n.\n    \"\"\"\n    return {\n        module_name: full_name for module_name, full_name in get_template_tag_modules()\n    }\n"
+    },
+    {
+      "task_id": "pycur-gen:75bc753bc4fdccf3",
+      "category": "arithmetic_strings",
+      "level": 1,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a function is_palindrome(text) that returns True when the text reads the same backwards, ignoring case and spaces.\n### Input:\n### Response:\n",
+      "expected": "def is_palindrome(text):\n    cleaned = \"\".join(char.lower() for char in text if char.isalnum())\n    return cleaned == cleaned[::-1]"
+    },
+    {
+      "task_id": "pycur-doc:ca730527db64bc80",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `ContextMixin` that a default context mixin that passes the keyword arguments received by get_context_data() as the template context.\n### Input:\n### Response:\n",
+      "expected": "from django.template.response import TemplateResponse\n\nclass ContextMixin:\n    \"\"\"\n    A default context mixin that passes the keyword arguments received by\n    get_context_data() as the template context.\n    \"\"\"\n\n    extra_context = None\n\n    def get_context_data(self, **kwargs):\n        kwargs.setdefault(\"view\", self)\n        if self.extra_context is not None:\n            kwargs.update(self.extra_context)\n        return kwargs\n"
+    },
+    {
+      "task_id": "pycur-doc:f7d484037a6f33de",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `AdminConfig` that the default AppConfig for admin which does autodiscovery.\n### Input:\n### Response:\n",
+      "expected": "from django.apps import AppConfig\nfrom django.contrib.admin.checks import check_admin_app, check_dependencies\n\nclass AdminConfig(SimpleAdminConfig):\n    \"\"\"The default AppConfig for admin which does autodiscovery.\"\"\"\n\n    default = True\n\n    def ready(self):\n        super().ready()\n        self.module.autodiscover()\n"
+    },
+    {
+      "task_id": "pycur-doc:94de4af432527cd8",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `_strip_ns` that strip v8::internal:: namespace prefixes for readability.\n### Input:\n### Response:\n",
+      "expected": "def _strip_ns(spelling: str) -> str:\n  \"\"\"Strip v8::internal:: namespace prefixes for readability.\"\"\"\n  return spelling.replace(\"v8::internal::\", \"\").replace(\"v8::\", \"\")\n"
+    },
+    {
+      "task_id": "pycur-doc:85a924462f9b62bb",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `RemoveStackTraceDetails` that removes all stack traces from a Google Test program's output.\n### Input:\n### Response:\n",
+      "expected": "import re\n\ndef RemoveStackTraceDetails(output):\n  \"\"\"Removes all stack traces from a Google Test program's output.\"\"\"\n\n  # *? means \"find the shortest string that matches\".\n  return re.sub(\n      r'Stack trace:(.|\\n)*?\\n\\n', 'Stack trace: (omitted)\\n\\n', output\n  )\n"
+    },
+    {
+      "task_id": "pycur-doc:b86024928b68ebb2",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `get_requires_for_build_sdist` that pEP 517 hook `get_requires_for_build_sdist`.\n### Input:\n### Response:\n",
+      "expected": "def get_requires_for_build_sdist(\n    config_settings: \"Mapping[Any, Any] | None\" = None,\n) -> \"Sequence[str]\":\n    \"\"\"PEP 517 hook `get_requires_for_build_sdist`.\"\"\"\n    warn_config_settings(config_settings)\n    return []\n"
+    },
+    {
+      "task_id": "pycur-doc:d405b1b9644316e7",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `OrderWrt` that a proxy for the _order database field that is used when Meta.order_with_respect_to is specified.\n### Input:\n### Response:\n",
+      "expected": "from django.db.models import fields\n\nclass OrderWrt(fields.IntegerField):\n    \"\"\"\n    A proxy for the _order database field that is used when\n    Meta.order_with_respect_to is specified.\n    \"\"\"\n\n    def __init__(self, *args, **kwargs):\n        kwargs[\"name\"] = \"_order\"\n        kwargs[\"editable\"] = False\n        super().__init__(*args, **kwargs)\n"
+    },
+    {
+      "task_id": "pycur-doc:1df09f6749a0a0a7",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `error` that add a message with the ``ERROR`` level.\n### Input:\n### Response:\n",
+      "expected": "from django.contrib.messages import constants\n\ndef error(request, message, extra_tags=\"\", fail_silently=False):\n    \"\"\"Add a message with the ``ERROR`` level.\"\"\"\n    add_message(\n        request,\n        constants.ERROR,\n        message,\n        extra_tags=extra_tags,\n        fail_silently=fail_silently,\n    )\n"
+    },
+    {
+      "task_id": "pycur-doc:349aac62901d6f41",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `EvalContextModifier` that modifies the eval context.\n### Input:\n### Response:\n",
+      "expected": "class EvalContextModifier(Stmt):\n    \"\"\"Modifies the eval context.  For each option that should be modified,\n    a :class:`Keyword` has to be added to the :attr:`options` list.\n\n    Example to change the `autoescape` setting::\n\n        EvalContextModifier(options=[Keyword('autoescape', Const(True))])\n    \"\"\"\n    fields = ('options',)\n"
+    },
+    {
+      "task_id": "pycur-doc:cce5df0d4b547f8c",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `_get_allow_bytes_flag` that register and return the ALLOW_BYTES flag.\n### Input:\n### Response:\n",
+      "expected": "def _get_allow_bytes_flag() -> int:\n    \"\"\"Register and return the ALLOW_BYTES flag.\"\"\"\n    import doctest\n\n    return doctest.register_optionflag(\"ALLOW_BYTES\")\n"
+    },
+    {
+      "task_id": "pycur-doc:5792ea13e9a662b4",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `_in_class` that is |pos| inside a character class?\n### Input:\n### Response:\n",
+      "expected": "def _in_class(pattern, pos):\n  \"\"\"Is |pos| inside a character class?  Scans, since classes nest in v mode.\"\"\"\n  depth = i = 0\n  while i < pos:\n    if pattern[i] == \"\\\\\":\n      i += 2\n      continue\n    if pattern[i] == \"[\":\n      depth += 1\n    elif pattern[i] == \"]\":\n      depth = max(0, depth - 1)\n    i += 1\n  return depth > 0\n"
+    },
+    {
+      "task_id": "pycur-doc:ec2002460c076315",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `CallableSettingWrapper` that object to wrap callable appearing in settings.\n### Input:\n### Response:\n",
+      "expected": "from django.conf import settings\n\nclass CallableSettingWrapper:\n    \"\"\"\n    Object to wrap callable appearing in settings.\n    * Not to call in the debug page (#21345).\n    * Not to break the debug page if the callable forbidding to set attributes\n      (#23070).\n    \"\"\"\n\n    def __init__(self, callable_setting):\n        self._wrapped = callable_setting\n\n    def __repr__(self):\n        return repr(self._wrapped)\n"
+    },
+    {
+      "task_id": "pycur-doc:21b48d2a57827b77",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `TestCollectionNoDefaultIgnore` that the ``--no-default-ignore`` option of the ``collectstatic`` management command.\n### Input:\n### Response:\n",
+      "expected": "from django.contrib.staticfiles.management.commands import collectstatic, runserver\n\nclass TestCollectionNoDefaultIgnore(TestDefaults, CollectionTestCase):\n    \"\"\"\n    The ``--no-default-ignore`` option of the ``collectstatic`` management\n    command.\n    \"\"\"\n\n    def run_collectstatic(self):\n        super().run_collectstatic(use_default_ignore_patterns=False)\n\n    def test_no_common_ignore_patterns(self):\n        \"\"\"\n        With --no-default-ignore, common ignore patterns (*~, .*, CVS)\n        are not ignored.\n        \"\"\"\n        self.assertFileContains(\"test/.hidden\", \"should be ignored\")\n        self.assertFileContains(\"test/backup~\", \"should be ignored\")\n        self.assertFileContains(\"test/CVS\", \"should be ignored\")\n"
+    },
+    {
+      "task_id": "pycur-doc:d3ad8d28622a25d7",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `_FilterExcludedFiles` that filters out files listed in the --exclude command line switch.\n### Input:\n### Response:\n",
+      "expected": "from __future__ import annotations  # PEP 604 not in 3.9\nimport math  # for log\nimport os\n\ndef _FilterExcludedFiles(fnames):\n    \"\"\"Filters out files listed in the --exclude command line switch. File paths\n    in the switch are evaluated relative to the current working directory\n    \"\"\"\n    exclude_paths = [os.path.abspath(f) for f in _excludes]\n    # because globbing does not work recursively, exclude all subpath of all excluded entries\n    return [\n        f\n        for f in fnames\n        if not any(e for e in exclude_paths if _IsParentOrSame(e, os.path.abspath(f)))\n    ]\n"
+    },
+    {
+      "task_id": "pycur-doc:f5a9e9951a463751",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `booltuples` that booltuples(2) yields 4 tuples: (False, False), (False, True), (True, False), (True, True).\n### Input:\n### Response:\n",
+      "expected": "def booltuples(n):\n  \"\"\"booltuples(2) yields 4 tuples: (False, False), (False, True),\n  (True, False), (True, True).\"\"\"\n\n  assert isinstance(n, int)\n  if n <= 0:\n    yield ()\n  else:\n    for initial in booltuples(n-1):\n      yield initial + (False,)\n      yield initial + (True,)\n"
+    },
+    {
+      "task_id": "pycur-doc:0aaf1e979f311ddc",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `test_number` that return true if the variable is a number.\n### Input:\n### Response:\n",
+      "expected": "from jinja2._compat import text_type, string_types, integer_types\nimport decimal\n\ndef test_number(value):\n    \"\"\"Return true if the variable is a number.\"\"\"\n    return isinstance(value, integer_types + (float, complex, decimal.Decimal))\n"
+    },
+    {
+      "task_id": "pycur-doc:db7ab4be7e68c3e1",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `_FilterActionsFromExcluded` that take inputs with actions attached out of the list of exclusions.\n### Input:\n### Response:\n",
+      "expected": "import re\nfrom gyp.common import GypError, OrderedSet\n\ndef _FilterActionsFromExcluded(excluded_sources, actions_to_add):\n    \"\"\"Take inputs with actions attached out of the list of exclusions.\n\n    Arguments:\n      excluded_sources: list of source files not to be built.\n      actions_to_add: dict of actions keyed on source file they're attached to.\n    Returns:\n      excluded_sources with files that have actions attached removed.\n    \"\"\"\n    must_keep = OrderedSet(_FixPaths(actions_to_add.keys()))\n    return [s for s in excluded_sources if s not in must_keep]\n"
+    },
+    {
+      "task_id": "pycur-doc:0c277ecb035526b1",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python class `DateTimeSerializer` that for datetime.*, except datetime.datetime.\n### Input:\n### Response:\n",
+      "expected": "import datetime\n\nclass DateTimeSerializer(BaseSerializer):\n    \"\"\"For datetime.*, except datetime.datetime.\"\"\"\n\n    def serialize(self):\n        return repr(self.value), {\"import datetime\"}\n"
+    },
+    {
+      "task_id": "pycur-doc:79b3becb4f03198b",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `no_template_view` that a simple view that expects a GET request, and returns a rendered template\n### Input:\n### Response:\n",
+      "expected": "from django.http import HttpResponse, HttpResponseRedirect, JsonResponse\nfrom django.template.loader import render_to_string\n\ndef no_template_view(request):\n    \"A simple view that expects a GET request, and returns a rendered template\"\n    return HttpResponse(\n        \"No template used. Sample content: twice once twice. Content ends.\"\n    )\n"
+    },
+    {
+      "task_id": "pycur-doc:259d6c5b706a2759",
+      "category": "docstring_instruction",
+      "level": null,
+      "mode": "instruction",
+      "prompt": "### Instruction:\nWrite a Python function `test_fixture_disallow_marks_on_fixtures` that test that applying a mark to a fixture errors (#3364).\n### Input:\n### Response:\n",
+      "expected": "from _pytest.mark import _validate_marker_names\nfrom _pytest.mark import MarkGenerator\n\ndef test_fixture_disallow_marks_on_fixtures() -> None:\n    \"\"\"Test that applying a mark to a fixture errors (#3364).\"\"\"\n    with pytest.raises(\n        pytest.fail.Exception,\n        match=r\"Marks cannot be applied to fixtures\",\n    ):\n\n        @pytest.mark.parametrize(\"example\", [\"hello\"])\n        @pytest.mark.usefixtures(\"tmp_path\")\n        @pytest.fixture\n        def foo():\n            raise NotImplementedError()\n"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "dataset_version": "nyxo-code-python-curriculum-v1-r1",
+  "dataset_id": "2d9041ba858aa24c2fcf1b1de726e3a3",
+  "checks": {
+    "train": {
+      "split": "train",
+      "records": 62978,
+      "records_in_manifest": 62978,
+      "sha256": "5aa01929831b794c048032e9bba424477cc7906f0028c5c3dc5e9e2f7cb96883",
+      "sha256_matches_manifest": true,
+      "masked_prompts": 14427,
+      "template_prompts": 2427,
+      "counts": {
+        "task:continuation": 12000,
+        "level:None": 62602,
+        "origin:derived": 14051,
+        "task:instruction": 2051,
+        "task:explanation": 144,
+        "level:6": 65,
+        "origin:generated": 376,
+        "task:exercise": 167,
+        "level:3": 70,
+        "level:5": 71,
+        "level:1": 62,
+        "task:explain": 30,
+        "level:2": 65,
+        "level:4": 43,
+        "task:debug": 19,
+        "task:test": 7,
+        "task:project": 9,
+        "task:pretrain_code": 48551,
+        "origin:sourced": 48551
+      },
+      "token_lengths": {
+        "continuation": {
+          "count": 12000,
+          "median": 105,
+          "p90": 204,
+          "max": 256
+        },
+        "debug": {
+          "count": 19,
+          "median": 108,
+          "p90": 125,
+          "max": 138
+        },
+        "exercise": {
+          "count": 167,
+          "median": 90,
+          "p90": 154,
+          "max": 231
+        },
+        "explain": {
+          "count": 30,
+          "median": 103,
+          "p90": 149,
+          "max": 190
+        },
+        "explanation": {
+          "count": 144,
+          "median": 98,
+          "p90": 164,
+          "max": 252
+        },
+        "instruction": {
+          "count": 2051,
+          "median": 158,
+          "p90": 234,
+          "max": 256
+        },
+        "pretrain_code": {
+          "count": 48551,
+          "median": 87,
+          "p90": 193,
+          "max": 256
+        },
+        "project": {
+          "count": 9,
+          "median": 246,
+          "p90": 256,
+          "max": 256
+        },
+        "test": {
+          "count": 7,
+          "median": 180,
+          "p90": 208,
+          "max": 208
+        }
+      },
+      "failures": [],
+      "failure_count": 0,
+      "passed": true
+    },
+    "validation": {
+      "split": "validation",
+      "records": 4292,
+      "records_in_manifest": 4292,
+      "sha256": "0e06406718421563ac2138990035fb4fbb8d1d4d9590868583b6b0c744ee30ce",
+      "sha256_matches_manifest": true,
+      "masked_prompts": 293,
+      "template_prompts": 293,
+      "counts": {
+        "task:instruction": 245,
+        "level:None": 4244,
+        "origin:derived": 245,
+        "task:explanation": 24,
+        "level:1": 10,
+        "origin:generated": 48,
+        "task:explain": 2,
+        "level:2": 3,
+        "task:exercise": 18,
+        "level:3": 9,
+        "task:debug": 2,
+        "level:5": 10,
+        "level:4": 8,
+        "level:6": 8,
+        "task:test": 2,
+        "task:pretrain_code": 3999,
+        "origin:sourced": 3999
+      },
+      "token_lengths": {
+        "debug": {
+          "count": 2,
+          "median": 110,
+          "p90": 110,
+          "max": 110
+        },
+        "exercise": {
+          "count": 18,
+          "median": 102,
+          "p90": 177,
+          "max": 193
+        },
+        "explain": {
+          "count": 2,
+          "median": 163,
+          "p90": 163,
+          "max": 163
+        },
+        "explanation": {
+          "count": 24,
+          "median": 103,
+          "p90": 180,
+          "max": 217
+        },
+        "instruction": {
+          "count": 245,
+          "median": 152,
+          "p90": 231,
+          "max": 256
+        },
+        "pretrain_code": {
+          "count": 3999,
+          "median": 112,
+          "p90": 217,
+          "max": 256
+        },
+        "test": {
+          "count": 2,
+          "median": 128,
+          "p90": 128,
+          "max": 128
+        }
+      },
+      "failures": [],
+      "failure_count": 0,
+      "passed": true
+    },
+    "sample_id_overlap": [],
+    "sample_id_overlap_count": 0,
+    "shared_text_count": 0,
+    "benchmark_expected_in_train": 0,
+    "benchmark_overlap_examples": []
+  },
+  "passed": true
+}

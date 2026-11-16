@@ -1,0 +1,51 @@
+{
+  "approved_for_training": false,
+  "created_at": "2026-11-03T00:00:00+05:30",
+  "dataset_version": "phase5b-evaluation-v0.1.0",
+  "license_records": [
+    {
+      "commercial_training_permitted": true,
+      "locator": "internal://nyxo-code/original-phase5b-evaluation-fixture",
+      "modification_permitted": true,
+      "name": "Original NYXO-CODE synthetic evaluation fixture",
+      "record_id": "license-phase5b-original",
+      "redistribution_permitted": false,
+      "restrictions": [
+        "Evaluation harness validation only",
+        "Not a production corpus approval"
+      ],
+      "review_status": "approved",
+      "rights_status": "original-project-authored",
+      "version": "1.0"
+    }
+  ],
+  "manifest_id": "phase5b-evaluation-manifest-v0.1.0",
+  "owner_approval_reference": "PHASE5B-AUTHORIZED-SYNTHETIC-EVALUATION-FIXTURE",
+  "preprocessing_version": "phase5b-evaluation-0.1",
+  "purpose": "Original synthetic evaluation-only fixture for Phase 5B harness validation; not a training corpus.",
+  "schema_version": 1,
+  "sources": [
+    {
+      "acquisition_timestamp": "2026-11-03T00:00:00+05:30",
+      "content_hash": "54e6872fdef4bda16bceecd3afce9014773e446f7f454e4e90e09576dd511baf",
+      "file_or_sample_count": 8,
+      "inclusion_or_exclusion_reason": "Original project-authored fixture included for evaluation harness validation only.",
+      "language_or_modality": [
+        "English",
+        "Hindi",
+        "Hinglish",
+        "Python",
+        "evaluation"
+      ],
+      "license_record_id": "license-phase5b-original",
+      "owner_approval_reference": "PHASE5B-AUTHORIZED-SYNTHETIC-EVALUATION-FIXTURE",
+      "preprocessing_version": "phase5b-evaluation-0.1",
+      "privacy_review_status": "approved",
+      "snapshot_or_version": "phase5b-evaluation-v0.1.0",
+      "source_id": "phase5b-original-evaluation",
+      "source_locator": "configs/evaluation/phase5b_synthetic_tasks.jsonl",
+      "source_name": "Original NYXO-CODE Phase 5B synthetic evaluation tasks",
+      "status": "approved"
+    }
+  ]
+}

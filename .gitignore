@@ -1,0 +1,74 @@
+# Python and tooling
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Editors and local operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets and local configuration
+*.pem
+*.key
+*.crt
+secrets/
+credentials/
+config.local.*
+
+# Large or generated project artifacts
+datasets/raw/**
+datasets/processed/**
+datasets/manifests/**
+checkpoints/**
+experiments/**
+runs/**
+outputs/**
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.onnx
+*.tflite
+*.parquet
+*.arrow
+*.tar
+*.tar.gz
+*.zip
+*.7z
+
+# Logs and local run records
+*.log
+logs/
+tensorboard/
+
+# Studio runtime artefacts (generated corpora, checkpoints, sandboxes, logs).
+# studio/backend and studio/frontend source stay tracked.
+studio/workspace/
+studio/backend/app/db/
+studio/backend/*.db
+studio/backend/*.db-shm
+studio/backend/*.db-wal
+studio.db
+studio.db-shm
+studio.db-wal
+studio/frontend/node_modules/
+studio/frontend/dist/
+studio/frontend/.svelte-kit/
+
+# Keep directory scaffolding visible in version control when Git is adopted.
+!.gitkeep

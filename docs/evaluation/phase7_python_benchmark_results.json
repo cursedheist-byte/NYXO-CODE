@@ -1,0 +1,3868 @@
+{
+  "suite": "phase7-python-benchmark-v1",
+  "task_count": 39,
+  "categories": [
+    "algorithms",
+    "arithmetic_strings",
+    "async_python",
+    "basic_functions",
+    "classes_oop",
+    "conditions_loops",
+    "debugging",
+    "exception_handling",
+    "file_handling",
+    "lists_dicts",
+    "multi_file_projects",
+    "natural_language_instructions",
+    "recursion",
+    "refactoring",
+    "stdlib",
+    "type_hints",
+    "unit_tests"
+  ],
+  "decoding": {
+    "add_bos": false,
+    "repetition_penalty": 1.0,
+    "temperature": 0.0,
+    "max_new_tokens": 120
+  },
+  "checkpoints": [
+    {
+      "label": "phase7-cycle4-8k-d7dc30e64d3d/checkpoint_best_step_00016674",
+      "path": "studio\\workspace\\runs\\phase7-cycle4-8k-d7dc30e64d3d\\checkpoint_best_step_00016674.pt",
+      "sha256": "57c83f5b9e9f60cd8ee7fd9e5d9a0c548259f9b76757c54eb0c72acbacf3cd67",
+      "add_bos": false,
+      "repetition_penalty": 1.0,
+      "tasks": 39,
+      "non_empty": {
+        "checked": 39,
+        "passed": 37,
+        "rate": 0.9487
+      },
+      "substantive": {
+        "checked": 39,
+        "passed": 37,
+        "rate": 0.9487
+      },
+      "syntax": {
+        "checked": 39,
+        "passed": 17,
+        "rate": 0.4359
+      },
+      "expected_contained": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "first_line_match": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "exact": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "immediate_eos": {
+        "checked": 39,
+        "passed": 2,
+        "rate": 0.0513
+      },
+      "first_token_eos": {
+        "checked": 39,
+        "passed": 2,
+        "rate": 0.0513
+      },
+      "mean_eos_probability": 0.018606,
+      "mean_completion_tokens": 92.31,
+      "repetition": {
+        "checked": 39,
+        "passed": 12,
+        "rate": 0.3077
+      },
+      "mean_repeated_line_rate": 0.4394,
+      "functional_pass_rate": null,
+      "functional_unavailable_reason": "no_isolated_sandbox; generated code is not executed",
+      "categories": {
+        "algorithms": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "arithmetic_strings": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "async_python": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "basic_functions": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 1,
+            "rate": 0.3333
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 1,
+            "rate": 0.3333
+          }
+        },
+        "classes_oop": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "conditions_loops": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "debugging": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "exception_handling": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "file_handling": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "lists_dicts": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "multi_file_projects": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "natural_language_instructions": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 1,
+            "rate": 0.3333
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 1,
+            "rate": 0.3333
+          }
+        },
+        "recursion": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "refactoring": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "stdlib": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "type_hints": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "unit_tests": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "duration_seconds": 43.63,
+      "records": [
+        {
+          "task_id": "py-basic-001",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000643,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n##\n## Props\n##\n##\n\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n\n##\n##\n\n##\n##\n\n##\n\n##\n\n##\n\n\n##\n\n\n##\n\n\n\ndef get_lines(self):\n #\n\n #\n\n\n##\n\n\ndef get_lines(self)\n #\n\n #\n\n #\n\n #\n\n #\n\n\n",
+          "lines": 40,
+          "unique_line_rate": 0.125,
+          "repeated_line_rate": 0.875
+        },
+        {
+          "task_id": "py-basic-002",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.004491,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n## Prokhoot\n",
+          "lines": 20,
+          "unique_line_rate": 0.05,
+          "repeated_line_rate": 0.95
+        },
+        {
+          "task_id": "py-basic-003",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 7,
+          "eos_probability": 0.264209,
+          "first_token_is_eos": true,
+          "immediate_eos": true,
+          "completion_tokens": 0,
+          "non_empty": false,
+          "substantive": false,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "",
+          "lines": 0,
+          "unique_line_rate": null,
+          "repeated_line_rate": null
+        },
+        {
+          "task_id": "py-arith-001",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 34,
+          "eos_probability": 0.000525,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 47,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n##\ndef GetSites(Sites):\n\n  return sites\n",
+          "lines": 11,
+          "unique_line_rate": 0.3636,
+          "repeated_line_rate": 0.6364
+        },
+        {
+          "task_id": "py-arith-002",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 0.000463,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 68,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n##\nps\ndef GetSite(self):\n\n  return (\"/\", \"/\")\n",
+          "lines": 16,
+          "unique_line_rate": 0.3125,
+          "repeated_line_rate": 0.6875
+        },
+        {
+          "task_id": "py-arith-003",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 50,
+          "eos_probability": 0.000643,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 65,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n##\nps\ndef GetSites(Sites):\n\n  return sites\n",
+          "lines": 16,
+          "unique_line_rate": 0.3125,
+          "repeated_line_rate": 0.6875
+        },
+        {
+          "task_id": "py-list-001",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.00113,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\ndef GetTool(self):\n\t\t// <p> <p> <p> <p></p>\n\t*/\n\tconst getTool = get(self.props.document.document.document.document.document.document.document.document.document.document.document.document.document.document.uri.document.uri.document.uri.document.uri.uri.uri.uri.uri.uri.uri.uri.uri.uri.uri.uri.uri.uri.uri",
+          "lines": 7,
+          "unique_line_rate": 0.7143,
+          "repeated_line_rate": 0.2857
+        },
+        {
+          "task_id": "py-list-002",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000864,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\n##\n## Props\n##\ndef GetSite(self):\n  \"\"\"Returns the Site of the Site of the Site of the Site of the Site of the site.\"\"\"\n\n  return self.get_search(self.get_search(self.get_search(self.get_search(self.get_search(self.get_search(self.get_search(self.get_search(self.get_search(self.get_search(self.get",
+          "lines": 9,
+          "unique_line_rate": 0.5556,
+          "repeated_line_rate": 0.4444
+        },
+        {
+          "task_id": "py-list-003",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 32,
+          "eos_probability": 0.000475,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n\n##\n\n\ndef get_lines(str):\n \"\"\"\n##\n\ndef get_lines(str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str",
+          "lines": 33,
+          "unique_line_rate": 0.1515,
+          "repeated_line_rate": 0.8485
+        },
+        {
+          "task_id": "py-cond-001",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 57,
+          "eos_probability": 0.003435,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Provide a Filter\n## Provide a Filter\n## Provide Filter\n## Provide Filter\n## Provide Filter\n##\n\n## Provide Filter\n##\n\n\n\ndef GetFilter(self):\n    \"\"\"Get the Filter to the Filter to the Filter to the Filter to the\n    # the Filter to the Filter to the Filter to the Filter to the\n    # the Filter to the Filter to the",
+          "lines": 12,
+          "unique_line_rate": 0.5833,
+          "repeated_line_rate": 0.4167
+        },
+        {
+          "task_id": "py-cond-002",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 28,
+          "eos_probability": 0.00055,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\ndef GetBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuild",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-cond-003",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 14,
+          "eos_probability": 0.010889,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "{ offset: number; offset: number; offset: number } => {\r\n\t\tconst offset = this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset + this.offset",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-rec-001",
+          "category": "recursion",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 25,
+          "eos_probability": 0.000778,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n##\n## Props\n##\n## Props\n##\n## Props\n##\n## Props\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n\n##\n\n##\n\n\ndef get_lines(str):\n # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #",
+          "lines": 31,
+          "unique_line_rate": 0.129,
+          "repeated_line_rate": 0.871
+        },
+        {
+          "task_id": "py-rec-002",
+          "category": "recursion",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 42,
+          "eos_probability": 0.000638,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "// Find the end\n// to the end\n// to the end of the end of the end of the end\n// to the end of the end of the end of the end\n// to the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the end of the",
+          "lines": 5,
+          "unique_line_rate": 0.8,
+          "repeated_line_rate": 0.2
+        },
+        {
+          "task_id": "py-algo-001",
+          "category": "algorithms",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.001484,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n##\n## Props\n##\n## Props\n##\n##\n##\n## Props\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n\n##\n##\n##\n##\n##\n##\n\n##\n##\n\n##\n\n##\n",
+          "lines": 46,
+          "unique_line_rate": 0.0435,
+          "repeated_line_rate": 0.9565
+        },
+        {
+          "task_id": "py-algo-002",
+          "category": "algorithms",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 46,
+          "eos_probability": 0.000589,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 54,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\n## Props\n## Props\n##\ndef GetSites(sites):\n  \"\"\"Returnsites of the sites of the sites of the sites.\"\"\"\n\n  return sites\n",
+          "lines": 9,
+          "unique_line_rate": 0.5556,
+          "repeated_line_rate": 0.4444
+        },
+        {
+          "task_id": "py-oop-001",
+          "category": "classes_oop",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.000589,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def get_query(request):\n\t\t// First, this is a balance to the balance.\n\t\t// First, this is a balance to the balance to the balance.\n\t\t// First, this is a balance to the balance to the balance.\n\t\t// First, this is a balance to the balance to the balance.\n\t\t// First, this is a balance to the balance to the balance.\n\t\t//",
+          "lines": 7,
+          "unique_line_rate": 0.5714,
+          "repeated_line_rate": 0.4286
+        },
+        {
+          "task_id": "py-oop-002",
+          "category": "classes_oop",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.00125,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def get_query(self):\n\t\t// First # B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-exc-001",
+          "category": "exception_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.002706,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Provide a / #/?\n## Provide a / #/?\n## Provide\n## Provide\n## Provide\n##\n\n##\n\n\n\ndef GetSite(self):\n    \"\"\"Returnsites.\"\"\"\n    return self.get_search(self.get_search(self.get_search(self.get_search(self.get_search(self.get_search(self.get_search(self.get_search(self.get_search(self.get_search(self.get_search(",
+          "lines": 10,
+          "unique_line_rate": 0.6,
+          "repeated_line_rate": 0.4
+        },
+        {
+          "task_id": "py-exc-002",
+          "category": "exception_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000964,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 36,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\n## Props\ndef GetSite(self):\n  return self.get_search(self.input)\n",
+          "lines": 6,
+          "unique_line_rate": 0.5,
+          "repeated_line_rate": 0.5
+        },
+        {
+          "task_id": "py-file-001",
+          "category": "file_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000442,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 16,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def get_lines(request):\n  return get_lines(request)\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-file-002",
+          "category": "file_handling",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 0.000409,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\ndef GetTool(self):\n\t\t// First # type: ignore\n\t// First # type: ignore\n\t// First # type: ignore\n\t// FirstType: ignore\n\t// FirstType: ignore\n\t// FirstType: ignore\n\t// FirstType: ignore\n\t// FirstType: ignore\n\t// FirstType: ignore\n\t// FirstType: ignore\n\t// FirstType: ignore\n\t// FirstType: ignore\n\t//",
+          "lines": 17,
+          "unique_line_rate": 0.2941,
+          "repeated_line_rate": 0.7059
+        },
+        {
+          "task_id": "py-std-001",
+          "category": "stdlib",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000462,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\ndef GetSite(self):\n  \"\"\"Returns the Site of the Site of the Site of the Site of the Site of the Site of the\n  the Site of the Site of the Site of the Site of the Site of the\n  the Site of the Site of the Site of the Site of the Site of the Site of the Site of the\n  the Site of the Site of the Site of the Site of the Site of the Site",
+          "lines": 7,
+          "unique_line_rate": 0.8571,
+          "repeated_line_rate": 0.1429
+        },
+        {
+          "task_id": "py-std-002",
+          "category": "stdlib",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 0.000614,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\ndef GetBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuildBuild",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-types-001",
+          "category": "type_hints",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 35,
+          "eos_probability": 0.001405,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\n## Props\n## Props\n## Props\ndef GetSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+          "lines": 7,
+          "unique_line_rate": 0.2857,
+          "repeated_line_rate": 0.7143
+        },
+        {
+          "task_id": "py-types-002",
+          "category": "type_hints",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 27,
+          "eos_probability": 0.000951,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 11,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def GetSite(self): return \";\n",
+          "lines": 1,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-async-001",
+          "category": "async_python",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.000496,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Provide the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following following the following the following the following the following the following following the following the following the following the following following the following the following following the following following the following the following the following following the following the following following the following following the following the following following the following following the following following the following following following the following following the following following the following",
+          "lines": 1,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-async-002",
+          "category": "async_python",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000687,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def get_result(result):\n\t\t// Find the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to the result to",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-debug-001",
+          "category": "debugging",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 60,
+          "eos_probability": 0.007244,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n##ps\nps\n## Props\nps\n##",
+          "lines": 32,
+          "unique_line_rate": 0.125,
+          "repeated_line_rate": 0.875
+        },
+        {
+          "task_id": "py-debug-002",
+          "category": "debugging",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 44,
+          "eos_probability": 0.002699,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n##\n## Props\n## Props\n## Props\n##\n## Props\n## Props\n##\nps\ndef test(self):\n    \"\"\"Site # Site #\n\n    return self",
+          "lines": 31,
+          "unique_line_rate": 0.1935,
+          "repeated_line_rate": 0.8065
+        },
+        {
+          "task_id": "py-refactor-001",
+          "category": "refactoring",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 59,
+          "eos_probability": 0.044472,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 84,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n## Props\nps\ndef test(self):\n    \"\"\"Site of the test.\"\"\"\n    return value\n",
+          "lines": 20,
+          "unique_line_rate": 0.25,
+          "repeated_line_rate": 0.75
+        },
+        {
+          "task_id": "py-refactor-002",
+          "category": "refactoring",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 50,
+          "eos_probability": 0.001663,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Provide the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following following the following the following the following following the following the following the following the following following",
+          "lines": 1,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-test-001",
+          "category": "unit_tests",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 32,
+          "eos_probability": 0.000258,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Props\n## Props\n## Props\n## Props\n## Props\n## Props\n##Site\n##Site\n##Site\n##Site\n##Site\n##Site\n##Site\n##Site\n##Site\n##Site\n##Site\n##Siteite\n##Site\n##Siteite\n##Siteite\n##Siteite\n##Siteite\n##Siteite\n##Siteite\n##Siteite\n##Siteiteite\n##S",
+          "lines": 28,
+          "unique_line_rate": 0.1786,
+          "repeated_line_rate": 0.8214
+        },
+        {
+          "task_id": "py-test-002",
+          "category": "unit_tests",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 41,
+          "eos_probability": 0.001638,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 73,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Prompt #\n## Prompt #\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n\n##\n\n##\n\n##\n\n\ndef get_lines(self):\n    return get_lines(self.get_lines())\n",
+          "lines": 23,
+          "unique_line_rate": 0.1739,
+          "repeated_line_rate": 0.8261
+        },
+        {
+          "task_id": "py-project-001",
+          "category": "multi_file_projects",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.000202,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 15,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def GetScript(request):\n  return get_script(request)\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-project-002",
+          "category": "multi_file_projects",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 49,
+          "eos_probability": 0.000206,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 11,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def get_source(source):\n  return source\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-nl-001",
+          "category": "natural_language_instructions",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 40,
+          "eos_probability": 0.000939,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n\n##\n##\n\n##\n\n##\n\n##\n\n##\n\n##\n##\n##\n\n##\n##\n\n##\n##\n##\n\n##\n##\n\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n##\n",
+          "lines": 55,
+          "unique_line_rate": 0.0182,
+          "repeated_line_rate": 0.9818
+        },
+        {
+          "task_id": "py-nl-002",
+          "category": "natural_language_instructions",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000477,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "// ###\n## ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-nl-003",
+          "category": "natural_language_instructions",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 9,
+          "eos_probability": 0.363045,
+          "first_token_is_eos": true,
+          "immediate_eos": true,
+          "completion_tokens": 0,
+          "non_empty": false,
+          "substantive": false,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "",
+          "lines": 0,
+          "unique_line_rate": null,
+          "repeated_line_rate": null
+        }
+      ]
+    },
+    {
+      "label": "phase7-cycle4-8k-d7dc30e64d3d/checkpoint_final",
+      "path": "studio\\workspace\\runs\\phase7-cycle4-8k-d7dc30e64d3d\\checkpoint_final.pt",
+      "sha256": "94721500d919f296d86632ec6437fd6be5ca26e0559da203f2984a9938682a0d",
+      "add_bos": false,
+      "repetition_penalty": 1.0,
+      "tasks": 39,
+      "non_empty": {
+        "checked": 39,
+        "passed": 37,
+        "rate": 0.9487
+      },
+      "substantive": {
+        "checked": 39,
+        "passed": 37,
+        "rate": 0.9487
+      },
+      "syntax": {
+        "checked": 39,
+        "passed": 21,
+        "rate": 0.5385
+      },
+      "expected_contained": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "first_line_match": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "exact": {
+        "checked": 39,
+        "passed": 0,
+        "rate": 0.0
+      },
+      "immediate_eos": {
+        "checked": 39,
+        "passed": 2,
+        "rate": 0.0513
+      },
+      "first_token_eos": {
+        "checked": 39,
+        "passed": 2,
+        "rate": 0.0513
+      },
+      "mean_eos_probability": 0.014661,
+      "mean_completion_tokens": 82.28,
+      "repetition": {
+        "checked": 39,
+        "passed": 23,
+        "rate": 0.5897
+      },
+      "mean_repeated_line_rate": 0.2283,
+      "functional_pass_rate": null,
+      "functional_unavailable_reason": "no_isolated_sandbox; generated code is not executed",
+      "categories": {
+        "algorithms": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "arithmetic_strings": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "async_python": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "basic_functions": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 1,
+            "rate": 0.3333
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 1,
+            "rate": 0.3333
+          }
+        },
+        "classes_oop": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "conditions_loops": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "debugging": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "exception_handling": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "file_handling": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "lists_dicts": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 3,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "multi_file_projects": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "natural_language_instructions": {
+          "tasks": 3,
+          "non_empty": {
+            "checked": 3,
+            "passed": 2,
+            "rate": 0.6667
+          },
+          "syntax": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 3,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 3,
+            "passed": 1,
+            "rate": 0.3333
+          }
+        },
+        "recursion": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "refactoring": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "stdlib": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "type_hints": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 1,
+            "rate": 0.5
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        },
+        "unit_tests": {
+          "tasks": 2,
+          "non_empty": {
+            "checked": 2,
+            "passed": 2,
+            "rate": 1.0
+          },
+          "syntax": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "expected_contained": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          },
+          "immediate_eos": {
+            "checked": 2,
+            "passed": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "duration_seconds": 45.86,
+      "records": [
+        {
+          "task_id": "py-basic-001",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000802,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Prompt\n## Prompt\n\ndef get_lines(\n):\n  return (\n    <\n    title=\"A string of the following a line line line line line\n    <input type=\"text\" content=\"\\n\"\n)\ndef test_lines(lines):\n    \"\"\"\n    :returns:\n      \"\"\"\n    :returns:\n        \"\"\"\n    :returns:\n        \"\"\"\n    :returns:\n        \"\"\"\n    :returns:\n        \"\"\"\n    :returns:\n        \"\"\"\n    :returns:\n        \"\"\"\n    :returns:\n        \"\"\"\n    :returns:\n        \"\"\"\n    :returns:\n        \"\"\"\n   ",
+          "lines": 31,
+          "unique_line_rate": 0.3548,
+          "repeated_line_rate": 0.6452
+        },
+        {
+          "task_id": "py-basic-002",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.003753,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n\n## Projects\n\n\n## Projects\n\n\n## Projects\n\n\n## Projects",
+          "lines": 25,
+          "unique_line_rate": 0.04,
+          "repeated_line_rate": 0.96
+        },
+        {
+          "task_id": "py-basic-003",
+          "category": "basic_functions",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 7,
+          "eos_probability": 0.113033,
+          "first_token_is_eos": true,
+          "immediate_eos": true,
+          "completion_tokens": 0,
+          "non_empty": false,
+          "substantive": false,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "",
+          "lines": 0,
+          "unique_line_rate": null,
+          "repeated_line_rate": null
+        },
+        {
+          "task_id": "py-arith-001",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 34,
+          "eos_probability": 0.000764,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": " * @param line - The following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following following the following the following the following the following the following the following the following following the following the following the following the following following the following the following following the following the following the following following the following the following the following following the following the following following the following following the following the following following the following following the following following the following following the following the following following the following following the following the following following",
+          "lines": 1,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-arith-002",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 0.000708,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n\n## Projects\n\n\n## Projects\n\n\n## Projects\n\n\n\n}:\n\n\n\n}:\n\n\n\n\n}:\n\n\n\n}:\n\n\n\n\n\n:\n\n}:\n\n:\n\n:\n:\n\n:\n:\n:\n:\n:",
+          "lines": 29,
+          "unique_line_rate": 0.1034,
+          "repeated_line_rate": 0.8966
+        },
+        {
+          "task_id": "py-arith-003",
+          "category": "arithmetic_strings",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 50,
+          "eos_probability": 0.000575,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\t// ###\n\t// ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-list-001",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.001715,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Prompt for the following for the following the following the following the following the following the following the following the following the following the following following the following the following following the following following the following following the following following the following following the following following the following following the following following the following following following the following following following the following following following the following following following the following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following following",
+          "lines": 1,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-list-002",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.001564,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Prompt for the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following following the following the following the following the following following the following following the following the following the following following the following the following following the following following the following the following following the following following the following the following following the following following the following following following the following the following following following the following the following following the following following following the",
+          "lines": 1,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-list-003",
+          "category": "lists_dicts",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 32,
+          "eos_probability": 0.000644,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 71,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": " * @param summary\n\tinline: The summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary.\n */\nfunction summary(summary: string, summary: string): string {\n\treturn summary.replace(/\\s+/g, ' ' ');\n}\n",
+          "lines": 6,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-cond-001",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 57,
+          "eos_probability": 0.004161,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 16,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def get_response(request):\n  return get_response(request)\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-cond-002",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "instruction",
+          "prompt_tokens": 28,
+          "eos_probability": 0.001049,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 20,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Prompt\ndef get_lines(parser):\n  return get_lines(parser)\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-cond-003",
+          "category": "conditions_loops",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 14,
+          "eos_probability": 0.115094,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 79,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "{\n    for (let i = 0; i < 5; i++) {\n        const value = Math.floor(Math.floor(i + 1), 0);\n        if (value > 0) return value;\n        if (value > 0) return value;\n        if (value > 0) return value;\n        return value;\n    }\n    return value;\n",
+          "lines": 9,
+          "unique_line_rate": 0.6667,
+          "repeated_line_rate": 0.3333
+        },
+        {
+          "task_id": "py-rec-001",
+          "category": "recursion",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 25,
+          "eos_probability": 0.001538,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 14,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\ndef get_lines(n):\n  return n.lines\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-rec-002",
+          "category": "recursion",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 42,
+          "eos_probability": 0.000783,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": " * @param n - The following a positive\n * @param n - The range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range of the range",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-algo-001",
+          "category": "algorithms",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 37,
+          "eos_probability": 0.001754,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n\ndef test_squot(self):\n\n  \"\"\"Testing the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following",
+          "lines": 15,
+          "unique_line_rate": 0.2,
+          "repeated_line_rate": 0.8
+        },
+        {
+          "task_id": "py-algo-002",
+          "category": "algorithms",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 46,
+          "eos_probability": 0.001113,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Projects\n\ndef GetScript(request):\n  \"\"\"Return the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-oop-001",
+          "category": "classes_oop",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.000992,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Projects\n\ndef get_prep_class(context):\n  return context\n\n  def get_prep_class(self):\n    return \"custom\"\n\n  def get_prep_class(self):\n    return \"custom\"\n\n  def get_prep_class(self):\n    return \"custom\"\n\n  def get_prep_class(self):\n    return \"custom\"\n\n  def get_prep_class(self):\n    return \"custom\"\n\n  def get_prep_class(self):\n    return \"custom\"\n\n  def get_prep",
+          "lines": 16,
+          "unique_line_rate": 0.375,
+          "repeated_line_rate": 0.625
+        },
+        {
+          "task_id": "py-oop-002",
+          "category": "classes_oop",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.002975,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "class CustomAgent(GenericTabularInline):\n\n  def __init__(self, context):\n    super().__init__(\"--woofé\", context)\n    self.context = context\n\n    def __str__(self):\n        return self.context\n\n    def __str__(self):\n        return self.context\n\n    def __str__(self):\n        return self.context\n\n    def __str__(self):\n        return self.context\n\n    def __str__(self):\n        return self.context\n\n    def __str__(self):\n        return self.context\n\n    def __str__(self):\n        return",
+          "lines": 18,
+          "unique_line_rate": 0.3889,
+          "repeated_line_rate": 0.6111
+        },
+        {
+          "task_id": "py-exc-001",
+          "category": "exception_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.004215,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 22,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def get_absolute_url(request):\n    return get_absolute_url(request)\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-exc-002",
+          "category": "exception_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.001946,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 17,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\ndef get_input(input):\n  return input.get(\"input\")\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-file-001",
+          "category": "file_handling",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000958,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Prompt # - .*\n\t*\n\t*\n\t*\n\t*\n\t*\n\t*\n\t*\n\t*\n\t*\n\t*\n\t*\n\t*\n\t*\n\t* @*\n\t* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @* @*",
+          "lines": 16,
+          "unique_line_rate": 0.25,
+          "repeated_line_rate": 0.75
+        },
+        {
+          "task_id": "py-file-002",
+          "category": "file_handling",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 0.000682,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 23,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Projects\n\ndef get_lines(request):\n  return get_lines(request.lines)\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-std-001",
+          "category": "stdlib",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 33,
+          "eos_probability": 0.000946,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 23,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\ndef get_prompt_lines(request):\n  return get_prompt_lines(request.lines)\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-std-002",
+          "category": "stdlib",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 31,
+          "eos_probability": 0.001532,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Projects\n\ndef get_all_all_all_all_all_all_all(\n    self,\n    context: RequestContext,\n    context: RequestContext\n) -> GeneratorContext:\n\n  def get_all_all_all_all_all_all_all(self):\n    return context.all_all_all_all_all_all_all(self.all_all_all_all_all_all)\n\n  def get_all_all_all_all(self):\n    return get_all_all_all_all",
+          "lines": 10,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-types-001",
+          "category": "type_hints",
+          "level": 2,
+          "mode": "instruction",
+          "prompt_tokens": 35,
+          "eos_probability": 0.000936,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\t// ###\n\t// ###\n\t// ### ###\n\t// ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ",
+          "lines": 4,
+          "unique_line_rate": 0.75,
+          "repeated_line_rate": 0.25
+        },
+        {
+          "task_id": "py-types-002",
+          "category": "type_hints",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 27,
+          "eos_probability": 0.002282,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 17,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\ndef get_lines(parser):\n  return get_lines(parser)\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-async-001",
+          "category": "async_python",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 43,
+          "eos_probability": 0.001314,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n## Projects\n\n## Projects\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n## Projects\n\n\n## Projects\n\n## Projects\n\n## Projects\n",
+          "lines": 26,
+          "unique_line_rate": 0.0385,
+          "repeated_line_rate": 0.9615
+        },
+        {
+          "task_id": "py-async-002",
+          "category": "async_python",
+          "level": 3,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.00209,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 16,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def get_response(request):\n    return get_response(request)\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-debug-001",
+          "category": "debugging",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 60,
+          "eos_probability": 0.008477,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Prompt for the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following",
+          "lines": 1,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-debug-002",
+          "category": "debugging",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 44,
+          "eos_probability": 0.006898,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 28,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\ndef get_lines(parser):\n  \"\"\"An Intite for the given line.\"\"\"\n  return get_lines(parser)\n",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-refactor-001",
+          "category": "refactoring",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 59,
+          "eos_probability": 0.041084,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Prompt for the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following",
+          "lines": 1,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-refactor-002",
+          "category": "refactoring",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 50,
+          "eos_probability": 0.002504,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Prompt for the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following",
+          "lines": 1,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-test-001",
+          "category": "unit_tests",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 32,
+          "eos_probability": 0.000618,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\ndef test_add_class(self):\n  \"\"\"Test of the add_class.\"\"\"\n\n  def test_add_class(self):\n    \"\"\"Test add_class() to the add_class.\"\"\"\n    self.add_class(\n        self.add_class(class=class, name=\"test_add_class\", parent=\"test_add_class\", parent=\"test_add_class\"\n    )\n    self.add_class(class, class=class, parent=\"test_add_class\")\n    self.add_class(class, class=",
+          "lines": 9,
+          "unique_line_rate": 0.8889,
+          "repeated_line_rate": 0.1111
+        },
+        {
+          "task_id": "py-test-002",
+          "category": "unit_tests",
+          "level": 5,
+          "mode": "instruction",
+          "prompt_tokens": 41,
+          "eos_probability": 0.00205,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Prompt # type:\n\t_even: (2: any, 3: int)\n\t_even: (2: any)\n\t_even: (2: any)\n\t_even: (2: any)\n)\n\t_even: (2: any)\n\t_even: (2: any)\n\t_even: (2: any)\n\t_even: (2: any)\n\t_even: (2: any)\n\t_even: (2:",
+          "lines": 12,
+          "unique_line_rate": 0.4167,
+          "repeated_line_rate": 0.5833
+        },
+        {
+          "task_id": "py-project-001",
+          "category": "multi_file_projects",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 38,
+          "eos_probability": 0.000466,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 18,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def get_script_url(context):\n  return context.get('script')\n",
+          "lines": 2,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-project-002",
+          "category": "multi_file_projects",
+          "level": 6,
+          "mode": "instruction",
+          "prompt_tokens": 49,
+          "eos_probability": 0.000285,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": true,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "def get_lines(parser):\n  \"\"\"Return the lines to the line.\"\"\"\n\n  def __init__(self, context):\n    self.context = parser.get_context(context)\n    self.context.parser = context\n\n    def __str__(self):\n        return self.context\n\n    def __str__(self):\n        return self.context\n\n    def __str__(self):\n        return self.context\n\n    def __str__(self):\n        return self.context\n\n    def __str__(self):\n        return self.context\n\n    def __str__(self):\n        return self.context\n\n   ",
+          "lines": 17,
+          "unique_line_rate": 0.4118,
+          "repeated_line_rate": 0.5882
+        },
+        {
+          "task_id": "py-nl-001",
+          "category": "natural_language_instructions",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 40,
+          "eos_probability": 0.000826,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 120,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "## Prokhoot\n\t// Albulates a bug\n\t// Albulates a bug for the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following the following following the following the following the following following the following the following the following the following the following the following following the following the following the following following the following the following the following",
+          "lines": 3,
+          "unique_line_rate": 1.0,
+          "repeated_line_rate": 0.0
+        },
+        {
+          "task_id": "py-nl-002",
+          "category": "natural_language_instructions",
+          "level": 4,
+          "mode": "instruction",
+          "prompt_tokens": 30,
+          "eos_probability": 0.000567,
+          "first_token_is_eos": false,
+          "immediate_eos": false,
+          "completion_tokens": 85,
+          "non_empty": true,
+          "substantive": true,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "\n * @param {string} prompt\n */\nfunction getSentence(prompt) {\n  return prompt.replace(\n\t\t\t'<span class=\"prompt\">',\n\t\t\t'<span class=\"prompt\">',\n\t\t\t'<span class=\"prompt\">',\n\t\t\t'<span class=\"prompt\">',\n\t\t\t'<span class=\"prompt\">',\n\t\t\t'\n\t\t);\n}\n",
+          "lines": 12,
+          "unique_line_rate": 0.6667,
+          "repeated_line_rate": 0.3333
+        },
+        {
+          "task_id": "py-nl-003",
+          "category": "natural_language_instructions",
+          "level": 1,
+          "mode": "completion",
+          "prompt_tokens": 9,
+          "eos_probability": 0.238073,
+          "first_token_is_eos": true,
+          "immediate_eos": true,
+          "completion_tokens": 0,
+          "non_empty": false,
+          "substantive": false,
+          "syntax_valid": false,
+          "expected_contained": false,
+          "first_line_match": false,
+          "exact": false,
+          "completion": "",
+          "lines": 0,
+          "unique_line_rate": null,
+          "repeated_line_rate": null
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "label": "phase7-cycle3-8k-f169f5781ea5/checkpoint_final",
+    "path": "studio\\workspace\\runs\\phase7-cycle3-8k-f169f5781ea5\\checkpoint_final.pt",
+    "sha256": "0333c12deb6e7fb6f730a77485f27b26f5ba8cf9b35a5a115948777842d9c12b",
+    "add_bos": false,
+    "repetition_penalty": 1.0,
+    "tasks": 39,
+    "non_empty": {
+      "checked": 39,
+      "passed": 39,
+      "rate": 1.0
+    },
+    "substantive": {
+      "checked": 39,
+      "passed": 37,
+      "rate": 0.9487
+    },
+    "syntax": {
+      "checked": 39,
+      "passed": 5,
+      "rate": 0.1282
+    },
+    "expected_contained": {
+      "checked": 39,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "first_line_match": {
+      "checked": 39,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "exact": {
+      "checked": 39,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "immediate_eos": {
+      "checked": 39,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "first_token_eos": {
+      "checked": 39,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "mean_eos_probability": 0.094526,
+    "mean_completion_tokens": 68.21,
+    "repetition": {
+      "checked": 39,
+      "passed": 36,
+      "rate": 0.9231
+    },
+    "mean_repeated_line_rate": 0.0586,
+    "functional_pass_rate": null,
+    "functional_unavailable_reason": "no_isolated_sandbox; generated code is not executed",
+    "categories": {
+      "algorithms": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "arithmetic_strings": {
+        "tasks": 3,
+        "non_empty": {
+          "checked": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "async_python": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "basic_functions": {
+        "tasks": 3,
+        "non_empty": {
+          "checked": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "classes_oop": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "conditions_loops": {
+        "tasks": 3,
+        "non_empty": {
+          "checked": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "debugging": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "exception_handling": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "file_handling": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "lists_dicts": {
+        "tasks": 3,
+        "non_empty": {
+          "checked": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "multi_file_projects": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 2,
+          "passed": 1,
+          "rate": 0.5
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "natural_language_instructions": {
+        "tasks": 3,
+        "non_empty": {
+          "checked": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 3,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "recursion": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "refactoring": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "stdlib": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "type_hints": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "unit_tests": {
+        "tasks": 2,
+        "non_empty": {
+          "checked": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "syntax": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "expected_contained": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "immediate_eos": {
+          "checked": 2,
+          "passed": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "duration_seconds": 34.09,
+    "records": [
+      {
+        "task_id": "py-basic-001",
+        "category": "basic_functions",
+        "level": 1,
+        "mode": "instruction",
+        "prompt_tokens": 30,
+        "eos_probability": 0.063173,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 94,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `--userns` option to `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine`",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-basic-002",
+        "category": "basic_functions",
+        "level": 1,
+        "mode": "instruction",
+        "prompt_tokens": 43,
+        "eos_probability": 0.074329,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 75,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new command, the `podman machine` command now supports a new command, the `podman machine` command now supports a new command, the `podman machine` command now supports a new command, the `podman machine` command now supports a new command, the `podman machine` command now supports a new command.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-basic-003",
+        "category": "basic_functions",
+        "level": 1,
+        "mode": "completion",
+        "prompt_tokens": 7,
+        "eos_probability": 0.12226,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 8,
+        "non_empty": true,
+        "substantive": false,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "def f(name):\n    pass\n",
+        "lines": 2,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-arith-001",
+        "category": "arithmetic_strings",
+        "level": 1,
+        "mode": "instruction",
+        "prompt_tokens": 34,
+        "eos_probability": 0.077725,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 81,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-arith-002",
+        "category": "arithmetic_strings",
+        "level": 1,
+        "mode": "instruction",
+        "prompt_tokens": 31,
+        "eos_probability": 0.073156,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 74,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `data` is the `data` object. The `data` object is the value of the data object. The `data` object is the value of the data object.\n- **The data type is the data type.** The data type is the value of the data type, and the data type is the value of the data type.",
+        "lines": 2,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-arith-003",
+        "category": "arithmetic_strings",
+        "level": 1,
+        "mode": "instruction",
+        "prompt_tokens": 50,
+        "eos_probability": 0.113295,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 87,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new option, the `podman machine` command now supports a new option, `podman machine` command, `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine`",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-list-001",
+        "category": "lists_dicts",
+        "level": 2,
+        "mode": "instruction",
+        "prompt_tokens": 37,
+        "eos_probability": 0.074465,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 115,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `data` option is the `data` option to `data` option to `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data` and `data`",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-list-002",
+        "category": "lists_dicts",
+        "level": 2,
+        "mode": "instruction",
+        "prompt_tokens": 30,
+        "eos_probability": 0.082744,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 49,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a non-interactive command, the command now supports a non-interactive command, and the command now supports a non-interactive command, and the command now supports a non-interactive command.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-list-003",
+        "category": "lists_dicts",
+        "level": 2,
+        "mode": "instruction",
+        "prompt_tokens": 32,
+        "eos_probability": 0.102518,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 86,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new command, the `podman machine` command now supports a new command, `podman machine` command now supports a new command, `--user-command` command, `--user-command` and `--user-command` and `--user-command` and `--user-command` and `--user-command` and `--user-command` and `--user-command`",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-cond-001",
+        "category": "conditions_loops",
+        "level": 1,
+        "mode": "instruction",
+        "prompt_tokens": 57,
+        "eos_probability": 0.131762,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 54,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new command, and the `podman machine` command now supports a new command, and the `podman machine` command now supports a new command, and the `podman machine` command now supports a new command.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-cond-002",
+        "category": "conditions_loops",
+        "level": 1,
+        "mode": "instruction",
+        "prompt_tokens": 28,
+        "eos_probability": 0.099603,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 109,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `--user-name` option to `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine`",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-cond-003",
+        "category": "conditions_loops",
+        "level": 1,
+        "mode": "completion",
+        "prompt_tokens": 14,
+        "eos_probability": 0.139917,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 120,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n# The last line is the last line\n# the last line is the last line\n# end of range\n# the last line is the last line\n# end of the line line\n# end of the line line\n# end of the line line\n# end of the line line\n# end\n# end\n# end\n# end\n# end\n# end\n# end\n# end\n# end\n# end\n# end\n# end\n# end\n# end\n# end\n# end\n# end\n# end\n\n# end\n\n",
+        "lines": 27,
+        "unique_line_rate": 0.1852,
+        "repeated_line_rate": 0.8148
+      },
+      {
+        "task_id": "py-rec-001",
+        "category": "recursion",
+        "level": 2,
+        "mode": "instruction",
+        "prompt_tokens": 25,
+        "eos_probability": 0.066058,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 113,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `--user-name` option to `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine`",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-rec-002",
+        "category": "recursion",
+        "level": 2,
+        "mode": "instruction",
+        "prompt_tokens": 42,
+        "eos_probability": 0.083336,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 36,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `output` output of the output of the output of the output of the output of the output of the output of the output of the output of the output.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-algo-001",
+        "category": "algorithms",
+        "level": 4,
+        "mode": "instruction",
+        "prompt_tokens": 37,
+        "eos_probability": 0.082941,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 44,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a sorted command, and the `podman machine` command now supports a sorted command, and the `podman machine` command now supports a sorted command.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-algo-002",
+        "category": "algorithms",
+        "level": 4,
+        "mode": "instruction",
+        "prompt_tokens": 46,
+        "eos_probability": 0.105226,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 43,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a non-interactive command, and the `podman machine` command now supports a non-interactive command, and the command now supports a non-interactive command.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-oop-001",
+        "category": "classes_oop",
+        "level": 3,
+        "mode": "instruction",
+        "prompt_tokens": 38,
+        "eos_probability": 0.103432,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 43,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `get` method is a `get` method, so the connection is a `get` method is a `get` method. The `get` method is a `get` method.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-oop-002",
+        "category": "classes_oop",
+        "level": 3,
+        "mode": "instruction",
+        "prompt_tokens": 38,
+        "eos_probability": 0.109474,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 63,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new command, and the `podman machine` command now supports a new command, and the `podman machine` command now supports a new command, and the `podman machine` command now supports a new command, and the command now supports a new command.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-exc-001",
+        "category": "exception_handling",
+        "level": 2,
+        "mode": "instruction",
+        "prompt_tokens": 38,
+        "eos_probability": 0.069853,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 81,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new command, the `podman machine` command now supports a new command, the `podman machine` command now supports a new command, the `podman machine` command now supports a new command, the `podman machine` command now supports a new command, the `--user` command now supports a new command, the command command would be created.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-exc-002",
+        "category": "exception_handling",
+        "level": 2,
+        "mode": "instruction",
+        "prompt_tokens": 33,
+        "eos_probability": 0.111135,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 71,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- `query-engine/connector-test-kit-rs/query-engine-tests/tests/tests/queries/filters/json_filters.rs` › `queries::filters::json_filters::json_filters::json_filters` — Prisma 8 has no `json` string — Prisma 8 has no `json` string",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-file-001",
+        "category": "file_handling",
+        "level": 2,
+        "mode": "instruction",
+        "prompt_tokens": 33,
+        "eos_probability": 0.090448,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 60,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `output` output is the output of the output of the output, and the output of the output, and the output of the output of the output.\n- **The output output is the output of the output of the output of the output of the output of the output.",
+        "lines": 2,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-file-002",
+        "category": "file_handling",
+        "level": 6,
+        "mode": "instruction",
+        "prompt_tokens": 31,
+        "eos_probability": 0.088579,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 67,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new command, the `podman machine` command now supports a new command, the command now supports a new command, the command now supports a new command, the command command, the command will be created with a command, the command command, the command command will be created.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-std-001",
+        "category": "stdlib",
+        "level": 3,
+        "mode": "instruction",
+        "prompt_tokens": 33,
+        "eos_probability": 0.115785,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 80,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman create` command now supports the `podman create` command now supports the `podman create` command now supports the `podman create` command now supports the `podman create` command now supports the `podman create` command now supports the `podman create` command now supports the `podman create` command now supports the `--user` command now supports the `--user` command.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-std-002",
+        "category": "stdlib",
+        "level": 3,
+        "mode": "instruction",
+        "prompt_tokens": 31,
+        "eos_probability": 0.094103,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 83,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `--user-containers` command now supports a new option, `--user-containers` command now supports a new option.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-types-001",
+        "category": "type_hints",
+        "level": 2,
+        "mode": "instruction",
+        "prompt_tokens": 35,
+        "eos_probability": 0.089729,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 90,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a `podman machine` command now supports a `podman machine` command now supports a `podman machine` command now supports a `podman machine` command now supports a `podman machine` command now supports a `podman machine` command now supports a `podman machine` command now supports a `podman machine` command now supports a `podman machine` command now supports a `podman machine` command.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-types-002",
+        "category": "type_hints",
+        "level": 3,
+        "mode": "instruction",
+        "prompt_tokens": 27,
+        "eos_probability": 0.09591,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 120,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The data-in-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-data-",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-async-001",
+        "category": "async_python",
+        "level": 3,
+        "mode": "instruction",
+        "prompt_tokens": 43,
+        "eos_probability": 0.093471,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 51,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `cache` hook is the server-side `cache` hook, so the server is the server-side `cache` hook.\n- **No-side:** `cache` is the server-side `cache` hook.",
+        "lines": 2,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-async-002",
+        "category": "async_python",
+        "level": 3,
+        "mode": "instruction",
+        "prompt_tokens": 30,
+        "eos_probability": 0.123439,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 107,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new option, `podman machine` command now supports a new option, `--user-name` option to `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine`",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-debug-001",
+        "category": "debugging",
+        "level": 5,
+        "mode": "instruction",
+        "prompt_tokens": 60,
+        "eos_probability": 0.123845,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 16,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": true,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n```python\nfrom typing import TYPE_CHECKING\n```\n",
+        "lines": 3,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-debug-002",
+        "category": "debugging",
+        "level": 5,
+        "mode": "instruction",
+        "prompt_tokens": 44,
+        "eos_probability": 0.046509,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 49,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": true,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n```python\n```\nfrom typing import typing\n```\n\n```python\n```\n```python\n```\n```python\n```\n```python\n```\n```python\n```\n```\n\n```python\n```\n```\n",
+        "lines": 18,
+        "unique_line_rate": 0.1667,
+        "repeated_line_rate": 0.8333
+      },
+      {
+        "task_id": "py-refactor-001",
+        "category": "refactoring",
+        "level": 5,
+        "mode": "instruction",
+        "prompt_tokens": 59,
+        "eos_probability": 0.158737,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 17,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": true,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n```python\ndef check(value: int):\n    return value\n```\n",
+        "lines": 4,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-refactor-002",
+        "category": "refactoring",
+        "level": 5,
+        "mode": "instruction",
+        "prompt_tokens": 50,
+        "eos_probability": 0.149613,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 11,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": true,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n```python\nfrom typing import Literal\n```\n",
+        "lines": 3,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-test-001",
+        "category": "unit_tests",
+        "level": 5,
+        "mode": "instruction",
+        "prompt_tokens": 32,
+        "eos_probability": 0.070347,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 74,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman run` command now supports a `podman run` command now supports a `podman run` command now supports a `podman run` command now supports a `podman run` command now supports a command command, `--no-run` command, `--no-run` command now, `--no-run` to the `--run` command.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-test-002",
+        "category": "unit_tests",
+        "level": 5,
+        "mode": "instruction",
+        "prompt_tokens": 41,
+        "eos_probability": 0.082174,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 59,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman run` command now supports a new option, `podman run` command now supports a new option, `podman run` command now supports a new option, `podman run` command now supports a new option, `podman run` command now supports a new option.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-project-001",
+        "category": "multi_file_projects",
+        "level": 6,
+        "mode": "instruction",
+        "prompt_tokens": 38,
+        "eos_probability": 0.108846,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 107,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman build` command now supports a new option, `podman build` command now supports a new option, `podman build` command now supports a new option, `podman build` command, `podman build` and `podman build` and `podman build` and `podman build` and `podman build` and `podman build` and `podman build` and `podman build` and `podman build` and `podman build` and `podman build` and `podman build` and `podman build`",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-project-002",
+        "category": "multi_file_projects",
+        "level": 6,
+        "mode": "instruction",
+        "prompt_tokens": 49,
+        "eos_probability": 0.032413,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 37,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": true,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "```\n\n### `config.json`\n\n```py\n```\n\n```py\n```py\n```\nfrom . import (\n```py\n```\n```\n",
+        "lines": 11,
+        "unique_line_rate": 0.3636,
+        "repeated_line_rate": 0.6364
+      },
+      {
+        "task_id": "py-nl-001",
+        "category": "natural_language_instructions",
+        "level": 4,
+        "mode": "instruction",
+        "prompt_tokens": 40,
+        "eos_probability": 0.070443,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 70,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option.",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-nl-002",
+        "category": "natural_language_instructions",
+        "level": 4,
+        "mode": "instruction",
+        "prompt_tokens": 30,
+        "eos_probability": 0.091555,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 109,
+        "non_empty": true,
+        "substantive": true,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\n- **The `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `podman machine` command now supports a new option, `--user-name` option to `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine` and `podman machine`",
+        "lines": 1,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      },
+      {
+        "task_id": "py-nl-003",
+        "category": "natural_language_instructions",
+        "level": 1,
+        "mode": "completion",
+        "prompt_tokens": 9,
+        "eos_probability": 0.074178,
+        "first_token_is_eos": false,
+        "immediate_eos": false,
+        "completion_tokens": 7,
+        "non_empty": true,
+        "substantive": false,
+        "syntax_valid": false,
+        "expected_contained": false,
+        "first_line_match": false,
+        "exact": false,
+        "completion": "\ndef f():\n    pass\n",
+        "lines": 2,
+        "unique_line_rate": 1.0,
+        "repeated_line_rate": 0.0
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "label": "phase7-cycle4-8k-d7dc30e64d3d/checkpoint_best_step_00016674",
+      "reference_label": "phase7-cycle3-8k-f169f5781ea5/checkpoint_final",
+      "syntax_delta": 0.3077,
+      "contained_delta": 0.0,
+      "non_empty_delta": -0.0513,
+      "immediate_eos_delta": 0.0513
+    },
+    {
+      "label": "phase7-cycle4-8k-d7dc30e64d3d/checkpoint_final",
+      "reference_label": "phase7-cycle3-8k-f169f5781ea5/checkpoint_final",
+      "syntax_delta": 0.4103,
+      "contained_delta": 0.0,
+      "non_empty_delta": -0.0513,
+      "immediate_eos_delta": 0.0513
+    }
+  ]
+}

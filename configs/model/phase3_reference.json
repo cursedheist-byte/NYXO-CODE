@@ -1,0 +1,16 @@
+{
+  "architecture": "decoder_only",
+  "bias": true,
+  "device": "auto",
+  "dropout": 0.1,
+  "embedding_dim": 128,
+  "feed_forward_dim": 512,
+  "max_sequence_length": 256,
+  "norm_eps": 1e-05,
+  "num_heads": 4,
+  "num_layers": 2,
+  "pad_token_id": null,
+  "seed": 1337,
+  "tie_embeddings": true,
+  "vocab_size": null
+}

@@ -1,0 +1,565 @@
+{
+  "created_at": "2026-11-05T14:12:47.370341+00:00",
+  "request": {
+    "name": "NYXO-CODE-CODING-CORPUS",
+    "repository_ids": [
+      "95057a1dd02f4cbb85e3e9cf0491b479",
+      "73163601b0124c0785885a80ac2b6744",
+      "5a6229bdc27c4c309e2ddb34fe024cee",
+      "592f933a19dd44f7881eab2bac53308c",
+      "b64156113c6741bc89b34b92be42b6ac",
+      "d836c50fab1c48af92eade5fd2f8c032",
+      "786dff76afec4c50868b09942629c51a",
+      "dacabfcbae264352911e9b88ad06f346",
+      "70bdfd3366634c9fa79e61355974c4b7",
+      "bfa9bbb975b445cfafd7476502e14818",
+      "6fddb788ee0e47a58a0ca6ba162c5ada",
+      "5e3caf10fb2e4c65a4e1e789d0c0c717",
+      "fa9b2f0eeb304cbe98bddc4f8d7ccfa3",
+      "92a59ed1906845c68dbd36b4f734ef76",
+      "cf4d0bb6283d43449dec8bd202adb7e6",
+      "0c863512940c4e7b9f63227c64af0d71",
+      "fa929cc2d13f40ccaaa55d6a21d18923",
+      "18e05c96346b40d6950c60ecc5e86d9b",
+      "dc0886d4a8fc44768cecd23828b5646f",
+      "336d5b36be3a4c0bba18b4c95d50a0a5",
+      "ee81eaf3504b4cfcb269d8db8c2b5e04",
+      "e7fc93987ece43aba84a1f5677048da1",
+      "f6553a2e60db439ba37ef6b014fe063c",
+      "d996ae9229c543bcb098aa29cbea5577",
+      "e44b3474d9d049ceb4cd58b9f58e25aa",
+      "4981ce8175404a8bb458b6a51d439434",
+      "5f123f600de74fa0897d41bb3168c89e",
+      "10ee99e6e76746578b84e3caf1c1d168",
+      "a819ddcd0dc04b92bb943e6a0164c1e9",
+      "1b9cc173d98341e89a4ef298be72387b",
+      "0c31429f7f7241f0a2586e0bdb6b4ce7",
+      "f21a5e1811cd448ab2481d0f50671cc2",
+      "0735f596578b45f7901c0021fa5e27cc",
+      "08b8b3b0fd0d41abad2d0f1dfe5c1ef7",
+      "1f8635b7237e437db5eaaab0444863fa",
+      "cf7d583255bf4c01b406e247d8c61708",
+      "3b256a805fe844bd978515afb341f3ce",
+      "a993bef2b6114ada9cf2d6262bde6198",
+      "c9e9fe36695e4d09bbf7306e517fd393",
+      "c1201b417b6a463ab053e47ad3594da7",
+      "97874b3f65834b95a3c0e70c8dfed593",
+      "25ddcb5f299e4824bb33aadc7ec94c74",
+      "a2601bee7aaa414db3337661d3f19ad8",
+      "013e13e74664431fa83d2daa350bdcea",
+      "bf11a960a7584a7dbb324177201ce07c",
+      "4ac59ca8a04e49c8a751c39e325e1519",
+      "3aabdc93ed9c4bdd8a0f96b9e5562e93",
+      "744ccd6205264cd6aa6992fb3c67865c",
+      "913b1b5f079c444ea69b66dd6ef390f2",
+      "b4747c9a40b147378e4d4146ea12d591",
+      "a6d9971b9b284c8383c0ca4e4d31fbf0",
+      "51f3a92ccfa7490490d21921f980f15b",
+      "bde2a82b719d432688104b6246cc1970",
+      "880efe15f0514aaba6471fa01105b22e",
+      "15e1579771bc48139bd24edd89ca8b7f",
+      "8187d663a8a9426c8a547f42b893f493",
+      "8b466b36466a4e32a35586644583011a",
+      "1d27869c45444ff0bbb45f461bbf6471",
+      "80c3b6cdd6e14ee7818ebff07ab42d24",
+      "91b32309b7f14798a179b87f9eeb1138"
+    ],
+    "languages": [],
+    "categories": [],
+    "train_ratio": 0.8,
+    "validation_ratio": 0.1,
+    "test_ratio": 0.1,
+    "seed": 1337,
+    "near_duplicate_threshold": 0.9,
+    "exclude_exact_duplicates": true,
+    "exclude_near_duplicates": true,
+    "max_sample_tokens": 256,
+    "owner_approval_reference": "nyxo-owner-mission-2026-11-05-coding-corpus",
+    "notes": "Expanded licence-approved repository corpus; repository-level isolation.",
+    "prevent_source_leakage": true,
+    "require_source_isolation": true
+  },
+  "repositories": [
+    {
+      "id": "95057a1dd02f4cbb85e3e9cf0491b479",
+      "name": "Go",
+      "url": "https://github.com/TheAlgorithms/Go",
+      "commit_hash": "5ba447ec5ff3d1213de65b92e726ee74c5d5cc19",
+      "license_spdx": "MIT",
+      "samples": 1933
+    },
+    {
+      "id": "73163601b0124c0785885a80ac2b6744",
+      "name": "Python",
+      "url": "https://github.com/TheAlgorithms/Python",
+      "commit_hash": "574d100b7181956e9c8384552fd078165e4cc326",
+      "license_spdx": "MIT",
+      "samples": 20645
+    },
+    {
+      "id": "5a6229bdc27c4c309e2ddb34fe024cee",
+      "name": "Rust",
+      "url": "https://github.com/TheAlgorithms/Rust",
+      "commit_hash": "fed66cb0c74c4a939ec5163648458a8c2b46fd4c",
+      "license_spdx": "MIT",
+      "samples": 4399
+    },
+    {
+      "id": "592f933a19dd44f7881eab2bac53308c",
+      "name": "TypeScript",
+      "url": "https://github.com/microsoft/TypeScript",
+      "commit_hash": "e1a9b0b84997afa3757edd9d079bb499669ed20d",
+      "license_spdx": "Apache-2.0",
+      "samples": 236227
+    },
+    {
+      "id": "b64156113c6741bc89b34b92be42b6ac",
+      "name": "alembic",
+      "url": "https://github.com/sqlalchemy/alembic",
+      "commit_hash": "1bcba93ea0473c69b48e704f842ca96e9e5348f5",
+      "license_spdx": "MIT",
+      "samples": 4227
+    },
+    {
+      "id": "d836c50fab1c48af92eade5fd2f8c032",
+      "name": "axios",
+      "url": "https://github.com/axios/axios",
+      "commit_hash": "1fcaf82dd3637afd57454fc5abd5e3458f619bcf",
+      "license_spdx": "MIT",
+      "samples": 5994
+    },
+    {
+      "id": "786dff76afec4c50868b09942629c51a",
+      "name": "bandit",
+      "url": "https://github.com/PyCQA/bandit",
+      "commit_hash": "48ef27bd1bbc32f4e585c92310f7a574e87f6b04",
+      "license_spdx": "Apache-2.0",
+      "samples": 1795
+    },
+    {
+      "id": "dacabfcbae264352911e9b88ad06f346",
+      "name": "black",
+      "url": "https://github.com/psf/black",
+      "commit_hash": "b4f1fcae48826790b6f93ca9226d20003bce0eaa",
+      "license_spdx": "MIT",
+      "samples": 13805
+    },
+    {
+      "id": "70bdfd3366634c9fa79e61355974c4b7",
+      "name": "cli",
+      "url": "https://github.com/cli/cli",
+      "commit_hash": "eeb44bc432c0107de002dadd34a61b4e2bd15882",
+      "license_spdx": "MIT",
+      "samples": 22366
+    },
+    {
+      "id": "bfa9bbb975b445cfafd7476502e14818",
+      "name": "cli",
+      "url": "https://github.com/httpie/cli",
+      "commit_hash": "5b604c37c6c67e18e7c3e9aee6c88a8c22b98345",
+      "license_spdx": "BSD-3-Clause",
+      "samples": 1689
+    },
+    {
+      "id": "6fddb788ee0e47a58a0ca6ba162c5ada",
+      "name": "click",
+      "url": "https://github.com/pallets/click",
+      "commit_hash": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "license_spdx": "BSD-3-Clause",
+      "samples": 2875
+    },
+    {
+      "id": "5e3caf10fb2e4c65a4e1e789d0c0c717",
+      "name": "cobra",
+      "url": "https://github.com/spf13/cobra",
+      "commit_hash": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+      "license_spdx": "Apache-2.0",
+      "samples": 1355
+    },
+    {
+      "id": "fa9b2f0eeb304cbe98bddc4f8d7ccfa3",
+      "name": "core",
+      "url": "https://github.com/vuejs/core",
+      "commit_hash": "8b479a89445868d474f17e2d837765e7c9ece5e4",
+      "license_spdx": "MIT",
+      "samples": 12993
+    },
+    {
+      "id": "92a59ed1906845c68dbd36b4f734ef76",
+      "name": "django",
+      "url": "https://github.com/django/django",
+      "commit_hash": "82dcd4693877348df739559d3c8c14b136cf4442",
+      "license_spdx": "BSD-3-Clause",
+      "samples": 56858
+    },
+    {
+      "id": "cf4d0bb6283d43449dec8bd202adb7e6",
+      "name": "esbuild",
+      "url": "https://github.com/evanw/esbuild",
+      "commit_hash": "f6058f8364fe7ab91ca57a83e02577ed74c9cae4",
+      "license_spdx": "MIT",
+      "samples": 19014
+    },
+    {
+      "id": "0c863512940c4e7b9f63227c64af0d71",
+      "name": "express",
+      "url": "https://github.com/expressjs/express",
+      "commit_hash": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "license_spdx": "MIT",
+      "samples": 1572
+    },
+    {
+      "id": "fa929cc2d13f40ccaaa55d6a21d18923",
+      "name": "fastapi",
+      "url": "https://github.com/fastapi/fastapi",
+      "commit_hash": "69c67a1672eb7f8e5b3f9019a096f4993338c689",
+      "license_spdx": "MIT",
+      "samples": 33713
+    },
+    {
+      "id": "18e05c96346b40d6950c60ecc5e86d9b",
+      "name": "flask",
+      "url": "https://github.com/pallets/flask",
+      "commit_hash": "49943b5a94413a530761350f04e896f76e8d620e",
+      "license_spdx": "BSD-3-Clause",
+      "samples": 2514
+    },
+    {
+      "id": "dc0886d4a8fc44768cecd23828b5646f",
+      "name": "fmt",
+      "url": "https://github.com/fmtlib/fmt",
+      "commit_hash": "4ed3535092a96ac9f56fab80df83416d51bcc78e",
+      "license_spdx": "MIT",
+      "samples": 6563
+    },
+    {
+      "id": "336d5b36be3a4c0bba18b4c95d50a0a5",
+      "name": "full-stack-fastapi-template",
+      "url": "https://github.com/fastapi/full-stack-fastapi-template",
+      "commit_hash": "aabb90126964a164e02aff39e7c385bb0598236d",
+      "license_spdx": "MIT",
+      "samples": 1297
+    },
+    {
+      "id": "ee81eaf3504b4cfcb269d8db8c2b5e04",
+      "name": "fzf",
+      "url": "https://github.com/junegunn/fzf",
+      "commit_hash": "99bfd5aa0f66133d7dcfbf18f8044eb765f04649",
+      "license_spdx": "MIT",
+      "samples": 3646
+    },
+    {
+      "id": "e7fc93987ece43aba84a1f5677048da1",
+      "name": "gin",
+      "url": "https://github.com/gin-gonic/gin",
+      "commit_hash": "0f09c3a9b4626d9fe9979cf4d0521d6ae32ab646",
+      "license_spdx": "MIT",
+      "samples": 1885
+    },
+    {
+      "id": "f6553a2e60db439ba37ef6b014fe063c",
+      "name": "googletest",
+      "url": "https://github.com/google/googletest",
+      "commit_hash": "a8380b01a25ebdb130097b607b3afed2a58d04ba",
+      "license_spdx": "BSD-3-Clause",
+      "samples": 8584
+    },
+    {
+      "id": "d996ae9229c543bcb098aa29cbea5577",
+      "name": "graphql-js",
+      "url": "https://github.com/graphql/graphql-js",
+      "commit_hash": "a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6",
+      "license_spdx": "MIT",
+      "samples": 13104
+    },
+    {
+      "id": "e44b3474d9d049ceb4cd58b9f58e25aa",
+      "name": "httpx",
+      "url": "https://github.com/encode/httpx",
+      "commit_hash": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "license_spdx": "BSD-3-Clause",
+      "samples": 1633
+    },
+    {
+      "id": "4981ce8175404a8bb458b6a51d439434",
+      "name": "itsdangerous",
+      "url": "https://github.com/pallets/itsdangerous",
+      "commit_hash": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "license_spdx": "BSD-3-Clause",
+      "samples": 229
+    },
+    {
+      "id": "5f123f600de74fa0897d41bb3168c89e",
+      "name": "jest",
+      "url": "https://github.com/jestjs/jest",
+      "commit_hash": "72614448ecb9d16c58d6474b3091247c14a5c090",
+      "license_spdx": "MIT",
+      "samples": 19596
+    },
+    {
+      "id": "10ee99e6e76746578b84e3caf1c1d168",
+      "name": "json",
+      "url": "https://github.com/nlohmann/json",
+      "commit_hash": "e48800f09d6f5e31320371da7ebdda7f7c6e911e",
+      "license_spdx": "MIT",
+      "samples": 27988
+    },
+    {
+      "id": "a819ddcd0dc04b92bb943e6a0164c1e9",
+      "name": "knex",
+      "url": "https://github.com/knex/knex",
+      "commit_hash": "e25d54bcb707714a17f5a5744eba5c4246bb4d1d",
+      "license_spdx": "MIT",
+      "samples": 8151
+    },
+    {
+      "id": "1b9cc173d98341e89a4ef298be72387b",
+      "name": "lark",
+      "url": "https://github.com/lark-parser/lark",
+      "commit_hash": "9a4fb9c7458e8155636773a3cded0016d52516da",
+      "license_spdx": "MIT",
+      "samples": 1813
+    },
+    {
+      "id": "0c31429f7f7241f0a2586e0bdb6b4ce7",
+      "name": "microservices-demo",
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "commit_hash": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "license_spdx": "Apache-2.0",
+      "samples": 1593
+    },
+    {
+      "id": "f21a5e1811cd448ab2481d0f50671cc2",
+      "name": "mkdocs",
+      "url": "https://github.com/mkdocs/mkdocs",
+      "commit_hash": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+      "license_spdx": "BSD-2-Clause",
+      "samples": 3272
+    },
+    {
+      "id": "0735f596578b45f7901c0021fa5e27cc",
+      "name": "next.js",
+      "url": "https://github.com/vercel/next.js",
+      "commit_hash": "d51a84ecf73af751586565f5fe9934bf9a35b137",
+      "license_spdx": "MIT",
+      "samples": 175283
+    },
+    {
+      "id": "08b8b3b0fd0d41abad2d0f1dfe5c1ef7",
+      "name": "node",
+      "url": "https://github.com/nodejs/node",
+      "commit_hash": "8337f973de8e45a4b3720891454b033374a2f1e4",
+      "license_spdx": "MIT",
+      "samples": 150827
+    },
+    {
+      "id": "1f8635b7237e437db5eaaab0444863fa",
+      "name": "ohmyzsh",
+      "url": "https://github.com/ohmyzsh/ohmyzsh",
+      "commit_hash": "b509b1c6ed0c1ba37de12cbd37f30b2b2f61193a",
+      "license_spdx": "MIT",
+      "samples": 9068
+    },
+    {
+      "id": "cf7d583255bf4c01b406e247d8c61708",
+      "name": "pnpm",
+      "url": "https://github.com/pnpm/pnpm",
+      "commit_hash": "5038f0a3075163a77e2026550514f015fe8a4e24",
+      "license_spdx": "MIT",
+      "samples": 131630
+    },
+    {
+      "id": "3b256a805fe844bd978515afb341f3ce",
+      "name": "podman",
+      "url": "https://github.com/containers/podman",
+      "commit_hash": "8d37a39bb1cc07a1425996a8adf24be9213d2f4c",
+      "license_spdx": "Apache-2.0",
+      "samples": 31117
+    },
+    {
+      "id": "a993bef2b6114ada9cf2d6262bde6198",
+      "name": "poetry",
+      "url": "https://github.com/python-poetry/poetry",
+      "commit_hash": "6ecadf5b71309b1da4f00949cc349a79884cff8f",
+      "license_spdx": "MIT",
+      "samples": 8250
+    },
+    {
+      "id": "c9e9fe36695e4d09bbf7306e517fd393",
+      "name": "pre-commit",
+      "url": "https://github.com/pre-commit/pre-commit",
+      "commit_hash": "ec9aad4a339ea705adbc782659e1bcbdd531e4da",
+      "license_spdx": "MIT",
+      "samples": 1564
+    },
+    {
+      "id": "c1201b417b6a463ab053e47ad3594da7",
+      "name": "prisma",
+      "url": "https://github.com/prisma/prisma",
+      "commit_hash": "bb69b5cc061fd7cde924353104168156675db359",
+      "license_spdx": "Apache-2.0",
+      "samples": 125945
+    },
+    {
+      "id": "97874b3f65834b95a3c0e70c8dfed593",
+      "name": "pydantic",
+      "url": "https://github.com/pydantic/pydantic",
+      "commit_hash": "a1752092ad4dc6123814e22cd58786f9e7ec6cda",
+      "license_spdx": "MIT",
+      "samples": 26051
+    },
+    {
+      "id": "25ddcb5f299e4824bb33aadc7ec94c74",
+      "name": "pytest",
+      "url": "https://github.com/pytest-dev/pytest",
+      "commit_hash": "08017d9ada4c72a7b6a78f7873c238070e24c982",
+      "license_spdx": "MIT",
+      "samples": 11944
+    },
+    {
+      "id": "a2601bee7aaa414db3337661d3f19ad8",
+      "name": "rea",
+      "url": "https://github.com/morluto/rea.git",
+      "commit_hash": "d896ab7bd78331efa15e35337c1f8eff45a21623",
+      "license_spdx": "MIT",
+      "samples": 143045
+    },
+    {
+      "id": "013e13e74664431fa83d2daa350bdcea",
+      "name": "react",
+      "url": "https://github.com/facebook/react",
+      "commit_hash": "76baa3b5434fad315ece9cfd4d20d7a8d6c34a25",
+      "license_spdx": "MIT",
+      "samples": 64416
+    },
+    {
+      "id": "bf11a960a7584a7dbb324177201ce07c",
+      "name": "requests",
+      "url": "https://github.com/psf/requests",
+      "commit_hash": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "license_spdx": "Apache-2.0",
+      "samples": 1389
+    },
+    {
+      "id": "4ac59ca8a04e49c8a751c39e325e1519",
+      "name": "rich",
+      "url": "https://github.com/Textualize/rich",
+      "commit_hash": "9d8f9a372cc5916fd4781fec207ced7ddac2f08f",
+      "license_spdx": "MIT",
+      "samples": 4511
+    },
+    {
+      "id": "3aabdc93ed9c4bdd8a0f96b9e5562e93",
+      "name": "ripgrep",
+      "url": "https://github.com/BurntSushi/ripgrep",
+      "commit_hash": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b",
+      "license_spdx": null,
+      "samples": 5220
+    },
+    {
+      "id": "744ccd6205264cd6aa6992fb3c67865c",
+      "name": "ruff",
+      "url": "https://github.com/astral-sh/ruff",
+      "commit_hash": "0a159ee1a3ed3966bbd7ef7ac6bc31343da18871",
+      "license_spdx": "MIT",
+      "samples": 148796
+    },
+    {
+      "id": "913b1b5f079c444ea69b66dd6ef390f2",
+      "name": "rustlings",
+      "url": "https://github.com/rust-lang/rustlings",
+      "commit_hash": "f7b9b3c5882a1a43275130b95142d94f847526f5",
+      "license_spdx": "MIT",
+      "samples": 1182
+    },
+    {
+      "id": "b4747c9a40b147378e4d4146ea12d591",
+      "name": "sqlalchemy",
+      "url": "https://github.com/sqlalchemy/sqlalchemy",
+      "commit_hash": "9a77da02712315f27baa6952be289631e60c65d5",
+      "license_spdx": "MIT",
+      "samples": 43684
+    },
+    {
+      "id": "a6d9971b9b284c8383c0ca4e4d31fbf0",
+      "name": "starlette",
+      "url": "https://github.com/encode/starlette",
+      "commit_hash": "0f08970e5cce0aec4fc1cea7447c262d741795eb",
+      "license_spdx": "BSD-3-Clause",
+      "samples": 2328
+    },
+    {
+      "id": "51f3a92ccfa7490490d21921f980f15b",
+      "name": "svelte",
+      "url": "https://github.com/sveltejs/svelte",
+      "commit_hash": "7775f73b7cbe32de3bb566f3515113208887e961",
+      "license_spdx": "MIT",
+      "samples": 17953
+    },
+    {
+      "id": "bde2a82b719d432688104b6246cc1970",
+      "name": "tailwindcss",
+      "url": "https://github.com/tailwindlabs/tailwindcss",
+      "commit_hash": "6430ecba9788983e77493c36c3c9442b2d3f2cca",
+      "license_spdx": "MIT",
+      "samples": 11120
+    },
+    {
+      "id": "880efe15f0514aaba6471fa01105b22e",
+      "name": "tokio",
+      "url": "https://github.com/tokio-rs/tokio",
+      "commit_hash": "695a07dd5e5baae82eb8b6931afa61029cd9b854",
+      "license_spdx": "MIT",
+      "samples": 13874
+    },
+    {
+      "id": "15e1579771bc48139bd24edd89ca8b7f",
+      "name": "tree-sitter",
+      "url": "https://github.com/tree-sitter/tree-sitter",
+      "commit_hash": "62816e1c0d0a4ca9553174f3cbe5b9631047f7f4",
+      "license_spdx": "MIT",
+      "samples": 8395
+    },
+    {
+      "id": "8187d663a8a9426c8a547f42b893f493",
+      "name": "uv",
+      "url": "https://github.com/astral-sh/uv",
+      "commit_hash": "4470c33bd7115dfb75922a59280e445d05cc181e",
+      "license_spdx": "MIT",
+      "samples": 88669
+    },
+    {
+      "id": "8b466b36466a4e32a35586644583011a",
+      "name": "vite",
+      "url": "https://github.com/vitejs/vite",
+      "commit_hash": "1f60d62b83e2ba3d2ca600eac5cf790e84080843",
+      "license_spdx": "MIT",
+      "samples": 11799
+    },
+    {
+      "id": "1d27869c45444ff0bbb45f461bbf6471",
+      "name": "vitest",
+      "url": "https://github.com/vitest-dev/vitest",
+      "commit_hash": "71ad4dfa1d8fb0753faaa55afc55ade021d0b395",
+      "license_spdx": "MIT",
+      "samples": 20496
+    },
+    {
+      "id": "80c3b6cdd6e14ee7818ebff07ab42d24",
+      "name": "vscode",
+      "url": "https://github.com/microsoft/vscode",
+      "commit_hash": "aa078fca7d0ae5bc80f0fd949b464e16c0c570f6",
+      "license_spdx": "MIT",
+      "samples": 520408
+    },
+    {
+      "id": "91b32309b7f14798a179b87f9eeb1138",
+      "name": "zod",
+      "url": "https://github.com/colinhacks/zod",
+      "commit_hash": "93b7a62a64bc62561590e81f4fed4cbdca507692",
+      "license_spdx": "MIT",
+      "samples": 9047
+    }
+  ],
+  "treat_as": "dataset-build authorization only; not a training approval and not a freeze"
+}

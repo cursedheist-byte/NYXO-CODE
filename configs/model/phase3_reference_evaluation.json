@@ -1,0 +1,49 @@
+{
+  "checkpoint_metadata": {
+    "checkpoint_schema_version": 1,
+    "created_at_utc": "2026-11-02T20:10:35.032837+00:00",
+    "extra": {
+      "training_metrics_path": "configs/model/phase3_reference_training_results.json"
+    },
+    "framework_version": "2.11.0+cu128",
+    "model_config": {
+      "architecture": "decoder_only",
+      "bias": true,
+      "device": "auto",
+      "dropout": 0.1,
+      "embedding_dim": 128,
+      "feed_forward_dim": 512,
+      "max_sequence_length": 256,
+      "norm_eps": 1e-05,
+      "num_heads": 4,
+      "num_layers": 2,
+      "pad_token_id": 0,
+      "seed": 1337,
+      "tie_embeddings": true,
+      "vocab_size": 512
+    },
+    "model_parameter_count": 495104,
+    "model_trainable_parameter_count": 495104,
+    "random_seed": 1337,
+    "tokenizer_artifact_id": "cbc8a2ed4140e2de031e74265dab8f0e45088d2fdea8b3ea37f43d62a5d1fc31",
+    "tokenizer_version": "0.1.0",
+    "tokenizer_vocab_size": 512,
+    "training_step": 36
+  },
+  "checkpoint_size_bytes": 1993357,
+  "cuda_available": true,
+  "device": "cuda",
+  "forward_seconds": 0.034447699999873294,
+  "generated_text": "def add(a, b):\n      return return value  return value\n",
+  "generation_seconds": 0.0816465000007156,
+  "model_initialization_seconds": 0.01832549999926414,
+  "parameter_count": 495104,
+  "peak_cuda_memory_bytes": 11709952,
+  "prompt": "def add(a, b):\n    ",
+  "tokenizer_model_compatible": true,
+  "torch_cuda_version": "12.8",
+  "torch_version": "2.11.0+cu128",
+  "trainable_parameter_count": 495104,
+  "validation_loss": 2.1699132919311523,
+  "validation_seconds": 0.4844271000001754
+}

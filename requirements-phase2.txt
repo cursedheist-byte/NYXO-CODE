@@ -1,0 +1,7 @@
+# NYXO-CODE Phase 2 tokenizer environment
+# Python: 3.12.10
+# Platform: Windows x64
+# Source: PyPI wheels; installed only into .venv
+
+pytest==9.1.1
+tokenizers==0.23.3
