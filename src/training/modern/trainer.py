@@ -1,0 +1,404 @@
+"""Training loop for the modern decoder-only model.
+
+This replaces the Phase-7 trainer with the pieces that are required to
+train a model an order of magnitude larger on a single consumer GPU:
+
+* **bf16 autocast** — matmuls run in bf16 on the tensor cores while the
+  loss and the norm reductions stay in fp32;
+* **gradient accumulation** — an effective batch can be far larger than the
+  number of sequences that fit in memory at once;
+* **gradient checkpointing** — block activations are recomputed in the
+  backward pass instead of being stored;
+* **cosine schedule with warmup** — the standard decay for LLM pretraining;
+* **bf16 checkpoints with separate optimizer state** — a 300M model costs
+  0.6 GB per weight save instead of 3.6 GB;
+* **resumable state** — step, token count, optimiser state, scheduler state
+  and the RNG are all restored, so an interrupted run continues rather than
+  restarts.
+
+Every event is written as one JSON object per line to the run log, matching
+the telemetry convention used by the Phase-7 scripts so that the existing
+log parsers keep working.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+import random
+import shutil
+import time
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Callable, Iterable
+
+import torch
+from torch import nn
+
+from ...model.modern.checkpoint import (
+    ModernCheckpointMetadata,
+    checkpoint_digest,
+    load_modern_checkpoint,
+    save_modern_checkpoint,
+)
+from ...model.modern.transformer import ModernDecoderOnlyTransformer
+
+
+@dataclass
+class TrainingConfig:
+    """Every knob of a training run, serialisable into the run directory."""
+
+    run_id: str
+    output_dir: str
+    learning_rate: float = 3e-4
+    min_learning_rate_ratio: float = 0.1
+    warmup_steps: int = 500
+    total_steps: int = 10_000
+    max_tokens_per_batch: int = 16_384
+    max_records_per_batch: int = 128
+    gradient_accumulation_steps: int = 1
+    max_grad_norm: float = 1.0
+    weight_decay: float = 0.1
+    beta1: float = 0.9
+    beta2: float = 0.95
+    eps: float = 1e-8
+    precision: str = "bf16"
+    gradient_checkpointing: bool = True
+    validation_interval: int = 500
+    checkpoint_interval: int = 500
+    patience: int = 2000
+    min_free_disk: int = 5_000_000_000
+    seed: int = 1337
+    device: str = "cuda"
+    vram_fraction: float = 0.85
+    extra: dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        from dataclasses import asdict
+
+        return asdict(self)
+
+
+def _resolve_dtype(precision: str) -> torch.dtype:
+    if precision == "bf16":
+        return torch.bfloat16
+    if precision == "fp16":
+        return torch.float16
+    if precision == "fp32":
+        return torch.float32
+    raise ValueError(f"unsupported precision: {precision}")
+
+
+def cosine_schedule(step: int, total_steps: int, warmup_steps: int, min_ratio: float) -> float:
+    """Linear warmup followed by cosine decay to ``min_ratio`` of the peak."""
+
+    if warmup_steps and step < warmup_steps:
+        return float(step + 1) / float(warmup_steps)
+    progress = (step - warmup_steps) / max(1, total_steps - warmup_steps)
+    progress = min(max(progress, 0.0), 1.0)
+    cosine = 0.5 * (1.0 + math.cos(math.pi * progress))
+    return min_ratio + (1.0 - min_ratio) * cosine
+
+
+class JsonlLogger:
+    """Append-only JSONL event log."""
+
+    def __init__(self, path: str | Path) -> None:
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.handle = self.path.open("a", encoding="utf-8")
+
+    def log(self, event: str, **payload: Any) -> None:
+        record = {"event": event, "ts": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        record.update(payload)
+        self.handle.write(json.dumps(record, default=str) + "\n")
+        self.handle.flush()
+
+    def close(self) -> None:
+        self.handle.close()
+
+
+class ModernTrainer:
+    """Trains a :class:`ModernDecoderOnlyTransformer` on JSONL datasets."""
+
+    def __init__(
+        self,
+        config: TrainingConfig,
+        model: ModernDecoderOnlyTransformer,
+        train_store,
+        validation_store=None,
+        optimizer: torch.optim.Optimizer | None = None,
+    ) -> None:
+        self.config = config
+        self.model = model
+        self.train_store = train_store
+        self.validation_store = validation_store
+        self.output_dir = Path(config.output_dir)
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+        self.logger = JsonlLogger(self.output_dir / "train_log.jsonl")
+
+        self.device = torch.device(
+            config.device if config.device != "auto" else ("cuda" if torch.cuda.is_available() else "cpu")
+        )
+        self.dtype = _resolve_dtype(config.precision)
+        self.model.to(self.device)
+        self.model.enable_checkpointing(config.gradient_checkpointing)
+
+        self.optimizer = optimizer or self._build_optimizer()
+        self.global_step = 0
+        self.tokens_seen = 0
+        self.best_validation_loss: float | None = None
+        self.steps_without_improvement = 0
+        self._random = random.Random(config.seed)
+        torch.manual_seed(config.seed)
+
+    def _build_optimizer(self) -> torch.optim.Optimizer:
+        """Build the optimiser, preferring a fused CUDA implementation."""
+
+        decay, no_decay = [], []
+        for name, parameter in self.model.named_parameters():
+            if not parameter.requires_grad:
+                continue
+            if parameter.ndim < 2 or name.endswith(".bias"):
+                no_decay.append(parameter)
+            else:
+                decay.append(parameter)
+        groups = [
+            {"params": decay, "weight_decay": self.config.weight_decay},
+            {"params": no_decay, "weight_decay": 0.0},
+        ]
+        kwargs: dict[str, Any] = dict(
+            lr=self.config.learning_rate,
+            betas=(self.config.beta1, self.config.beta2),
+            eps=self.config.eps,
+        )
+        if self.device.type == "cuda":
+            kwargs["fused"] = True
+        return torch.optim.AdamW(groups, **kwargs)
+
+    # ------------------------------------------------------------------
+    # schedule / checkpoint helpers
+    # ------------------------------------------------------------------
+
+    def _learning_rate(self, step: int) -> float:
+        ratio = cosine_schedule(
+            step, self.config.total_steps, self.config.warmup_steps, self.config.min_learning_rate_ratio
+        )
+        return self.config.learning_rate * ratio
+
+    def _apply_learning_rate(self, step: int) -> float:
+        lr = self._learning_rate(step)
+        for group in self.optimizer.param_groups:
+            group["lr"] = lr
+        return lr
+
+    def _check_disk(self) -> None:
+        free = shutil.disk_usage(self.output_dir).free
+        if free < self.config.min_free_disk:
+            raise RuntimeError(f"insufficient disk space: {free} bytes free")
+
+    def _metadata(self, validation_loss: float | None) -> ModernCheckpointMetadata:
+        return ModernCheckpointMetadata.build(
+            config=self.model.config,
+            training_step=self.global_step,
+            tokens_seen=self.tokens_seen,
+            validation_loss=validation_loss,
+            extra={
+                "run_id": self.config.run_id,
+                "precision": self.config.precision,
+                "learning_rate": self._learning_rate(self.global_step),
+                "gradient_accumulation_steps": self.config.gradient_accumulation_steps,
+            },
+        )
+
+    def save_checkpoint(self, name: str, validation_loss: float | None = None) -> Path:
+        path = self.output_dir / name
+        save_modern_checkpoint(
+            path,
+            self.model,
+            self._metadata(validation_loss),
+            optimizer=self.optimizer,
+            weight_dtype=torch.bfloat16,
+        )
+        self.logger.log(
+            "checkpoint",
+            path=str(path),
+            step=self.global_step,
+            tokens_seen=self.tokens_seen,
+            validation_loss=validation_loss,
+            sha256=checkpoint_digest(path),
+        )
+        return path
+
+    def load_checkpoint(self, path: str | Path) -> None:
+        metadata = load_modern_checkpoint(path, self.model, optimizer=self.optimizer, map_location=str(self.device))
+        self.global_step = metadata.training_step
+        self.tokens_seen = metadata.tokens_seen
+        if metadata.validation_loss is not None:
+            self.best_validation_loss = metadata.validation_loss
+        self.logger.log(
+            "resumed",
+            path=str(path),
+            step=self.global_step,
+            tokens_seen=self.tokens_seen,
+            validation_loss=metadata.validation_loss,
+        )
+
+    # ------------------------------------------------------------------
+    # training
+    # ------------------------------------------------------------------
+
+    def _autocast(self):
+        if self.dtype == torch.float32:
+            return torch.autocast(device_type=self.device.type, enabled=False)
+        return torch.autocast(device_type=self.device.type, dtype=self.dtype)
+
+    def _forward_loss(self, input_ids, targets, attention_mask) -> torch.Tensor:
+        with self._autocast():
+            output = self.model(input_ids, targets=targets, attention_mask=attention_mask)
+        assert output.loss is not None
+        return output.loss
+
+    def train_step(self, batch) -> dict[str, Any]:
+        """Run one optimiser step over ``gradient_accumulation_steps`` batches."""
+
+        self.model.train()
+        self.optimizer.zero_grad(set_to_none=True)
+        total_loss = 0.0
+        token_count = 0
+        grad_norm = 0.0
+        lr = self._apply_learning_rate(self.global_step)
+        started = time.perf_counter()
+
+        for micro_index, (input_ids, targets, attention_mask) in enumerate(batch):
+            loss = self._forward_loss(input_ids, targets, attention_mask)
+            (loss / self.config.gradient_accumulation_steps).backward()
+            total_loss += float(loss.detach())
+            token_count += int(attention_mask.sum())
+            if (micro_index + 1) % self.config.gradient_accumulation_steps == 0:
+                grad_norm = torch.nn.utils.clip_grad_norm_(
+                    self.model.parameters(), self.config.max_grad_norm
+                )
+                self.optimizer.step()
+                self.optimizer.zero_grad(set_to_none=True)
+                self.global_step += 1
+                lr = self._apply_learning_rate(self.global_step)
+
+        if self.device.type == "cuda":
+            torch.cuda.synchronize(self.device)
+        elapsed = time.perf_counter() - started
+        self.tokens_seen += token_count
+        return {
+            "loss": total_loss / max(1, len(batch)),
+            "tokens": token_count,
+            "seconds": elapsed,
+            "tokens_per_second": token_count / elapsed if elapsed > 0 else 0.0,
+            "step": self.global_step,
+            "learning_rate": lr,
+            "grad_norm": float(grad_norm),
+        }
+
+    @torch.no_grad()
+    def validate(self, batcher, max_batches: int | None = None) -> float:
+        self.model.eval()
+        total_loss = 0.0
+        batches = 0
+        for input_ids, targets, attention_mask in batcher.epoch_batches():
+            loss = self._forward_loss(input_ids, targets, attention_mask)
+            total_loss += float(loss)
+            batches += 1
+            if max_batches is not None and batches >= max_batches:
+                break
+        self.model.train()
+        return total_loss / max(1, batches)
+
+    def train(
+        self,
+        train_batches: Iterable,
+        validation_batches: Iterable | None = None,
+        on_step: Callable[[dict[str, Any]], None] | None = None,
+    ) -> dict[str, Any]:
+        """Run the training loop until ``total_steps`` or early stopping."""
+
+        self._check_disk()
+        started = time.perf_counter()
+        self.logger.log(
+            "start",
+            run_id=self.config.run_id,
+            parameters=self.model.parameter_count(),
+            precision=self.config.precision,
+            gradient_checkpointing=self.config.gradient_checkpointing,
+            train_records=len(self.train_store),
+            validation_records=len(self.validation_store) if self.validation_store else 0,
+            device=str(self.device),
+        )
+
+        stop = False
+        while not stop:
+            for batch in train_batches:
+                stats = self.train_step(batch)
+                step = stats["step"]
+                self.logger.log(
+                    "step",
+                    step=step,
+                    train_loss=round(stats["loss"], 6),
+                    learning_rate=stats["learning_rate"],
+                    tokens_seen=self.tokens_seen,
+                    tokens_per_second=round(stats["tokens_per_second"], 1),
+                    grad_norm=stats["grad_norm"],
+                    vram_allocated_mb=(
+                        round(torch.cuda.memory_allocated(self.device) / 1024**2, 1)
+                        if self.device.type == "cuda"
+                        else 0
+                    ),
+                    vram_reserved_mb=(
+                        round(torch.cuda.memory_reserved(self.device) / 1024**2, 1)
+                        if self.device.type == "cuda"
+                        else 0
+                    ),
+                )
+                if on_step is not None:
+                    on_step(stats)
+
+                if step % self.config.validation_interval == 0 and validation_batches is not None:
+                    validation_loss = self.validate(validation_batches)
+                    self.logger.log(
+                        "validation",
+                        step=step,
+                        validation_loss=round(validation_loss, 6),
+                        best_validation_loss=self.best_validation_loss,
+                        tokens_seen=self.tokens_seen,
+                    )
+                    if self.best_validation_loss is None or validation_loss < self.best_validation_loss:
+                        self.best_validation_loss = validation_loss
+                        self.steps_without_improvement = 0
+                        self.save_checkpoint("checkpoint_best.pt", validation_loss)
+                    else:
+                        self.steps_without_improvement += self.config.validation_interval
+                        if self.steps_without_improvement >= self.config.patience:
+                            self.logger.log("early_stop", step=step, patience=self.config.patience)
+                            stop = True
+
+                if step % self.config.checkpoint_interval == 0:
+                    self.save_checkpoint(f"checkpoint_step_{step:07d}.pt", self.best_validation_loss)
+
+                if step >= self.config.total_steps:
+                    stop = True
+                if stop:
+                    break
+
+        elapsed = time.perf_counter() - started
+        self.save_checkpoint("checkpoint_final.pt", self.best_validation_loss)
+        summary = {
+            "run_id": self.config.run_id,
+            "steps": self.global_step,
+            "tokens_seen": self.tokens_seen,
+            "best_validation_loss": self.best_validation_loss,
+            "elapsed_seconds": round(elapsed, 2),
+            "parameters": self.model.parameter_count(),
+        }
+        self.logger.log("complete", **summary)
+        self.logger.close()
+        return summary

@@ -1,0 +1,195 @@
+"""Train the modern NYXO-CODE decoder-only model.
+
+This is the Phase-8 entry point. It differs from the Phase-7 trainer
+(``scripts/train_python_specialization.py``) in the ways that matter for
+scale:
+
+* bf16 autocast, gradient accumulation and gradient checkpointing are on by
+  default, which is what allows a 132M–274M model to train on a 12 GB card;
+* batches are formed by a **token budget** rather than a fixed record
+  count, so padding waste does not scale with the batch;
+* checkpoints store bf16 weights with a separate optimiser file, so a run
+  can be resumed without keeping every historical snapshot on disk;
+* validation loss is recorded but never used to promote a checkpoint —
+  promotion is a functional decision made by the evaluation suite.
+
+Examples::
+
+    .venv/Scripts/python.exe scripts/train_modern.py \\
+        --config configs/model/modern_132m_ctx1024.json \\
+        --dataset-dir studio/workspace/datasets/nyxo-code-multilang-corpus-v1 \\
+        --tokenizer configs/tokenizer/phase8_byte_level_bpe_32k_v1 \\
+        --steps 4000 --run-id phase8-multilang-132m-pretrain
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import torch  # noqa: E402
+
+from src.model.modern import (  # noqa: E402
+    ModernDecoderOnlyTransformer,
+    ModernModelConfig,
+    load_modern_checkpoint,
+    swiglu_hidden_dim,
+)
+from src.tokenizer import NyxoTokenizer  # noqa: E402
+from src.training.modern.data import TokenBudgetBatcher, build_record_stores  # noqa: E402
+from src.training.modern.trainer import ModernTrainer, TrainingConfig  # noqa: E402
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, required=True, help="model configuration JSON")
+    parser.add_argument("--dataset-dir", type=Path, required=True)
+    parser.add_argument("--tokenizer", type=Path, required=True)
+    parser.add_argument("--run-id", type=str, required=True)
+    parser.add_argument("--output-root", type=Path, default=ROOT / "studio/workspace/runs")
+    parser.add_argument("--steps", type=int, default=4000)
+    parser.add_argument("--learning-rate", type=float, default=3e-4)
+    parser.add_argument("--warmup-steps", type=int, default=300)
+    parser.add_argument("--max-tokens-per-batch", type=int, default=16384)
+    parser.add_argument("--max-records-per-batch", type=int, default=256)
+    parser.add_argument("--gradient-accumulation-steps", type=int, default=1)
+    parser.add_argument("--weight-decay", type=float, default=0.1)
+    parser.add_argument("--max-grad-norm", type=float, default=1.0)
+    parser.add_argument("--precision", choices=("bf16", "fp16", "fp32"), default="bf16")
+    parser.add_argument("--no-gradient-checkpointing", action="store_true")
+    parser.add_argument("--validation-interval", type=int, default=500)
+    parser.add_argument("--checkpoint-interval", type=int, default=1000)
+    parser.add_argument("--patience", type=int, default=2000)
+    parser.add_argument("--max-sequence-length", type=int, default=None)
+    parser.add_argument("--device", type=str, default="cuda")
+    parser.add_argument("--seed", type=int, default=1337)
+    parser.add_argument("--init-from", type=Path, default=None, help="initialise weights from a checkpoint")
+    parser.add_argument("--resume", type=Path, default=None, help="resume weights, optimiser and step counter")
+    parser.add_argument("--dry-run", action="store_true", help="measure throughput and exit")
+    parser.add_argument("--min-free-disk", type=int, default=5_000_000_000)
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+
+    tokenizer = NyxoTokenizer.from_pretrained(args.tokenizer)
+    config = ModernModelConfig.load(args.config)
+    if config.vocab_size is None:
+        config = config.resolve(tokenizer.vocab_size)
+
+    max_length = args.max_sequence_length or config.max_sequence_length
+    stores = build_record_stores(args.dataset_dir, tokenizer, max_length=max_length)
+    train_store = stores["train"]
+    validation_store = stores.get("validation")
+
+    model = ModernDecoderOnlyTransformer(config, use_checkpoint=not args.no_gradient_checkpointing)
+
+    if args.init_from is not None:
+        load_modern_checkpoint(args.init_from, model, map_location="cpu")
+
+    run_dir = args.output_root / args.run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    training_config = TrainingConfig(
+        run_id=args.run_id,
+        output_dir=str(run_dir),
+        learning_rate=args.learning_rate,
+        warmup_steps=args.warmup_steps,
+        total_steps=args.steps,
+        max_tokens_per_batch=args.max_tokens_per_batch,
+        max_records_per_batch=args.max_records_per_batch,
+        gradient_accumulation_steps=args.gradient_accumulation_steps,
+        max_grad_norm=args.max_grad_norm,
+        weight_decay=args.weight_decay,
+        precision=args.precision,
+        gradient_checkpointing=not args.no_gradient_checkpointing,
+        validation_interval=args.validation_interval,
+        checkpoint_interval=args.checkpoint_interval,
+        patience=args.patience,
+        min_free_disk=args.min_free_disk,
+        seed=args.seed,
+        device=args.device,
+    )
+
+    trainer = ModernTrainer(training_config, model, train_store, validation_store)
+    if args.resume is not None:
+        trainer.load_checkpoint(args.resume)
+
+    run_metadata = {
+        "run_id": args.run_id,
+        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "model_config": config.to_dict(),
+        "parameters": model.parameter_count(),
+        "tokenizer": str(args.tokenizer),
+        "tokenizer_vocab_size": tokenizer.vocab_size,
+        "dataset_dir": str(args.dataset_dir),
+        "train_records": len(train_store),
+        "validation_records": len(validation_store) if validation_store else 0,
+        "training_config": training_config.to_dict(),
+        "init_from": str(args.init_from) if args.init_from else None,
+        "resume": str(args.resume) if args.resume else None,
+    }
+    (run_dir / "run_metadata.json").write_text(
+        json.dumps(run_metadata, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8"
+    )
+
+    def batches(store, max_tokens: int, max_records: int):
+        batcher = TokenBudgetBatcher(
+            store.records,
+            max_tokens=max_tokens,
+            max_records=max_records,
+            seed=args.seed,
+        )
+        for batch in batcher.epoch_batches():
+            yield batcher.collate(batch, trainer.device)
+
+    if args.dry_run:
+        started = time.perf_counter()
+        steps = 0
+        for batch in batches(train_store, args.max_tokens_per_batch, args.max_records_per_batch):
+            stats = trainer.train_step([batch])
+            steps += 1
+            if steps >= 5:
+                break
+        elapsed = time.perf_counter() - started
+        print(
+            json.dumps(
+                {
+                    "dry_run": True,
+                    "parameters": model.parameter_count(),
+                    "steps_measured": steps,
+                    "seconds": round(elapsed, 2),
+                    "tokens_per_second": round(stats["tokens_per_second"], 1),
+                    "train_loss": round(stats["loss"], 6),
+                    "peak_allocated_mb": (
+                        round(torch.cuda.max_memory_allocated(trainer.device) / 1024**2, 1)
+                        if trainer.device.type == "cuda"
+                        else 0
+                    ),
+                },
+                indent=2,
+            )
+        )
+        return 0
+
+    summary = trainer.train(
+        batches(train_store, args.max_tokens_per_batch, args.max_records_per_batch),
+        batches(validation_store, args.max_tokens_per_batch, args.max_records_per_batch)
+        if validation_store
+        else None,
+    )
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
