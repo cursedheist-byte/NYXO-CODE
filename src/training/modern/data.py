@@ -44,7 +44,12 @@ class TrainingRecord:
 
 
 class RecordStore:
-    """Lazily loads JSONL records and caches their tokenised form."""
+    """Lazily loads JSONL records and caches their tokenised form.
+
+    Tokenisation is performed in one batch per file. The Rust tokenizer
+    backend parallelises ``encode_batch`` internally, so a 500k-record
+    corpus loads in a fraction of the time the per-record path would take.
+    """
 
     def __init__(
         self,
@@ -61,40 +66,84 @@ class RecordStore:
         self._load()
 
     def _load(self) -> None:
+        raw_records: list[dict] = []
+        prompts: list[str] = []
+        responses: list[str] = []
+        plain_texts: list[str] = []
+        kinds: list[str] = []
+
         with self.path.open("r", encoding="utf-8") as handle:
             for line_no, line in enumerate(handle):
                 line = line.strip()
                 if not line:
                     continue
                 raw = json.loads(line)
-                record = self._build(raw, line_no)
-                if record is not None:
-                    self.records.append(record)
-
-    def _build(self, raw: dict[str, Any], line_no: int) -> TrainingRecord | None:
-        ids_field = raw.get("ids")
-        if ids_field:
-            ids = [int(i) for i in ids_field]
-            prompt_length = int(raw.get("prompt_length", 0))
-            loss_on_prompt = bool(raw.get("loss_on_prompt", True))
-        else:
-            prompt = raw.get("prompt")
-            response = raw.get("response")
-            if prompt is not None and response is not None:
-                # Instruction records: the prompt is context only and must not
-                # contribute to the loss, matching the Phase-7 masking rule.
-                prompt_ids = list(self.tokenizer.encode(prompt))
-                response_ids = list(self.tokenizer.encode(response))
-                ids = [BOS] + prompt_ids + response_ids + [EOS]
-                prompt_length = 1 + len(prompt_ids)
-                loss_on_prompt = False
-            else:
+                if raw.get("ids"):
+                    raw_records.append(raw)
+                    prompts.append("")
+                    responses.append("")
+                    plain_texts.append("")
+                    kinds.append("ids")
+                    continue
+                prompt = raw.get("prompt")
+                response = raw.get("response")
+                if prompt is not None and response is not None:
+                    raw_records.append(raw)
+                    prompts.append(prompt)
+                    responses.append(response)
+                    plain_texts.append("")
+                    kinds.append("instruction")
+                    continue
                 text = raw.get("text")
                 if text is None:
-                    return None
-                ids = list(self.tokenizer.encode(text))
-                prompt_length = 0
-                loss_on_prompt = True
+                    continue
+                raw_records.append(raw)
+                prompts.append("")
+                responses.append("")
+                plain_texts.append(text)
+                kinds.append("text")
+
+        instruction_prompt_ids = (
+            self.tokenizer.encode_batch(prompts) if any(k == "instruction" for k in kinds) else []
+        )
+        instruction_response_ids = (
+            self.tokenizer.encode_batch(responses) if any(k == "instruction" for k in kinds) else []
+        )
+        plain_ids = (
+            self.tokenizer.encode_batch(plain_texts) if any(k == "text" for k in kinds) else []
+        )
+
+        for index, (raw, kind) in enumerate(zip(raw_records, kinds)):
+            record = self._build(raw, index, kind, prompts, responses, plain_texts, instruction_prompt_ids, instruction_response_ids, plain_ids)
+            if record is not None:
+                self.records.append(record)
+
+    def _build(
+        self,
+        raw: dict,
+        index: int,
+        kind: str,
+        prompts: list[str],
+        responses: list[str],
+        plain_texts: list[str],
+        instruction_prompt_ids: list[list[int]],
+        instruction_response_ids: list[list[int]],
+        plain_ids: list[list[int]],
+    ) -> TrainingRecord | None:
+        if kind == "ids":
+            ids = [int(i) for i in raw["ids"]]
+            prompt_length = int(raw.get("prompt_length", 0))
+            loss_on_prompt = bool(raw.get("loss_on_prompt", True))
+        elif kind == "instruction":
+            prompt_ids = instruction_prompt_ids[index]
+            response_ids = instruction_response_ids[index]
+            ids = [BOS] + list(prompt_ids) + list(response_ids) + [EOS]
+            prompt_length = 1 + len(prompt_ids)
+            loss_on_prompt = False
+        else:
+            ids = list(plain_ids[index])
+            prompt_length = 0
+            loss_on_prompt = True
 
         if len(ids) < 4:
             return None
@@ -106,7 +155,7 @@ class RecordStore:
         if ids[-1] != EOS:
             ids = ids[:-1] + [EOS]
         return TrainingRecord(
-            sample_id=str(raw.get("sample_id", f"{self.path.name}:{line_no}")),
+            sample_id=str(raw.get("sample_id", f"{self.path.name}:{index}")),
             ids=ids,
             prompt_length=min(prompt_length, len(ids)),
             loss_on_prompt=loss_on_prompt,

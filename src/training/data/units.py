@@ -131,6 +131,12 @@ EXCLUDED_SEGMENTS = frozenset(
         "doc",
         "benchmarks",
         "benchmark",
+        # Vendored dependency trees. ``nodejs/node`` alone ships ~50k files
+        # under ``deps/`` (V8, undici, zlib); they are upstream copies, not
+        # the repository's own code.
+        "deps",
+        "extern",
+        "vcpkg",
     }
 )
 

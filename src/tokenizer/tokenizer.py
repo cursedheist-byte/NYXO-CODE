@@ -59,6 +59,19 @@ class NyxoTokenizer:
 
         return list(self._backend.encode(text, add_special_tokens=False).tokens)
 
+    def encode_batch(self, texts: list[str]) -> list[list[int]]:
+        """Encode many texts at once.
+
+        The Rust backend parallelises this internally, which is what makes
+        loading a multi-hundred-thousand-record corpus practical at training
+        start-up: the single-text path is roughly an order of magnitude
+        slower on the same data.
+        """
+
+        if not isinstance(texts, list):
+            raise TypeError("encode_batch expects a list of strings")
+        return [list(encoding.ids) for encoding in self._backend.encode_batch(texts)]
+
     def decode(
         self,
         ids: Iterable[int],

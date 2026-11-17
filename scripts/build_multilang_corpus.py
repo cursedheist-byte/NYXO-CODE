@@ -347,11 +347,15 @@ def build_unit_records(
     max_files: int | None = None,
     time_budget: float | None = None,
     workers: int | None = None,
+    output_path: Path | None = None,
 ) -> list[dict]:
     """Extract definition units from the cloned repositories.
 
     Repositories are processed in parallel because the extraction is
     independent per repository and the machine has 14 logical processors.
+
+    Records are streamed to ``output_path`` as each repository completes, so
+    one pathological repository cannot discard the work already done.
     """
 
     from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -362,39 +366,52 @@ def build_unit_records(
 
     if workers is None:
         workers = max(1, min(12, (os.cpu_count() or 4) - 2))
-    print(f"  repositories: {len(repo_dirs)} | worker processes: {workers}")
+    print(f"  repositories: {len(repo_dirs)} | worker processes: {workers}", flush=True)
 
     records: list[dict] = []
     per_language: Counter[str] = Counter()
     started = time.perf_counter()
     processed_repos = 0
 
-    with ProcessPoolExecutor(max_workers=workers) as executor:
-        futures = {executor.submit(_extract_repo_units, repo_dir): repo_dir for repo_dir in repo_dirs}
-        for future in as_completed(futures):
-            repo_dir = futures[future]
-            try:
-                repo_records = future.result()
-            except Exception as error:  # pragma: no cover - defensive
-                print(f"  ! {repo_dir.name}: {type(error).__name__}: {error}", flush=True)
-                continue
-            records.extend(repo_records)
-            for record in repo_records:
-                per_language[record["language"]] += 1
-            processed_repos += 1
-            elapsed = time.perf_counter() - started
-            print(
-                f"  [{processed_repos}/{len(repo_dirs)}] {repo_dir.name}: "
-                f"{len(repo_records):,} units ({elapsed:.0f}s elapsed)",
-                flush=True,
-            )
-            if time_budget is not None and (time.perf_counter() - started) > time_budget:
-                print("  time budget reached; cancelling remaining repositories")
-                for pending in futures:
-                    pending.cancel()
-                break
+    handle = None
+    if output_path is not None:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        handle = output_path.open("w", encoding="utf-8")
 
-    print(f"  units by language: {dict(per_language.most_common())}")
+    try:
+        with ProcessPoolExecutor(max_workers=workers) as executor:
+            futures = {executor.submit(_extract_repo_units, repo_dir): repo_dir for repo_dir in repo_dirs}
+            for future in as_completed(futures):
+                repo_dir = futures[future]
+                try:
+                    repo_records = future.result()
+                except Exception as error:  # pragma: no cover - defensive
+                    print(f"  ! {repo_dir.name}: {type(error).__name__}: {error}", flush=True)
+                    continue
+                records.extend(repo_records)
+                for record in repo_records:
+                    per_language[record["language"]] += 1
+                if handle is not None:
+                    for record in repo_records:
+                        handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+                    handle.flush()
+                processed_repos += 1
+                elapsed = time.perf_counter() - started
+                print(
+                    f"  [{processed_repos}/{len(repo_dirs)}] {repo_dir.name}: "
+                    f"{len(repo_records):,} units ({elapsed:.0f}s elapsed)",
+                    flush=True,
+                )
+                if time_budget is not None and (time.perf_counter() - started) > time_budget:
+                    print("  time budget reached; cancelling remaining repositories", flush=True)
+                    for pending in futures:
+                        pending.cancel()
+                    break
+    finally:
+        if handle is not None:
+            handle.close()
+
+    print(f"  units by language: {dict(per_language.most_common())}", flush=True)
     return records
 
 
@@ -403,21 +420,33 @@ def build_unit_records(
 # ----------------------------------------------------------------------
 
 
-def _word_shingles(text: str, size: int = 4) -> set[str]:
+def _word_shingles(text: str, size: int = 4) -> list[bytes]:
+    """Return the 4-word shingles of ``text`` as 8-byte digests.
+
+    A fast non-cryptographic digest is used deliberately: these values only
+    need to be stable within a single build, and the corpus is large enough
+    that a cryptographic hash per shingle dominates the build time.
+    """
+
     words = re.findall(r"[a-z0-9_]+", text.lower())
     if len(words) < size:
-        return {hashlib.sha1(" ".join(words).encode()).hexdigest()} if words else set()
-    return {
-        hashlib.sha1(" ".join(words[i : i + size]).encode()).hexdigest()
-        for i in range(len(words) - size + 1)
-    }
+        if not words:
+            return []
+        return [_fast_digest(" ".join(words))]
+    return [
+        _fast_digest(" ".join(words[i : i + size])) for i in range(len(words) - size + 1)
+    ]
+
+
+def _fast_digest(value: str) -> bytes:
+    return hashlib.blake2b(value.encode("utf-8"), digest_size=8).digest()
 
 
 class ContaminationIndex:
     """Inverted 4-word-shingle index over the protected evaluation sets."""
 
     def __init__(self) -> None:
-        self.shingle_sources: dict[str, set[str]] = defaultdict(set)
+        self.shingle_sources: dict[bytes, set[str]] = defaultdict(set)
         self.protected_texts: set[str] = set()
 
     def add(self, label: str, text: str) -> None:
@@ -493,50 +522,70 @@ def build_contamination_index() -> ContaminationIndex:
 # ----------------------------------------------------------------------
 
 
-def simhash(text: str, bits: int = 64) -> int:
-    """SimHash over the 4-word shingles of ``text``."""
-
-    shingles = _word_shingles(text)
-    if not shingles:
-        return 0
-    vector = [0] * bits
-    for shingle in shingles:
-        digest = int(hashlib.sha1(shingle.encode()).hexdigest()[:16], 16)
-        for bit in range(bits):
-            vector[bit] += 1 if (digest >> bit) & 1 else -1
-    fingerprint = 0
-    for bit in range(bits):
-        if vector[bit] > 0:
-            fingerprint |= 1 << bit
-    return fingerprint
+MAX_SHINGLES = 512
 
 
-def hamming(left: int, right: int) -> int:
-    return bin(left ^ right).count("1")
+class NearDuplicateFilter:
+    """Length-bucketed near-duplicate detection.
 
+    A banded SimHash index was evaluated first and rejected: with 600k
+    records, 8 bands of 8 bits give buckets of ~2,300 entries, so each
+    record would need ~19,000 comparisons — billions of operations for the
+    whole corpus.
 
-class SimHashIndex:
-    """Banded SimHash index for near-duplicate candidate selection."""
+    This filter instead sorts each (language, source) group by normalised
+    length and compares each record only with the next few records whose
+    length is within 20 %. Near-duplicate training examples are template
+    variations of the same task, so they sit next to each other in that
+    ordering. The comparison is a Jaccard index over token sets.
+    """
 
-    def __init__(self, bands: int = 8, bits: int = 64) -> None:
-        self.bands = bands
-        self.bits = bits
-        self.band_bits = bits // bands
-        self.buckets: list[dict[int, list[int]]] = [defaultdict(list) for _ in range(bands)]
+    def __init__(self, window: int = 16, length_tolerance: float = 0.20, threshold: float = 0.85) -> None:
+        self.window = window
+        self.length_tolerance = length_tolerance
+        self.threshold = threshold
 
-    def add(self, fingerprint: int) -> None:
-        for band in range(self.bands):
-            key = (fingerprint >> (band * self.band_bits)) & ((1 << self.band_bits) - 1)
-            self.buckets[band][key].append(fingerprint)
+    @staticmethod
+    def _tokens(text: str) -> set[str]:
+        return set(re.findall(r"[a-z0-9_]+", text.lower()))
 
-    def candidates(self, fingerprint: int, max_distance: int = 6) -> set[int]:
-        found: set[int] = set()
-        for band in range(self.bands):
-            key = (fingerprint >> (band * self.band_bits)) & ((1 << self.band_bits) - 1)
-            for other in self.buckets[band].get(key, ()):  # noqa: B007
-                if hamming(fingerprint, other) <= max_distance:
-                    found.add(other)
-        return found
+    def _similarity(self, left: set[str], right: set[str]) -> float:
+        if not left or not right:
+            return 0.0
+        intersection = len(left & right)
+        if not intersection:
+            return 0.0
+        return intersection / len(left | right)
+
+    def find_duplicates(self, records: list[tuple[str, int, str]]) -> dict[int, int]:
+        """Return a mapping of record index to the index of its duplicate.
+
+        ``records`` is a list of ``(group_key, normalised_length, text)``.
+        """
+
+        duplicates: dict[int, int] = {}
+        groups: dict[str, list[int]] = defaultdict(list)
+        for index, (group, _length, _text) in enumerate(records):
+            groups[group].append(index)
+
+        for group, indices in groups.items():
+            indices.sort(key=lambda i: records[i][1])
+            token_sets = [self._tokens(records[i][2]) for i in indices]
+            for position, index in enumerate(indices):
+                length = records[index][1]
+                if length == 0:
+                    continue
+                for offset in range(1, min(self.window, len(indices) - position)):
+                    other_index = indices[position + offset]
+                    other_length = records[other_index][1]
+                    if other_length == 0:
+                        continue
+                    if abs(other_length - length) / max(length, other_length) > self.length_tolerance:
+                        continue
+                    if self._similarity(token_sets[position], token_sets[position + offset]) >= self.threshold:
+                        duplicates[index] = other_index
+                        break
+        return duplicates
 
 
 # ----------------------------------------------------------------------
@@ -586,14 +635,11 @@ def assemble(
 
     STAGE_DIR.mkdir(parents=True, exist_ok=True)
     candidates = instruction_records + unit_records
-    print(f"candidate records: {len(candidates):,}")
+    print(f"candidate records: {len(candidates):,}", flush=True)
 
     exact_seen: set[str] = set()
-    simhash_index = SimHashIndex()
-    simhash_values: dict[int, str] = {}
     kept: list[dict] = []
     dropped_exact = 0
-    dropped_near = 0
     dropped_contamination: list[dict] = []
     language_counts: Counter[str] = Counter()
     source_counts: Counter[str] = Counter()
@@ -620,28 +666,35 @@ def assemble(
             )
             continue
 
-        fingerprint = simhash(normalised_text(response))
-        if simhash_index.candidates(fingerprint):
-            dropped_near += 1
-            continue
-
         final = finalise_record(record, "multilang")
         if final is None:
             continue
-        final["_simhash"] = fingerprint
         final["_source_group"] = _source_group(record)
 
         exact_seen.add(digest)
-        simhash_index.add(fingerprint)
-        simhash_values[fingerprint] = final["sample_id"]
         kept.append(final)
         language_counts[record["language"]] += 1
         source_counts[record["provenance"].get("source", "unknown")] += 1
 
-        if (position + 1) % 50_000 == 0:
-            print(f"  processed {position + 1:,} (kept {len(kept):,})")
+        if (position + 1) % 100_000 == 0:
+            print(f"  processed {position + 1:,} (kept {len(kept):,})", flush=True)
 
-    print(f"kept {len(kept):,} | exact dupes {dropped_exact:,} | near dupes {dropped_near:,} | contamination {len(dropped_contamination):,}")
+    print(f"kept {len(kept):,} | exact dupes {dropped_exact:,} | contamination {len(dropped_contamination):,}", flush=True)
+
+    # Near-duplicate removal over the survivors.
+    print("detecting near duplicates ...", flush=True)
+    filter_ = NearDuplicateFilter()
+    descriptors: list[tuple[str, int, str]] = []
+    for record in kept:
+        response = record["response"]
+        group = f"{record['language']}|{record['_source_group']}"
+        descriptors.append((group, len(normalised_text(response)), response))
+    duplicates = filter_.find_duplicates(descriptors)
+    print(f"  near duplicates found: {len(duplicates):,}", flush=True)
+    if duplicates:
+        kept = [record for index, record in enumerate(kept) if index not in duplicates]
+        language_counts = Counter(record["language"] for record in kept)
+        source_counts = Counter(record["provenance"].get("source", "unknown") for record in kept)
 
     # Repository-level split isolation: a repository never spans two splits.
     groups: dict[str, list[dict]] = defaultdict(list)
@@ -673,14 +726,15 @@ def assemble(
         with path.open("w", encoding="utf-8") as handle:
             for record in records:
                 clean = {k: v for k, v in record.items() if not k.startswith("_")}
+                clean["text"] = record["prompt"] + record["response"]
                 handle.write(json.dumps(clean, ensure_ascii=False) + "\n")
-        print(f"  {split}: {len(records):,} records -> {path.name}")
+        print(f"  {split}: {len(records):,} records -> {path.name}", flush=True)
 
     stats = {
         "language_counts": dict(language_counts.most_common()),
         "source_counts": dict(source_counts.most_common()),
         "dropped_exact_duplicates": dropped_exact,
-        "dropped_near_duplicates": dropped_near,
+        "dropped_near_duplicates": len(duplicates),
         "dropped_contamination": len(dropped_contamination),
         "contamination_examples": dropped_contamination[:50],
         "split_sizes": {name: len(records) for name, records in splits.items()},
@@ -770,10 +824,7 @@ def main() -> int:
 
     if args.stage in {"units", "all"} and not args.skip_units:
         print("extracting code units ...", flush=True)
-        unit_records = build_unit_records(time_budget=args.time_budget)
-        with unit_path.open("w", encoding="utf-8") as handle:
-            for record in unit_records:
-                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        unit_records = build_unit_records(time_budget=args.time_budget, output_path=unit_path)
 
     if args.stage in {"assemble", "all"}:
         if not instruction_records and instruction_path.exists():
