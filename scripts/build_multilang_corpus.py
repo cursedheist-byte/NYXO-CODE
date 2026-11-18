@@ -84,6 +84,11 @@ HUMAN_EVAL = EXTERNAL / "human-eval/HumanEval.jsonl.gz"
 MBPP = EXTERNAL / "mbpp/mbpp.jsonl"
 HELDOUT = ROOT / "docs/evaluation/phase7_python_heldout_v1.jsonl"
 
+# The MBPP task ids that the held-out development split uses. These are the
+# only MBPP problems the corpus must never contain; the MBPP train range
+# (1-510) is intentionally used for training and is excluded from screening.
+MBPP_HELDOUT_TASK_IDS = frozenset(range(511, 601))
+
 INSTRUCTION_TEMPLATE = "### Instruction:\n{instruction}\n### Input:\n### Response:\n"
 
 # Normalise the language labels used by the two instruction datasets onto the
@@ -262,6 +267,49 @@ def build_instruction_records() -> list[dict]:
                     }
                 )
 
+    return records
+
+
+def build_python_backbone_records() -> list[dict]:
+    """Carry the verified Phase-7 Python corpus forward into the new schema.
+
+    The Phase-7 corpus contains material that no other source has: 3,624
+    execution-verified task pairs from the WSL2 sandbox and 16,897
+    continuation records. Dropping it would throw away the only
+    ground-truth-correctness signal the project has, so it is carried
+    forward unchanged — with its original split preserved, so the frozen
+    benchmark's separation is not disturbed.
+    """
+
+    records: list[dict] = []
+    for split in ("train", "validation", "dev"):
+        path = PYTHON_V11 / f"{split}.jsonl"
+        if not path.exists():
+            continue
+        with path.open("r", encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line:
+                    continue
+                raw = json.loads(line)
+                records.append(
+                    {
+                        "pool": raw.get("pool", "code"),
+                        "task_type": raw.get("task_type", "pretrain_code"),
+                        "category": raw.get("category", "source_code"),
+                        "language": raw.get("language") or "python",
+                        "prompt": raw.get("prompt") or "",
+                        "response": raw.get("response") or "",
+                        "origin": raw.get("origin", "sourced"),
+                        "forced_split": split,
+                        "provenance": {
+                            "source": "nyxo-code-python-corpus-v11",
+                            "license_spdx": (raw.get("provenance") or {}).get("license_spdx"),
+                            "upstream": (raw.get("provenance") or {}).get("source"),
+                            "original_split": split,
+                        },
+                    }
+                )
     return records
 
 
@@ -499,6 +547,14 @@ def build_contamination_index() -> ContaminationIndex:
                 if not line:
                     continue
                 raw = json.loads(line)
+                # Only the MBPP development split is held out. The project
+                # trains on the MBPP *train* problems on purpose (872 verified
+                # pairs), so protecting the whole file would discard
+                # legitimate training data — and the only execution-verified
+                # task pairs the project has.
+                task_id = int(raw.get("task_id", 0))
+                if task_id not in MBPP_HELDOUT_TASK_IDS:
+                    continue
                 index.add("mbpp", raw.get("text") or raw.get("prompt") or "")
                 index.add("mbpp-solution", raw.get("code") or "")
 
@@ -630,11 +686,12 @@ def assemble(
     unit_records: list[dict],
     contamination: ContaminationIndex,
     seed: int = 1337,
+    backbone: list[dict] | None = None,
 ) -> dict:
     """Deduplicate, screen, split and write the corpus."""
 
     STAGE_DIR.mkdir(parents=True, exist_ok=True)
-    candidates = instruction_records + unit_records
+    candidates = instruction_records + unit_records + (backbone or [])
     print(f"candidate records: {len(candidates):,}", flush=True)
 
     exact_seen: set[str] = set()
@@ -670,6 +727,8 @@ def assemble(
         if final is None:
             continue
         final["_source_group"] = _source_group(record)
+        if record.get("forced_split"):
+            final["_forced_split"] = record["forced_split"]
 
         exact_seen.add(digest)
         kept.append(final)
@@ -708,6 +767,7 @@ def assemble(
     splits: dict[str, list[dict]] = {"train": [], "validation": [], "dev": []}
     validation_size = 0
     dev_size = 0
+    forced = 0
     for group in groups:
         members = groups[group]
         size = len(members)
@@ -719,6 +779,20 @@ def assemble(
             dev_size += size
         else:
             splits["train"].extend(members)
+
+    # Records carried forward from an existing corpus keep their original
+    # split so the frozen benchmark's separation is preserved.
+    for record in kept:
+        target = record.get("_forced_split")
+        if target and target in splits:
+            splits[target].append(record)
+            forced += 1
+    if forced:
+        for name in list(splits):
+            splits[name] = [
+                record for record in splits[name] if record.get("_forced_split") is None
+            ] + [record for record in splits[name] if record.get("_forced_split") == name]
+        print(f"  carried forward {forced:,} records with a preserved split", flush=True)
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for split, records in splits.items():
@@ -803,6 +877,11 @@ def main() -> int:
     )
     parser.add_argument("--time-budget", type=float, default=None, help="seconds for the unit stage")
     parser.add_argument("--skip-units", action="store_true")
+    parser.add_argument(
+        "--skip-backbone",
+        action="store_true",
+        help="do not carry the verified Phase-7 Python corpus forward",
+    )
     args = parser.parse_args()
 
     STAGE_DIR.mkdir(parents=True, exist_ok=True)
@@ -831,10 +910,15 @@ def main() -> int:
             instruction_records = [json.loads(l) for l in instruction_path.read_text(encoding="utf-8").splitlines() if l.strip()]
         if not unit_records and unit_path.exists():
             unit_records = [json.loads(l) for l in unit_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+        backbone_records: list[dict] = []
+        if not args.skip_backbone:
+            print("loading the verified Python backbone ...", flush=True)
+            backbone_records = build_python_backbone_records()
+            print(f"  {len(backbone_records):,} backbone records", flush=True)
         print("building contamination index ...", flush=True)
         contamination = build_contamination_index()
         print("assembling ...", flush=True)
-        stats = assemble(instruction_records, unit_records, contamination)
+        stats = assemble(instruction_records, unit_records, contamination, backbone=backbone_records)
         write_manifest(stats)
         print(f"written to {OUTPUT}")
 

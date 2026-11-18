@@ -154,16 +154,63 @@ Repositories are extracted **in parallel** (12 worker processes).
 
 ## 4. Resulting corpus
 
-Assembled statistics are written to
-`studio/workspace/datasets/nyxo-code-multilang-corpus-v1/statistics.json`
-and summarised in `manifest.json`.
+Assembled corpus: `studio/workspace/datasets/nyxo-code-multilang-corpus-v1/`
+(train 1.57 GB). Full statistics in `statistics.json`; provenance in
+`manifest.json`.
+
+### 4.1 Build funnel
+
+| Stage | Records | Removed |
+|---|---|---|
+| Instruction records | 231,128 | — |
+| Code units from 66 repositories | 394,131 | — |
+| **Candidates** | **625,259** | — |
+| Exact duplicates (SHA-256 over normalised text) | 553,550 | 71,402 |
+| Contamination (4-word shingle index) | 553,550 | 20 |
+| Near duplicates (length-bucketed Jaccard ≥ 0.85) | **549,370** | 4,180 |
+| Split: train / validation / dev | **527,645 / 16,414 / 5,311** | — |
+
+### 4.2 Language distribution — the headline change
+
+| Language | Records | Share | | Language | Records | Share |
+|---|---|---|---|---|---|---|
+| python | 170,311 | 31.0 % | | bash | 6,762 | 1.2 % |
+| typescript | 123,936 | 22.6 % | | php | 5,645 | 1.0 % |
+| rust | 107,445 | 19.6 % | | csharp | 5,554 | 1.0 % |
+| javascript | 43,415 | 7.9 % | | c | 5,155 | 0.9 % |
+| go | 40,941 | 7.5 % | | swift | 4,922 | 0.9 % |
+| java | 10,175 | 1.9 % | | html | 3,990 | 0.7 % |
+| cpp | 8,243 | 1.5 % | | css | 2,009 | 0.4 % |
+| sql | 7,711 | 1.4 % | | ruby / r / json / xml / perl / … | 1,839 | 0.4 % |
+
+**35 languages, 69.0 % non-Python.** All 15 priority languages are present.
+The Phase-7 corpus was 99.8 % Python with 4 languages in total.
+
+### 4.3 Provenance
+
+| Source | Records |
+|---|---|
+| `nyxo-code-repos` (tree-sitter units, 66 repos) | 361,697 |
+| `m-a-p/CodeFeedback-Filtered-Instruction` (CC-BY-4.0) | 112,686 |
+| `ise-uiuc/Magicoder-OSS-Instruct-75K` (MIT) | 74,987 |
+
+### 4.4 Contamination screening in action
+
+20 records were dropped for overlapping the protected sets. Every recorded
+case is a CodeFeedback Python record with a 0.61–0.76 shingle overlap
+against **both** HumanEval and the held-out suite — i.e. genuinely
+HumanEval-derived problems republished in an instruction dataset. The
+shingle index caught them; an exact instruction-string match would not have,
+because the wording differs.
+
+### 4.5 Phase-7 corpus vs Phase-8 corpus
 
 | Metric | Phase-7 corpus v11 | Phase-8 corpus v1 |
 |---|---|---|
-| Records | 142,005 | 625,259 candidates → deduped set |
-| Distinct languages | 4 (99.8 % Python) | **37, covering all 15 priority languages** |
-| Instruction records | 50,783 | 231,128 |
-| Code-unit records | 70,447 (code pool) | 394,131 |
+| Records | 142,005 | **549,370** |
+| Languages | 4 (99.8 % Python) | **35 (69.0 % non-Python)** |
+| Instruction records | 50,783 | 187,673 |
+| Code-unit records | 70,447 | 361,697 |
 | Duplicate removal | exact hash only | exact hash + near-duplicate Jaccard |
 | Contamination screening | instruction-string equality | 4-word shingle index over three protected sets |
 | Split isolation | repository-level | repository-level |
@@ -188,13 +235,14 @@ response, which is the rule the Phase-7 pipeline established.
 
 ## 6. What is still missing
 
-| Gap | Consequence | Planned action |
-|---|---|---|
-| Java / C# / SQL / C++ unit-level coverage is thin | those languages rely on instruction data alone | acquire additional repositories in those languages |
-| No Devanagari / Hinglish instruction data | the mission requires informal Hindi instruction understanding, but the corpora are English-only | author or acquire a Hindi/Hinglish instruction set |
-| No execution-verified task pairs outside Python | no ground-truth correctness signal outside Python | extend the WSL2 harness with the Node, GCC, Rust, Go and JDK toolchains (Node 26 and GCC 13 are already present) |
-| No multi-file repository examples | the repository-level reasoning objective is unmet | construct multi-file records from the cloned repositories |
-| No external reference-model comparison yet | competitive capability is unproven | add the comparison harness once the first Phase-8 checkpoint exists |
+| Gap | Evidence | Consequence | Planned action |
+|---|---|---|---|
+| No Devanagari / Hinglish instruction data | the tokenizer-corpus scan found **2** Devanagari records in 527,645 | the mission requires informal Hindi instruction understanding, but every available corpus is English-only | author a Hindi/Hinglish instruction set; the tokenizer pipeline already reserves a Devanagari slice |
+| Java / C# / SQL / C++ unit-level coverage is thin | unit counts java 29, csharp 9, sql 1 versus typescript 127,529 | those languages rely on instruction data alone (java 10,175 · csharp 5,554 · sql 7,711) | acquire additional repositories in those languages |
+| PowerShell coverage is minimal | 158 records | the mission names PowerShell as a priority language | acquire Windows-centric repositories or author samples |
+| No execution-verified task pairs outside Python | the WSL2 image has Python 3.12, **Node 26** and **GCC 13** but no Rust, Go, JDK or .NET, and `sudo` requires a password so nothing can be installed | no ground-truth correctness signal outside Python | extend the harness with the toolchains already present; installing further toolchains needs a password or a new image |
+| No multi-file repository examples | the corpus is unit-level | the repository-level reasoning objective is unmet | construct multi-file records from the cloned repositories |
+| No external reference-model comparison yet | — | competitive capability is unproven | add the comparison harness once the first Phase-8 checkpoint exists |
 
 ---
 

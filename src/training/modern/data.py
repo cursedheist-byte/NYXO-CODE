@@ -11,6 +11,13 @@ with the padding limited to the longest member of that batch. Records are
 first grouped into length buckets so that records of similar length share a
 batch, which keeps the padding fraction low without a custom kernel.
 
+The tokenised corpus is stored in **packed numpy arrays** rather than Python
+lists. The first implementation kept one Python list of ints per record and
+needed 9.7 GB of RAM for a 527k-record corpus; the packed form stores the
+same tokens in a single ``uint16`` array, which is 2 bytes per token and
+roughly twenty times smaller. This matters because the corpus, the token
+array and the model all have to fit in RAM at the same time.
+
 The batcher yields ``(input_ids, targets, attention_mask)`` triples with the
 same conventions as the rest of the project: BOS at the start, EOS at the
 end, and ``-100`` in the target positions that must not contribute to the
@@ -25,12 +32,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterator, Sequence
 
+import numpy as np
 import torch
 
 BOS = 2
 EOS = 3
 PAD = 0
 IGNORE_INDEX = -100
+
+MAX_TOKEN_ID = 65535  # uint16 range; the Phase-8 vocabulary is 32,768
 
 
 @dataclass
@@ -43,12 +53,190 @@ class TrainingRecord:
     loss_on_prompt: bool
 
 
-class RecordStore:
-    """Lazily loads JSONL records and caches their tokenised form.
+class TokenizedCorpus:
+    """A packed, tokenised corpus backed by numpy arrays.
 
-    Tokenisation is performed in one batch per file. The Rust tokenizer
-    backend parallelises ``encode_batch`` internally, so a 500k-record
-    corpus loads in a fraction of the time the per-record path would take.
+    ``tokens`` holds every token of every record back to back;
+    ``offsets`` has one more entry than there are records, so record ``i``
+    occupies ``tokens[offsets[i]:offsets[i + 1]]``.
+    """
+
+    def __init__(
+        self,
+        tokens: np.ndarray,
+        offsets: np.ndarray,
+        prompt_lengths: np.ndarray,
+        loss_on_prompt: np.ndarray,
+        sample_ids: list[str],
+    ) -> None:
+        self.tokens = tokens
+        self.offsets = offsets
+        self.prompt_lengths = prompt_lengths
+        self.loss_on_prompt = loss_on_prompt
+        self.sample_ids = sample_ids
+
+    def __len__(self) -> int:
+        return len(self.sample_ids)
+
+    def lengths(self) -> np.ndarray:
+        return (self.offsets[1:] - self.offsets[:-1]).astype(np.int64)
+
+    def record(self, index: int) -> TrainingRecord:
+        start = int(self.offsets[index])
+        end = int(self.offsets[index + 1])
+        return TrainingRecord(
+            sample_id=self.sample_ids[index],
+            ids=self.tokens[start:end].tolist(),
+            prompt_length=int(self.prompt_lengths[index]),
+            loss_on_prompt=bool(self.loss_on_prompt[index]),
+        )
+
+    def token_count(self) -> int:
+        return int(self.tokens.shape[0])
+
+    @classmethod
+    def load(
+        cls,
+        path: str | Path,
+        tokenizer,
+        max_length: int = 2048,
+        chunk_size: int = 20_000,
+    ) -> "TokenizedCorpus":
+        """Read a JSONL file and tokenise it into packed arrays.
+
+        The file is processed in chunks so that the raw records and the raw
+        text never exist in memory in full: only the packed token array and
+        a small metadata table are retained.
+        """
+
+        source = Path(path)
+        token_chunks: list[np.ndarray] = []
+        chunk_offsets: list[np.ndarray] = []
+        prompt_lengths: list[np.ndarray] = []
+        loss_flags: list[np.ndarray] = []
+        sample_ids: list[str] = []
+
+        def flush(records: list[dict[str, Any]]) -> None:
+            if not records:
+                return
+            prompts: list[str] = []
+            responses: list[str] = []
+            plain: list[str] = []
+            kinds: list[str] = []
+            for raw in records:
+                if raw.get("ids"):
+                    prompts.append("")
+                    responses.append("")
+                    plain.append("")
+                    kinds.append("ids")
+                elif raw.get("prompt") is not None and raw.get("response") is not None:
+                    prompts.append(raw["prompt"])
+                    responses.append(raw["response"])
+                    plain.append("")
+                    kinds.append("instruction")
+                else:
+                    text = raw.get("text")
+                    prompts.append("")
+                    responses.append("")
+                    plain.append(text if isinstance(text, str) else "")
+                    kinds.append("text" if isinstance(text, str) else "skip")
+
+            prompt_ids = tokenizer.encode_batch(prompts)
+            response_ids = tokenizer.encode_batch(responses)
+            plain_ids = tokenizer.encode_batch(plain)
+
+            chunk_tokens: list[np.ndarray] = []
+            offsets = [0]
+            chunk_prompt: list[int] = []
+            chunk_loss: list[bool] = []
+            kept_ids: list[str] = []
+            for index, (raw, kind) in enumerate(zip(records, kinds)):
+                if kind == "ids":
+                    ids = [int(i) for i in raw["ids"]]
+                    prompt_length = int(raw.get("prompt_length", 0))
+                    loss_on_prompt = bool(raw.get("loss_on_prompt", True))
+                elif kind == "instruction":
+                    ids = [BOS] + list(prompt_ids[index]) + list(response_ids[index]) + [EOS]
+                    prompt_length = 1 + len(prompt_ids[index])
+                    loss_on_prompt = False
+                elif kind == "text":
+                    ids = list(plain_ids[index])
+                    prompt_length = 0
+                    loss_on_prompt = True
+                else:
+                    continue
+
+                if len(ids) < 4:
+                    continue
+                ids = ids[:max_length]
+                if len(ids) < 4:
+                    continue
+                if ids[0] != BOS:
+                    ids = [BOS] + ids[:-1]
+                if ids[-1] != EOS:
+                    ids = ids[:-1] + [EOS]
+                if max(ids) > MAX_TOKEN_ID:
+                    continue
+
+                chunk_tokens.append(np.asarray(ids, dtype=np.uint16))
+                offsets.append(offsets[-1] + len(ids))
+                chunk_prompt.append(min(prompt_length, len(ids)))
+                chunk_loss.append(loss_on_prompt)
+                kept_ids.append(str(raw.get("sample_id", f"{source.name}:{index}")))
+
+            if not chunk_tokens:
+                return
+            token_chunks.append(np.concatenate(chunk_tokens))
+            chunk_offsets.append(np.asarray(offsets, dtype=np.int64))
+            prompt_lengths.append(np.asarray(chunk_prompt, dtype=np.int32))
+            loss_flags.append(np.asarray(chunk_loss, dtype=bool))
+            sample_ids.extend(kept_ids)
+
+        records: list[dict[str, Any]] = []
+        with source.open("r", encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    records.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+                if len(records) >= chunk_size:
+                    flush(records)
+                    records = []
+        flush(records)
+
+        if not token_chunks:
+            raise ValueError(f"no usable records found in {source}")
+
+        tokens = np.concatenate(token_chunks)
+        # Convert per-chunk local offsets into one global offset array. The
+        # first chunk contributes its full local offsets (n0 + 1 entries);
+        # every later chunk contributes only the offsets that start a new
+        # record, shifted to its global position.
+        sizes = np.asarray([int(chunk.shape[0]) for chunk in token_chunks], dtype=np.int64)
+        starts = np.concatenate([[0], np.cumsum(sizes)[:-1]])
+        offset_parts: list[np.ndarray] = [chunk_offsets[0]]
+        for index in range(1, len(chunk_offsets)):
+            offset_parts.append(chunk_offsets[index][1:] + starts[index])
+        offsets = np.concatenate(offset_parts)
+
+        return cls(
+            tokens=tokens,
+            offsets=offsets,
+            prompt_lengths=np.concatenate(prompt_lengths),
+            loss_on_prompt=np.concatenate(loss_flags),
+            sample_ids=sample_ids,
+        )
+
+
+class RecordStore:
+    """Compatibility wrapper around :class:`TokenizedCorpus`.
+
+    The Phase-7 scripts and tests expect a ``records`` list. This exposes the
+    same interface over the packed representation so that both the old and
+    the new pipelines can share the loader.
     """
 
     def __init__(
@@ -61,118 +249,29 @@ class RecordStore:
         self.path = Path(path)
         self.tokenizer = tokenizer
         self.max_length = max_length
-        self.records: list[TrainingRecord] = []
-        self._cache = cache
-        self._load()
+        self.corpus = TokenizedCorpus.load(path, tokenizer, max_length=max_length)
 
-    def _load(self) -> None:
-        raw_records: list[dict] = []
-        prompts: list[str] = []
-        responses: list[str] = []
-        plain_texts: list[str] = []
-        kinds: list[str] = []
-
-        with self.path.open("r", encoding="utf-8") as handle:
-            for line_no, line in enumerate(handle):
-                line = line.strip()
-                if not line:
-                    continue
-                raw = json.loads(line)
-                if raw.get("ids"):
-                    raw_records.append(raw)
-                    prompts.append("")
-                    responses.append("")
-                    plain_texts.append("")
-                    kinds.append("ids")
-                    continue
-                prompt = raw.get("prompt")
-                response = raw.get("response")
-                if prompt is not None and response is not None:
-                    raw_records.append(raw)
-                    prompts.append(prompt)
-                    responses.append(response)
-                    plain_texts.append("")
-                    kinds.append("instruction")
-                    continue
-                text = raw.get("text")
-                if text is None:
-                    continue
-                raw_records.append(raw)
-                prompts.append("")
-                responses.append("")
-                plain_texts.append(text)
-                kinds.append("text")
-
-        instruction_prompt_ids = (
-            self.tokenizer.encode_batch(prompts) if any(k == "instruction" for k in kinds) else []
-        )
-        instruction_response_ids = (
-            self.tokenizer.encode_batch(responses) if any(k == "instruction" for k in kinds) else []
-        )
-        plain_ids = (
-            self.tokenizer.encode_batch(plain_texts) if any(k == "text" for k in kinds) else []
-        )
-
-        for index, (raw, kind) in enumerate(zip(raw_records, kinds)):
-            record = self._build(raw, index, kind, prompts, responses, plain_texts, instruction_prompt_ids, instruction_response_ids, plain_ids)
-            if record is not None:
-                self.records.append(record)
-
-    def _build(
-        self,
-        raw: dict,
-        index: int,
-        kind: str,
-        prompts: list[str],
-        responses: list[str],
-        plain_texts: list[str],
-        instruction_prompt_ids: list[list[int]],
-        instruction_response_ids: list[list[int]],
-        plain_ids: list[list[int]],
-    ) -> TrainingRecord | None:
-        if kind == "ids":
-            ids = [int(i) for i in raw["ids"]]
-            prompt_length = int(raw.get("prompt_length", 0))
-            loss_on_prompt = bool(raw.get("loss_on_prompt", True))
-        elif kind == "instruction":
-            prompt_ids = instruction_prompt_ids[index]
-            response_ids = instruction_response_ids[index]
-            ids = [BOS] + list(prompt_ids) + list(response_ids) + [EOS]
-            prompt_length = 1 + len(prompt_ids)
-            loss_on_prompt = False
-        else:
-            ids = list(plain_ids[index])
-            prompt_length = 0
-            loss_on_prompt = True
-
-        if len(ids) < 4:
-            return None
-        ids = ids[: self.max_length]
-        if len(ids) < 4:
-            return None
-        if ids[0] != BOS:
-            ids = [BOS] + ids[:-1]
-        if ids[-1] != EOS:
-            ids = ids[:-1] + [EOS]
-        return TrainingRecord(
-            sample_id=str(raw.get("sample_id", f"{self.path.name}:{index}")),
-            ids=ids,
-            prompt_length=min(prompt_length, len(ids)),
-            loss_on_prompt=loss_on_prompt,
-        )
+    @property
+    def records(self) -> list[TrainingRecord]:
+        return [self.corpus.record(i) for i in range(len(self.corpus))]
 
     def __len__(self) -> int:
-        return len(self.records)
+        return len(self.corpus)
 
     def token_count(self) -> int:
-        return sum(len(r.ids) for r in self.records)
+        return self.corpus.token_count()
 
 
-def _build_targets(record: TrainingRecord) -> list[int]:
-    targets = list(record.ids)
-    if not record.loss_on_prompt:
-        for index in range(min(record.prompt_length, len(targets))):
-            targets[index] = IGNORE_INDEX
+def _build_targets(
+    record_ids: np.ndarray, prompt_lengths: np.ndarray, loss_on_prompt: np.ndarray
+) -> np.ndarray:
+    """Return the loss mask for a batch: -100 where the target is ignored."""
+
+    targets = record_ids.astype(np.int64)
+    positions = np.arange(targets.shape[1])[None, :]
+    prompt = prompt_lengths[:, None]
+    ignore = (~loss_on_prompt[:, None]) & (positions < prompt)
+    targets[ignore] = IGNORE_INDEX
     return targets
 
 
@@ -181,7 +280,7 @@ class TokenBudgetBatcher:
 
     def __init__(
         self,
-        records: Sequence[TrainingRecord],
+        records: Sequence[TrainingRecord] | TokenizedCorpus,
         max_tokens: int = 8192,
         max_records: int = 64,
         bucket_tokens: int = 256,
@@ -189,55 +288,98 @@ class TokenBudgetBatcher:
     ) -> None:
         if max_tokens < 1:
             raise ValueError("max_tokens must be positive")
-        self.records = list(records)
+        self.corpus = records if isinstance(records, TokenizedCorpus) else None
+        self.records = list(records) if self.corpus is None else []
         self.max_tokens = max_tokens
         self.max_records = max_records
         self.bucket_tokens = bucket_tokens
         self.random = random.Random(seed)
+        self._length_cache: np.ndarray | None = None
 
-    def _batches(self) -> list[list[TrainingRecord]]:
-        buckets: dict[int, list[TrainingRecord]] = {}
-        for record in self.records:
-            key = len(record.ids) // self.bucket_tokens
-            buckets.setdefault(key, []).append(record)
+    def _lengths(self) -> np.ndarray:
+        if self._length_cache is None:
+            if self.corpus is not None:
+                self._length_cache = self.corpus.lengths()
+            else:
+                self._length_cache = np.asarray(
+                    [len(r.ids) for r in self.records], dtype=np.int64
+                )
+        return self._length_cache
 
-        batches: list[list[TrainingRecord]] = []
+    def _batches(self) -> list[np.ndarray]:
+        lengths = self._lengths()
+        order = np.argsort(lengths, kind="stable")
+        buckets: dict[int, list[int]] = {}
+        for index in order:
+            buckets.setdefault(int(lengths[index]) // self.bucket_tokens, []).append(int(index))
+
+        batches: list[np.ndarray] = []
         for key in sorted(buckets):
             group = buckets[key]
             self.random.shuffle(group)
-            current: list[TrainingRecord] = []
+            current: list[int] = []
             current_max = 0
-            for record in group:
-                candidate_max = max(current_max, len(record.ids))
+            for index in group:
+                candidate_max = max(current_max, int(lengths[index]))
                 projected = candidate_max * (len(current) + 1)
                 if current and (projected > self.max_tokens or len(current) >= self.max_records):
-                    batches.append(current)
-                    current = [record]
-                    current_max = len(record.ids)
+                    batches.append(np.asarray(current, dtype=np.int64))
+                    current = [index]
+                    current_max = int(lengths[index])
                 else:
-                    current.append(record)
+                    current.append(index)
                     current_max = candidate_max
             if current:
-                batches.append(current)
+                batches.append(np.asarray(current, dtype=np.int64))
         self.random.shuffle(batches)
         return batches
 
-    def epoch_batches(self) -> Iterator[list[TrainingRecord]]:
+    def epoch_batches(self) -> Iterator[np.ndarray]:
         yield from self._batches()
 
     def collate(
-        self, batch: Sequence[TrainingRecord], device: torch.device
+        self, batch: np.ndarray | Sequence[int], device: torch.device
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        max_len = max(len(r.ids) for r in batch)
-        input_ids = torch.full((len(batch), max_len), PAD, dtype=torch.long, device=device)
-        targets = torch.full((len(batch), max_len), IGNORE_INDEX, dtype=torch.long, device=device)
-        attention_mask = torch.zeros((len(batch), max_len), dtype=torch.bool, device=device)
-        for row, record in enumerate(batch):
-            length = len(record.ids)
-            input_ids[row, :length] = torch.tensor(record.ids, dtype=torch.long, device=device)
-            targets[row, :length] = torch.tensor(_build_targets(record), dtype=torch.long, device=device)
-            attention_mask[row, :length] = True
-        return input_ids, targets, attention_mask
+        indices = np.asarray(batch, dtype=np.int64)
+        lengths = self._lengths()[indices]
+        max_len = int(lengths.max())
+
+        input_ids = np.full((indices.shape[0], max_len), PAD, dtype=np.int64)
+        attention = np.zeros((indices.shape[0], max_len), dtype=bool)
+        if self.corpus is not None:
+            for row, index in enumerate(indices):
+                start = int(self.corpus.offsets[index])
+                end = int(self.corpus.offsets[index + 1])
+                length = end - start
+                input_ids[row, :length] = self.corpus.tokens[start:end]
+                attention[row, :length] = True
+            prompt_lengths = self.corpus.prompt_lengths[indices]
+            loss_on_prompt = self.corpus.loss_on_prompt[indices]
+        else:
+            for row, index in enumerate(indices):
+                ids = self.records[index].ids
+                length = len(ids)
+                input_ids[row, :length] = ids
+                attention[row, :length] = True
+            prompt_lengths = np.asarray(
+                [
+                    min(self.records[index].prompt_length, len(self.records[index].ids))
+                    for index in indices
+                ],
+                dtype=np.int32,
+            )
+            loss_on_prompt = np.asarray(
+                [self.records[index].loss_on_prompt for index in indices], dtype=bool
+            )
+
+        targets = _build_targets(input_ids, prompt_lengths, loss_on_prompt)
+        targets[targets == PAD] = IGNORE_INDEX
+
+        return (
+            torch.from_numpy(input_ids).to(device=device, dtype=torch.long),
+            torch.from_numpy(targets).to(device=device, dtype=torch.long),
+            torch.from_numpy(attention).to(device=device, dtype=torch.bool),
+        )
 
 
 def build_record_stores(

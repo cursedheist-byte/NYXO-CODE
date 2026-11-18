@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 
+import numpy as np
 import pytest
 import torch
 
@@ -20,6 +21,7 @@ from src.training.modern.data import (
     PAD,
     RecordStore,
     TokenBudgetBatcher,
+    TokenizedCorpus,
     TrainingRecord,
     build_record_stores,
 )
@@ -91,7 +93,7 @@ def test_token_budget_batcher_respects_the_budget():
     ]
     batcher = TokenBudgetBatcher(records, max_tokens=256, max_records=1000, bucket_tokens=16)
     for batch in batcher.epoch_batches():
-        max_len = max(len(r.ids) for r in batch)
+        max_len = max(len(records[int(i)].ids) for i in batch)
         assert max_len * len(batch) <= 256
 
 
@@ -111,7 +113,7 @@ def test_collate_pads_and_masks_targets():
         TrainingRecord(sample_id="b", ids=[BOS, 7, 8, EOS], prompt_length=0, loss_on_prompt=True),
     ]
     batcher = TokenBudgetBatcher(records, max_tokens=100)
-    input_ids, targets, attention_mask = batcher.collate(records, torch.device("cpu"))
+    input_ids, targets, attention_mask = batcher.collate(np.asarray([0, 1]), torch.device("cpu"))
     assert input_ids.shape == (2, 4)
     assert attention_mask.all()
     # The first record's prompt positions are excluded from the loss.
@@ -124,16 +126,54 @@ def test_collate_pads_and_masks_targets():
     assert targets[1, 1].item() == 7
 
 
+def test_packed_corpus_keeps_records_intact_across_chunk_boundaries(tmp_path):
+    """The packed array must reconstruct every record exactly."""
+
+    path = tmp_path / "train.jsonl"
+    records = [
+        {
+            "sample_id": f"r{index}",
+            "text": " ".join(f"w{index}_{position}" for position in range(6 + index)),
+        }
+        for index in range(7)
+    ]
+    _write_jsonl(path, records)
+    corpus = TokenizedCorpus.load(path, StubTokenizer(), max_length=64, chunk_size=2)
+    assert len(corpus) == 7
+    for index in range(7):
+        record = corpus.record(index)
+        assert record.sample_id == f"r{index}"
+        assert record.ids[0] == BOS
+        assert record.ids[-1] == EOS
+        # The token count matches the sum of the per-record lengths.
+    assert corpus.token_count() == int(corpus.offsets[-1])
+    assert len(corpus.offsets) == len(corpus) + 1
+    assert corpus.lengths().sum() == corpus.token_count()
+
+
+def test_packed_corpus_uses_two_bytes_per_token(tmp_path):
+    path = tmp_path / "train.jsonl"
+    _write_jsonl(
+        path,
+        [{"sample_id": "a", "text": " ".join(f"tok{index}" for index in range(200))}],
+    )
+    corpus = TokenizedCorpus.load(path, StubTokenizer(), max_length=256)
+    assert corpus.tokens.dtype == np.uint16
+    assert corpus.tokens.nbytes == corpus.token_count() * 2
+
+
 def test_build_record_stores_requires_a_train_split(tmp_path):
     with pytest.raises(FileNotFoundError):
         build_record_stores(tmp_path, StubTokenizer())
 
 
 def test_build_record_stores_reads_both_splits(tmp_path):
-    _write_jsonl(tmp_path / "train.jsonl", [{"sample_id": "a", "text": "a b c"}])
-    _write_jsonl(tmp_path / "validation.jsonl", [{"sample_id": "b", "text": "d e f"}])
+    _write_jsonl(tmp_path / "train.jsonl", [{"sample_id": "a", "text": "alpha beta gamma delta"}])
+    _write_jsonl(tmp_path / "validation.jsonl", [{"sample_id": "b", "text": "epsilon zeta eta theta"}])
     stores = build_record_stores(tmp_path, StubTokenizer(), max_length=64)
     assert set(stores) == {"train", "validation"}
+    assert len(stores["train"]) == 1
+    assert len(stores["validation"]) == 1
 
 
 def test_cosine_schedule_warms_up_then_decays():

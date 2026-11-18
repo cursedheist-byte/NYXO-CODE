@@ -74,6 +74,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--init-from", type=Path, default=None, help="initialise weights from a checkpoint")
     parser.add_argument("--resume", type=Path, default=None, help="resume weights, optimiser and step counter")
     parser.add_argument("--dry-run", action="store_true", help="measure throughput and exit")
+    parser.add_argument("--dry-run-warmup", type=int, default=5, help="warm-up steps excluded from the measurement")
+    parser.add_argument(
+        "--use-padding-mask",
+        action="store_true",
+        help="pass an explicit padding mask (exact but much slower; off by default)",
+    )
     parser.add_argument("--min-free-disk", type=int, default=5_000_000_000)
     return parser.parse_args()
 
@@ -112,6 +118,7 @@ def main() -> int:
         weight_decay=args.weight_decay,
         precision=args.precision,
         gradient_checkpointing=not args.no_gradient_checkpointing,
+        use_padding_mask=args.use_padding_mask,
         validation_interval=args.validation_interval,
         checkpoint_interval=args.checkpoint_interval,
         patience=args.patience,
@@ -143,8 +150,10 @@ def main() -> int:
     )
 
     def batches(store, max_tokens: int, max_records: int):
+        # The packed corpus is handed to the batcher directly: materialising
+        # 500k+ records as Python lists would cost several gigabytes of RAM.
         batcher = TokenBudgetBatcher(
-            store.records,
+            store.corpus,
             max_tokens=max_tokens,
             max_records=max_records,
             seed=args.seed,
@@ -155,21 +164,29 @@ def main() -> int:
     if args.dry_run:
         started = time.perf_counter()
         steps = 0
+        measured = []
         for batch in batches(train_store, args.max_tokens_per_batch, args.max_records_per_batch):
             stats = trainer.train_step([batch])
             steps += 1
-            if steps >= 5:
+            if steps > args.dry_run_warmup:
+                measured.append(stats)
+            if steps >= args.dry_run_warmup + 5:
                 break
         elapsed = time.perf_counter() - started
+        tokens = sum(m["tokens"] for m in measured)
+        seconds = sum(m["seconds"] for m in measured)
         print(
             json.dumps(
                 {
                     "dry_run": True,
                     "parameters": model.parameter_count(),
-                    "steps_measured": steps,
-                    "seconds": round(elapsed, 2),
-                    "tokens_per_second": round(stats["tokens_per_second"], 1),
-                    "train_loss": round(stats["loss"], 6),
+                    "steps_measured": len(measured),
+                    "warmup_steps": args.dry_run_warmup,
+                    "wall_seconds": round(elapsed, 2),
+                    "tokens_per_second": round(tokens / seconds, 1) if seconds else 0.0,
+                    "mean_step_seconds": round(seconds / len(measured), 4) if measured else 0.0,
+                    "tokens_per_batch": measured[0]["tokens"] if measured else 0,
+                    "train_loss": round(measured[-1]["loss"], 6) if measured else 0.0,
                     "peak_allocated_mb": (
                         round(torch.cuda.max_memory_allocated(trainer.device) / 1024**2, 1)
                         if trainer.device.type == "cuda"

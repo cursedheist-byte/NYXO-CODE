@@ -66,6 +66,12 @@ class TrainingConfig:
     eps: float = 1e-8
     precision: str = "bf16"
     gradient_checkpointing: bool = True
+    #: Supply an explicit padding mask to the attention. This is **off by
+    #: default**: with right padding and causal attention the mask is
+    #: mathematically unnecessary, and supplying one forces PyTorch off the
+    #: FlashAttention kernel, which measured 70x slower (238 tok/s against
+    #: 16,909 tok/s on the 132M configuration).
+    use_padding_mask: bool = False
     validation_interval: int = 500
     checkpoint_interval: int = 500
     patience: int = 2000
@@ -257,7 +263,11 @@ class ModernTrainer:
 
     def _forward_loss(self, input_ids, targets, attention_mask) -> torch.Tensor:
         with self._autocast():
-            output = self.model(input_ids, targets=targets, attention_mask=attention_mask)
+            output = self.model(
+                input_ids,
+                targets=targets,
+                attention_mask=attention_mask if self.config.use_padding_mask else None,
+            )
         assert output.loss is not None
         return output.loss
 

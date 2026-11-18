@@ -124,7 +124,14 @@ class GroupedQueryAttention(nn.Module):
 
     @staticmethod
     def _expand_padding_mask(padding_mask: torch.Tensor, seq_len: int) -> torch.Tensor:
-        """Combine a ``[batch, seq]`` key-padding mask with the causal mask."""
+        """Combine a ``[batch, seq]`` key-padding mask with the causal mask.
+
+        This path is **not** used by the trainer. Supplying an explicit mask
+        forces PyTorch off the FlashAttention kernel, which measured 70x
+        slower on the Phase-8 trainer. With right padding and causal
+        attention the mask is unnecessary anyway: a real token at position
+        ``i`` only attends to positions ``<= i``, which are all real.
+        """
 
         if padding_mask.dtype != torch.bool:
             padding_mask = padding_mask.bool()

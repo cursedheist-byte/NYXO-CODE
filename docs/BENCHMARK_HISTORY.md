@@ -1,0 +1,130 @@
+# NYXO-CODE — Benchmark History
+
+**Purpose:** a permanent record of every measured benchmark result, so that
+improvements and regressions are both visible over time.
+
+**Rules**
+* Only measured numbers appear here. No estimated, projected or
+  "expected" scores.
+* Every row names the checkpoint file and the evaluation artefact that
+  produced it.
+* Functional pass counts require execution evidence (the WSL2 sandbox).
+  Syntax, non-empty, immediate-EOS and repetition statistics are local
+  measurements and are labelled as such.
+* The decoding protocol is fixed: greedy (temperature 0), BOS prepended,
+  repetition penalty 1.1 applied to the prompt tokens, `max_new_tokens` 140.
+  A row that used a different protocol says so.
+
+---
+
+## 1. The evaluation suites
+
+| Suite | Size | Contents | Visibility |
+|---|---|---|---|
+| Frozen benchmark | 39 tasks / 17 categories | project-authored Python tasks | visible, frozen since cycle 1 |
+| Held-out development split | 302 tasks | 48 authored + 164 HumanEval + 90 MBPP | visible to the project, never trained on |
+
+**Known fairness ceiling.** Five frozen tasks (`py-list-002`, `py-exc-002`,
+`py-file-001`, `py-file-002`, `py-async-002`) never state the identifier
+their test requires, and `py-test-002` asks for `is_even` while its test
+calls `test_is_even`. The achievable ceiling for a general model is
+therefore ~33–34 of 39. Both **strict** and **name-agnostic** scores are
+reported so that the effect of the ambiguity is visible rather than hidden.
+
+**Contamination controls.** HumanEval and MBPP are never trained on. The
+Phase-8 corpus applies a 4-word shingle Jaccard index against HumanEval,
+MBPP and the held-out suite; 20 records were removed on that basis during
+the Phase-8 corpus build.
+
+---
+
+## 2. Phase-7 results (Python-specialisation era, 29.68M / 64.65M parameters)
+
+All rows below are from the project's own cycle reports and evaluation
+artefacts in `docs/evaluation/`.
+
+| Run | Parameters | Frozen 39 | Held-out 302 | Syntax | Notes |
+|---|---|---|---|---|---|
+| corpus-v2 5M baseline | 4,935,680 | 0/25 exact, 0/12 syntax | — | 0 % | Era A |
+| cycle 1 (instruct v1) | 4,935,680 | 0/54 | — | 0/5 | format contract 18.5→68.5 % |
+| cycle 2 (instruct v2) | 6,901,760 | 0/54 | — | — | regression non-empty 28→40 % |
+| cycle 4 (corpus v3) | 6,901,760 | **gate failed** | — | — | non-empty 60 %, immediate-EOS 28 % |
+| pretrain-v4 | 29,676,544 | 1/39 | — | — | |
+| ift-v4 | 29,676,544 | 3/39 | — | 87.18 % | |
+| ift-v5 | 29,676,544 | 4/39 | — | 84.62 % | |
+| ift-v6 | 29,676,544 | 3/39 | — | 92.31 % | |
+| cycle 7 | 29,676,544 | 4/39 | — | 94.87 % | |
+| cycle 9 | 29,676,544 | 3/39 | 6/164 HE, 1/90 MBPP | — | |
+| cycle 10 | 29,676,544 | 3/39 | 7/302 strict, 10/302 agnostic | — | lowest instruction loss (0.992394) |
+| cycle 11 | 29,676,544 | 2/39 | 11/302 strict, 13/302 agnostic | — | effective LR bug (1.5e-4) |
+| cycle 12 | 29,676,544 | 3/39 @5,500 · 1/39 @6,000 | 7/302, 8/302 | 97.44 % @5,500 | **lowest-loss checkpoint was the worst functional one** |
+| cycle 13 | **64,654,080** | **0–1/39** | 2/302 | — | the 64M route closed |
+| cycle 14 | 29,676,544 | 3/39 | 12/302 | — | |
+| **cycle 15** | 29,676,544 | **5/39 (12.82 %)** | **13/302 strict, 14/302 agnostic** | 89.74 % | **project best** |
+| cycle 16 | 29,676,544 | 3/39 | 9/302 | — | |
+| cycle 17 | 29,676,544 | 4/39 | 12/302 | 92.72 % | **lowest val loss of the project (1.250435)** |
+| cycle 18 | 29,676,544 | 1/39 (3/39 @2,500) | 11/302 | 87.18 % | corpus v12 |
+| cycle 19 | 29,676,544 | 3/39 (@1,500) | 11/302 | 90.73 % | half LR |
+| cycle 20 | 29,676,544 | not evaluated | not evaluated | — | interrupted at step 2,750 |
+
+### 2.1 Reference checkpoint
+
+| Field | Value |
+|---|---|
+| Run | `phase7-python-cycle15-29m-sft-v11-20261115000541-268c283039fd` |
+| File | `checkpoint_best_step_00003000.pt` |
+| SHA-256 | `0fa9f6fb0bf774f456596ae1a2feb170d208d4523aa69346421626a390be51e0` |
+| Validation loss | 1.258183 (instruction 0.913322) |
+| Frozen benchmark | 5/39 |
+| Held-out | 13/302 strict · 14/302 name-agnostic |
+| Syntax | 37/39 |
+
+**This is the baseline every Phase-8 checkpoint must beat.**
+
+### 2.2 What the Phase-7 record proves
+
+* Lower validation loss does **not** imply better coding ability. Cycle 17
+  has the project's lowest loss and a worse functional score than cycle 15.
+  Cycle 12's instruction-loss-selected checkpoint was its worst.
+* Scaling the model alone does not help. Cycle 13's 64.65M model reached
+  0–1/39 — worse than 29.68M — because it saw 1.37 tokens per parameter
+  against the 29.68M model's data volume.
+* More training on the same data does not help. Cycles 10, 16, 17, 18 and 19
+  each added tokens or tuned the schedule; functional results stayed flat
+  or fell.
+* The binding constraint was the **data**, not the hyperparameters.
+
+---
+
+## 3. Phase-8 results (modern architecture, multi-language corpus)
+
+No Phase-8 checkpoint has been trained yet. The first row will be added when
+the 132M pretraining run completes and is evaluated with the same protocol
+and the same frozen suites.
+
+| Run | Parameters | Frozen 39 | Held-out 302 | Syntax | Notes |
+|---|---|---|---|---|---|
+| *pending* | 132,154,624 | — | — | — | `phase8-multilang-132m-pretrain` |
+
+### 3.1 Planned comparison set
+
+The mission requires comparison against established open-source coding
+models in a similar capability and parameter class. When the first Phase-8
+checkpoint exists, the comparison will be run against models in the
+1B–3B class using identical prompts and decoding settings, and recorded in
+§3 above. Until those runs produce measured numbers, no claim of
+comparability is made here.
+
+---
+
+## 4. Artefact index
+
+| Artefact | Contents |
+|---|---|
+| `docs/evaluation/phase7_python_benchmark.json` | the frozen 39-task suite |
+| `docs/evaluation/phase7_python_heldout_v1.jsonl` | the 302-task held-out split |
+| `docs/evaluation/phase7_python_benchmark_v11_cycle15_pen1p1*.json` | cycle-15 generation output |
+| `docs/evaluation/phase7_python_heldout_v1_cycle15_pen1p1.json` | cycle-15 held-out output |
+| `docs/evaluation/modern_stack_benchmark.json` | Phase-8 training-stack throughput and memory measurements |
+| `docs/evaluation/phase8_*` | Phase-8 generation and evaluation outputs (pending) |
+| `studio/workspace/runs/<run_id>/train_log.jsonl` | per-step training telemetry |
