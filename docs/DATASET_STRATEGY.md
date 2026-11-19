@@ -138,29 +138,61 @@ Repositories are extracted **in parallel** (12 worker processes).
 
 | Control | Method |
 |---|---|
-| **Contamination** | a 4-word shingle inverted index over HumanEval (MIT), MBPP (CC-BY-4.0, **held-out range only — task ids 511–600**) and the 302-task held-out suite; a record is dropped when its shingle overlap with any protected item reaches **0.35**, or on exact normalised match |
+| **Contamination** | a 4-word shingle index over the frozen 39-task benchmark, HumanEval (MIT), the MBPP range the held-out suite uses (task ids 511–600) and the 322-row held-out suite; a record is dropped when it covers at least **0.30** of a protected item's shingles, or reaches a Jaccard of 0.30 against it, with at least 6 matching phrases. See `src/training/data/contamination.py` |
 | **Exact duplicates** | SHA-256 over whitespace-normalised, case-folded response text |
 | **Near duplicates** | length-bucketed neighbour comparison within each (language, source) group, Jaccard ≥ 0.85 over token sets |
 | **Split isolation** | repository-level: a repository never appears in two splits |
 | **Provenance** | every record carries its source, licence and origin; the manifest follows the existing schema |
 
-> **Two corrections to this pipeline, both found by checking the artefact
-> rather than trusting the builder.**
+> **Three defects in the original screening, all found by checking the
+> artefact rather than trusting the builder.**
 >
 > 1. **The MBPP range was over-protected.** The first build screened against
 >    *all* 974 MBPP problems, which discarded legitimate training data —
 >    including the execution-verified task pairs and continuation records the
 >    project depends on. The held-out suite uses only MBPP task ids 511–600
 >    (verified against the suite's own `source_id` values), so only that
->    range is protected. Contamination drops fell from 1,085 to 292.
-> 2. **The contamination threshold was too loose.** An independent re-scan of
->    the *finished* corpus (`scripts/verify_corpus_contamination.py`, an
->    independent shingle index, threshold 0.35) found **275 records** with a
->    4-word-shingle overlap of ≥ 0.35 against HumanEval, the held-out suite
->    or the held-out MBPP range — the worst at 0.57, just under the old 0.60
->    cut. These are paraphrases of benchmark problems and would inflate every
->    future score. The threshold is now 0.35, which drops 585 records instead
->    of 292 (≈ 0.04 % of the corpus) and removes every near-benchmark record.
+>    range is protected.
+> 2. **The overlap was measured against a union, not per task.** Every
+>    HumanEval prompt shared one label, so a record that closely matched
+>    *one* of them had its overlap counted against all 164 and the estimate
+>    fell below the threshold. A measured example: a record covering 87 of
+>    248 shingles of HumanEval/123 (0.35) scored only 0.32 once diluted
+>    across the family, and survived. Every protected item now carries its
+>    own label.
+> 3. **The denominator was the candidate, not the protected item.**
+>    `overlap / len(candidate_shingles)` scores near zero for a long record
+>    that embeds a whole benchmark task, so the measure could not answer the
+>    question it was asked. The screen now reports the **coverage** of the
+>    protected item (how much of the task the record reproduces) alongside
+>    the Jaccard, and drops a record if either reaches the threshold. A
+>    minimum of 6 matching phrases prevents a short benchmark prompt from
+>    being "covered" by coincidental common words.
+>
+> A fourth gap was found in the same pass: **the frozen 39-task benchmark
+> was never screened against at all**, and the held-out suite's reference
+> solutions were never indexed either (the field is called `solution`, not
+> `canonical_solution`). The screen now covers 615 protected items — 39
+> benchmark + 164 HumanEval + 90 MBPP + 322 held-out — against 294 before.
+
+> **The threshold is measured, not guessed.**
+> `scripts/measure_contamination_distribution.py` scans the corpus and
+> reports the whole distribution (`docs/evaluation/contamination_distribution.json`):
+
+| Threshold | Records removed | Share of corpus |
+|---|---|---|
+| 0.20 | 1,212 | 0.18 % |
+| 0.25 | 560 | 0.084 % |
+| **0.30 (adopted)** | **330** | **0.050 %** |
+| 0.35 | 180 | 0.027 % |
+| 0.50 | 36 | 0.005 % |
+
+The records the screen catches are the carried-forward Phase-7 Python
+backbone entries that reproduce held-out MBPP problems and the project's
+own frozen benchmark tasks (`mbpp:530`, `benchmark:py-std-001`,
+`benchmark:py-algo-002`, coverage 0.57–0.68). Removing half a percent of
+the corpus costs effectively no training data and removes every
+near-benchmark record.
 
 > **Design note — why not SimHash.** A banded SimHash index was implemented
 > first and measured at ~19,000 comparisons per record at this corpus size

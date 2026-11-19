@@ -4,7 +4,7 @@ The screening threshold is a policy decision, so it is made from
 measurements rather than from a guess. This script scans a corpus once and
 reports, for every candidate record, the best coverage of a protected item
 (the fraction of a benchmark task the record reproduces) and the best
-similarity (the fraction of the record that comes from a benchmark task).
+similarity (the Jaccard index against a benchmark task).
 
 It then reports how many records exceed each candidate threshold, and
 shows examples so the records near the cut can be inspected.
@@ -28,6 +28,7 @@ if str(ROOT) not in sys.path:
 
 from src.training.data.contamination import (  # noqa: E402
     DEFAULT_THRESHOLD,
+    MIN_OVERLAP,
     build_contamination_index,
     shingle_ids,
     words,
@@ -54,7 +55,7 @@ def main() -> int:
     )
 
     over_coverage = Counter()
-    over_similarity = Counter()
+    over_jaccard = Counter()
     over_either = Counter()
     best_rows: list[tuple[float, float, str, str, str]] = []
     scanned = 0
@@ -77,34 +78,38 @@ def main() -> int:
                     continue
 
                 overlaps: Counter[str] = Counter()
-                for shingle in shingles:
+                candidate = set(shingles)
+                for shingle in candidate:
                     for label in index.shingles.get(shingle, ()):
                         overlaps[label] += 1
 
                 best_cov = 0.0
-                best_sim = 0.0
+                best_jac = 0.0
                 best_label = ""
                 for label, overlap in overlaps.items():
+                    if overlap < MIN_OVERLAP:
+                        continue
                     item = index.items[label]
                     coverage = overlap / max(1, len(item.shingles))
-                    similarity = overlap / max(1, len(shingles))
+                    union = len(candidate) + len(item.shingles) - overlap
+                    jaccard = overlap / max(1, union)
                     if coverage > best_cov:
                         best_cov = coverage
                         best_label = label
-                    best_sim = max(best_sim, similarity)
+                    best_jac = max(best_jac, jaccard)
 
                 for threshold in args.thresholds:
                     if best_cov >= threshold:
                         over_coverage[threshold] += 1
-                    if best_sim >= threshold:
-                        over_similarity[threshold] += 1
-                    if max(best_cov, best_sim) >= threshold:
+                    if best_jac >= threshold:
+                        over_jaccard[threshold] += 1
+                    if max(best_cov, best_jac) >= threshold:
                         over_either[threshold] += 1
 
                 best_rows.append(
                     (
                         best_cov,
-                        best_sim,
+                        best_jac,
                         best_label,
                         record.get("language") or "?",
                         (record.get("provenance") or {}).get("source", "?"),
@@ -125,7 +130,7 @@ def main() -> int:
         "threshold_table": {
             str(threshold): {
                 "over_coverage": over_coverage[threshold],
-                "over_similarity": over_similarity[threshold],
+                "over_jaccard": over_jaccard[threshold],
                 "over_either": over_either[threshold],
                 "share_percent": round(100.0 * over_either[threshold] / max(1, scanned), 4),
             }
@@ -135,12 +140,12 @@ def main() -> int:
         "top_records": [
             {
                 "coverage": round(cov, 4),
-                "similarity": round(sim, 4),
+                "jaccard": round(jac, 4),
                 "label": label,
                 "language": lang,
                 "source": source,
             }
-            for cov, sim, label, lang, source in best_rows[: args.examples]
+            for cov, jac, label, lang, source in best_rows[: args.examples]
         ],
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -148,7 +153,7 @@ def main() -> int:
     print(json.dumps(payload["threshold_table"], indent=2))
     print("worst records:")
     for row in payload["top_records"][:20]:
-        print(f"  cov={row['coverage']:.3f} sim={row['similarity']:.3f} {row['label']:<28} {row['language']:<10} {row['source']}")
+        print(f"  cov={row['coverage']:.3f} jac={row['jaccard']:.3f} {row['label']:<28} {row['language']:<10} {row['source']}")
     print(f"written {args.output}")
     return 0
 

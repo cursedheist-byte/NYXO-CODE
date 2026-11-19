@@ -94,19 +94,11 @@ HELDOUT = ROOT / "docs/evaluation/phase7_python_heldout_v1.jsonl"
 # (1-510) is intentionally used for training and is excluded from screening.
 MBPP_HELDOUT_TASK_IDS = frozenset(range(511, 601))
 
-#: Jaccard threshold above which a candidate record is treated as
-#: contaminated by the protected evaluation sets.
-#:
-#: The first build used 0.60. An independent re-scan of the finished
-#: corpus (``scripts/verify_corpus_contamination.py``) found 275 records
-#: with a 4-word-shingle overlap of 0.35 or more against HumanEval, the
-#: held-out suite or the held-out MBPP range, the worst at 0.57 - that is,
-#: just under the old cut and therefore just outside it. Those records
-#: are paraphrases of benchmark problems and would inflate every future
-#: score, so the threshold is tightened to 0.35. The stricter cut removes
-#: roughly 0.04% of the corpus, so it costs essentially no training data
-#: while removing every near-benchmark record.
-CONTAMINATION_THRESHOLD = 0.35
+# The contamination threshold lives in ``src.training.data.contamination``,
+# which is imported above as ``CONTAMINATION_THRESHOLD``. It is defined in
+# exactly one place so that the builder and the independent verifier cannot
+# disagree about it, and so that the measured distribution behind the
+# chosen value stays next to the value itself.
 
 INSTRUCTION_TEMPLATE = "### Instruction:\n{instruction}\n### Input:\n### Response:\n"
 

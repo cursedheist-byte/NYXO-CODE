@@ -70,8 +70,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--keep-last-checkpoints",
         type=int,
-        default=2,
-        help="how many intermediate checkpoint_step_* files to keep on disk",
+        default=3,
+        help="how many intermediate checkpoint_step_* groups to keep on disk",
     )
     parser.add_argument("--patience", type=int, default=2000)
     parser.add_argument("--max-sequence-length", type=int, default=None)

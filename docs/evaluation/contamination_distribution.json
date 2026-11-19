@@ -1,0 +1,333 @@
+{
+  "corpus_dir": "C:\\Users\\Antplay\\NYXO-CODE\\studio\\workspace\\datasets\\nyxo-code-multilang-corpus-v1",
+  "scanned": 664061,
+  "protected_items": 615,
+  "protected_shingles": 28633,
+  "threshold_table": {
+    "0.2": {
+      "over_coverage": 1212,
+      "over_jaccard": 74,
+      "over_either": 1212,
+      "share_percent": 0.1825
+    },
+    "0.25": {
+      "over_coverage": 560,
+      "over_jaccard": 44,
+      "over_either": 560,
+      "share_percent": 0.0843
+    },
+    "0.3": {
+      "over_coverage": 330,
+      "over_jaccard": 27,
+      "over_either": 330,
+      "share_percent": 0.0497
+    },
+    "0.35": {
+      "over_coverage": 180,
+      "over_jaccard": 12,
+      "over_either": 180,
+      "share_percent": 0.0271
+    },
+    "0.4": {
+      "over_coverage": 104,
+      "over_jaccard": 6,
+      "over_either": 104,
+      "share_percent": 0.0157
+    },
+    "0.5": {
+      "over_coverage": 36,
+      "over_jaccard": 0,
+      "over_either": 36,
+      "share_percent": 0.0054
+    },
+    "0.6": {
+      "over_coverage": 13,
+      "over_jaccard": 0,
+      "over_either": 13,
+      "share_percent": 0.002
+    }
+  },
+  "default_threshold": 0.35,
+  "top_records": [
+    {
+      "coverage": 0.6761,
+      "jaccard": 0.4286,
+      "label": "mbpp:530",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.6761,
+      "jaccard": 0.4286,
+      "label": "mbpp:530",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.6667,
+      "jaccard": 0.4118,
+      "label": "benchmark:py-std-001",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.6667,
+      "jaccard": 0.4118,
+      "label": "benchmark:py-std-001",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.6667,
+      "jaccard": 0.3116,
+      "label": "humaneval:HumanEval/40",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.662,
+      "jaccard": 0.4196,
+      "label": "mbpp:530",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.662,
+      "jaccard": 0.4196,
+      "label": "mbpp:530",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.6562,
+      "jaccard": 0.1111,
+      "label": "humaneval:HumanEval/34",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.6532,
+      "jaccard": 0.2301,
+      "label": "humaneval:HumanEval/41",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.6154,
+      "jaccard": 0.3738,
+      "label": "mbpp:527",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.6154,
+      "jaccard": 0.3738,
+      "label": "mbpp:527",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.6129,
+      "jaccard": 0.38,
+      "label": "mbpp:594",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.6129,
+      "jaccard": 0.38,
+      "label": "mbpp:594",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.5755,
+      "jaccard": 0.251,
+      "label": "humaneval:HumanEval/10",
+      "language": "rust",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.5741,
+      "jaccard": 0.3232,
+      "label": "mbpp:564",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.5741,
+      "jaccard": 0.3232,
+      "label": "mbpp:564",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.5714,
+      "jaccard": 0.3871,
+      "label": "benchmark:py-algo-002",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.5714,
+      "jaccard": 0.3871,
+      "label": "benchmark:py-algo-002",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.5714,
+      "jaccard": 0.2677,
+      "label": "humaneval:HumanEval/3",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.5606,
+      "jaccard": 0.2114,
+      "label": "humaneval:HumanEval/80",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.5472,
+      "jaccard": 0.3297,
+      "label": "mbpp:591",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.5472,
+      "jaccard": 0.3297,
+      "label": "mbpp:591",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.5462,
+      "jaccard": 0.25,
+      "label": "humaneval:HumanEval/3",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.5378,
+      "jaccard": 0.2192,
+      "label": "humaneval:HumanEval/3",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.5333,
+      "jaccard": 0.2667,
+      "label": "mbpp:529",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.5333,
+      "jaccard": 0.2667,
+      "label": "mbpp:529",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.5333,
+      "jaccard": 0.2276,
+      "label": "humaneval:HumanEval/63",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.5312,
+      "jaccard": 0.1532,
+      "label": "humaneval:HumanEval/34",
+      "language": "go",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.5263,
+      "jaccard": 0.0699,
+      "label": "benchmark:py-nl-002",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.5189,
+      "jaccard": 0.1647,
+      "label": "humaneval:HumanEval/10",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.5172,
+      "jaccard": 0.2,
+      "label": "benchmark:py-oop-001",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.5172,
+      "jaccard": 0.2,
+      "label": "benchmark:py-oop-001",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.5161,
+      "jaccard": 0.3084,
+      "label": "mbpp:556",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.5161,
+      "jaccard": 0.3084,
+      "label": "mbpp:556",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11"
+    },
+    {
+      "coverage": 0.5161,
+      "jaccard": 0.185,
+      "label": "humaneval:HumanEval/41",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.5126,
+      "jaccard": 0.2412,
+      "label": "humaneval:HumanEval/3",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.4906,
+      "jaccard": 0.1543,
+      "label": "humaneval:HumanEval/10",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.4906,
+      "jaccard": 0.1512,
+      "label": "humaneval:HumanEval/10",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.4889,
+      "jaccard": 0.2672,
+      "label": "humaneval:HumanEval/147",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction"
+    },
+    {
+      "coverage": 0.4828,
+      "jaccard": 0.0952,
+      "label": "benchmark:py-oop-001",
+      "language": "python",
+      "source": "ise-uiuc/Magicoder-OSS-Instruct-75K"
+    }
+  ]
+}

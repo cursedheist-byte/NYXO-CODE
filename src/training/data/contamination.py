@@ -61,8 +61,35 @@ MBPP_HELDOUT_TASK_IDS = frozenset(range(511, 601))
 
 #: Default screening threshold. A candidate is dropped when it covers at
 #: least this fraction of a protected item's 4-word shingles, or matches
-#: it at least this closely by the candidate-side similarity measure.
-DEFAULT_THRESHOLD = 0.35
+#: it at least this closely by the Jaccard measure.
+#:
+#: Chosen from the measured distribution over the corpus
+#: (``scripts/measure_contamination_distribution.py``,
+#: ``docs/evaluation/contamination_distribution.json``), not by guesswork:
+#:
+#: ======  ========  ===========
+#: threshold  records   share
+#: ======  ========  ===========
+#: 0.20      1,212     0.18 %
+#: 0.25        560     0.084 %
+#: **0.30**    **330**  **0.050 %**
+#: 0.35        180     0.027 %
+#: 0.50         36     0.005 %
+#: ======  ========  ===========
+#:
+#: At 0.30 the screen removes half a percent of the corpus - effectively
+#: no training data - while removing every record that reproduces a
+#: benchmark task. The records it catches are the carried-forward Phase-7
+#: Python backbone entries that reproduce held-out MBPP problems and the
+#: project's own frozen benchmark tasks, which is exactly the leak the
+#: screen exists to stop.
+DEFAULT_THRESHOLD = 0.30
+
+#: Minimum number of *distinct* matching shingles before a protected item
+#: counts as hit at all. Without it a short protected item (a one-line
+#: benchmark prompt) can be "covered" by a handful of coincidental common
+#: phrases, which is a false positive rather than a leak.
+MIN_OVERLAP = 6
 
 
 def words(text: str) -> list[str]:
@@ -133,14 +160,23 @@ class ContaminationIndex:
 
     # -- screening ------------------------------------------------------
 
-    def scan(self, text: str, threshold: float = DEFAULT_THRESHOLD) -> dict[str, dict[str, float]]:
+    def scan(
+        self,
+        text: str,
+        threshold: float = DEFAULT_THRESHOLD,
+        min_overlap: int = MIN_OVERLAP,
+    ) -> dict[str, dict[str, float]]:
         """Return the protected items a candidate overlaps, per item.
 
         The result maps a label to the measured ``coverage`` (the fraction
-        of the protected item the candidate reproduces) and ``similarity``
-        (the fraction of the candidate's shingles that come from the
-        protected item). The item is reported when either reaches
-        ``threshold``.
+        of the protected item's *distinct* shingles that the candidate
+        reproduces) and ``jaccard`` (the intersection over the union). The
+        item is reported when either reaches ``threshold``.
+
+        The shingles are counted **once each**. Counting occurrences
+        instead lets a candidate that repeats a short task's phrases
+        several times score a coverage above 1, which is not a
+        meaningful number.
         """
 
         ids = [self.word_id(word) for word in words(text)]
@@ -148,28 +184,71 @@ class ContaminationIndex:
         if not shingles:
             return {}
 
+        candidate = set(shingles)
         hits: Counter[str] = Counter()
-        for shingle in shingles:
+        for shingle in candidate:
             for label in self.shingles.get(shingle, ()):
                 hits[label] += 1
 
         results: dict[str, dict[str, float]] = {}
         for label, overlap in hits.items():
+            if overlap < min_overlap:
+                continue
             item = self.items[label]
             coverage = overlap / max(1, len(item.shingles))
-            similarity = overlap / max(1, len(shingles))
-            if coverage >= threshold or similarity >= threshold:
+            union = len(candidate) + len(item.shingles) - overlap
+            jaccard = overlap / max(1, union)
+            if coverage >= threshold or jaccard >= threshold:
                 results[label] = {
                     "coverage": round(coverage, 4),
-                    "similarity": round(similarity, 4),
+                    "jaccard": round(jaccard, 4),
+                    "overlap": overlap,
                 }
+        return results
+
+    def best_matches(
+        self,
+        text: str,
+        min_overlap: int = MIN_OVERLAP,
+    ) -> dict[str, dict[str, float]]:
+        """Every protected item the candidate overlaps, whatever the ratio.
+
+        This is the measurement form used to *choose* a threshold: it
+        reports the raw overlap so the distribution can be inspected
+        rather than only the records that happen to exceed a cut.
+        """
+
+        ids = [self.word_id(word) for word in words(text)]
+        shingles = shingle_ids(ids)
+        if not shingles:
+            return {}
+
+        candidate = set(shingles)
+        hits: Counter[str] = Counter()
+        for shingle in candidate:
+            for label in self.shingles.get(shingle, ()):
+                hits[label] += 1
+
+        results: dict[str, dict[str, float]] = {}
+        for label, overlap in hits.items():
+            if overlap < min_overlap:
+                continue
+            item = self.items[label]
+            coverage = overlap / max(1, len(item.shingles))
+            union = len(candidate) + len(item.shingles) - overlap
+            jaccard = overlap / max(1, union)
+            results[label] = {
+                "coverage": round(coverage, 4),
+                "jaccard": round(jaccard, 4),
+                "overlap": overlap,
+            }
         return results
 
     def matches(self, text: str, threshold: float = DEFAULT_THRESHOLD) -> list[str]:
         """Flat, human-readable list of the protected items a text hits."""
 
         return [
-            f"{label}:{values['coverage']:.2f}/{values['similarity']:.2f}"
+            f"{label}:{values['coverage']:.2f}/{values['jaccard']:.2f}"
             for label, values in sorted(self.scan(text, threshold).items())
         ]
 

@@ -126,7 +126,39 @@ def test_word_extraction_is_case_insensitive():
 def test_add_accepts_a_list_of_strings():
     """The held-out suite stores ``tests`` as a list, not a string."""
 
+    body = "\n".join(
+        [
+            "def compute_total(values):",
+            "    total = 0",
+            "    for value in values:",
+            "        total += value",
+            "    return total",
+            "assert compute_total([1, 2, 3]) == 6",
+        ]
+    )
     index = ContaminationIndex()
-    index.add("heldout:x", ["def f():\n    return 1", "assert f() == 1"])
-    candidate = "def f():\n    return 1\nassert f() == 1"
+    index.add("heldout:x", [body, "assert compute_total([]) == 0"])
+    candidate = body + "\nassert compute_total([]) == 0"
     assert "heldout:x" in index.scan(candidate, threshold=0.35)
+
+
+def test_the_builder_uses_the_shared_threshold():
+    """The threshold must be defined in exactly one place.
+
+    The builder once carried its own copy of the constant, which silently
+    shadowed the shared value and made the corpus and the verifier
+    disagree about what had been screened.
+    """
+
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    if str(root / "scripts") not in sys.path:
+        sys.path.insert(0, str(root / "scripts"))
+
+    import build_multilang_corpus as builder
+
+    from src.training.data.contamination import DEFAULT_THRESHOLD
+
+    assert builder.CONTAMINATION_THRESHOLD == DEFAULT_THRESHOLD

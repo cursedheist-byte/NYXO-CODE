@@ -230,13 +230,18 @@ class ModernTrainer:
             },
         )
 
-    def save_checkpoint(self, name: str, validation_loss: float | None = None) -> Path:
+    def save_checkpoint(
+        self,
+        name: str,
+        validation_loss: float | None = None,
+        include_optimizer: bool = True,
+    ) -> Path:
         path = self.output_dir / name
         save_modern_checkpoint(
             path,
             self.model,
             self._metadata(validation_loss),
-            optimizer=self.optimizer,
+            optimizer=self.optimizer if include_optimizer else None,
             weight_dtype=torch.bfloat16,
         )
         self.logger.log(
@@ -245,29 +250,58 @@ class ModernTrainer:
             step=self.global_step,
             tokens_seen=self.tokens_seen,
             validation_loss=validation_loss,
+            includes_optimizer=include_optimizer,
             sha256=checkpoint_digest(path),
         )
         return path
 
     def _prune_step_checkpoints(self) -> None:
-        """Remove superseded intermediate checkpoints.
+        """Manage the intermediate checkpoints on disk.
 
-        Only ``checkpoint_step_*`` files are considered, and only the ones
-        older than the most recent ``keep_last_checkpoints``. Every other
-        artefact in the run directory is left alone: the functionally
+        A checkpoint is two files: the bf16 weights and the optimiser
+        state beside it. Only the **newest** one needs the optimiser state
+        - it is the resume point - so the older ones are demoted to
+        weights-only. That keeps several evaluation candidates on disk
+        while paying for the optimiser state once.
+
+        Groups older than ``keep_last_checkpoints`` are removed entirely.
+        Nothing else in the run directory is touched: the functionally
         promoted checkpoint, the loss-tracked checkpoint and the final
-        checkpoint are never touched, and the newest intermediate checkpoint
-        is always kept so the run stays resumable.
+        checkpoint are never pruned, and the newest intermediate
+        checkpoint always keeps its optimiser state so the run stays
+        resumable.
         """
 
         keep = max(1, self.config.keep_last_checkpoints)
-        steps = sorted(self.output_dir.glob("checkpoint_step_*.pt"))
-        for path in steps[:-keep] if len(steps) > keep else []:
+        weights = [
+            path
+            for path in self.output_dir.glob("checkpoint_step_*.pt")
+            if not path.stem.endswith("_optimizer")
+        ]
+
+        def step_of(path: Path) -> int:
+            digits = "".join(character for character in path.stem if character.isdigit())
+            return int(digits) if digits else 0
+
+        weights.sort(key=step_of)
+
+        def drop(path: Path) -> None:
             try:
                 path.unlink()
                 self.logger.log("pruned_checkpoint", path=str(path), step=self.global_step)
+            except FileNotFoundError:
+                pass
             except OSError:  # pragma: no cover - pruning must never stop a run
                 pass
+
+        for path in weights[:-keep]:
+            drop(path)
+            drop(path.with_name(path.stem + "_optimizer.pt"))
+
+        # The kept checkpoints other than the newest are evaluation
+        # candidates; their optimiser state is what does not fit.
+        for path in weights[-keep:-1]:
+            drop(path.with_name(path.stem + "_optimizer.pt"))
 
     def load_checkpoint(self, path: str | Path) -> None:
         metadata = load_modern_checkpoint(path, self.model, optimizer=self.optimizer, map_location=str(self.device))
@@ -419,7 +453,12 @@ class ModernTrainer:
                     if self.best_validation_loss is None or validation_loss < self.best_validation_loss:
                         self.best_validation_loss = validation_loss
                         self.steps_without_improvement = 0
-                        self.save_checkpoint("checkpoint_best_validation.pt", validation_loss)
+                        # Weights only: this checkpoint is a candidate for
+                        # evaluation, not a resume point, and the optimiser
+                        # state is the larger part of a checkpoint.
+                        self.save_checkpoint(
+                            "checkpoint_best_validation.pt", validation_loss, include_optimizer=False
+                        )
                     else:
                         self.steps_without_improvement += self.config.validation_interval
 
