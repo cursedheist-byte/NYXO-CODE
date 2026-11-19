@@ -58,8 +58,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--steps", type=int, default=4000)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
     parser.add_argument("--warmup-steps", type=int, default=300)
-    parser.add_argument("--max-tokens-per-batch", type=int, default=16384)
-    parser.add_argument("--max-records-per-batch", type=int, default=256)
+    parser.add_argument("--max-tokens-per-batch", type=int, default=32768)
+    parser.add_argument("--max-records-per-batch", type=int, default=128)
     parser.add_argument("--gradient-accumulation-steps", type=int, default=1)
     parser.add_argument("--weight-decay", type=float, default=0.1)
     parser.add_argument("--max-grad-norm", type=float, default=1.0)
@@ -67,6 +67,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-gradient-checkpointing", action="store_true")
     parser.add_argument("--validation-interval", type=int, default=500)
     parser.add_argument("--checkpoint-interval", type=int, default=1000)
+    parser.add_argument(
+        "--keep-last-checkpoints",
+        type=int,
+        default=2,
+        help="how many intermediate checkpoint_step_* files to keep on disk",
+    )
     parser.add_argument("--patience", type=int, default=2000)
     parser.add_argument("--max-sequence-length", type=int, default=None)
     parser.add_argument("--device", type=str, default="cuda")
@@ -130,6 +136,7 @@ def main() -> int:
         use_padding_mask=args.use_padding_mask,
         validation_interval=args.validation_interval,
         checkpoint_interval=args.checkpoint_interval,
+        keep_last_checkpoints=args.keep_last_checkpoints,
         patience=args.patience,
         min_free_disk=args.min_free_disk,
         seed=args.seed,

@@ -1,0 +1,63 @@
+{
+  "config": "C:\\Users\\Antplay\\NYXO-CODE\\configs\\model\\modern_132m_ctx1024.json",
+  "device": "NVIDIA GeForce RTX 5070",
+  "total_vram_mb": 12226.5625,
+  "results": [
+    {
+      "batch_size": 32,
+      "seq_len": 1024,
+      "supervised_tokens": 32768,
+      "seconds_per_step": 4.3455,
+      "tokens_per_second": 7540.6,
+      "peak_allocated_mb": 15099.0,
+      "peak_reserved_mb": 18202.0,
+      "loss": 0.011879,
+      "loss_chunk_tokens": 0,
+      "loss_chunk_recompute": true,
+      "variant": "0:recompute",
+      "parameters": 151028992
+    },
+    {
+      "batch_size": 32,
+      "seq_len": 1024,
+      "supervised_tokens": 32768,
+      "seconds_per_step": 1.7228,
+      "tokens_per_second": 19019.7,
+      "peak_allocated_mb": 7931.3,
+      "peak_reserved_mb": 9242.0,
+      "loss": 0.011879,
+      "loss_chunk_tokens": 4096,
+      "loss_chunk_recompute": false,
+      "variant": "4096:norecompute",
+      "parameters": 151028992
+    },
+    {
+      "batch_size": 32,
+      "seq_len": 1024,
+      "supervised_tokens": 32768,
+      "seconds_per_step": 1.9008,
+      "tokens_per_second": 17238.7,
+      "peak_allocated_mb": 4545.3,
+      "peak_reserved_mb": 5658.0,
+      "loss": 0.011879,
+      "loss_chunk_tokens": 4096,
+      "loss_chunk_recompute": true,
+      "variant": "4096:recompute",
+      "parameters": 151028992
+    },
+    {
+      "batch_size": 32,
+      "seq_len": 1024,
+      "supervised_tokens": 32768,
+      "seconds_per_step": 1.8399,
+      "tokens_per_second": 17809.9,
+      "peak_allocated_mb": 4478.6,
+      "peak_reserved_mb": 5370.0,
+      "loss": 0.011879,
+      "loss_chunk_tokens": 1024,
+      "loss_chunk_recompute": true,
+      "variant": "1024:recompute",
+      "parameters": 151028992
+    }
+  ]
+}

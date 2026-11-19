@@ -1,0 +1,21 @@
+{
+  "config": "C:\\Users\\Antplay\\NYXO-CODE\\configs\\model\\modern_132m_ctx1024.json",
+  "device": "NVIDIA GeForce RTX 5070",
+  "total_vram_mb": 12226.5625,
+  "results": [
+    {
+      "batch_size": 64,
+      "seq_len": 1024,
+      "supervised_tokens": 49152,
+      "seconds_per_step": 3.7048,
+      "tokens_per_second": 13267.0,
+      "peak_allocated_mb": 8243.1,
+      "peak_reserved_mb": 9948.0,
+      "loss": 0.011712,
+      "loss_chunk_tokens": 4096,
+      "loss_chunk_recompute": true,
+      "variant": "4096:recompute",
+      "parameters": 151028992
+    }
+  ]
+}

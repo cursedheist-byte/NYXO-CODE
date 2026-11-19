@@ -191,3 +191,166 @@ multi-language data, evaluated on the frozen suites.
 ### NEXT ACTION
 
 Tokenise the multi-language corpus, then launch the 132M pretraining run.
+
+---
+
+## Entry 4 — 2026-11-19 · Harness repair, corpus rebuild, loss-memory fix
+
+### MODEL STATUS
+
+| Field | Value |
+|---|---|
+| Architecture | unchanged from Entry 1 |
+| Parameters (132M config, 32k vocab) | **151,028,992** (132M config + 32,768-token embedding) |
+| Tokenizer | `phase8-32k-v1`, unchanged |
+| Current checkpoint | none yet — still no Phase-8 model has been trained |
+
+### TRAINING STATUS
+
+Not started. The launch configuration was settled by measurement instead of
+estimate (`docs/evaluation/loss_memory_profile_132m.json`,
+`docs/evaluation/loss_memory_b*.json`).
+
+**The vocabulary projection was the memory bottleneck, and chunking alone did
+not fix it.** With a 32k vocabulary the logit tensor for a 32 × 1,024 batch is
+2.1 GB in bf16 plus a 4.3 GB float32 copy. Measured on the RTX 5070, bf16
+autocast, gradient checkpointing on, 32 × 1,024 tokens, 75 % supervised:
+
+| Loss variant | Peak allocated | Peak reserved | tokens/s |
+|---|---|---|---|
+| unchunked | 15,099 MB | **18,202 MB** | 7,541 |
+| chunk 4,096, logits retained | 7,931 MB | 9,242 MB | 19,020 |
+| **chunk 4,096, logits recomputed** | **4,545 MB** | **5,658 MB** | 17,239 |
+| chunk 1,024, logits recomputed | 4,479 MB | 5,370 MB | 17,810 |
+
+All four variants produced the **same loss (0.011879)**, so the memory
+optimisation is numerically neutral.
+
+Two findings worth recording:
+
+* The unchunked path reserved **18.2 GB on a 12.2 GB card**. It did not fit;
+  the driver spilled to system memory, which is why it was also the slowest
+  variant despite doing the least work.
+* `cross_entropy` retains its float32 log-softmax output for the backward
+  pass, so a plain chunk loop keeps one retained copy per chunk and the peak
+  is **not** bounded by the chunk size. The fix is to *recompute* the chunk
+  logits during the backward pass, so only one chunk exists at a time. That
+  is what `loss_chunk_recompute` does, and it is now the default.
+
+Batch sweep at chunk 4,096 with recomputation (75 % supervised):
+
+| Batch | Total tokens | Peak reserved | tokens/s |
+|---|---|---|---|
+| 16 | 16,384 | 4,044 MB | 14,010 |
+| **32** | **32,768** | **5,658 MB** | **14,390** |
+| 48 | 49,152 | 8,204 MB | 12,509 |
+| 64 | 65,536 | 9,948 MB | 13,267 |
+
+**Launch configuration selected: `--max-tokens-per-batch 32768
+--max-records-per-batch 128`.** Throughput peaks at batch 32 and the
+remaining headroom (12,227 MiB card, 5,658 MB reserved) is enough for the
+optimiser state.
+
+### BENCHMARK STATUS
+
+No Phase-8 checkpoint exists yet, so there are no new functional scores. The
+baseline to beat remains **cycle 15: 5/39 frozen, 13/302 held-out**.
+
+### CORPUS STATUS
+
+The corpus was rebuilt twice, and the second rebuild was triggered by a
+finding in the first.
+
+**Rebuild 1 — corrected MBPP policy.** The builder had protected *all* 974
+MBPP problems, which discarded legitimate training data including the
+execution-verified task pairs. The policy now protects only the MBPP range
+the held-out suite actually uses (task ids 511–600, verified against the
+held-out suite's own `source_id` values). Contamination drops fell from 1,085
+to 292.
+
+**Rebuild 2 — tightened contamination threshold.** The builder's own report
+was not accepted as evidence. `scripts/verify_corpus_contamination.py`
+re-derives the answer from the written files with an independent shingle
+index and a stricter threshold. It found **275 records with a 4-word-shingle
+overlap of 0.35 or more** against HumanEval, the held-out suite or the
+held-out MBPP range — the worst at 0.57, just under the builder's old 0.60
+cut. These are paraphrases of benchmark problems and would have inflated
+every future score. The threshold was tightened from 0.60 to **0.35**, which
+drops 585 records instead of 292 (≈ 0.04 % of the corpus) and removes every
+near-benchmark record.
+
+Corpus composition, read back from the written files rather than from the
+builder's statistics:
+
+| Field | Value |
+|---|---|
+| Records | **664,279** (train 639,109 · validation 19,193 · dev 5,977) |
+| Languages | **37** — all 15 priority languages present |
+| Python share | **42.9 %** (Phase-7 corpus: 99.8 %) |
+| Non-Python share | **57.1 %** |
+| Leading languages | typescript 123,936 · rust 107,445 · javascript 43,415 · go 40,941 · java 10,175 · cpp 8,243 · sql 7,711 · bash 6,762 · php 5,645 · csharp 5,554 · c 5,155 |
+| Sources | repositories 361,698 · Python backbone 114,905 · CodeFeedback 112,689 · Magicoder 74,987 |
+| Removed | 154,448 exact duplicates · 585 contamination hits · near duplicates |
+
+### HARNESS STATUS
+
+The MultiPL-E execution harness had a confirmed bug and was repaired, then
+repaired again after the first repair was shown to be incomplete.
+
+* **Root cause.** MultiPL-E prompts end with an *open* function signature and
+  the test block is appended verbatim, but the two families of languages
+  differ: cpp, cs, java and rs append a test block that **starts** with the
+  closing brace, while js, go and php append one that does not, so the
+  completion has to close the function itself. The original harness assumed
+  the first convention for every language, which made every JavaScript
+  candidate fail with `SyntaxError: Unexpected end of input`.
+* **First repair** (a brace-balance heuristic) passed JavaScript but broke
+  C++, because a net brace count cannot distinguish "the body closes itself"
+  from "the body closes the duplicated opening brace". The heuristic was
+  replaced with a candidate-assembly search: a small set of assemblies is
+  generated and the first one that is brace-balanced **and parses** is
+  selected. That requires no assumption about which brace belongs where.
+* **Validation.** `scripts/validate_multilang_harness.py` now feeds
+  hand-written correct solutions through the exact production path, in both
+  the canonical and the echoed-opening-brace shape, for both executable
+  languages. All four cases pass (`stage=run`, `passed=True`). Ten
+  regression tests in `tests/evaluation/test_multilingual_assembly.py` pin
+  the behaviour down.
+
+The whole test suite now runs from any working directory (a root
+`conftest.py` puts the project root on `sys.path`, and two tokenizer tests
+that used a working-directory-relative fixture path were made
+root-relative): **153 tests pass**.
+
+### STORAGE STATUS
+
+| Field | Value |
+|---|---|
+| Remaining disk | 4.82 GiB |
+| Largest consumers | training runs 15.2 GB · datasets 9.0 GB · repository clones 7.3 GB |
+| Checkpoint pruning | the trainer now keeps the last 2 intermediate checkpoints; the promoted checkpoint, the loss-tracked checkpoint and the final checkpoint are never pruned |
+| Disk floor | `cleanup_storage.py --dry-run` reports 0 files removable — everything left in `runs/` is protected by its hard-protected list |
+
+### NEXT ACTION
+
+Rebuild the token cache against the rebuilt corpus, then launch the 132M
+pretraining run with the measured configuration
+(`--max-tokens-per-batch 32768 --max-records-per-batch 128`).
+
+Weakness targeted: the trainer could not fit its own logit tensor on the
+card, which capped the usable batch size and therefore the tokens per
+parameter.
+
+Expected milestone: a 132M checkpoint trained on the multi-language corpus,
+evaluated on the identical frozen suites as cycle 15.
+
+### OPEN GAPS (unchanged)
+
+* **No Hindi or Hinglish data exists.** The corpus contains **1** Devanagari
+  record out of 664,279. The available instruction datasets are entirely
+  English. This cannot be solved by tuning and needs an authored or
+  acquired Hindi corpus.
+* **Only js and cpp can be executed.** The WSL2 sandbox has Node 26 and
+  GCC 13 but no Rust, Go, JDK, .NET or PHP, and `sudo` needs a password, so
+  cs, go, java, rs and php are reported syntax-only and are never given a
+  pass rate of zero.

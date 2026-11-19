@@ -152,6 +152,68 @@ The 4.7× throughput comes from three independent changes: bf16 tensor-core
 matmuls, the fused SDPA attention kernel, and token-budget batching that
 removes most padding waste.
 
+### 4.3 The vocabulary dominates memory, and chunking alone is not enough
+
+The table in §4 was measured with the **8k vocabulary** (132,154,624
+parameters for the 132M configuration). The Phase-8 run uses the **32k
+vocabulary**, which adds 18,576 embedding rows and — far more importantly —
+multiplies the size of the logit tensor by four.
+
+That tensor is the memory bottleneck. For a 32 × 1,024 batch the logit
+matrix is 32,768 rows × 32,768 classes = 2.1 GB in bf16, and
+`cross_entropy` wants a float32 copy of it (4.3 GB) plus a float32
+log-softmax output (4.3 GB) that it retains for the backward pass.
+
+Measured on the RTX 5070, bf16 autocast, gradient checkpointing on, 32 ×
+1,024 tokens, 75 % supervised (`scripts/profile_loss_memory.py`; raw output
+in `docs/evaluation/loss_memory_profile_132m.json`):
+
+| Loss variant | Peak allocated | Peak reserved | tokens/s | Loss |
+|---|---|---|---|---|
+| unchunked | 15,099 MB | **18,202 MB** | 7,541 | 0.011879 |
+| chunk 4,096, logits retained | 7,931 MB | 9,242 MB | 19,020 | 0.011879 |
+| **chunk 4,096, logits recomputed** | **4,545 MB** | **5,658 MB** | 17,239 | 0.011879 |
+| chunk 1,024, logits recomputed | 4,479 MB | 5,370 MB | 17,810 | 0.011879 |
+
+Three conclusions, each of which changed the design:
+
+1. **The unchunked path does not fit.** It reserved 18.2 GB on a 12.2 GB
+   card; the driver spilled to system memory, which is why it was also the
+   slowest variant. The measured "9,038 MB peak" of the first trainer dry
+   run was this same effect at a half-size batch.
+2. **Chunking without recomputation does not bound the peak.** `cross_entropy`
+   retains its float32 log-softmax output for the backward pass, so a plain
+   chunk loop keeps one retained copy per chunk and the sum over the chunks
+   is what is resident during the backward pass. The fix is to *recompute*
+   the chunk logits during the backward pass (`loss_chunk_recompute`, now the
+   default), so only one chunk of logits exists at a time. That is what turns
+   7,931 MB into 4,545 MB.
+3. **All variants agree numerically** (identical loss to six decimals), and
+   the recomputed path also produces identical gradients — asserted by
+   `test_recomputed_chunked_loss_matches_the_plain_chunked_loss`.
+
+Batch sweep with the selected configuration (chunk 4,096, recomputed):
+
+| Batch | Total tokens | Peak reserved | tokens/s |
+|---|---|---|---|
+| 16 | 16,384 | 4,044 MB | 14,010 |
+| **32** | **32,768** | **5,658 MB** | **14,390** |
+| 48 | 49,152 | 8,204 MB | 12,509 |
+| 64 | 65,536 | 9,948 MB | 13,267 |
+
+Throughput peaks at batch 32, so the launch configuration is
+`--max-tokens-per-batch 32768 --max-records-per-batch 128`. The remaining
+headroom (12,227 MiB card, 5,658 MB reserved) is enough for the fp32 Adam
+states (~1.6 GB) that the trainer allocates on top.
+
+> **Consequence for the scaling strategy.** At 2B parameters the 32k-vocabulary
+> logit tensor would be 16× larger again, and the chunked+recomputed loss is
+> what keeps it bounded. A larger vocabulary is the single most expensive
+> choice in this architecture, which is why the 32k vocabulary is a measured
+> trade-off (it buys 18.9 % more characters per token and 23 % fewer tokens
+> per identifier, at the cost of 25 % of the 132M model's parameters being
+> embedding rows) rather than a free win.
+
 ### 4.2 The 274M model fits
 
 6,684 MB allocated / 8,068 MB reserved against 12,227 MiB of VRAM, with the

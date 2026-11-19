@@ -33,8 +33,12 @@ reported so that the effect of the ambiguity is visible rather than hidden.
 
 **Contamination controls.** HumanEval and MBPP are never trained on. The
 Phase-8 corpus applies a 4-word shingle Jaccard index against HumanEval,
-MBPP and the held-out suite; 20 records were removed on that basis during
-the Phase-8 corpus build.
+the MBPP range the held-out suite uses (task ids 511–600) and the held-out
+suite; **585 records** were removed on that basis during the Phase-8 corpus
+build (threshold 0.35). The finished corpus was then re-scanned by an
+independent implementation (`scripts/verify_corpus_contamination.py`) and
+came back with **zero records at the same threshold**, recorded in
+`docs/evaluation/corpus_verification.json`.
 
 ---
 
@@ -104,7 +108,23 @@ and the same frozen suites.
 
 | Run | Parameters | Frozen 39 | Held-out 302 | Syntax | Notes |
 |---|---|---|---|---|---|
-| *pending* | 132,154,624 | — | — | — | `phase8-multilang-132m-pretrain` |
+| *pending* | 151,028,992 | — | — | — | `phase8-multilang-132m-pretrain`; 132M config + 32,768-token embedding |
+
+**Baseline to beat: cycle 15 — 5/39 frozen, 13/302 held-out strict,
+14/302 name-agnostic, syntax 37/39.**
+
+The Phase-8 model is evaluated on **two additional axes** that the Phase-7
+model could not be measured on, because it never produced non-Python code:
+
+| Suite | Contents | Execution available |
+|---|---|---|
+| MultiPL-E `humaneval-{js,cpp,cs,go,java,rs,php}` | 161 / 161 / 158 / 154 / 158 / 156 / 161 tasks | **js and cpp** (Node 26, GCC 13); the rest are syntax-only and are reported as `execution: unavailable`, never as a zero |
+| MultiPL-E `mbpp-{js,cpp}` | 2 language subsets | **js and cpp** |
+
+The harness is validated before it is used: `scripts/validate_multilang_harness.py`
+feeds hand-written correct solutions through the exact production path and
+requires them to pass. It currently passes for js and cpp in both the
+canonical and the echoed-opening-brace completion shape.
 
 ### 3.1 Planned comparison set
 
@@ -126,5 +146,8 @@ comparability is made here.
 | `docs/evaluation/phase7_python_benchmark_v11_cycle15_pen1p1*.json` | cycle-15 generation output |
 | `docs/evaluation/phase7_python_heldout_v1_cycle15_pen1p1.json` | cycle-15 held-out output |
 | `docs/evaluation/modern_stack_benchmark.json` | Phase-8 training-stack throughput and memory measurements |
+| `docs/evaluation/loss_memory_profile_132m.json` | vocabulary-projection memory and throughput measurements |
+| `docs/evaluation/loss_memory_b{16,32,48,64}.json` | batch-size sweep for the launch configuration |
+| `docs/evaluation/corpus_verification.json` | independent corpus composition and contamination verification |
 | `docs/evaluation/phase8_*` | Phase-8 generation and evaluation outputs (pending) |
 | `studio/workspace/runs/<run_id>/train_log.jsonl` | per-step training telemetry |

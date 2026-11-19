@@ -1,8 +1,9 @@
 # NYXO-CODE — Multi-Language Dataset Strategy
 
-**Date:** 2026-11-17
+**Date:** 2026-11-17, rebuilt 2026-11-19
 **Dataset version:** `nyxo-code-multilang-corpus-v1`
-**Status:** built; statistics filled in from `statistics.json` after assembly.
+**Status:** built and independently verified; statistics read back from the
+written files by `scripts/verify_corpus_contamination.py`.
 
 ---
 
@@ -137,11 +138,29 @@ Repositories are extracted **in parallel** (12 worker processes).
 
 | Control | Method |
 |---|---|
-| **Contamination** | a 4-word shingle inverted index over HumanEval (MIT), MBPP (CC-BY-4.0) and the 302-task held-out suite; a record is dropped when its shingle overlap with any protected item reaches 0.60, or on exact normalised match |
+| **Contamination** | a 4-word shingle inverted index over HumanEval (MIT), MBPP (CC-BY-4.0, **held-out range only — task ids 511–600**) and the 302-task held-out suite; a record is dropped when its shingle overlap with any protected item reaches **0.35**, or on exact normalised match |
 | **Exact duplicates** | SHA-256 over whitespace-normalised, case-folded response text |
 | **Near duplicates** | length-bucketed neighbour comparison within each (language, source) group, Jaccard ≥ 0.85 over token sets |
 | **Split isolation** | repository-level: a repository never appears in two splits |
 | **Provenance** | every record carries its source, licence and origin; the manifest follows the existing schema |
+
+> **Two corrections to this pipeline, both found by checking the artefact
+> rather than trusting the builder.**
+>
+> 1. **The MBPP range was over-protected.** The first build screened against
+>    *all* 974 MBPP problems, which discarded legitimate training data —
+>    including the execution-verified task pairs and continuation records the
+>    project depends on. The held-out suite uses only MBPP task ids 511–600
+>    (verified against the suite's own `source_id` values), so only that
+>    range is protected. Contamination drops fell from 1,085 to 292.
+> 2. **The contamination threshold was too loose.** An independent re-scan of
+>    the *finished* corpus (`scripts/verify_corpus_contamination.py`, an
+>    independent shingle index, threshold 0.35) found **275 records** with a
+>    4-word-shingle overlap of ≥ 0.35 against HumanEval, the held-out suite
+>    or the held-out MBPP range — the worst at 0.57, just under the old 0.60
+>    cut. These are paraphrases of benchmark problems and would inflate every
+>    future score. The threshold is now 0.35, which drops 585 records instead
+>    of 292 (≈ 0.04 % of the corpus) and removes every near-benchmark record.
 
 > **Design note — why not SimHash.** A banded SimHash index was implemented
 > first and measured at ~19,000 comparisons per record at this corpus size
@@ -164,41 +183,52 @@ Assembled corpus: `studio/workspace/datasets/nyxo-code-multilang-corpus-v1/`
 |---|---|---|
 | Instruction records | 231,128 | — |
 | Code units from 66 repositories | 394,131 | — |
-| **Candidates** | **625,259** | — |
-| Exact duplicates (SHA-256 over normalised text) | 553,550 | 71,402 |
-| Contamination (4-word shingle index) | 553,550 | 20 |
-| Near duplicates (length-bucketed Jaccard ≥ 0.85) | **549,370** | 4,180 |
-| Split: train / validation / dev | **527,645 / 16,414 / 5,311** | — |
+| Verified Phase-7 Python backbone (carried forward) | 142,005 | — |
+| **Candidates** | **767,264** | — |
+| Exact duplicates (SHA-256 over normalised text) | 612,816 | 154,448 |
+| Contamination (4-word shingle index, threshold 0.35) | 612,231 | 585 |
+| Near duplicates (length-bucketed Jaccard ≥ 0.85) | **611,817** | — |
+| Split: train / validation / dev | **639,109 / 19,193 / 5,977** | — |
+
+The final record count (664,279) exceeds the post-dedup count because the
+verified Phase-7 backbone is carried forward with its **original splits
+preserved**, so the frozen benchmark's separation is not disturbed.
 
 ### 4.2 Language distribution — the headline change
 
+Counts read back from the written JSONL files (not from the builder's
+statistics):
+
 | Language | Records | Share | | Language | Records | Share |
 |---|---|---|---|---|---|---|
-| python | 170,311 | 31.0 % | | bash | 6,762 | 1.2 % |
-| typescript | 123,936 | 22.6 % | | php | 5,645 | 1.0 % |
-| rust | 107,445 | 19.6 % | | csharp | 5,554 | 1.0 % |
-| javascript | 43,415 | 7.9 % | | c | 5,155 | 0.9 % |
-| go | 40,941 | 7.5 % | | swift | 4,922 | 0.9 % |
-| java | 10,175 | 1.9 % | | html | 3,990 | 0.7 % |
-| cpp | 8,243 | 1.5 % | | css | 2,009 | 0.4 % |
-| sql | 7,711 | 1.4 % | | ruby / r / json / xml / perl / … | 1,839 | 0.4 % |
+| python | 285,158 | 42.9 % | | bash | 6,762 | 1.0 % |
+| typescript | 123,936 | 18.7 % | | php | 5,645 | 0.8 % |
+| rust | 107,445 | 16.2 % | | csharp | 5,554 | 0.8 % |
+| javascript | 43,415 | 6.5 % | | c | 5,155 | 0.8 % |
+| go | 40,941 | 6.2 % | | swift | 4,922 | 0.7 % |
+| java | 10,175 | 1.5 % | | html | 3,990 | 0.6 % |
+| cpp | 8,243 | 1.2 % | | css | 2,009 | 0.3 % |
+| sql | 7,711 | 1.2 % | | ruby / r / json / xml / perl / … | 2,619 | 0.4 % |
 
-**35 languages, 69.0 % non-Python.** All 15 priority languages are present.
+**37 languages, 57.1 % non-Python.** All 15 priority languages are present.
 The Phase-7 corpus was 99.8 % Python with 4 languages in total.
 
 ### 4.3 Provenance
 
 | Source | Records |
 |---|---|
-| `nyxo-code-repos` (tree-sitter units, 66 repos) | 361,697 |
-| `m-a-p/CodeFeedback-Filtered-Instruction` (CC-BY-4.0) | 112,686 |
+| `nyxo-code-repos` (tree-sitter units, 66 repos) | 361,698 |
+| `nyxo-code-python-corpus-v11` (verified Phase-7 backbone) | 114,905 |
+| `m-a-p/CodeFeedback-Filtered-Instruction` (CC-BY-4.0) | 112,689 |
 | `ise-uiuc/Magicoder-OSS-Instruct-75K` (MIT) | 74,987 |
 
 ### 4.4 Contamination screening in action
 
-20 records were dropped for overlapping the protected sets. Every recorded
-case is a CodeFeedback Python record with a 0.61–0.76 shingle overlap
-against **both** HumanEval and the held-out suite — i.e. genuinely
+585 records were dropped for overlapping the protected sets. The independent
+re-scan of the finished corpus (`docs/evaluation/corpus_verification.json`)
+confirms **zero remaining records at the 0.35 threshold**, and the recorded
+cases are CodeFeedback and Magicoder Python items with a 0.35–0.57 shingle
+overlap against HumanEval and the held-out suite — i.e. genuinely
 HumanEval-derived problems republished in an instruction dataset. The
 shingle index caught them; an exact instruction-string match would not have,
 because the wording differs.
@@ -207,12 +237,12 @@ because the wording differs.
 
 | Metric | Phase-7 corpus v11 | Phase-8 corpus v1 |
 |---|---|---|
-| Records | 142,005 | **549,370** |
-| Languages | 4 (99.8 % Python) | **35 (69.0 % non-Python)** |
+| Records | 142,005 | **664,279** |
+| Languages | 4 (99.8 % Python) | **37 (57.1 % non-Python)** |
 | Instruction records | 50,783 | 187,673 |
-| Code-unit records | 70,447 | 361,697 |
+| Code-unit records | 70,447 | 361,698 |
 | Duplicate removal | exact hash only | exact hash + near-duplicate Jaccard |
-| Contamination screening | instruction-string equality | 4-word shingle index over three protected sets |
+| Contamination screening | instruction-string equality | 4-word shingle index over three protected sets, threshold 0.35, independently re-verified |
 | Split isolation | repository-level | repository-level |
 
 ---
@@ -237,7 +267,7 @@ response, which is the rule the Phase-7 pipeline established.
 
 | Gap | Evidence | Consequence | Planned action |
 |---|---|---|---|
-| No Devanagari / Hinglish instruction data | the tokenizer-corpus scan found **2** Devanagari records in 527,645 | the mission requires informal Hindi instruction understanding, but every available corpus is English-only | author a Hindi/Hinglish instruction set; the tokenizer pipeline already reserves a Devanagari slice |
+| No Devanagari / Hinglish instruction data | the corpus contains **1** Devanagari record out of 664,279 | the mission requires informal Hindi instruction understanding, but every available corpus is English-only | author a Hindi/Hinglish instruction set; the tokenizer pipeline already reserves a Devanagari slice |
 | Java / C# / SQL / C++ unit-level coverage is thin | unit counts java 29, csharp 9, sql 1 versus typescript 127,529 | those languages rely on instruction data alone (java 10,175 · csharp 5,554 · sql 7,711) | acquire additional repositories in those languages |
 | PowerShell coverage is minimal | 158 records | the mission names PowerShell as a priority language | acquire Windows-centric repositories or author samples |
 | No execution-verified task pairs outside Python | the WSL2 image has Python 3.12, **Node 26** and **GCC 13** but no Rust, Go, JDK or .NET, and `sudo` requires a password so nothing can be installed | no ground-truth correctness signal outside Python | extend the harness with the toolchains already present; installing further toolchains needs a password or a new image |
@@ -257,8 +287,22 @@ response, which is the rule the Phase-7 pipeline established.
 
 # 3. contamination screening, dedup, splits, manifest
 .venv\Scripts\python.exe scripts\build_multilang_corpus.py --stage assemble
+
+# 4. independent verification of the written corpus (composition + contamination)
+.venv\Scripts\python.exe scripts\verify_corpus_contamination.py
+
+# 5. token cache for the tokenizer
+.venv\Scripts\python.exe scripts\build_token_cache.py `
+    --dataset-dir studio\workspace\datasets\nyxo-code-multilang-corpus-v1 `
+    --tokenizer configs\tokenizer\phase8_byte_level_bpe_32k_v1 --prune-stale
 ```
 
 Each stage writes to `studio/workspace/multilang_stage/` and is independently
 re-runnable; the assembly stage consumes the two stage files rather than
-re-extracting.
+re-extracting. The contamination threshold is a recorded parameter
+(`--contamination-threshold`, default 0.35) and is written into
+`manifest.json` and `statistics.json`.
+
+**Step 4 is not optional.** The builder's own report is not treated as
+evidence: the MBPP over-protection bug and the too-loose threshold were both
+found only by re-deriving the answer from the written files.

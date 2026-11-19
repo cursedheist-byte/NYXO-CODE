@@ -1,0 +1,396 @@
+{
+  "created_at": "2026-11-19T09:28:32+00:00",
+  "corpus_dir": "C:\\Users\\Antplay\\NYXO-CODE\\studio\\workspace\\datasets\\nyxo-code-multilang-corpus-v1",
+  "threshold": 0.35,
+  "protected_labels": 294,
+  "protected_shingles": 17980,
+  "split_counts": {
+    "train": 638908,
+    "validation": 19182,
+    "dev": 5971
+  },
+  "total_records": 664061,
+  "language_counts": {
+    "python": 284982,
+    "typescript": 123936,
+    "rust": 107422,
+    "javascript": 43408,
+    "go": 40935,
+    "java": 10173,
+    "cpp": 8243,
+    "sql": 7711,
+    "bash": 6761,
+    "php": 5645,
+    "csharp": 5554,
+    "c": 5154,
+    "swift": 4921,
+    "html": 3989,
+    "css": 2009,
+    "ruby": 567,
+    "r": 450,
+    "json": 314,
+    "xml": 263,
+    "perl": 242,
+    "yaml": 211,
+    "assembly": 184,
+    "powershell": 158,
+    "lua": 146,
+    "http": 114,
+    "graphql": 111,
+    "haskell": 91,
+    "matlab": 70,
+    "scala": 67,
+    "en": 61,
+    "kotlin": 58,
+    "dockerfile": 38,
+    "dart": 35,
+    "vue": 25,
+    "julia": 8,
+    "svelte": 4,
+    "hi": 1
+  },
+  "source_counts": {
+    "nyxo-code-repos": 361653,
+    "nyxo-code-python-corpus-v11": 114818,
+    "m-a-p/CodeFeedback-Filtered-Instruction": 112605,
+    "ise-uiuc/Magicoder-OSS-Instruct-75K": 74985
+  },
+  "python_share": 0.4292,
+  "contamination_hits": 37,
+  "contamination_examples": [
+    {
+      "split": "train",
+      "sample_id": "multilang:45b49e05ed948981",
+      "language": "python",
+      "source": "ise-uiuc/Magicoder-OSS-Instruct-75K",
+      "matches": {
+        "humaneval:HumanEval/123": 0.3508
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:27913b1cd6075c4e",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction",
+      "matches": {
+        "humaneval:HumanEval/105": 0.3942
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:a6179e5853e24166",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction",
+      "matches": {
+        "humaneval:HumanEval/147": 0.3979
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:bf600c4eee50e886",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction",
+      "matches": {
+        "humaneval:HumanEval/100": 0.3571
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:84aee7dce1452e67",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction",
+      "matches": {
+        "humaneval:HumanEval/3": 0.375
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:1151127c8a7afb2c",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction",
+      "matches": {
+        "humaneval:HumanEval/3": 0.3871
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:6bb5c53226a8e52a",
+      "language": "python",
+      "source": "m-a-p/CodeFeedback-Filtered-Instruction",
+      "matches": {
+        "humaneval:HumanEval/40": 0.496
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:c1d54f582d7a4a9a",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:528": 0.3939
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:bd1e5b203bbda81d",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:521": 0.5
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:02e8a7bdbe851053",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:584": 0.6389
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:c91f4fc8cb3e2286",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:549": 0.425
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:3b9cb7ddbede6a5b",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:546": 0.3636
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:af44b5b52d742d26",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:545": 0.3529
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:904c995922499b15",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:540": 0.3556
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:0e8759b0ee9d5ea2",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:521": 0.3636
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:7cef328a651be232",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:564": 0.4318
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:710f38822efbcbc7",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:538": 0.4545
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:9f8f510bf6786c12",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:517": 0.5135
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:e97e12aecfdc4120",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:585": 0.381
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:839aa0c6841338b3",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:594": 0.381
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:798bc607ba6c9f4d",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:527": 0.369
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:c28a8cff30a181ee",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:564": 0.3867
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:c1d54f582d7a4a9a",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:528": 0.3939
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:bd1e5b203bbda81d",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:521": 0.5
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:02e8a7bdbe851053",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:584": 0.6389
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:c91f4fc8cb3e2286",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:549": 0.425
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:3b9cb7ddbede6a5b",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:546": 0.3636
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:af44b5b52d742d26",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:545": 0.3529
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:904c995922499b15",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:540": 0.3556
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:0e8759b0ee9d5ea2",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:521": 0.3636
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:7cef328a651be232",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:564": 0.4318
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:710f38822efbcbc7",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:538": 0.4545
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:9f8f510bf6786c12",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:517": 0.5135
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:e97e12aecfdc4120",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:585": 0.381
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:839aa0c6841338b3",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:594": 0.381
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:798bc607ba6c9f4d",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:527": 0.369
+      }
+    },
+    {
+      "split": "train",
+      "sample_id": "multilang:c28a8cff30a181ee",
+      "language": "python",
+      "source": "nyxo-code-python-corpus-v11",
+      "matches": {
+        "mbpp:564": 0.3867
+      }
+    }
+  ],
+  "schema_problems": []
+}

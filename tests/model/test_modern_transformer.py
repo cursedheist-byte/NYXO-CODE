@@ -157,6 +157,43 @@ def test_chunked_loss_matches_the_unchunked_loss():
     assert torch.allclose(chunked, reference, atol=1e-5)
 
 
+def test_recomputed_chunked_loss_matches_the_plain_chunked_loss():
+    """Recomputing the chunk logits must not change the loss or the gradients.
+
+    The recomputed path is what actually bounds the peak memory: the
+    chunk logits are rebuilt during the backward pass instead of being
+    retained. It has to be numerically equivalent to the retained path.
+    """
+
+    torch.manual_seed(0)
+    config = _config(vocab_size=256, loss_chunk_tokens=7)
+    model = ModernDecoderOnlyTransformer(config)
+    ids = torch.randint(0, config.vocab_size, (2, 12))
+    targets = ids.clone()
+    targets[:, :4] = -100
+
+    losses = {}
+    grads = {}
+    for recompute in (False, True):
+        object.__setattr__(config, "loss_chunk_recompute", recompute)
+        model.zero_grad(set_to_none=True)
+        model.train()
+        loss = model(ids, targets=targets).loss
+        loss.backward()
+        losses[recompute] = float(loss.detach())
+        grads[recompute] = model.lm_head.weight.grad.detach().clone()
+
+    assert losses[False] == pytest.approx(losses[True], abs=1e-6)
+    assert torch.allclose(grads[False], grads[True], atol=1e-5)
+
+
+def test_loss_chunk_recompute_defaults_to_true():
+    """The memory-bounding behaviour must be the default."""
+
+    config = _config()
+    assert config.loss_chunk_recompute is True
+
+
 def test_loss_ignores_masked_targets():
     config = _config()
     model = ModernDecoderOnlyTransformer(config)

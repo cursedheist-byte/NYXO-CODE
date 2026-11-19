@@ -74,6 +74,17 @@ class TrainingConfig:
     use_padding_mask: bool = False
     validation_interval: int = 500
     checkpoint_interval: int = 500
+    #: Number of intermediate ``checkpoint_step_*`` files to keep on disk.
+    #: Older ones are superseded by a newer resumable checkpoint, so they
+    #: are pruned to bound the disk footprint of a long run. The
+    #: functionally promoted checkpoint, the loss-tracked checkpoint and the
+    #: final checkpoint are never pruned.
+    keep_last_checkpoints: int = 2
+    #: Retained for compatibility. It is deliberately **not** used to stop
+    #: training: validation loss has been measured to be an invalid
+    #: selection metric for this project (in Phase-7 cycle 12 the
+    #: lowest-loss checkpoint was the worst-performing one on the frozen
+    #: functional suite), and a run must not be ended on that signal.
     patience: int = 2000
     min_free_disk: int = 5_000_000_000
     seed: int = 1337
@@ -238,6 +249,26 @@ class ModernTrainer:
         )
         return path
 
+    def _prune_step_checkpoints(self) -> None:
+        """Remove superseded intermediate checkpoints.
+
+        Only ``checkpoint_step_*`` files are considered, and only the ones
+        older than the most recent ``keep_last_checkpoints``. Every other
+        artefact in the run directory is left alone: the functionally
+        promoted checkpoint, the loss-tracked checkpoint and the final
+        checkpoint are never touched, and the newest intermediate checkpoint
+        is always kept so the run stays resumable.
+        """
+
+        keep = max(1, self.config.keep_last_checkpoints)
+        steps = sorted(self.output_dir.glob("checkpoint_step_*.pt"))
+        for path in steps[:-keep] if len(steps) > keep else []:
+            try:
+                path.unlink()
+                self.logger.log("pruned_checkpoint", path=str(path), step=self.global_step)
+            except OSError:  # pragma: no cover - pruning must never stop a run
+                pass
+
     def load_checkpoint(self, path: str | Path) -> None:
         metadata = load_modern_checkpoint(path, self.model, optimizer=self.optimizer, map_location=str(self.device))
         self.global_step = metadata.training_step
@@ -381,18 +412,20 @@ class ModernTrainer:
                         best_validation_loss=self.best_validation_loss,
                         tokens_seen=self.tokens_seen,
                     )
+                    # Validation loss is tracked but never used to stop a run
+                    # or to promote a checkpoint: it has been measured to
+                    # disagree with the frozen functional suite. The
+                    # artefact is named for what it is.
                     if self.best_validation_loss is None or validation_loss < self.best_validation_loss:
                         self.best_validation_loss = validation_loss
                         self.steps_without_improvement = 0
-                        self.save_checkpoint("checkpoint_best.pt", validation_loss)
+                        self.save_checkpoint("checkpoint_best_validation.pt", validation_loss)
                     else:
                         self.steps_without_improvement += self.config.validation_interval
-                        if self.steps_without_improvement >= self.config.patience:
-                            self.logger.log("early_stop", step=step, patience=self.config.patience)
-                            stop = True
 
                 if step % self.config.checkpoint_interval == 0:
                     self.save_checkpoint(f"checkpoint_step_{step:07d}.pt", self.best_validation_loss)
+                    self._prune_step_checkpoints()
 
                 if step >= self.config.total_steps:
                     stop = True

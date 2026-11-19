@@ -61,6 +61,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.training.data.contamination import (  # noqa: E402
+    DEFAULT_THRESHOLD as CONTAMINATION_THRESHOLD,
+    ContaminationIndex,
+    build_contamination_index,
+)
 from src.training.data.units import (  # noqa: E402
     extract_units,
     is_excluded_path,
@@ -88,6 +93,20 @@ HELDOUT = ROOT / "docs/evaluation/phase7_python_heldout_v1.jsonl"
 # only MBPP problems the corpus must never contain; the MBPP train range
 # (1-510) is intentionally used for training and is excluded from screening.
 MBPP_HELDOUT_TASK_IDS = frozenset(range(511, 601))
+
+#: Jaccard threshold above which a candidate record is treated as
+#: contaminated by the protected evaluation sets.
+#:
+#: The first build used 0.60. An independent re-scan of the finished
+#: corpus (``scripts/verify_corpus_contamination.py``) found 275 records
+#: with a 4-word-shingle overlap of 0.35 or more against HumanEval, the
+#: held-out suite or the held-out MBPP range, the worst at 0.57 - that is,
+#: just under the old cut and therefore just outside it. Those records
+#: are paraphrases of benchmark problems and would inflate every future
+#: score, so the threshold is tightened to 0.35. The stricter cut removes
+#: roughly 0.04% of the corpus, so it costs essentially no training data
+#: while removing every near-benchmark record.
+CONTAMINATION_THRESHOLD = 0.35
 
 INSTRUCTION_TEMPLATE = "### Instruction:\n{instruction}\n### Input:\n### Response:\n"
 
@@ -464,116 +483,6 @@ def build_unit_records(
 
 
 # ----------------------------------------------------------------------
-# contamination screening
-# ----------------------------------------------------------------------
-
-
-def _word_shingles(text: str, size: int = 4) -> list[bytes]:
-    """Return the 4-word shingles of ``text`` as 8-byte digests.
-
-    A fast non-cryptographic digest is used deliberately: these values only
-    need to be stable within a single build, and the corpus is large enough
-    that a cryptographic hash per shingle dominates the build time.
-    """
-
-    words = re.findall(r"[a-z0-9_]+", text.lower())
-    if len(words) < size:
-        if not words:
-            return []
-        return [_fast_digest(" ".join(words))]
-    return [
-        _fast_digest(" ".join(words[i : i + size])) for i in range(len(words) - size + 1)
-    ]
-
-
-def _fast_digest(value: str) -> bytes:
-    return hashlib.blake2b(value.encode("utf-8"), digest_size=8).digest()
-
-
-class ContaminationIndex:
-    """Inverted 4-word-shingle index over the protected evaluation sets."""
-
-    def __init__(self) -> None:
-        self.shingle_sources: dict[bytes, set[str]] = defaultdict(set)
-        self.protected_texts: set[str] = set()
-
-    def add(self, label: str, text: str) -> None:
-        if not text:
-            return
-        self.protected_texts.add(normalised_text(text))
-        for shingle in _word_shingles(text):
-            self.shingle_sources[shingle].add(label)
-
-    def matches(self, text: str, threshold: float = 0.60) -> list[str]:
-        normalised = normalised_text(text)
-        if normalised in self.protected_texts:
-            return ["exact-normalised-match"]
-        shingles = _word_shingles(text)
-        if not shingles:
-            return []
-        hits: Counter[str] = Counter()
-        for shingle in shingles:
-            for label in self.shingle_sources.get(shingle, ()):  # noqa: B007
-                hits[label] += 1
-        labels: list[str] = []
-        for label, overlap in hits.items():
-            # The protected set is small, so an upper bound on the Jaccard
-            # index is the overlap divided by the candidate's shingle count.
-            estimate = overlap / max(1, len(shingles))
-            if estimate >= threshold:
-                labels.append(f"{label}:{estimate:.2f}")
-        return labels
-
-
-def build_contamination_index() -> ContaminationIndex:
-    index = ContaminationIndex()
-
-    if HELDOUT.exists():
-        with HELDOUT.open("r", encoding="utf-8") as handle:
-            for line in handle:
-                line = line.strip()
-                if not line:
-                    continue
-                raw = json.loads(line)
-                instruction = raw.get("instruction") or raw.get("prompt") or ""
-                index.add("heldout", instruction)
-                if raw.get("canonical_solution"):
-                    index.add("heldout-solution", raw["canonical_solution"])
-
-    if MBPP.exists():
-        with MBPP.open("r", encoding="utf-8") as handle:
-            for line in handle:
-                line = line.strip()
-                if not line:
-                    continue
-                raw = json.loads(line)
-                # Only the MBPP development split is held out. The project
-                # trains on the MBPP *train* problems on purpose (872 verified
-                # pairs), so protecting the whole file would discard
-                # legitimate training data — and the only execution-verified
-                # task pairs the project has.
-                task_id = int(raw.get("task_id", 0))
-                if task_id not in MBPP_HELDOUT_TASK_IDS:
-                    continue
-                index.add("mbpp", raw.get("text") or raw.get("prompt") or "")
-                index.add("mbpp-solution", raw.get("code") or "")
-
-    if HUMAN_EVAL.exists():
-        import gzip
-
-        with gzip.open(HUMAN_EVAL, "rt", encoding="utf-8") as handle:
-            for line in handle:
-                line = line.strip()
-                if not line:
-                    continue
-                raw = json.loads(line)
-                index.add("humaneval", raw.get("prompt") or "")
-                index.add("humaneval-solution", raw.get("canonical_solution") or "")
-
-    return index
-
-
-# ----------------------------------------------------------------------
 # near-duplicate detection
 # ----------------------------------------------------------------------
 
@@ -687,12 +596,14 @@ def assemble(
     contamination: ContaminationIndex,
     seed: int = 1337,
     backbone: list[dict] | None = None,
+    contamination_threshold: float = CONTAMINATION_THRESHOLD,
 ) -> dict:
     """Deduplicate, screen, split and write the corpus."""
 
     STAGE_DIR.mkdir(parents=True, exist_ok=True)
     candidates = instruction_records + unit_records + (backbone or [])
     print(f"candidate records: {len(candidates):,}", flush=True)
+    print(f"contamination threshold: {contamination_threshold}", flush=True)
 
     exact_seen: set[str] = set()
     kept: list[dict] = []
@@ -711,7 +622,7 @@ def assemble(
             dropped_exact += 1
             continue
 
-        contamination_hits = contamination.matches(searchable)
+        contamination_hits = contamination.matches(searchable, threshold=contamination_threshold)
         if contamination_hits:
             dropped_contamination.append(
                 {
@@ -810,6 +721,7 @@ def assemble(
         "dropped_exact_duplicates": dropped_exact,
         "dropped_near_duplicates": len(duplicates),
         "dropped_contamination": len(dropped_contamination),
+        "contamination_threshold": contamination_threshold,
         "contamination_examples": dropped_contamination[:50],
         "split_sizes": {name: len(records) for name, records in splits.items()},
     }
@@ -853,7 +765,9 @@ def write_manifest(stats: dict) -> None:
             "benchmark": "docs/evaluation/phase7_python_benchmark.json",
             "heldout_suite": "docs/evaluation/phase7_python_heldout_v1.jsonl",
             "method": "4-word shingle Jaccard index over HumanEval, MBPP and the held-out suite",
+            "threshold": stats.get("contamination_threshold", CONTAMINATION_THRESHOLD),
             "dropped": stats["dropped_contamination"],
+            "verified_by": "scripts/verify_corpus_contamination.py",
         },
         "statistics": {
             "language_counts": stats["language_counts"],
@@ -881,6 +795,12 @@ def main() -> int:
         "--skip-backbone",
         action="store_true",
         help="do not carry the verified Phase-7 Python corpus forward",
+    )
+    parser.add_argument(
+        "--contamination-threshold",
+        type=float,
+        default=CONTAMINATION_THRESHOLD,
+        help="Jaccard overlap above which a record is dropped as contaminated",
     )
     args = parser.parse_args()
 
@@ -918,7 +838,13 @@ def main() -> int:
         print("building contamination index ...", flush=True)
         contamination = build_contamination_index()
         print("assembling ...", flush=True)
-        stats = assemble(instruction_records, unit_records, contamination, backbone=backbone_records)
+        stats = assemble(
+            instruction_records,
+            unit_records,
+            contamination,
+            backbone=backbone_records,
+            contamination_threshold=args.contamination_threshold,
+        )
         write_manifest(stats)
         print(f"written to {OUTPUT}")
 

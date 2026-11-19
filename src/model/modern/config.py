@@ -56,6 +56,13 @@ class ModernModelConfig:
     initializer_std: float = 0.02
     scale_embeddings: bool = True
     loss_chunk_tokens: int = 4096
+    #: Recompute the chunk logits during the backward pass instead of
+    #: keeping them. ``cross_entropy`` retains its float32 log-softmax
+    #: output for the backward pass, so a plain chunk loop keeps one
+    #: retained copy per chunk and the peak memory is unchanged by
+    #: chunking. With recomputation only one chunk's logits exist at a
+    #: time, which is what actually bounds the peak.
+    loss_chunk_recompute: bool = True
     device: str = "auto"
     seed: int = 1337
 

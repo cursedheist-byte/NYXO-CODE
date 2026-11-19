@@ -190,12 +190,19 @@ class ModernDecoderOnlyTransformer(nn.Module):
         wants is another 4.3 GB. That single tensor dominated the memory
         profile of the trainer.
 
-        Two things fix it at once:
+        Three things fix it at once:
 
         * only the positions that are actually supervised are projected, so
           the masked-out prompt of an instruction record costs nothing;
         * the projection is applied in chunks, so the peak temporary is
-          bounded by the chunk size rather than the batch size.
+          bounded by the chunk size rather than the batch size;
+        * the chunk logits are **recomputed** during the backward pass.
+          This last one is the part that actually reduces the peak:
+          ``cross_entropy`` retains its float32 log-softmax output for the
+          backward pass, so a plain chunk loop keeps one retained copy per
+          chunk and the peak memory is the same as without chunking.
+          Recomputation keeps only the hidden states alive and rebuilds one
+          chunk of logits at a time during the backward pass.
         """
 
         chunk = self.config.loss_chunk_tokens
@@ -212,12 +219,21 @@ class ModernDecoderOnlyTransformer(nn.Module):
             logits = self.lm_head(selected_hidden).float()
             return F.cross_entropy(logits, selected_targets)
 
+        def _chunk_loss(piece_hidden: torch.Tensor, piece_targets: torch.Tensor) -> torch.Tensor:
+            piece_logits = self.lm_head(piece_hidden).float()
+            return F.cross_entropy(piece_logits, piece_targets, reduction="sum")
+
         total = torch.zeros((), device=hidden_states.device, dtype=torch.float32)
         count = 0
         for start in range(0, selected_hidden.shape[0], chunk):
             piece_hidden = selected_hidden[start : start + chunk]
             piece_targets = selected_targets[start : start + chunk]
-            piece_logits = self.lm_head(piece_hidden).float()
-            total = total + F.cross_entropy(piece_logits, piece_targets, reduction="sum")
+            if self.config.loss_chunk_recompute and self.training:
+                piece_loss = checkpoint(
+                    _chunk_loss, piece_hidden, piece_targets, use_reentrant=False
+                )
+            else:
+                piece_loss = _chunk_loss(piece_hidden, piece_targets)
+            total = total + piece_loss
             count += int(piece_targets.numel())
         return total / max(1, count)

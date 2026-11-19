@@ -116,3 +116,22 @@ removed by the automated cleanup.
 - `phase7-python-cycle15-29m-sft-v11-20261115000541-268c283039fd/checkpoint_best_step_00003000.pt`
 - `phase7-python-cycle20-29m-sft-b-20261116232814-719658704a67/checkpoint_step_00002750.pt`
 
+
+## Cleanup pass — 2026-11-19T07:50:50+00:00
+
+- Mode: dry run (nothing deleted)
+- Files removed: 0
+- Space recovered: 0.00 GiB (0.0 MiB)
+- Free disk before: 4.82 GiB
+- Free disk after:  4.82 GiB
+
+| File | Size (MiB) | Reason |
+| --- | --- | --- |
+
+### Protected files (never eligible for removal)
+
+- `phase7-python-cycle12-exact-names-c4a2e26978c7/checkpoint_step_00005500.pt`
+- `phase7-python-cycle15-29m-pretrain-resume2-d6b8d8557b42/checkpoint_best_step_00030000.pt`
+- `phase7-python-cycle15-29m-sft-v11-20261115000541-268c283039fd/checkpoint_best_step_00003000.pt`
+- `phase7-python-cycle20-29m-sft-b-20261116232814-719658704a67/checkpoint_step_00002750.pt`
+

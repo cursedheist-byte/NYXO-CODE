@@ -1,5 +1,10 @@
 """Provenance, quality, deduplication, splitting, and streaming data tools."""
 
+from .contamination import (
+    ContaminationIndex,
+    DEFAULT_THRESHOLD,
+    build_contamination_index,
+)
 from .deduplication import (
     DeduplicationConfig,
     DeduplicationResult,
@@ -32,7 +37,9 @@ from .splitting import (
 from .streaming import TokenBatch, iter_prepared_samples, iter_token_batches
 
 __all__ = [
+    "ContaminationIndex",
     "DatasetManifest",
+    "DEFAULT_THRESHOLD",
     "CodingQualityConfig",
     "CodingQualityIssue",
     "CodingQualityReport",
@@ -48,6 +55,7 @@ __all__ = [
     "SplitAssignment",
     "SplitConfig",
     "TokenBatch",
+    "build_contamination_index",
     "deduplicate_samples",
     "expected_split_counts",
     "iter_prepared_samples",
