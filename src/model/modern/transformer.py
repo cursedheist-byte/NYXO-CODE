@@ -174,15 +174,50 @@ class ModernDecoderOnlyTransformer(nn.Module):
                     hidden_states, attention_mask=attention_mask, position_offset=position_offset
                 )
 
-        logits = self.lm_head(self.final_norm(hidden_states))
+        hidden_states = self.final_norm(hidden_states)
 
-        loss = None
-        if targets is not None:
-            if targets.shape != input_ids.shape:
-                raise ValueError("targets must have the same shape as input_ids")
-            loss = F.cross_entropy(
-                logits.reshape(-1, self.vocab_size).float(),
-                targets.reshape(-1),
-                ignore_index=-100,
-            )
-        return CausalLMOutput(logits=logits, loss=loss)
+        if targets is None:
+            return CausalLMOutput(logits=self.lm_head(hidden_states))
+
+        loss = self._chunked_loss(hidden_states, targets)
+        return CausalLMOutput(logits=None, loss=loss)
+
+    def _chunked_loss(self, hidden_states: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+        """Compute the cross-entropy without materialising the full logits.
+
+        With a 32k vocabulary the logits tensor for a batch of 32 x 1024
+        tokens is 2.1 GB in bf16, and the float32 copy that ``cross_entropy``
+        wants is another 4.3 GB. That single tensor dominated the memory
+        profile of the trainer.
+
+        Two things fix it at once:
+
+        * only the positions that are actually supervised are projected, so
+          the masked-out prompt of an instruction record costs nothing;
+        * the projection is applied in chunks, so the peak temporary is
+          bounded by the chunk size rather than the batch size.
+        """
+
+        chunk = self.config.loss_chunk_tokens
+        flat_hidden = hidden_states.reshape(-1, self.config.embedding_dim)
+        flat_targets = targets.reshape(-1)
+
+        supervised = flat_targets != -100
+        selected_hidden = flat_hidden[supervised]
+        selected_targets = flat_targets[supervised]
+        if selected_targets.numel() == 0:
+            return flat_hidden.sum() * 0.0
+
+        if chunk is None or chunk <= 0 or selected_hidden.shape[0] <= chunk:
+            logits = self.lm_head(selected_hidden).float()
+            return F.cross_entropy(logits, selected_targets)
+
+        total = torch.zeros((), device=hidden_states.device, dtype=torch.float32)
+        count = 0
+        for start in range(0, selected_hidden.shape[0], chunk):
+            piece_hidden = selected_hidden[start : start + chunk]
+            piece_targets = selected_targets[start : start + chunk]
+            piece_logits = self.lm_head(piece_hidden).float()
+            total = total + F.cross_entropy(piece_logits, piece_targets, reduction="sum")
+            count += int(piece_targets.numel())
+        return total / max(1, count)

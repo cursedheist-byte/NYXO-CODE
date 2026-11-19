@@ -6,6 +6,7 @@
   "embedding_dim": 1024,
   "ffn_hidden_dim": 2816,
   "initializer_std": 0.02,
+  "loss_chunk_tokens": 4096,
   "max_sequence_length": 1024,
   "num_heads": 16,
   "num_kv_heads": 4,

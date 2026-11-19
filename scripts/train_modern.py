@@ -81,6 +81,12 @@ def parse_args() -> argparse.Namespace:
         help="pass an explicit padding mask (exact but much slower; off by default)",
     )
     parser.add_argument("--min-free-disk", type=int, default=5_000_000_000)
+    parser.add_argument(
+        "--token-cache-dir",
+        type=Path,
+        default=None,
+        help="directory for the packed token cache (default: <dataset-dir>/../token_cache)",
+    )
     return parser.parse_args()
 
 
@@ -93,7 +99,10 @@ def main() -> int:
         config = config.resolve(tokenizer.vocab_size)
 
     max_length = args.max_sequence_length or config.max_sequence_length
-    stores = build_record_stores(args.dataset_dir, tokenizer, max_length=max_length)
+    cache_dir = args.token_cache_dir or (args.dataset_dir.parent / "token_cache")
+    stores = build_record_stores(
+        args.dataset_dir, tokenizer, max_length=max_length, cache_dir=cache_dir
+    )
     train_store = stores["train"]
     validation_store = stores.get("validation")
 

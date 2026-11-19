@@ -5,7 +5,8 @@ from pathlib import Path
 
 from src.tokenizer import NyxoTokenizer, TokenizerConfig, evaluate_records, evaluate_texts, train_from_texts
 
-FIXTURE = Path("tests/fixtures/tokenizer_samples.jsonl")
+ROOT = Path(__file__).resolve().parents[2]
+FIXTURE = ROOT / "tests/fixtures/tokenizer_samples.jsonl"
 
 
 def make_tokenizer() -> NyxoTokenizer:

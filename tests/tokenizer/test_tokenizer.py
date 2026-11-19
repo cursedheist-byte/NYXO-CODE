@@ -7,7 +7,8 @@ import pytest
 
 from src.tokenizer import NyxoTokenizer, TokenizerConfig, train_from_files, train_from_texts
 
-FIXTURE = Path("tests/fixtures/tokenizer_samples.jsonl")
+ROOT = Path(__file__).resolve().parents[2]
+FIXTURE = ROOT / "tests/fixtures/tokenizer_samples.jsonl"
 
 
 def fixture_records() -> list[dict[str, str]]:

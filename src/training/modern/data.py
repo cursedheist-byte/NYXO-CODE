@@ -26,6 +26,7 @@ loss.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 from dataclasses import dataclass
@@ -41,6 +42,27 @@ PAD = 0
 IGNORE_INDEX = -100
 
 MAX_TOKEN_ID = 65535  # uint16 range; the Phase-8 vocabulary is 32,768
+
+
+def _cache_paths(
+    source: Path,
+    tokenizer,
+    max_length: int,
+    cache_dir: str | Path | None,
+) -> tuple[Path, Path] | None:
+    """Return the cache file paths for a corpus, or ``None`` when disabled."""
+
+    if cache_dir is None:
+        return None
+    stat = source.stat()
+    version = getattr(tokenizer, "version", None) or getattr(
+        getattr(tokenizer, "config", None), "version", "unknown"
+    )
+    key = hashlib.sha256(
+        f"{source.resolve()}|{stat.st_size}|{int(stat.st_mtime)}|{version}|{max_length}".encode()
+    ).hexdigest()[:16]
+    base = Path(cache_dir) / f"{source.stem}.{key}"
+    return base.with_suffix(".tokens.npy"), base.with_suffix(".meta.npz")
 
 
 @dataclass
@@ -101,15 +123,62 @@ class TokenizedCorpus:
         tokenizer,
         max_length: int = 2048,
         chunk_size: int = 20_000,
+        cache_dir: str | Path | None = None,
     ) -> "TokenizedCorpus":
         """Read a JSONL file and tokenise it into packed arrays.
 
         The file is processed in chunks so that the raw records and the raw
         text never exist in memory in full: only the packed token array and
         a small metadata table are retained.
+
+        When ``cache_dir`` is given the tokenised corpus is written there and
+        reused on the next run. Tokenising a 1.6 GB corpus takes several
+        minutes, and a training run that is interrupted and restarted should
+        not have to pay that cost twice.
         """
 
         source = Path(path)
+        cache_paths = _cache_paths(source, tokenizer, max_length, cache_dir)
+        if cache_paths is not None:
+            tokens_path, meta_path = cache_paths
+            if tokens_path.exists() and meta_path.exists():
+                try:
+                    return cls._from_cache(tokens_path, meta_path)
+                except Exception:  # pragma: no cover - a damaged cache is not fatal
+                    pass
+
+        corpus = cls._load_uncached(source, tokenizer, max_length, chunk_size)
+        if cache_paths is not None:
+            tokens_path, meta_path = cache_paths
+            try:
+                tokens_path.parent.mkdir(parents=True, exist_ok=True)
+                np.save(tokens_path, corpus.tokens)
+                np.savez(meta_path, offsets=corpus.offsets, prompt_lengths=corpus.prompt_lengths,
+                         loss_on_prompt=corpus.loss_on_prompt, sample_ids=np.asarray(corpus.sample_ids, dtype=object))
+            except Exception:  # pragma: no cover - caching is an optimisation
+                pass
+        return corpus
+
+    @classmethod
+    def _from_cache(cls, tokens_path: Path, meta_path: Path) -> "TokenizedCorpus":
+        tokens = np.load(tokens_path, mmap_mode="r")
+        meta = np.load(meta_path, allow_pickle=True)
+        return cls(
+            tokens=np.asarray(tokens),
+            offsets=meta["offsets"],
+            prompt_lengths=meta["prompt_lengths"],
+            loss_on_prompt=meta["loss_on_prompt"],
+            sample_ids=list(meta["sample_ids"]),
+        )
+
+    @classmethod
+    def _load_uncached(
+        cls,
+        source: Path,
+        tokenizer,
+        max_length: int,
+        chunk_size: int,
+    ) -> "TokenizedCorpus":
         token_chunks: list[np.ndarray] = []
         chunk_offsets: list[np.ndarray] = []
         prompt_lengths: list[np.ndarray] = []
@@ -245,11 +314,14 @@ class RecordStore:
         tokenizer,
         max_length: int = 2048,
         cache: bool = True,
+        cache_dir: str | Path | None = None,
     ) -> None:
         self.path = Path(path)
         self.tokenizer = tokenizer
         self.max_length = max_length
-        self.corpus = TokenizedCorpus.load(path, tokenizer, max_length=max_length)
+        self.corpus = TokenizedCorpus.load(
+            path, tokenizer, max_length=max_length, cache_dir=cache_dir
+        )
 
     @property
     def records(self) -> list[TrainingRecord]:
@@ -387,13 +459,16 @@ def build_record_stores(
     tokenizer,
     max_length: int = 2048,
     splits: Sequence[str] = ("train", "validation"),
+    cache_dir: str | Path | None = None,
 ) -> dict[str, RecordStore]:
     stores: dict[str, RecordStore] = {}
     base = Path(dataset_dir)
     for split in splits:
         path = base / f"{split}.jsonl"
         if path.exists():
-            stores[split] = RecordStore(path, tokenizer, max_length=max_length)
+            stores[split] = RecordStore(
+                path, tokenizer, max_length=max_length, cache_dir=cache_dir
+            )
     if "train" not in stores:
         raise FileNotFoundError(f"no train split found in {base}")
     return stores

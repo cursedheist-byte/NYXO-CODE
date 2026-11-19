@@ -130,6 +130,33 @@ def test_attention_is_causal():
     assert torch.allclose(a[:, :-1], b[:, :-1], atol=1e-4)
 
 
+def test_chunked_loss_matches_the_unchunked_loss():
+    """Chunking the vocabulary projection must not change the loss value."""
+
+    torch.manual_seed(0)
+    config = _config(vocab_size=256, loss_chunk_tokens=7)
+    model = ModernDecoderOnlyTransformer(config)
+    model.eval()
+    ids = torch.randint(0, config.vocab_size, (2, 12))
+    targets = ids.clone()
+    targets[:, :4] = -100
+    with torch.no_grad():
+        chunked = model(ids, targets=targets).loss
+
+        # Reference: project every supervised position at once.
+        hidden = model.token_embedding(ids) * (config.embedding_dim**0.5)
+        for block in model.blocks:
+            hidden = block(hidden, attention_mask=None)
+        hidden = model.final_norm(hidden)
+        flat_hidden = hidden.reshape(-1, config.embedding_dim)
+        flat_targets = targets.reshape(-1)
+        selected = flat_targets != -100
+        reference = torch.nn.functional.cross_entropy(
+            model.lm_head(flat_hidden[selected]).float(), flat_targets[selected]
+        )
+    assert torch.allclose(chunked, reference, atol=1e-5)
+
+
 def test_loss_ignores_masked_targets():
     config = _config()
     model = ModernDecoderOnlyTransformer(config)

@@ -55,6 +55,7 @@ class ModernModelConfig:
     attention_dropout: float = 0.0
     initializer_std: float = 0.02
     scale_embeddings: bool = True
+    loss_chunk_tokens: int = 4096
     device: str = "auto"
     seed: int = 1337
 
@@ -89,6 +90,8 @@ class ModernModelConfig:
             raise ValueError("rope_theta must be positive")
         if self.vocab_size is not None and self.vocab_size < 1:
             raise ValueError("vocab_size must be positive when resolved")
+        if self.loss_chunk_tokens == 0:
+            raise ValueError("loss_chunk_tokens must be positive (0 disables chunking)")
         if self.device != "auto" and self.device != "cpu" and not self.device.startswith("cuda"):
             raise ValueError("device must be auto, cpu, or a cuda device string")
 
