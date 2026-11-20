@@ -59,7 +59,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--learning-rate", type=float, default=3e-4)
     parser.add_argument("--warmup-steps", type=int, default=300)
     parser.add_argument("--max-tokens-per-batch", type=int, default=32768)
-    parser.add_argument("--max-records-per-batch", type=int, default=128)
+    parser.add_argument("--max-records-per-batch", type=int, default=512)
+    parser.add_argument(
+        "--bucket-tokens",
+        type=int,
+        default=64,
+        help="length-bucket width for batching; smaller means less padding waste",
+    )
     parser.add_argument("--gradient-accumulation-steps", type=int, default=1)
     parser.add_argument("--weight-decay", type=float, default=0.1)
     parser.add_argument("--max-grad-norm", type=float, default=1.0)
@@ -165,24 +171,28 @@ def main() -> int:
         json.dumps(run_metadata, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8"
     )
 
-    def batches(store, max_tokens: int, max_records: int):
+    def batches(store, max_tokens: int, max_records: int, bucket_tokens: int):
         # The packed corpus is handed to the batcher directly: materialising
         # 500k+ records as Python lists would cost several gigabytes of RAM.
         batcher = TokenBudgetBatcher(
             store.corpus,
             max_tokens=max_tokens,
             max_records=max_records,
+            bucket_tokens=bucket_tokens,
             seed=args.seed,
         )
         for batch in batcher.epoch_batches():
-            yield batcher.collate(batch, trainer.device)
+            # The trainer's unit of work is a *list* of micro-batches, so
+            # that gradient accumulation can split one optimiser step over
+            # several forward passes. One collated batch is one micro-batch.
+            yield [batcher.collate(batch, trainer.device)]
 
     if args.dry_run:
         started = time.perf_counter()
         steps = 0
         measured = []
-        for batch in batches(train_store, args.max_tokens_per_batch, args.max_records_per_batch):
-            stats = trainer.train_step([batch])
+        for batch in batches(train_store, args.max_tokens_per_batch, args.max_records_per_batch, args.bucket_tokens):
+            stats = trainer.train_step(batch)
             steps += 1
             if steps > args.dry_run_warmup:
                 measured.append(stats)
@@ -215,10 +225,19 @@ def main() -> int:
         return 0
 
     summary = trainer.train(
-        batches(train_store, args.max_tokens_per_batch, args.max_records_per_batch),
-        batches(validation_store, args.max_tokens_per_batch, args.max_records_per_batch)
-        if validation_store
-        else None,
+        # Factories, not generators: a generator is exhausted after one
+        # pass, so a multi-epoch run would spin on empty epochs and every
+        # validation after the first would measure nothing.
+        lambda: batches(
+            train_store, args.max_tokens_per_batch, args.max_records_per_batch, args.bucket_tokens
+        ),
+        (
+            lambda: batches(
+                validation_store, args.max_tokens_per_batch, args.max_records_per_batch, args.bucket_tokens
+            )
+            if validation_store
+            else None
+        ),
     )
     print(json.dumps(summary, indent=2))
     return 0

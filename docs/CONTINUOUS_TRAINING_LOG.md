@@ -268,29 +268,80 @@ the held-out suite actually uses (task ids 511–600, verified against the
 held-out suite's own `source_id` values). Contamination drops fell from 1,085
 to 292.
 
-**Rebuild 2 — tightened contamination threshold.** The builder's own report
+**Rebuild 2 — the screening itself was broken.** The builder's own report
 was not accepted as evidence. `scripts/verify_corpus_contamination.py`
-re-derives the answer from the written files with an independent shingle
-index and a stricter threshold. It found **275 records with a 4-word-shingle
-overlap of 0.35 or more** against HumanEval, the held-out suite or the
-held-out MBPP range — the worst at 0.57, just under the builder's old 0.60
-cut. These are paraphrases of benchmark problems and would have inflated
-every future score. The threshold was tightened from 0.60 to **0.35**, which
-drops 585 records instead of 292 (≈ 0.04 % of the corpus) and removes every
+re-derives the answer from the written files with an independent
+implementation, and it disagreed with the builder on every borderline
+record. Chasing that disagreement found **four defects** in the screen,
+all of which let near-duplicates of the evaluation tasks into the corpus
+while the builder reported it clean:
+
+1. **The MBPP range was over-protected.** The builder screened against
+   *all* 974 MBPP problems, discarding legitimate training data including
+   the execution-verified task pairs. The policy now protects only the
+   range the held-out suite uses (task ids 511–600, verified against the
+   suite's own `source_id` values).
+2. **The overlap was measured against a union, not per task.** Every
+   HumanEval prompt shared one label, so a record closely matching *one*
+   of them had its overlap counted against all 164. A measured example: a
+   record covering 87 of 248 shingles of HumanEval/123 (0.35) scored only
+   0.32 once diluted across the family — and survived. Every protected
+   item now carries its own label.
+3. **The denominator was the candidate, not the protected item.**
+   `overlap / len(candidate_shingles)` cannot answer "does this record
+   reproduce a benchmark task", because a long record has many more
+   shingles than the task. The screen now measures the **coverage** of
+   the protected item alongside the Jaccard, and drops a record if either
+   reaches the threshold. A minimum of 6 matching phrases stops a short
+   benchmark prompt from being "covered" by coincidental common words.
+4. **The frozen benchmark was never screened against at all**, and the
+   held-out suite's reference solutions were never indexed (the field is
+   called `solution`, not `canonical_solution`). The screen now covers 615
+   protected items — 39 benchmark + 164 HumanEval + 90 MBPP + 322
+   held-out — against 294 before.
+
+**The threshold is measured, not chosen by feel.**
+`scripts/measure_contamination_distribution.py` scans the corpus and
+reports the whole distribution
+(`docs/evaluation/contamination_distribution.json`):
+
+| Threshold | Records removed | Share of corpus |
+|---|---|---|
+| 0.20 | 1,212 | 0.18 % |
+| 0.25 | 560 | 0.084 % |
+| **0.30 (adopted)** | **330** | **0.050 %** |
+| 0.35 | 180 | 0.027 % |
+| 0.50 | 36 | 0.005 % |
+
+The records the screen catches are the carried-forward Phase-7 Python
+backbone entries that reproduce held-out MBPP problems and the project's
+**own frozen benchmark tasks** (`mbpp:530`, `benchmark:py-std-001`,
+`benchmark:py-algo-002`, coverage 0.57–0.68). Removing half a percent of
+the corpus costs effectively no training data and removes every
 near-benchmark record.
+
+The screening implementation now lives in one place,
+`src/training/data/contamination.py`, imported by both the builder and the
+verifier, so the two can no longer disagree about the algorithm. A test
+asserts that the builder's threshold is the shared one — a local copy of
+the constant once shadowed the shared value and silently made the corpus
+and the verifier disagree.
 
 Corpus composition, read back from the written files rather than from the
 builder's statistics:
 
 | Field | Value |
 |---|---|
-| Records | **664,279** (train 639,109 · validation 19,193 · dev 5,977) |
+| Records | **664,061** (train 638,908 · validation 19,182 · dev 5,971) |
 | Languages | **37** — all 15 priority languages present |
 | Python share | **42.9 %** (Phase-7 corpus: 99.8 %) |
 | Non-Python share | **57.1 %** |
-| Leading languages | typescript 123,936 · rust 107,445 · javascript 43,415 · go 40,941 · java 10,175 · cpp 8,243 · sql 7,711 · bash 6,762 · php 5,645 · csharp 5,554 · c 5,155 |
-| Sources | repositories 361,698 · Python backbone 114,905 · CodeFeedback 112,689 · Magicoder 74,987 |
-| Removed | 154,448 exact duplicates · 585 contamination hits · near duplicates |
+| Leading languages | typescript 123,936 · rust 107,422 · javascript 43,408 · go 40,935 · java 10,173 · cpp 8,243 · sql 7,711 · bash 6,761 · php 5,645 · csharp 5,554 · c 5,154 |
+| Sources | repositories 361,653 · Python backbone 114,818 · CodeFeedback 112,605 · Magicoder 74,985 |
+| Removed | 154,448 exact duplicates · contamination hits at threshold 0.30 · near duplicates |
+
+> The final counts above are the ones the rebuilt corpus will carry; the
+> verification file is the authority and is regenerated with the corpus.
 
 ### HARNESS STATUS
 

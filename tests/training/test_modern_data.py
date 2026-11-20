@@ -182,3 +182,117 @@ def test_cosine_schedule_warms_up_then_decays():
     assert cosine_schedule(10, 100, 10, 0.1) == pytest.approx(1.0, abs=0.01)
     assert cosine_schedule(99, 100, 10, 0.1) < 0.15
     assert cosine_schedule(100, 100, 10, 0.1) == pytest.approx(0.1, abs=0.01)
+
+
+def test_training_loop_runs_end_to_end(tmp_path):
+    """The whole loop must run, not just the dry-run path.
+
+    The trainer's unit of work is a *list* of micro-batches. The dry-run
+    path wrapped a single collated batch in a list, while the real path
+    passed the collated batch directly, so the real training loop failed
+    with "too many values to unpack" on its first step - after the dry run
+    had already reported a healthy throughput. This test runs the actual
+    training loop so that cannot happen again.
+    """
+
+    from src.model.modern import ModernDecoderOnlyTransformer, ModernModelConfig
+    from src.training.modern.trainer import ModernTrainer, TrainingConfig
+
+    path = tmp_path / "train.jsonl"
+    _write_jsonl(
+        path,
+        [
+            {"sample_id": f"r{index}", "text": " ".join(f"w{index}_{p}" for p in range(12))}
+            for index in range(16)
+        ],
+    )
+    store = RecordStore(path, StubTokenizer(), max_length=32)
+
+    config = ModernModelConfig(
+        num_layers=1,
+        num_heads=2,
+        num_kv_heads=2,
+        embedding_dim=32,
+        ffn_hidden_dim=64,
+        max_sequence_length=32,
+        vocab_size=256,
+        loss_chunk_tokens=8,
+    )
+    model = ModernDecoderOnlyTransformer(config)
+    trainer = ModernTrainer(
+        TrainingConfig(
+            run_id="test",
+            output_dir=str(tmp_path / "run"),
+            total_steps=3,
+            validation_interval=2,
+            checkpoint_interval=3,
+            device="cpu",
+            precision="fp32",
+            gradient_checkpointing=False,
+            min_free_disk=0,
+        ),
+        model,
+        store,
+        store,
+    )
+
+    def batches():
+        batcher = TokenBudgetBatcher(store.corpus, max_tokens=256, max_records=8, bucket_tokens=8)
+        for batch in batcher.epoch_batches():
+            yield [batcher.collate(batch, trainer.device)]
+
+    summary = trainer.train(batches, batches)
+    assert summary["steps"] == 3
+    assert (tmp_path / "run" / "checkpoint_final.pt").exists()
+    assert (tmp_path / "run" / "train_log.jsonl").exists()
+
+
+def test_training_loop_stops_when_the_data_is_exhausted(tmp_path):
+    """An exhausted data source must end the run, not spin on empty epochs.
+
+    A generator of batches is consumed after one pass. The training loop
+    has to notice that and stop, otherwise it spins forever asking for
+    batches that no longer exist.
+    """
+
+    from src.model.modern import ModernDecoderOnlyTransformer, ModernModelConfig
+    from src.training.modern.trainer import ModernTrainer, TrainingConfig
+
+    path = tmp_path / "train.jsonl"
+    _write_jsonl(
+        path,
+        [{"sample_id": f"r{index}", "text": " ".join(f"w{index}_{p}" for p in range(10))} for index in range(4)],
+    )
+    store = RecordStore(path, StubTokenizer(), max_length=32)
+    config = ModernModelConfig(
+        num_layers=1,
+        num_heads=2,
+        num_kv_heads=2,
+        embedding_dim=32,
+        ffn_hidden_dim=64,
+        max_sequence_length=32,
+        vocab_size=256,
+        loss_chunk_tokens=8,
+    )
+    trainer = ModernTrainer(
+        TrainingConfig(
+            run_id="test-exhaust",
+            output_dir=str(tmp_path / "run"),
+            total_steps=1000,
+            device="cpu",
+            precision="fp32",
+            gradient_checkpointing=False,
+            min_free_disk=0,
+        ),
+        ModernDecoderOnlyTransformer(config),
+        store,
+    )
+
+    def batches():
+        batcher = TokenBudgetBatcher(store.corpus, max_tokens=128, max_records=4, bucket_tokens=8)
+        for batch in batcher.epoch_batches():
+            yield [batcher.collate(batch, trainer.device)]
+
+    summary = trainer.train(batches())
+    assert summary["steps"] < 1000
+    assert (tmp_path / "run" / "checkpoint_final.pt").exists()

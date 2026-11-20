@@ -376,26 +376,43 @@ class ModernTrainer:
         }
 
     @torch.no_grad()
-    def validate(self, batcher, max_batches: int | None = None) -> float:
+    def validate(self, batches, max_batches: int | None = None) -> float:
+        """Average the loss over the validation split.
+
+        ``batches`` is an iterable of micro-batch lists, the same shape
+        the training loop consumes. A callable is accepted too, so a
+        caller can hand over a factory and get a fresh pass over the
+        split each time.
+        """
+
+        source = batches() if callable(batches) else batches
         self.model.eval()
         total_loss = 0.0
-        batches = 0
-        for input_ids, targets, attention_mask in batcher.epoch_batches():
-            loss = self._forward_loss(input_ids, targets, attention_mask)
-            total_loss += float(loss)
-            batches += 1
-            if max_batches is not None and batches >= max_batches:
+        count = 0
+        for micro_batches in source:
+            for input_ids, targets, attention_mask in micro_batches:
+                loss = self._forward_loss(input_ids, targets, attention_mask)
+                total_loss += float(loss.detach())
+                count += 1
+            if max_batches is not None and count >= max_batches:
                 break
         self.model.train()
-        return total_loss / max(1, batches)
+        return total_loss / max(1, count)
 
     def train(
         self,
-        train_batches: Iterable,
-        validation_batches: Iterable | None = None,
+        train_batches: Iterable | Callable[[], Iterable],
+        validation_batches: Iterable | Callable[[], Iterable] | None = None,
         on_step: Callable[[dict[str, Any]], None] | None = None,
     ) -> dict[str, Any]:
-        """Run the training loop until ``total_steps`` or early stopping."""
+        """Run the training loop until ``total_steps`` or the data runs out.
+
+        ``train_batches`` may be an iterable of micro-batch lists or a
+        **factory** that returns one. A factory is what a multi-epoch run
+        needs: a plain generator is exhausted after one pass, and a
+        training loop that keeps asking it for batches would spin forever
+        on an empty epoch.
+        """
 
         self._check_disk()
         started = time.perf_counter()
@@ -412,7 +429,10 @@ class ModernTrainer:
 
         stop = False
         while not stop:
-            for batch in train_batches:
+            epoch = train_batches() if callable(train_batches) else train_batches
+            produced = False
+            for batch in epoch:
+                produced = True
                 stats = self.train_step(batch)
                 step = stats["step"]
                 self.logger.log(
@@ -471,8 +491,16 @@ class ModernTrainer:
                 if stop:
                     break
 
+            if not produced and not stop:
+                # The data source is exhausted and there is nothing left to
+                # train on. Stop rather than spin on empty epochs.
+                self.logger.log("data_exhausted", step=self.global_step)
+                stop = True
         elapsed = time.perf_counter() - started
-        self.save_checkpoint("checkpoint_final.pt", self.best_validation_loss)
+        # Weights only: the final artefact is for evaluation, and the
+        # resume point is the newest step checkpoint, which keeps its
+        # optimiser state. Dropping it here saves the optimiser file.
+        self.save_checkpoint("checkpoint_final.pt", self.best_validation_loss, include_optimizer=False)
         summary = {
             "run_id": self.config.run_id,
             "steps": self.global_step,
