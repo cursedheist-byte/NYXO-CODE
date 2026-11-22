@@ -699,6 +699,20 @@ One authored solution was wrong and was caught by the verification pass:
 verification is now a test (`tests/training/test_hindi_corpus.py`), so the
 bank cannot rot silently.
 
+**The functional harness is validated before it judges any model.** The
+MultiPL-E harness has the same guard, and the Hindi suite now has it too:
+`scripts/validate_hindi_harness.py` pushes the **reference solutions**
+through the exact production path - the real sandbox assembly, the real
+WSL2 execution, the real executor - and requires every executable task to
+pass. The measured result is **195/195**, with a rate of 1.0 in each of
+the three registers (65 English, 65 Hindi, 65 Hinglish).
+
+That validation found a real inconsistency on its first run: the reference
+predictions file only carried the executable tasks, while the suite
+carries all 246, and the executor rejected the gap. A harness that
+cannot score a known-good answer is not a measuring instrument, so it was
+fixed before any model output was judged by it.
+
 ### NEXT ACTION
 
 Let the run finish, evaluate the checkpoints on the frozen 39-task suite,
