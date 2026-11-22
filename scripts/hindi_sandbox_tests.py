@@ -430,6 +430,177 @@ TESTS: dict[str, dict] = json.loads(
     },
     "hinglish-hi-str-008b": {
         "test": "assert truncate_text('abcdef', 3) == 'abc...'\nassert truncate_text('abc', 5) == 'abc'"
+    },
+    "en-hi-set-001": {
+        "test": "assert unique_sorted([3, 1, 3, 2]) == [1, 2, 3]\nassert unique_sorted([]) == []"
+    },
+    "hi-hi-set-001": {
+        "test": "assert unique_sorted([3, 1, 3, 2]) == [1, 2, 3]\nassert unique_sorted([]) == []"
+    },
+    "hinglish-hi-set-001": {
+        "test": "assert unique_sorted([3, 1, 3, 2]) == [1, 2, 3]\nassert unique_sorted([]) == []"
+    },
+    "en-hi-set-002": {
+        "test": "assert common_items([1, 2, 3], [2, 3, 4]) == [2, 3]\nassert common_items([1], [2]) == []"
+    },
+    "hi-hi-set-002": {
+        "test": "assert common_items([1, 2, 3], [2, 3, 4]) == [2, 3]\nassert common_items([1], [2]) == []"
+    },
+    "hinglish-hi-set-002": {
+        "test": "assert common_items([1, 2, 3], [2, 3, 4]) == [2, 3]\nassert common_items([1], [2]) == []"
+    },
+    "en-hi-tup-001": {
+        "test": "assert rotate_tuple((1, 2, 3, 4), 1) == (4, 1, 2, 3)\nassert rotate_tuple((), 3) == ()"
+    },
+    "hi-hi-tup-001": {
+        "test": "assert rotate_tuple((1, 2, 3, 4), 1) == (4, 1, 2, 3)\nassert rotate_tuple((), 3) == ()"
+    },
+    "hinglish-hi-tup-001": {
+        "test": "assert rotate_tuple((1, 2, 3, 4), 1) == (4, 1, 2, 3)\nassert rotate_tuple((), 3) == ()"
+    },
+    "en-hi-bui-001": {
+        "test": "assert all_positive([1, 2, 3]) is True\nassert all_positive([1, -2]) is False\nassert all_positive([]) is True"
+    },
+    "hi-hi-bui-001": {
+        "test": "assert all_positive([1, 2, 3]) is True\nassert all_positive([1, -2]) is False\nassert all_positive([]) is True"
+    },
+    "hinglish-hi-bui-001": {
+        "test": "assert all_positive([1, 2, 3]) is True\nassert all_positive([1, -2]) is False\nassert all_positive([]) is True"
+    },
+    "en-hi-bui-002": {
+        "test": "assert largest_key({'a': 1, 'b': 7}) == 'b'\nassert largest_key({}) is None"
+    },
+    "hi-hi-bui-002": {
+        "test": "assert largest_key({'a': 1, 'b': 7}) == 'b'\nassert largest_key({}) is None"
+    },
+    "hinglish-hi-bui-002": {
+        "test": "assert largest_key({'a': 1, 'b': 7}) == 'b'\nassert largest_key({}) is None"
+    },
+    "en-hi-fun-001": {
+        "test": "double = lambda x: x * 2\nincrement = lambda x: x + 1\nassert compose_two(double, increment)(5) == 11"
+    },
+    "hi-hi-fun-001": {
+        "test": "double = lambda x: x * 2\nincrement = lambda x: x + 1\nassert compose_two(double, increment)(5) == 11"
+    },
+    "hinglish-hi-fun-001": {
+        "test": "double = lambda x: x * 2\nincrement = lambda x: x + 1\nassert compose_two(double, increment)(5) == 11"
+    },
+    "en-hi-fun-002": {
+        "test": "assert running_total([1, 2, 3]) == [1, 3, 6]\nassert running_total([]) == []"
+    },
+    "hi-hi-fun-002": {
+        "test": "assert running_total([1, 2, 3]) == [1, 3, 6]\nassert running_total([]) == []"
+    },
+    "hinglish-hi-fun-002": {
+        "test": "assert running_total([1, 2, 3]) == [1, 3, 6]\nassert running_total([]) == []"
+    },
+    "en-hi-fun-003": {
+        "test": "assert zip_pairs([1, 2], ['a', 'b', 'c']) == [(1, 'a'), (2, 'b')]\nassert zip_pairs([], [1]) == []"
+    },
+    "hi-hi-fun-003": {
+        "test": "assert zip_pairs([1, 2], ['a', 'b', 'c']) == [(1, 'a'), (2, 'b')]\nassert zip_pairs([], [1]) == []"
+    },
+    "hinglish-hi-fun-003": {
+        "test": "assert zip_pairs([1, 2], ['a', 'b', 'c']) == [(1, 'a'), (2, 'b')]\nassert zip_pairs([], [1]) == []"
+    },
+    "en-hi-gen-001": {
+        "test": "assert list(counter_upto(3)) == [1, 2, 3]\nassert list(counter_upto(0)) == []"
+    },
+    "hi-hi-gen-001": {
+        "test": "assert list(counter_upto(3)) == [1, 2, 3]\nassert list(counter_upto(0)) == []"
+    },
+    "hinglish-hi-gen-001": {
+        "test": "assert list(counter_upto(3)) == [1, 2, 3]\nassert list(counter_upto(0)) == []"
+    },
+    "en-hi-gen-002": {
+        "test": "assert list(even_numbers(7)) == [2, 4, 6]\nassert list(even_numbers(1)) == []"
+    },
+    "hi-hi-gen-002": {
+        "test": "assert list(even_numbers(7)) == [2, 4, 6]\nassert list(even_numbers(1)) == []"
+    },
+    "hinglish-hi-gen-002": {
+        "test": "assert list(even_numbers(7)) == [2, 4, 6]\nassert list(even_numbers(1)) == []"
+    },
+    "en-hi-dec-001": {
+        "test": "@double_result\ndef add(a, b):\n    return a + b\nassert add(2, 3) == 10"
+    },
+    "hi-hi-dec-001": {
+        "test": "@double_result\ndef add(a, b):\n    return a + b\nassert add(2, 3) == 10"
+    },
+    "hinglish-hi-dec-001": {
+        "test": "@double_result\ndef add(a, b):\n    return a + b\nassert add(2, 3) == 10"
+    },
+    "en-hi-cls-003": {
+        "test": "counter = Counter()\nassert counter.value == 0\nassert counter.increment() == 1\nassert Counter(5).increment() == 6"
+    },
+    "hi-hi-cls-003": {
+        "test": "counter = Counter()\nassert counter.value == 0\nassert counter.increment() == 1\nassert Counter(5).increment() == 6"
+    },
+    "hinglish-hi-cls-003": {
+        "test": "counter = Counter()\nassert counter.value == 0\nassert counter.increment() == 1\nassert Counter(5).increment() == 6"
+    },
+    "en-hi-cls-004": {
+        "test": "assert Temperature(25).to_fahrenheit() == 77.0\nassert repr(Temperature(25)) == 'Temperature(25)'"
+    },
+    "hi-hi-cls-004": {
+        "test": "assert Temperature(25).to_fahrenheit() == 77.0\nassert repr(Temperature(25)) == 'Temperature(25)'"
+    },
+    "hinglish-hi-cls-004": {
+        "test": "assert Temperature(25).to_fahrenheit() == 77.0\nassert repr(Temperature(25)) == 'Temperature(25)'"
+    },
+    "en-hi-std-001": {
+        "test": "assert parse_json_string('{\"a\": 1}') == {'a': 1}\nassert parse_json_string('not json') is None"
+    },
+    "hi-hi-std-001": {
+        "test": "assert parse_json_string('{\"a\": 1}') == {'a': 1}\nassert parse_json_string('not json') is None"
+    },
+    "hinglish-hi-std-001": {
+        "test": "assert parse_json_string('{\"a\": 1}') == {'a': 1}\nassert parse_json_string('not json') is None"
+    },
+    "en-hi-std-002": {
+        "test": "assert format_currency(1234567.5) == '1,234,567.50'\nassert format_currency(3) == '3.00'"
+    },
+    "hi-hi-std-002": {
+        "test": "assert format_currency(1234567.5) == '1,234,567.50'\nassert format_currency(3) == '3.00'"
+    },
+    "hinglish-hi-std-002": {
+        "test": "assert format_currency(1234567.5) == '1,234,567.50'\nassert format_currency(3) == '3.00'"
+    },
+    "en-hi-std-003": {
+        "test": "assert count_words('one two three') == 3\nassert count_words('') == 0"
+    },
+    "hi-hi-std-003": {
+        "test": "assert count_words('one two three') == 3\nassert count_words('') == 0"
+    },
+    "hinglish-hi-std-003": {
+        "test": "assert count_words('one two three') == 3\nassert count_words('') == 0"
+    },
+    "en-hi-std-004": {
+        "test": "assert is_leap_year(2024) is True\nassert is_leap_year(1900) is False\nassert is_leap_year(2000) is True\nassert is_leap_year(2023) is False"
+    },
+    "hi-hi-std-004": {
+        "test": "assert is_leap_year(2024) is True\nassert is_leap_year(1900) is False\nassert is_leap_year(2000) is True\nassert is_leap_year(2023) is False"
+    },
+    "hinglish-hi-std-004": {
+        "test": "assert is_leap_year(2024) is True\nassert is_leap_year(1900) is False\nassert is_leap_year(2000) is True\nassert is_leap_year(2023) is False"
+    },
+    "en-hi-std-005": {
+        "test": "assert median_of_list([1, 3, 2]) == 2\nassert median_of_list([1, 2, 3, 4]) == 2.5"
+    },
+    "hi-hi-std-005": {
+        "test": "assert median_of_list([1, 3, 2]) == 2\nassert median_of_list([1, 2, 3, 4]) == 2.5"
+    },
+    "hinglish-hi-std-005": {
+        "test": "assert median_of_list([1, 3, 2]) == 2\nassert median_of_list([1, 2, 3, 4]) == 2.5"
+    },
+    "en-hi-std-006": {
+        "test": "assert path_extension('Photo.JPEG') == 'jpeg'\nassert path_extension('README') == ''"
+    },
+    "hi-hi-std-006": {
+        "test": "assert path_extension('Photo.JPEG') == 'jpeg'\nassert path_extension('README') == ''"
+    },
+    "hinglish-hi-std-006": {
+        "test": "assert path_extension('Photo.JPEG') == 'jpeg'\nassert path_extension('README') == ''"
     }
 }
 '''

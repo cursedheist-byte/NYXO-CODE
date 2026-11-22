@@ -349,7 +349,7 @@ so the requirement had no data behind it at all.
 
 ### What was authored
 
-`src/training/data/hindi_corpus.py` holds a task bank of **53 programming
+`src/training/data/hindi_corpus.py` holds a task bank of **82 programming
 tasks**. Each task is the *same* task written in five registers:
 
 * one English instruction,
@@ -361,11 +361,11 @@ tasks**. Each task is the *same* task written in five registers:
 
 | Field | Value |
 |---|---|
-| Authored tasks | 53 |
-| Instructions | 159 (53 per register) |
-| Training records | 159 |
-| Languages | Python 46 · JavaScript 2 · SQL 2 · Java 1 · Bash 1 · C++ 1 |
-| Topics | 21 (strings, lists, dictionaries, numbers, searching, sorting, recursion, comprehensions, functions, exceptions, classes, files, regex, matrices, anagrams, and one per non-Python language) |
+| Authored tasks | 82 |
+| Instructions | 246 (82 per register) |
+| Training records | 246 |
+| Languages | **all 15 mission languages** — Python 65 · TypeScript 2 · JavaScript 2 · SQL 2 · and one each of Java, Bash, C++, Go, Rust, C#, C, PHP, PowerShell, HTML, CSS |
+| Topics | 38 (strings, lists, dictionaries, sets, tuples, numbers, searching, sorting, recursion, comprehensions, functions, functional style, generators, decorators, classes, exceptions, files, regex, matrices, anagrams, built-ins, the standard library, and one per non-Python language) |
 
 Every reference solution carries a **Hindi docstring**. That is the point:
 the model must learn to *write* Hindi-commented code, not only to read
@@ -385,8 +385,8 @@ test is now part of the suite, so the bank cannot rot silently.
 
 ### How it is measured
 
-The evaluation suite is **tri-lingual by construction**: the same 53 tasks
-appear once per register, giving **159** evaluation tasks (138 executable,
+The evaluation suite is **tri-lingual by construction**: the same 82 tasks
+appear once per register, giving **246** evaluation tasks (195 executable,
 the rest reported as `execution: unavailable` and never as a score of
 zero).
 
@@ -415,10 +415,13 @@ dataset version**, because the corpus contents changed:
 
 ### What it does not do
 
-159 instructions is a *seed*, not a corpus. It is enough to give the model
+246 instructions is a *seed*, not a corpus. It is enough to give the model
 a signal, to make the capability measurable, and to prove the pipeline
-carries Hindi end to end. It is **not** enough to make the model fluent
-in Hindi, and the measured numbers must not be read as claiming that.
-Closing that gap needs either an authored set of a few thousand tasks or
-an acquired dataset with a licence review.
+carries Hindi end to end across all fifteen mission languages. It is
+**not** enough to make the model fluent in Hindi, and the measured
+numbers must not be read as claiming that. Closing that gap needs either
+an authored set of a few thousand tasks or an acquired dataset with a
+licence review - and the Devanagari tokenisation cost measured in
+`docs/TOKENIZER_V2_MIGRATION.md` §5.1 means the tokenizer should be
+re-fitted before a large Hindi set is worth the compute.
 

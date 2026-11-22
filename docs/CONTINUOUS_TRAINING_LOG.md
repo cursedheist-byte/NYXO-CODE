@@ -672,13 +672,14 @@ authored bank in `src/training/data/hindi_corpus.py` closes that gap:
 
 | Field | Value |
 |---|---|
-| Authored tasks | **53** |
+| Authored tasks | **82** |
 | Instructions per task | 5 (1 English, 2 Hindi, 2 Hinglish) |
-| Total instructions | **159** |
-| Languages | Python 46 · JavaScript 2 · SQL 2 · Java 1 · Bash 1 · C++ 1 |
-| Training records | 159 |
-| Evaluation tasks | **159** (53 per register) |
-| Executable evaluation tasks | 138 |
+| Total instructions | **246** |
+| Languages | **all 15 mission languages**: Python 65 · TypeScript 2 · JavaScript 2 · SQL 2 · Java · Bash · C++ · Go · Rust · C# · C · PHP · PowerShell · HTML · CSS (1 each) |
+| Topics | 38 |
+| Training records | 246 |
+| Evaluation tasks | **246** (82 per register) |
+| Executable evaluation tasks | 195 |
 
 Every reference solution carries a **Hindi docstring**, so the model is
 taught to *write* Hindi-commented code, not only to read Hindi

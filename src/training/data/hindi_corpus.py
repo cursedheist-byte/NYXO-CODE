@@ -1439,6 +1439,705 @@ bool isEven(int number) {
             "assert truncate_text('abc', 5) == 'abc'",
         ],
     ),
+    # ==================================================================
+    # sets, tuples and collections
+    # ==================================================================
+
+    _task(
+        id="hi-set-001",
+        topic="sets",
+        entry_point="unique_sorted",
+        instructions=[
+            ("en", "Write a function `unique_sorted(items)` that returns the distinct items of the list in ascending order."),
+            ("hi", "एक फंक्शन `unique_sorted(items)` लिखो जो सूची के अलग तत्व आरोही क्रम में लौटाए।"),
+            ("hi", "`unique_sorted(items)` लिखिए जो duplicates हटाकर क्रमबद्ध सूची दे।"),
+            ("hinglish", "Ek function `unique_sorted(items)` likho jo list ke unique items ascending order me return kare."),
+            ("hinglish", "`unique_sorted(items)` ka function banao jo unique values sorted me de."),
+        ],
+        solution='''def unique_sorted(items):
+    """अलग तत्व आरोही क्रम में लौटाता है।"""
+    return sorted(set(items))
+''',
+        tests=[
+            "assert unique_sorted([3, 1, 3, 2]) == [1, 2, 3]",
+            "assert unique_sorted([]) == []",
+        ],
+    ),
+    _task(
+        id="hi-set-002",
+        topic="sets",
+        entry_point="common_items",
+        instructions=[
+            ("en", "Write a function `common_items(first, second)` that returns the sorted list of items that appear in both lists."),
+            ("hi", "एक फंक्शन `common_items(first, second)` लिखो जो दोनों सूचियों में उभयनिष्ठ तत्वों की क्रमबद्ध सूची लौटाए।"),
+            ("hi", "`common_items(first, second)` लिखिए जो दोनों सूचियों के साझा तत्व लौटाए।"),
+            ("hinglish", "Ek function `common_items(first, second)` likho jo dono lists me common items ki sorted list return kare."),
+            ("hinglish", "`common_items(first, second)` ka function banao jo common elements de."),
+        ],
+        solution='''def common_items(first, second):
+    """दोनों सूचियों में उभयनिष्ठ तत्वों की क्रमबद्ध सूची लौटाता है।"""
+    return sorted(set(first) & set(second))
+''',
+        tests=[
+            "assert common_items([1, 2, 3], [2, 3, 4]) == [2, 3]",
+            "assert common_items([1], [2]) == []",
+        ],
+    ),
+    _task(
+        id="hi-tup-001",
+        topic="tuples",
+        entry_point="rotate_tuple",
+        instructions=[
+            ("en", "Write a function `rotate_tuple(items, steps)` that returns the tuple rotated to the right by `steps` positions."),
+            ("hi", "एक फंक्शन `rotate_tuple(items, steps)` लिखो जो टुपल को `steps` स्थान दाएँ घुमाकर लौटाए।"),
+            ("hi", "`rotate_tuple(items, steps)` लिखिए जो tuple को right rotate करे।"),
+            ("hinglish", "Ek function `rotate_tuple(items, steps)` likho jo tuple ko `steps` position right rotate karke return kare."),
+            ("hinglish", "`rotate_tuple(items, steps)` ka function banao jo tuple rotate kare."),
+        ],
+        solution='''def rotate_tuple(items, steps):
+    """टुपल को दाएँ ओर घुमाकर लौटाता है।"""
+    if not items:
+        return ()
+    offset = steps % len(items)
+    return items[-offset:] + items[:-offset]
+''',
+        tests=[
+            "assert rotate_tuple((1, 2, 3, 4), 1) == (4, 1, 2, 3)",
+            "assert rotate_tuple((), 3) == ()",
+        ],
+    ),
+    # ==================================================================
+    # built-ins and functional style
+    # ==================================================================
+
+    _task(
+        id="hi-bui-001",
+        topic="builtins",
+        entry_point="all_positive",
+        instructions=[
+            ("en", "Write a function `all_positive(numbers)` that returns True when every number in the list is greater than zero. An empty list returns True."),
+            ("hi", "एक फंक्शन `all_positive(numbers)` लिखो जो True लौटाए जब सूची का हर संख्या शून्य से बड़ी हो। खाली सूची के लिए भी True लौटाए।"),
+            ("hi", "`all_positive(numbers)` लिखिए जो जाँचे कि सभी संख्याएँ धनात्मक हैं।"),
+            ("hinglish", "Ek function `all_positive(numbers)` likho jo True return kare jab har number zero se bada ho. Empty list pe bhi True."),
+            ("hinglish", "`all_positive(numbers)` ka function banao jo check kare sab numbers positive hain."),
+        ],
+        solution='''def all_positive(numbers):
+    """जाँचता है कि सभी संख्याएँ शून्य से बड़ी हैं।"""
+    return all(number > 0 for number in numbers)
+''',
+        tests=[
+            "assert all_positive([1, 2, 3]) is True",
+            "assert all_positive([1, -2]) is False",
+            "assert all_positive([]) is True",
+        ],
+    ),
+    _task(
+        id="hi-bui-002",
+        topic="builtins",
+        entry_point="largest_key",
+        instructions=[
+            ("en", "Write a function `largest_key(mapping)` that returns the key with the largest value, or None when the dictionary is empty."),
+            ("hi", "एक फंक्शन `largest_key(mapping)` लिखो जो सबसे बड़े मान वाली कुंजी लौटाए, या शब्द-कोशि खाली हो तो None।"),
+            ("hi", "`largest_key(mapping)` लिखिए जो सबसे बड़े value की key लौटाए।"),
+            ("hinglish", "Ek function `largest_key(mapping)` likho jo sabse bade value ki key return kare, empty dict pe None."),
+            ("hinglish", "`largest_key(mapping)` ka function banao jo largest value ki key de."),
+        ],
+        solution='''def largest_key(mapping):
+    """सबसे बड़े मान वाली कुंजी लौटाता है, खाली होने पर None।"""
+    if not mapping:
+        return None
+    return max(mapping, key=lambda key: mapping[key])
+''',
+        tests=[
+            "assert largest_key({'a': 1, 'b': 7}) == 'b'",
+            "assert largest_key({}) is None",
+        ],
+    ),
+    _task(
+        id="hi-fun-001",
+        topic="functional",
+        entry_point="compose_two",
+        instructions=[
+            ("en", "Write a function `compose_two(first, second)` that returns a function applying `first` and then `second` to its argument."),
+            ("hi", "एक फंक्शन `compose_two(first, second)` लिखो जो ऐसा फंक्शन लौटाए जो पहले `first` और फिर `second` लागू करे।"),
+            ("hi", "`compose_two(first, second)` लिखिए जो दो फंक्शन को जोड़कर नया फंक्शन बनाए।"),
+            ("hinglish", "Ek function `compose_two(first, second)` likho jo aisa function return kare jo pehle `first` phir `second` apply kare."),
+            ("hinglish", "`compose_two(first, second)` ka function banao jo do functions ko compose kare."),
+        ],
+        solution='''def compose_two(first, second):
+    """दो फंक्शन को जोड़कर एक नया फंक्शन बनाता है।"""
+    def composed(value):
+        return second(first(value))
+
+    return composed
+''',
+        tests=[
+            "double = lambda x: x * 2\nincrement = lambda x: x + 1\nassert compose_two(double, increment)(5) == 11",
+        ],
+    ),
+    _task(
+        id="hi-fun-002",
+        topic="functional",
+        entry_point="running_total",
+        instructions=[
+            ("en", "Write a function `running_total(numbers)` that returns the list of cumulative sums: the first element is the first number, the second is the sum of the first two, and so on."),
+            ("hi", "एक फंक्शन `running_total(numbers)` लिखो जो संचयी योगों की सूची लौटाए — पहला तत्व पहली संख्या, दूसरा पहली दो का योग, और इसी तरह।"),
+            ("hi", "`running_total(numbers)` लिखिए जो क्रमशः योग की सूची बनाए।"),
+            ("hinglish", "Ek function `running_total(numbers)` likho jo cumulative sums ki list return kare."),
+            ("hinglish", "`running_total(numbers)` ka function banao jo running total ki list de."),
+        ],
+        solution='''def running_total(numbers):
+    """संचयी योगों की सूची लौटाता है।"""
+    totals = []
+    total = 0
+    for number in numbers:
+        total += number
+        totals.append(total)
+    return totals
+''',
+        tests=[
+            "assert running_total([1, 2, 3]) == [1, 3, 6]",
+            "assert running_total([]) == []",
+        ],
+    ),
+    _task(
+        id="hi-fun-003",
+        topic="functional",
+        entry_point="zip_pairs",
+        instructions=[
+            ("en", "Write a function `zip_pairs(first, second)` that returns a list of tuples pairing the items of the two lists, stopping at the shorter one."),
+            ("hi", "एक फंक्शन `zip_pairs(first, second)` लिखो जो दो सूचियों के तत्वों के जोड़े बनाकर सूची लौटाए, छोटी सूची समाप्त होने पर रुक जाए।"),
+            ("hi", "`zip_pairs(first, second)` लिखिए जो दोनों सूचियों को जोड़कर जोड़े बनाए।"),
+            ("hinglish", "Ek function `zip_pairs(first, second)` likho jo dono lists ke items ko pair karke list banaye, chhoti list khatam hone pe ruk jaye."),
+            ("hinglish", "`zip_pairs(first, second)` ka function banao jo paired list de."),
+        ],
+        solution='''def zip_pairs(first, second):
+    """दो सूचियों के जोड़े बनाकर सूची लौटाता है।"""
+    return [(a, b) for a, b in zip(first, second)]
+''',
+        tests=[
+            "assert zip_pairs([1, 2], ['a', 'b', 'c']) == [(1, 'a'), (2, 'b')]",
+            "assert zip_pairs([], [1]) == []",
+        ],
+    ),
+    # ==================================================================
+    # generators, decorators and classes, advanced
+    # ==================================================================
+
+    _task(
+        id="hi-gen-001",
+        topic="generators",
+        entry_point="counter_upto",
+        instructions=[
+            ("en", "Write a generator function `counter_upto(limit)` that yields the numbers from 1 up to and including `limit`."),
+            ("hi", "एक जनरेटर फंक्शन `counter_upto(limit)` लिखो जो 1 से `limit` तक के संख्याएँ एक-एक करके देता (yield) है।"),
+            ("hi", "`counter_upto(limit)` लिखिए जो जनरेटर हो और संख्याएँ yield करे।"),
+            ("hinglish", "Ek generator function `counter_upto(limit)` likho jo 1 se limit tak numbers ek-ek karke yield kare."),
+            ("hinglish", "`counter_upto(limit)` ka generator function banao jo numbers yield kare."),
+        ],
+        solution='''def counter_upto(limit):
+    """1 से `limit` तक की संख्याएँ एक-एक करके देता है।"""
+    for number in range(1, limit + 1):
+        yield number
+''',
+        tests=[
+            "assert list(counter_upto(3)) == [1, 2, 3]",
+            "assert list(counter_upto(0)) == []",
+        ],
+    ),
+    _task(
+        id="hi-gen-002",
+        topic="generators",
+        entry_point="even_numbers",
+        instructions=[
+            ("en", "Write a generator function `even_numbers(limit)` that yields only the even numbers up to `limit`."),
+            ("hi", "एक जनरेटर फंक्शन `even_numbers(limit)` लिखो जो केवल सम संख्याएँ `limit` तक देता है।"),
+            ("hi", "`even_numbers(limit)` लिखिए जो केवल even numbers yield करे।"),
+            ("hinglish", "Ek generator function `even_numbers(limit)` likho jo sirf even numbers limit tak yield kare."),
+            ("hinglish", "`even_numbers(limit)` ka generator banao jo sirf even numbers de."),
+        ],
+        solution='''def even_numbers(limit):
+    """`limit` तक की केवल सम संख्याएँ देता है।"""
+    for number in range(2, limit + 1, 2):
+        yield number
+''',
+        tests=[
+            "assert list(even_numbers(7)) == [2, 4, 6]",
+            "assert list(even_numbers(1)) == []",
+        ],
+    ),
+    _task(
+        id="hi-dec-001",
+        topic="decorators",
+        entry_point="double_result",
+        instructions=[
+            ("en", "Write a decorator `double_result` that wraps a function so that its result is multiplied by two."),
+            ("hi", "एक डेकोरेटर `double_result` लिखो जो फंक्शन को लपेटकर उसका परिणाम दोगुना कर दे।"),
+            ("hi", "`double_result` लिखिए जो डेकोरेटर हो और परिणाम को दोगुना करे।"),
+            ("hinglish", "Ek decorator `double_result` likho jo function ko wrap karke uska result double kar de."),
+            ("hinglish", "`double_result` naam ka decorator banao jo result ko double kare."),
+        ],
+        solution='''def double_result(function):
+    """फंक्शन का परिणाम दोगुना करने वाला डेकोरेटर।"""
+    def wrapper(*args, **kwargs):
+        return function(*args, **kwargs) * 2
+
+    return wrapper
+''',
+        tests=[
+            "@double_result\ndef add(a, b):\n    return a + b\nassert add(2, 3) == 10",
+        ],
+    ),
+    _task(
+        id="hi-cls-003",
+        topic="classes",
+        entry_point="Counter",
+        instructions=[
+            ("en", "Write a class `Counter` whose constructor takes an optional starting value, with a `increment` method that adds one and returns the new value, and a `value` attribute."),
+            ("hi", "एक क्लास `Counter` लिखो जिसमें वैकल्पिक प्रारंभिक मान लेने वाला निर्माता हो, `increment` विधि हो जो एक जोड़कर नया मान लौटाए, और `value` गुण हो।"),
+            ("hi", "`Counter` क्लास लिखिए जिसमें `increment` विधि और `value` गुण हों।"),
+            ("hinglish", "Ek class `Counter` likho jisme optional starting value wala constructor ho, `increment` method ho jo ek add karke new value return kare, aur `value` attribute ho."),
+            ("hinglish", "`Counter` class banao jisme increment method aur value attribute hon."),
+        ],
+        solution='''class Counter:
+    """एक गिनती रखता है जिसे `increment` बढ़ाता है।"""
+
+    def __init__(self, start=0):
+        self.value = start
+
+    def increment(self):
+        """गिनती एक बढ़ाकर नया मान लौटाता है।"""
+        self.value += 1
+        return self.value
+''',
+        tests=[
+            "counter = Counter()\nassert counter.value == 0\nassert counter.increment() == 1\nassert Counter(5).increment() == 6",
+        ],
+    ),
+    _task(
+        id="hi-cls-004",
+        topic="classes",
+        entry_point="Temperature",
+        instructions=[
+            ("en", "Write a class `Temperature` whose constructor takes a celsius value, with an `to_fahrenheit` method and a `__repr__` method that returns a string like `Temperature(25)`."),
+            ("hi", "एक क्लास `Temperature` लिखो जिसमें सelsius मान लेने वाला निर्माता हो, `to_fahrenheit` विधि हो, और `__repr__` विधि हो जो `Temperature(25)` जैसा शब्द-कोशि-प्रतिनिधित्व लौटाए।"),
+            ("hi", "`Temperature` क्लास लिखिए जिसमें `to_fahrenheit` और `__repr__` हों।"),
+            ("hinglish", "Ek class `Temperature` likho jisme celsius value wala constructor ho, `to_fahrenheit` method ho, aur `__repr__` jo `Temperature(25)` jaisa string de."),
+            ("hinglish", "`Temperature` class banao jisme to_fahrenheit aur __repr__ hon."),
+        ],
+        solution='''class Temperature:
+    """सelsius तापमान को रखता है।"""
+
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+    def to_fahrenheit(self):
+        """तापमान को फ़ारेनहाइट में बदलता है।"""
+        return self.celsius * 9 / 5 + 32
+
+    def __repr__(self):
+        return f"Temperature({self.celsius})"
+''',
+        tests=[
+            "assert Temperature(25).to_fahrenheit() == 77.0\nassert repr(Temperature(25)) == 'Temperature(25)'",
+        ],
+    ),
+    # ==================================================================
+    # standard library
+    # ==================================================================
+
+    _task(
+        id="hi-std-001",
+        topic="stdlib",
+        entry_point="parse_json_string",
+        instructions=[
+            ("en", "Write a function `parse_json_string(text)` that parses a JSON object from a string and returns a dictionary, or None when the text is not valid JSON."),
+            ("hi", "एक फंक्शन `parse_json_string(text)` लिखो जो स्ट्रिंग से JSON ऑब्जेक्ट पढ़कर शब्द-कोशि लौटाए, या JSON वैध न हो तो None।"),
+            ("hi", "`parse_json_string(text)` लिखिए जो JSON parse करे और गलती पर None दे।"),
+            ("hinglish", "Ek function `parse_json_string(text)` likho jo string se JSON object parse karke dictionary de, invalid JSON pe None."),
+            ("hinglish", "`parse_json_string(text)` ka function banao jo JSON parse kare."),
+        ],
+        solution='''def parse_json_string(text):
+    """JSON वस्तु पढ़ता है, असफल होने पर None लौटाता है।"""
+    import json
+
+    try:
+        return json.loads(text)
+    except ValueError:
+        return None
+''',
+        tests=[
+            "assert parse_json_string('{\"a\": 1}') == {'a': 1}",
+            "assert parse_json_string('not json') is None",
+        ],
+    ),
+    _task(
+        id="hi-std-002",
+        topic="stdlib",
+        entry_point="format_currency",
+        instructions=[
+            ("en", "Write a function `format_currency(amount)` that formats a number with two decimal places and a thousands separator, for example 1234567.5 becomes '1,234,567.50'."),
+            ("hi", "एक फंक्शन `format_currency(amount)` लिखो जो संख्या को दो दशमलव स्थानों और हज़ार विभाजक के साथ दिखाए, जैसे 1234567.5 होने पर '1,234,567.50'।"),
+            ("hi", "`format_currency(amount)` लिखिए जो राशि को प्रारूपित करे।"),
+            ("hinglish", "Ek function `format_currency(amount)` likho jo number ko do decimal places aur thousands separator ke saath format kare."),
+            ("hinglish", "`format_currency(amount)` ka function banao jo amount format kare."),
+        ],
+        solution='''def format_currency(amount):
+    """संख्या को हज़ार विभाजक और दो दशमलव स्थानों के साथ दिखाता है।"""
+    return f"{amount:,.2f}"
+''',
+        tests=[
+            "assert format_currency(1234567.5) == '1,234,567.50'",
+            "assert format_currency(3) == '3.00'",
+        ],
+    ),
+    _task(
+        id="hi-std-003",
+        topic="stdlib",
+        entry_point="count_words",
+        instructions=[
+            ("en", "Write a function `count_words(text)` that returns how many words the text contains, counting whitespace-separated words."),
+            ("hi", "एक फंक्शन `count_words(text)` लिखो जो टेक्स्ट में कितने शब्द हैं, उनकी गिनती लौटाए (रिक्त स्थान से अलग किए गए शब्द)।"),
+            ("hi", "`count_words(text)` लिखिए जो शब्दों की गिनती बताए।"),
+            ("hinglish", "Ek function `count_words(text)` likho jo text me kitne words hain ye count kare."),
+            ("hinglish", "`count_words(text)` ka function banao jo words count kare."),
+        ],
+        solution='''def count_words(text):
+    """टेक्स्ट के शब्दों की संख्या लौटाता है।"""
+    return len(text.split())
+''',
+        tests=[
+            "assert count_words('one two three') == 3",
+            "assert count_words('') == 0",
+        ],
+    ),
+    _task(
+        id="hi-std-004",
+        topic="stdlib",
+        entry_point="is_leap_year",
+        instructions=[
+            ("en", "Write a function `is_leap_year(year)` that returns True when the year is a leap year in the Gregorian calendar."),
+            ("hi", "एक फंक्शन `is_leap_year(year)` लिखो जो True लौटाए जब वर्ष ग्रेगोरी कैलेंडर में लीप वर्ष हो।"),
+            ("hi", "`is_leap_year(year)` लिखिए जो लीप वर्ष की जाँच करे।"),
+            ("hinglish", "Ek function `is_leap_year(year)` likho jo True return kare agar year Gregorian calendar me leap year ho."),
+            ("hinglish", "`is_leap_year(year)` ka function banao jo leap year check kare."),
+        ],
+        solution='''def is_leap_year(year):
+    """जाँचता है कि वर्ष लीप वर्ष है या नहीं।"""
+    if year % 400 == 0:
+        return True
+    if year % 100 == 0:
+        return False
+    return year % 4 == 0
+''',
+        tests=[
+            "assert is_leap_year(2024) is True",
+            "assert is_leap_year(1900) is False",
+            "assert is_leap_year(2000) is True",
+            "assert is_leap_year(2023) is False",
+        ],
+    ),
+    _task(
+        id="hi-std-005",
+        topic="stdlib",
+        entry_point="median_of_list",
+        instructions=[
+            ("en", "Write a function `median_of_list(numbers)` that returns the median of a list of numbers, which is the middle value for an odd count and the average of the two middle values for an even count."),
+            ("hi", "एक फंक्शन `median_of_list(numbers)` लिखो जो संख्याओं की माध्यका लौटाए — विषम संख्या में बीच की मान, सम संख्या में बीच की दोनों मानों का औसत।"),
+            ("hi", "`median_of_list(numbers)` लिखिए जो माध्यका निकाले।"),
+            ("hinglish", "Ek function `median_of_list(numbers)` likho jo median nikale, even count me do beech ki values ka average."),
+            ("hinglish", "`median_of_list(numbers)` ka function banao jo median de."),
+        ],
+        solution='''def median_of_list(numbers):
+    """संख्याओं की माध्यका लौटाता है।"""
+    import statistics
+
+    return statistics.median(numbers)
+''',
+        tests=[
+            "assert median_of_list([1, 3, 2]) == 2",
+            "assert median_of_list([1, 2, 3, 4]) == 2.5",
+        ],
+    ),
+    _task(
+        id="hi-std-006",
+        topic="stdlib",
+        entry_point="path_extension",
+        instructions=[
+            ("en", "Write a function `path_extension(path)` that returns the lowercase file extension of the path without the dot, or an empty string when there is none."),
+            ("hi", "एक फंक्शन `path_extension(path)` लिखो जो पाथ का छोटा-अक्षर वाला फ़ाइल एक्सटेंशन बिंदु के बिना लौटाए, या एक्सटेंशन न हो तो खाली स्ट्रिंग।"),
+            ("hi", "`path_extension(path)` लिखिए जो फ़ाइल का एक्सटेंशन बताए।"),
+            ("hinglish", "Ek function `path_extension(path)` likho jo file ka lowercase extension dot ke bina de, ya extension na ho toh empty string."),
+            ("hinglish", "`path_extension(path)` ka function banao jo extension nikale."),
+        ],
+        solution='''def path_extension(path):
+    """फ़ाइल का छोटा-अक्षर वाला एक्सटेंशन लौटाता है।"""
+    import os
+
+    return os.path.splitext(path)[1].lstrip(".").lower()
+''',
+        tests=[
+            "assert path_extension('Photo.JPEG') == 'jpeg'",
+            "assert path_extension('README') == ''",
+        ],
+    ),
+    # ==================================================================
+    # more languages
+    # ==================================================================
+
+    _task(
+        id="hi-ts-001",
+        topic="typescript",
+        language="typescript",
+        entry_point="sumArray",
+        instructions=[
+            ("en", "Write a TypeScript function `sumArray(numbers: number[]): number` that returns the sum of the numbers in the array."),
+            ("hi", "एक TypeScript फंक्शन `sumArray(numbers: number[]): number` लिखो जो सरणी के संख्याओं का योग लौटाए।"),
+            ("hi", "`sumArray` TypeScript फंक्शन लिखिए जो संख्याओं का योग बताए।"),
+            ("hinglish", "Ek TypeScript function `sumArray(numbers: number[]): number` likho jo array ka sum return kare."),
+            ("hinglish", "`sumArray` ka TypeScript function banao jo numbers ka total de."),
+        ],
+        solution='''// सरणी के सभी तत्वों का योग लौटाता है।
+export function sumArray(numbers: number[]): number {
+  let total = 0;
+  for (const number of numbers) {
+    total += number;
+  }
+  return total;
+}
+''',
+        tests=["assert 'export function sumArray' in sumArray"],
+    ),
+    _task(
+        id="hi-ts-002",
+        topic="typescript",
+        language="typescript",
+        entry_point="describePerson",
+        instructions=[
+            ("en", "Write a TypeScript interface `Person` with a `name` string and an `age` number, and a function `describePerson(person)` that returns a string like 'Ada is 36'."),
+            ("hi", "एक TypeScript इंटरफ़ेस `Person` लिखो जिसमें `name` स्ट्रिंग और `age` संख्या हो, तथा `describePerson(person)` फंक्शन जो 'Ada is 36' जैसा शब्द लौटाए।"),
+            ("hi", "`Person` इंटरफ़ेस और `describePerson` फंक्शन लिखिए।"),
+            ("hinglish", "Ek TypeScript interface `Person` likho jisme `name` string aur `age` number ho, aur `describePerson(person)` function jo 'Ada is 36' jaisa string de."),
+            ("hinglish", "`Person` interface aur `describePerson` function likho."),
+        ],
+        solution='''// एक व्यक्ति का विवरण देता है।
+export interface Person {
+  name: string;
+  age: number;
+}
+
+export function describePerson(person: Person): string {
+  return `${person.name} is ${person.age}`;
+}
+''',
+        tests=["assert 'interface Person' in describePerson"],
+    ),
+    _task(
+        id="hi-go-001",
+        topic="go",
+        language="go",
+        entry_point="Sum",
+        instructions=[
+            ("en", "Write a Go function `Sum(numbers []int) int` that returns the sum of the numbers in the slice."),
+            ("hi", "एक Go फंक्शन `Sum(numbers []int) int` लिखो जो स्लाइस के संख्याओं का योग लौटाए।"),
+            ("hi", "`Sum` Go फंक्शन लिखिए जो योग बताए।"),
+            ("hinglish", "Ek Go function `Sum(numbers []int) int` likho jo slice ka sum return kare."),
+            ("hinglish", "`Sum` ka Go function banao jo total nikale."),
+        ],
+        solution='''// स्लाइस के सभी तत्वों का योग लौटाता है।
+func Sum(numbers []int) int {
+	total := 0
+	for _, number := range numbers {
+		total += number
+	}
+	return total
+}
+''',
+        tests=["assert 'func Sum' in Sum"],
+    ),
+    _task(
+        id="hi-rs-001",
+        topic="rust",
+        language="rust",
+        entry_point="sum_slice",
+        instructions=[
+            ("en", "Write a Rust function `fn sum_slice(numbers: &[i64]) -> i64` that returns the sum of the numbers in the slice."),
+            ("hi", "एक Rust फ़ंक्शन `fn sum_slice(numbers: &[i64]) -> i64` लिखो जो स्लाइस के संख्याओं का योग लौटाए।"),
+            ("hi", "`sum_slice` Rust फ़ंक्शन लिखिए जो योग लौटाए।"),
+            ("hinglish", "Ek Rust function `fn sum_slice(numbers: &[i64]) -> i64` likho jo slice ka sum return kare."),
+            ("hinglish", "`sum_slice` ka Rust function banao jo sum de."),
+        ],
+        solution='''// स्लाइस के सभी तत्वों का योग लौटाता है।
+fn sum_slice(numbers: &[i64]) -> i64 {
+    let mut total: i64 = 0;
+    for &number in numbers {
+        total += number;
+    }
+    total
+}
+''',
+        tests=["assert 'fn sum_slice' in sum_slice"],
+    ),
+    _task(
+        id="hi-cs-001",
+        topic="csharp",
+        language="csharp",
+        entry_point="SumArray",
+        instructions=[
+            ("en", "Write a C# method `public static int SumArray(int[] numbers)` that returns the sum of the numbers in the array."),
+            ("hi", "एक C# मेथड `public static int SumArray(int[] numbers)` लिखो जो सरणी के संख्याओं का योग लौटाए।"),
+            ("hi", "`SumArray` C# मेथड लिखिए जो योग बताए।"),
+            ("hinglish", "Ek C# method `public static int SumArray(int[] numbers)` likho jo array ka sum return kare."),
+            ("hinglish", "`SumArray` ka C# method banao jo total de."),
+        ],
+        solution='''// सरणी के सभी तत्वों का योग लौटाता है।
+public static int SumArray(int[] numbers)
+{
+    int total = 0;
+    foreach (int number in numbers)
+    {
+        total += number;
+    }
+    return total;
+}
+''',
+        tests=["assert 'SumArray' in SumArray"],
+    ),
+    _task(
+        id="hi-c-001",
+        topic="c",
+        language="c",
+        entry_point="sum_array",
+        instructions=[
+            ("en", "Write a C function `int sum_array(const int *numbers, int count)` that returns the sum of the first `count` numbers of the array."),
+            ("hi", "एक C फ़ंक्शन `int sum_array(const int *numbers, int count)` लिखो जो सरणी के पहले `count` तत्वों का योग लौटाए।"),
+            ("hi", "`sum_array` C फ़ंक्शन लिखिए जो योग निकाले।"),
+            ("hinglish", "Ek C function `int sum_array(const int *numbers, int count)` likho jo array ke pehle `count` elements ka sum return kare."),
+            ("hinglish", "`sum_array` ka C function banao jo sum nikale."),
+        ],
+        solution='''// सरणी के पहले `count` तत्वों का योग लौटाता है।
+int sum_array(const int *numbers, int count)
+{
+    int total = 0;
+    for (int index = 0; index < count; index++)
+    {
+        total += numbers[index];
+    }
+    return total;
+}
+''',
+        tests=["assert 'sum_array' in sum_array"],
+    ),
+    _task(
+        id="hi-php-001",
+        topic="php",
+        language="php",
+        entry_point="sum_array",
+        instructions=[
+            ("en", "Write a PHP function `sum_array(array $numbers): int` that returns the sum of the numbers in the array."),
+            ("hi", "एक PHP फ़ंक्शन `sum_array(array $numbers): int` लिखो जो सरणी के संख्याओं का योग लौटाए।"),
+            ("hi", "`sum_array` PHP फ़ंक्शन लिखिए जो योग लौटाए।"),
+            ("hinglish", "Ek PHP function `sum_array(array $numbers): int` likho jo array ka sum return kare."),
+            ("hinglish", "`sum_array` ka PHP function banao jo sum de."),
+        ],
+        solution='''<?php
+// सरणी के सभी तत्वों का योग लौटाता है।
+function sum_array(array $numbers): int
+{
+    $total = 0;
+    foreach ($numbers as $number) {
+        $total += $number;
+    }
+    return $total;
+}
+''',
+        tests=["assert 'sum_array' in sum_array"],
+    ),
+    _task(
+        id="hi-ps-001",
+        topic="powershell",
+        language="powershell",
+        entry_point="Get-Sum",
+        instructions=[
+            ("en", "Write a PowerShell function `Get-Sum` that takes an array of numbers and returns their sum."),
+            ("hi", "एक PowerShell फ़ंक्शन `Get-Sum` लिखो जो संख्याओं की सूची लेकर उनका योग लौटाए।"),
+            ("hi", "`Get-Sum` PowerShell फ़ंक्शन लिखिए जो योग बताए।"),
+            ("hinglish", "Ek PowerShell function `Get-Sum` likho jo numbers ka array le aur uska sum return kare."),
+            ("hinglish", "`Get-Sum` ka PowerShell function banao jo total de."),
+        ],
+        solution='''function Get-Sum {
+    <#
+    .SYNOPSIS
+    संख्याओं की सूची का योग लौटाता है।
+    #>
+    param(
+        [Parameter(Mandatory = $true)]
+        [int[]] $Numbers
+    )
+
+    $total = 0
+    foreach ($number in $Numbers) {
+        $total += $number
+    }
+    return $total
+}
+''',
+        tests=["assert 'Get-Sum' in Get-Sum"],
+    ),
+    _task(
+        id="hi-html-001",
+        topic="html",
+        language="html",
+        entry_point="profile_card",
+        instructions=[
+            ("en", "Write an HTML document with a heading, a paragraph and an unordered list with three items."),
+            ("hi", "एक HTML दस्तावेज़ लिखो जिसमें एक शीर्षक, एक अनुच्छेद और तीन तत्वों की अव्यवस्थित सूची हो।"),
+            ("hi", "HTML दस्तावेज़ लिखिए जिसमें शीर्षक, अनुच्छेद और सूची हो।"),
+            ("hinglish", "Ek HTML document likho jisme ek heading, ek paragraph aur teen items ki unordered list ho."),
+            ("hinglish", "HTML document banao jisme heading, paragraph aur list ho."),
+        ],
+        solution='''<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <title>परिचय</title>
+  </head>
+  <body>
+    <!-- शीर्षक, अनुच्छेद और सूची के साथ एक सरल प्रोफ़ाइल कार्ड। -->
+    <h1>परिचय</h1>
+    <p>यह एक छोटा परिचय पृष्ठ है।</p>
+    <ul>
+      <li>पहला बिंदु</li>
+      <li>दूसरा बिंदु</li>
+      <li>तीसरा बिंदु</li>
+    </ul>
+  </body>
+</html>
+''',
+        tests=["assert '<h1>' in profile_card and '<ul>' in profile_card"],
+    ),
+    _task(
+        id="hi-css-001",
+        topic="css",
+        language="css",
+        entry_point="card_style",
+        instructions=[
+            ("en", "Write a CSS rule set for a `.card` class that sets a white background, a 1 pixel solid grey border, 8 pixels of padding and a 4 pixel border radius."),
+            ("hi", "एक CSS नियम-समूह लिखो जो `.card` क्लास के लिए सफ़ेद पृष्ठभूमि, 1 पिक्सेल का धूसर ठोस border, 8 पिक्सेल padding और 4 पिक्सेल का border radius तय करे।"),
+            ("hi", "`.card` क्लास के लिए CSS नियम लिखिए।"),
+            ("hinglish", "Ek CSS rule set likho jo `.card` class ke liye white background, 1px solid grey border, 8px padding aur 4px border radius set kare."),
+            ("hinglish", "`.card` class ke liye CSS rules likho."),
+        ],
+        solution='''/* एक सादा कार्ड घटक। */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  padding: 8px;
+  border-radius: 4px;
+}
+''',
+        tests=["assert '.card' in card_style and 'border-radius' in card_style"],
+    ),
 ]
 
 

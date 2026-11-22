@@ -23,7 +23,7 @@ improvements and regressions are both visible over time.
 |---|---|---|---|
 | Frozen benchmark | 39 tasks / 17 categories | project-authored Python tasks | visible, frozen since cycle 1 |
 | Held-out development split | 302 tasks | 48 authored + 164 HumanEval + 90 MBPP | visible to the project, never trained on |
-| Hindi/Hinglish suite | 159 tasks (138 executable) | 53 authored tasks x 3 registers (English, Hindi, Hinglish) | visible, authored before any model was evaluated on it |
+| Hindi/Hinglish suite | 246 tasks (195 executable) | 82 authored tasks x 3 registers (English, Hindi, Hinglish), across all 15 mission languages | visible, authored before any model was evaluated on it |
 
 **Known fairness ceiling.** Five frozen tasks (`py-list-002`, `py-exc-002`,
 `py-file-001`, `py-file-002`, `py-async-002`) never state the identifier
@@ -171,7 +171,7 @@ non-Python code and never saw a Hindi instruction:
 
 | Suite | Contents | Execution available |
 |---|---|---|
-| Hindi/Hinglish suite | 159 tasks: 53 authored tasks in English, Hindi and Hinglish | Python only (138 of 159); the other 21 are reported as `execution: unavailable`, never as a zero |
+| Hindi/Hinglish suite | 246 tasks: 82 authored tasks in English, Hindi and Hinglish | Python only (195 of 246); the other 51 are reported as `execution: unavailable`, never as a zero |
 | MultiPL-E `humaneval-{js,cpp,cs,go,java,rs,php}` | 161 / 161 / 158 / 154 / 158 / 156 / 161 tasks | **js and cpp** (Node 26, GCC 13); the rest are syntax-only and are reported as `execution: unavailable`, never as a zero |
 | MultiPL-E `mbpp-{js,cpp}` | 2 language subsets | **js and cpp** |
 
