@@ -158,12 +158,48 @@ therefore sufficient to switch vocabularies; no config edit is needed.
 ## 5. Known limitation
 
 The Devanagari slice of the tokenizer training corpus contains **2 records**.
-The tokenizer therefore has **no real Devanagari coverage**, and the Hindi /
-Hinglish instruction objective remains **unmet** — the available instruction
-datasets are entirely English.
+The tokenizer therefore has **no real Devanagari coverage**.
+
+### 5.1 Measured cost of the missing coverage
+
+The byte-level BPE falls back to raw bytes for Devanagari, and a
+Devanagari character is three UTF-8 bytes, so a Hindi instruction costs
+several times more tokens than the same text in English. Measured on the
+`phase8-32k-v1` tokenizer:
+
+| Text | Characters | Tokens | Characters per token |
+|---|---|---|---|
+| Hindi (Devanagari) | 98 | 140 | **0.700** |
+| Hinglish (Latin script) | 89 | 27 | 3.296 |
+| English | 99 | 20 | 4.950 |
+| Python code | 81 | 25 | 3.240 |
+
+Devanagari is **7.1× less token-efficient than English**. Two consequences:
+a Hindi instruction costs about seven times the context budget of the same
+sentence in English, and a Hindi instruction set costs proportionally more
+to tokenise and to train on than its character count suggests.
+
+Hinglish is unaffected - it is Latin script, so the existing merges cover
+it almost as well as they cover English.
+
+### 5.2 The gap is now partly closed, and the tokenizer is the next limit
+
+The **data** gap is closed: the authored bank in
+`src/training/data/hindi_corpus.py` contributes 159 instructions with a
+Hindi docstring in every reference solution, and the corpus builder
+consumes it as the `instruction_hindi` pool. The **tokenizer** gap is not:
+the vocabulary still has no Devanagari merges, so Hindi remains the most
+expensive text in the corpus per token of learning signal.
 
 The pipeline is ready for it: `scripts/prepare_tokenizer_corpus.py` reserves a
-Devanagari slice and classifies scripts explicitly, so a Hindi/Hinglish
-instruction set of even 20,000 samples can be added and re-fitted without any
-structural change. That data has to be authored or acquired first; it is
-recorded as an open gap in `docs/DATASET_STRATEGY.md` §6.
+Devanagari slice and classifies scripts explicitly, so the authored Hindi
+set (and a larger acquired one) can be added and the vocabulary re-fitted
+without any structural change. Re-fitting the vocabulary is a **v3
+tokenizer**: new artefact directory, new version, and the same documented
+migration contract as §3 - the special-token ids 0-10 stay unchanged, so
+the existing checkpoints remain loadable under the old vocabulary and the
+new one is used only by later runs.
+
+This is recorded as a measured, quantified limitation rather than a
+speculation: it is the reason the Hindi slice is worth 159 records today
+and worth thousands once the vocabulary covers the script.

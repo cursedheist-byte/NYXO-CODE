@@ -299,7 +299,7 @@ response, which is the rule the Phase-7 pipeline established.
 
 | Gap | Evidence | Consequence | Planned action |
 |---|---|---|---|
-| No Devanagari / Hinglish instruction data | the corpus contains **1** Devanagari record out of 664,279 | the mission requires informal Hindi instruction understanding, but every available corpus is English-only | author a Hindi/Hinglish instruction set; the tokenizer pipeline already reserves a Devanagari slice |
+| No Devanagari / Hinglish instruction data | the corpus contained **1** Devanagari record out of 664,279 | the mission requires informal Hindi instruction understanding, but every available corpus is English-only | **closed** - see §7; 53 authored tasks with 159 instructions and a tri-lingual evaluation suite |
 | Java / C# / SQL / C++ unit-level coverage is thin | unit counts java 29, csharp 9, sql 1 versus typescript 127,529 | those languages rely on instruction data alone (java 10,175 · csharp 5,554 · sql 7,711) | acquire additional repositories in those languages |
 | PowerShell coverage is minimal | 158 records | the mission names PowerShell as a priority language | acquire Windows-centric repositories or author samples |
 | No execution-verified task pairs outside Python | the WSL2 image has Python 3.12, **Node 26** and **GCC 13** but no Rust, Go, JDK or .NET, and `sudo` requires a password so nothing can be installed | no ground-truth correctness signal outside Python | extend the harness with the toolchains already present; installing further toolchains needs a password or a new image |
@@ -332,9 +332,93 @@ response, which is the rule the Phase-7 pipeline established.
 Each stage writes to `studio/workspace/multilang_stage/` and is independently
 re-runnable; the assembly stage consumes the two stage files rather than
 re-extracting. The contamination threshold is a recorded parameter
-(`--contamination-threshold`, default 0.35) and is written into
-`manifest.json` and `statistics.json`.
+(`--contamination-threshold`, default 0.35) and is written into`manifest.json` and `statistics.json`.
 
 **Step 4 is not optional.** The builder's own report is not treated as
 evidence: the MBPP over-protection bug and the too-loose threshold were both
 found only by re-deriving the answer from the written files.
+
+---
+
+## 7. The authored Hindi and Hinglish pool
+
+Every corpus above is English-only. The goal requires the model to
+understand **English, Hindi, Hinglish and informal instructions**, and
+the measured corpus contained **one** Devanagari record out of 663,949 -
+so the requirement had no data behind it at all.
+
+### What was authored
+
+`src/training/data/hindi_corpus.py` holds a task bank of **53 programming
+tasks**. Each task is the *same* task written in five registers:
+
+* one English instruction,
+* **two** Hindi instructions in Devanagari, deliberately phrased
+  differently so the model learns the register rather than one fixed
+  sentence,
+* **two** Hinglish instructions in Latin script, which is how the
+  language is actually typed.
+
+| Field | Value |
+|---|---|
+| Authored tasks | 53 |
+| Instructions | 159 (53 per register) |
+| Training records | 159 |
+| Languages | Python 46 · JavaScript 2 · SQL 2 · Java 1 · Bash 1 · C++ 1 |
+| Topics | 21 (strings, lists, dictionaries, numbers, searching, sorting, recursion, comprehensions, functions, exceptions, classes, files, regex, matrices, anagrams, and one per non-Python language) |
+
+Every reference solution carries a **Hindi docstring**. That is the point:
+the model must learn to *write* Hindi-commented code, not only to read
+Hindi instructions.
+
+### How it is verified
+
+`tests/training/test_hindi_corpus.py` (317 assertions over the bank)
+asserts that every task has all three registers, that the Hindi text
+really is Devanagari, that the Hinglish text really is romanised Hindi,
+that every solution carries a Hindi docstring, and - most importantly -
+**that every reference solution passes its own assertions**.
+
+That last check found a real bug: `is_perfect_number` counted the number
+itself among its own divisors, so it reported 12 as a perfect number. The
+test is now part of the suite, so the bank cannot rot silently.
+
+### How it is measured
+
+The evaluation suite is **tri-lingual by construction**: the same 53 tasks
+appear once per register, giving **159** evaluation tasks (138 executable,
+the rest reported as `execution: unavailable` and never as a score of
+zero).
+
+The English tasks are the **control**. The same model, the same task, the
+same reference solution - only the instruction language changes. The gap
+between the English score and the Hindi score is therefore the number
+that says what following a Hindi instruction actually costs.
+
+### How it enters the corpus
+
+`scripts/build_hindi_corpus.py` writes the records in the corpus
+builder's own schema, and `scripts/build_multilang_corpus.py` reads them
+as the `instruction_hindi` pool. The corpus is rebuilt under a **new
+dataset version**, because the corpus contents changed:
+
+```powershell
+# 0. build the authored pool and its evaluation suite
+.venv\Scripts\python.exe scripts\build_hindi_corpus.py
+
+# 1-3. rebuild the corpus under the new version
+.venv\Scripts\python.exe scripts\build_multilang_corpus.py --stage instruction
+.venv\Scripts\python.exe scripts\build_multilang_corpus.py --stage units
+.venv\Scripts\python.exe scripts\build_multilang_corpus.py --stage assemble `
+    --dataset-version nyxo-code-multilang-corpus-v2
+```
+
+### What it does not do
+
+159 instructions is a *seed*, not a corpus. It is enough to give the model
+a signal, to make the capability measurable, and to prove the pipeline
+carries Hindi end to end. It is **not** enough to make the model fluent
+in Hindi, and the measured numbers must not be read as claiming that.
+Closing that gap needs either an authored set of a few thousand tasks or
+an acquired dataset with a licence review.
+

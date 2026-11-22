@@ -23,6 +23,7 @@ improvements and regressions are both visible over time.
 |---|---|---|---|
 | Frozen benchmark | 39 tasks / 17 categories | project-authored Python tasks | visible, frozen since cycle 1 |
 | Held-out development split | 302 tasks | 48 authored + 164 HumanEval + 90 MBPP | visible to the project, never trained on |
+| Hindi/Hinglish suite | 159 tasks (138 executable) | 53 authored tasks x 3 registers (English, Hindi, Hinglish) | visible, authored before any model was evaluated on it |
 
 **Known fairness ceiling.** Five frozen tasks (`py-list-002`, `py-exc-002`,
 `py-file-001`, `py-file-002`, `py-async-002`) never state the identifier
@@ -102,24 +103,86 @@ artefacts in `docs/evaluation/`.
 
 ## 3. Phase-8 results (modern architecture, multi-language corpus)
 
-No Phase-8 checkpoint has been trained yet. The first row will be added when
-the 132M pretraining run completes and is evaluated with the same protocol
-and the same frozen suites.
-
-| Run | Parameters | Frozen 39 | Held-out 302 | Syntax | Notes |
-|---|---|---|---|---|---|
-| *pending* | 151,028,992 | — | — | — | `phase8-multilang-132m-pretrain`; 132M config + 32,768-token embedding |
+**The run that produced these checkpoints trained the correct objective.**
+The first Phase-8 attempt (`phase8-multilang-132m-pretrain-v2`) was
+invalidated: the trainer's targets were a copy of the input token ids, so
+the model was trained to echo its input. The measured evidence is in
+`docs/evaluation/loss_shift_diagnosis.json` and entry 5 of
+`docs/CONTINOUS_TRAINING_LOG.md`.
 
 **Baseline to beat: cycle 15 — 5/39 frozen, 13/302 held-out strict,
 14/302 name-agnostic, syntax 37/39.**
 
-The Phase-8 model is evaluated on **two additional axes** that the Phase-7
-model could not be measured on, because it never produced non-Python code:
+### 3.1 First measured row — step 250 of 12,000
+
+`phase8-multilang-132m-pretrain-v5`, checkpoint
+`checkpoint_step_0000250.pt`, same decoding protocol as every other row
+(greedy, BOS prepended, repetition penalty 1.1 over the full sequence,
+`max_new_tokens` 140).
+
+| Metric | Value |
+|---|---|
+| Parameters | 151,028,992 |
+| Tokens seen | 7,639,172 (step 250 of 12,000) |
+| Training loss at the checkpoint | 4.788 (from 14.84 at step 1) |
+| **Frozen 39, functional** | **2 / 39** (0.0513) |
+| Frozen 39, syntax (local metric) | 4 / 39 (0.1026) |
+| Frozen 39, non-empty | 39 / 39 |
+| Frozen 39, repeated line rate > 10 % | 8 / 39 |
+| Mean generated tokens | 147.18 |
+| Failure stages | parse 35 · test 2 |
+
+**This is 2 % of the run and it is not competitive.** The Phase-7 cycle-15
+model scores 5/39 with 37/39 syntactically valid, so the Phase-8 model at
+step 250 is behind on every axis. The row is recorded because it is the
+first *measured* Phase-8 functional result, not because it is good.
+
+**Why it scores what it scores.** The completions echo the prompt template
+(`### Instruction: ... ### Response:`) and then degenerate into repetition
+("of the number of the number of ..."). 35 of the 37 failures are parse
+failures of that kind. Two checks were run to make sure this is a property
+of the model and not of the harness:
+
+* **Stripping the echoed prompt does not recover valid code.** Applying
+  the normalisation and re-parsing gives 2/39 syntactically valid
+  completions, *fewer* than the 4/39 measured without it. The
+  normalisation was therefore **not** added to the harness: it would not
+  have helped, and a harness change that happens to flatter the model
+  under test is not made.
+* **The Phase-7 model does not echo.** 0 of the 39 cycle-15 completions
+  start with the prompt template, so the difference is Phase-8-specific
+  at this point in training and not an artefact of the shared protocol.
+
+**The training signal itself was verified directly on the cached corpus.**
+Decoding the first supervised target of real cached records shows it is
+the first token of the *response* (the code), not of the prompt, so the
+next-token alignment is right in the data as well as in the code path.
+The degeneration is what an undertrained model does; the training loss
+was still falling steeply (14.84 → 4.79 in 250 steps).
+
+| Run | Parameters | Frozen 39 | Held-out 302 | Syntax | Notes |
+|---|---|---|---|---|---|
+| `phase8-multilang-132m-pretrain-v5` step 250 | 151,028,992 | **2/39** | — | 4/39 | 7.6M tokens seen; prompt echo plus repetition degeneration |
+| *pending* | 151,028,992 | — | — | — | later checkpoints of the same run |
+
+The Phase-8 model is evaluated on **three additional axes** that the
+Phase-7 model could not be measured on, because it never produced
+non-Python code and never saw a Hindi instruction:
 
 | Suite | Contents | Execution available |
 |---|---|---|
+| Hindi/Hinglish suite | 159 tasks: 53 authored tasks in English, Hindi and Hinglish | Python only (138 of 159); the other 21 are reported as `execution: unavailable`, never as a zero |
 | MultiPL-E `humaneval-{js,cpp,cs,go,java,rs,php}` | 161 / 161 / 158 / 154 / 158 / 156 / 161 tasks | **js and cpp** (Node 26, GCC 13); the rest are syntax-only and are reported as `execution: unavailable`, never as a zero |
 | MultiPL-E `mbpp-{js,cpp}` | 2 language subsets | **js and cpp** |
+
+The Hindi suite is **tri-lingual by construction**: the same 53 tasks
+appear once per register, so the English tasks are the control for the
+Hindi and Hinglish ones. The gap between the English score and the Hindi
+score is what says how much following a Hindi instruction costs. The
+tasks, their reference solutions and their assertions were authored
+before any model was evaluated on them, and the reference solutions are
+verified to pass their own assertions by
+`tests/training/test_hindi_corpus.py`.
 
 The harness is validated before it is used: `scripts/validate_multilang_harness.py`
 feeds hand-written correct solutions through the exact production path and

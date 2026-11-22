@@ -561,3 +561,150 @@ Expected milestone: a 132M checkpoint trained on the multi-language corpus
 with a real language-modelling objective, evaluated on the identical
 frozen suites as cycle 15.
 
+## Entry 6 — 2026-11-23 · The lock file was killing the run, and the machine keeps rebooting
+
+### WHAT HAPPENED
+
+Entry 5 fixed the training objective. The run was relaunched and trained
+correctly - **loss 14.4 → 7.2 in 84 steps** - and then died after five
+minutes with `returncode 1073807364` (`DBG_TERMINATE_PROCESS`), the same
+code as the first attempt. The supervisor logged `restarting_in` and then
+nothing: it died in the ten-second sleep before it could restart the
+trainer.
+
+Two causes, both found by instrumenting the process tree.
+
+### CAUSE 1: THE MACHINE REBOOTS
+
+`LastBootUpTime` shows the machine booted at **22:22:49** on 2026-11-22,
+and the trainer was terminated at **16:13:16** - before that boot. So the
+run was killed by an *earlier* reboot, and the machine rebooted again six
+hours later. The pattern across the programme is now: reboots every few
+hours, no warning, and they kill the trainer, the supervisor, and anything
+else that is running.
+
+**Consequence.** A 5.5-hour run cannot be assumed to survive. The cost of
+a reboot is the work since the last checkpoint, which is why the
+checkpoint interval was tightened from 500 steps to **250** (about seven
+minutes) for the run that is live now.
+
+### CAUSE 2: THE LOCK FILE KILLED THE SUPERVISOR IT WAS CHECKING
+
+The supervisor's lock file recorded its pid, and a second supervisor
+decided whether the first was still alive with the usual Unix idiom:
+
+```python
+pid = int(lock_path.read_text().strip())
+os.kill(pid, 0)          # "is this process alive?"
+```
+
+**On Windows `os.kill` is not a probe.** Python implements it with
+`TerminateProcess` for every signal except the two console control
+events, so `os.kill(pid, 0)` *terminates* the process it is checking.
+The first supervisor was killed by its own lock check. Its trainer was
+orphaned and kept running, the second supervisor started a second
+trainer, and **two trainers wrote into the same run directory**:
+
+| symptom | value |
+|---|---|
+| duplicate step numbers in `train_log.jsonl` | 2 |
+| trainer processes | 2 |
+| GPU memory | 11,757 MB of 12,227 MB |
+
+Two trainers writing the same run directory corrupt it: duplicate steps in
+the log, two writers racing over the checkpoints, and twice the memory on
+the card.
+
+### THE FIX
+
+* `src/training/modern/lock.py` provides `process_is_alive`, a liveness
+  probe that uses the Win32 process handle and **never** signals the
+  process it inspects, and `RunLock`, a self-healing lock file whose owner
+  is checked with that probe.
+* The supervisor uses `RunLock` for its own lock.
+* **The trainer now takes its own lock on the run directory**
+  (`<run_dir>/trainer.lock`). One trainer per run directory is now
+  enforced regardless of how the trainer was started, which is the
+  invariant that actually matters.
+* `tests/training/test_lock.py` (8 tests) pins the properties down,
+  including the one that matters most: *the probe must not kill the
+  process it inspects*.
+
+Verified end to end against the live run: a launcher fired at a running
+supervisor was **refused** - one `starting` event in the supervisor log,
+the process tree unchanged at four processes, zero duplicate steps, and
+the running supervisor still alive.
+
+### TRAINING STATUS
+
+| Field | Value |
+|---|---|
+| Live run | `phase8-multilang-132m-pretrain-v5` (the v3 and v4 directories are kept as evidence) |
+| Loss at step 162 | **5.44**, from 14.84 at step 1 |
+| Throughput | 19,388 tok/s, 1.667 s/step |
+| ETA | 5.5 hours for 12,000 steps |
+| Parameters | 151,028,992 |
+| Checkpoint interval | 250 steps (about 7 minutes of work at risk per reboot) |
+| Test suite | **517 passed**, 7 skipped |
+
+### AUTO-RESUME
+
+`scripts/install_autoresume_task.ps1` now has two modes:
+
+* `-Mode Startup` (default) writes a launcher into the current user's
+  Windows Startup folder. **No elevation needed.** It starts the
+  supervisor at sign-in, and the supervisor resumes from the newest
+  checkpoint that can be loaded.
+* `-Mode Scheduled` registers a SYSTEM at-startup scheduled task. It
+  survives a reboot with no sign-in, but it needs an elevated PowerShell.
+
+Both are dry-run by default; `-Install` makes the change and `-Uninstall`
+reverses it. **The Startup-folder launcher has not been installed** -
+that is a persistent registration outside the project directory, and it is
+waiting for an explicit decision. The mechanism itself is validated: the
+exact launcher content is kept at `studio/workspace/tmp/launcher_test.cmd`
+and was fired against the live run to confirm the lock refuses it.
+
+### THE HINDI AND HINGLISH CORPUS
+
+The corpus contained **one** Devanagari record out of 663,949. The
+authored bank in `src/training/data/hindi_corpus.py` closes that gap:
+
+| Field | Value |
+|---|---|
+| Authored tasks | **53** |
+| Instructions per task | 5 (1 English, 2 Hindi, 2 Hinglish) |
+| Total instructions | **159** |
+| Languages | Python 46 · JavaScript 2 · SQL 2 · Java 1 · Bash 1 · C++ 1 |
+| Training records | 159 |
+| Evaluation tasks | **159** (53 per register) |
+| Executable evaluation tasks | 138 |
+
+Every reference solution carries a **Hindi docstring**, so the model is
+taught to *write* Hindi-commented code, not only to read Hindi
+instructions. The pool is integrated into the corpus builder as
+`instruction_hindi` and the corpus is rebuilt as a **new dataset version**
+(`--dataset-version`), because the corpus contents changed.
+
+The evaluation suite is deliberately tri-lingual: the same authored task
+appears once per register, so the **English tasks are the control**. The
+gap between the English score and the Hindi score is the number that says
+what the model's ability to follow a Hindi instruction actually costs.
+The non-Python tasks are reported as `execution: unavailable`, never as
+a score of zero.
+
+One authored solution was wrong and was caught by the verification pass:
+`is_perfect_number` counted the number itself among its own divisors. The
+verification is now a test (`tests/training/test_hindi_corpus.py`), so the
+bank cannot rot silently.
+
+### NEXT ACTION
+
+Let the run finish, evaluate the checkpoints on the frozen 39-task suite,
+the held-out suite and the new Hindi/Hinglish suite, and rebuild the
+corpus with the Hindi pool for the next run.
+
+Weakness targeted: the machine's reboots and the lock bug both cost runs
+without producing a single training step.
+
+

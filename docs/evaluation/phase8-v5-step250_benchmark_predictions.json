@@ -1,0 +1,449 @@
+{
+  "suite": "benchmark",
+  "decoding": {
+    "add_bos": true,
+    "temperature": 0.0,
+    "max_new_tokens": 140,
+    "repetition_penalty": 1.1
+  },
+  "checkpoints": [
+    {
+      "label": "phase8-v5-step250/checkpoint_step_0000250.pt",
+      "path": "C:\\Users\\Antplay\\NYXO-CODE\\studio\\workspace\\runs\\phase8-multilang-132m-pretrain-v5\\checkpoint_step_0000250.pt",
+      "sha256": "517a07b82a15d36d31eaa928efaafc8212692473c0164e522b452501dc78c5db",
+      "add_bos": true,
+      "repetition_penalty": 1.1,
+      "records": [
+        {
+          "task_id": "py-basic-001",
+          "sample_id": "py-basic-001",
+          "completion": "### Instruction:\nWrite a Python function subtract(a, b) that returns the first number minus the second.\n### Input:\n### Response:\ns and the user to the input of the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nWrite a Python function subtract(a, b) that returns the first number minus the second.\n### Input:\n### Response:\ns and the user to the input of the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 172
+        },
+        {
+          "task_id": "py-basic-002",
+          "sample_id": "py-basic-002",
+          "completion": "### Instruction:\nEk Python function multiply(a, b) likho jo dono numbers ka product return kare.\n### Input:\n### Response:\n\ndef test_array(n):\n    # Check if the number of the list of the input is a number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number",
+          "code": "### Instruction:\nEk Python function multiply(a, b) likho jo dono numbers ka product return kare.\n### Input:\n### Response:\n\ndef test_array(n):\n    # Check if the number of the list of the input is a number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 177
+        },
+        {
+          "task_id": "py-basic-003",
+          "sample_id": "py-basic-003",
+          "completion": "def greet(name):\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "def greet(name):\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 146
+        },
+        {
+          "task_id": "py-arith-001",
+          "sample_id": "py-arith-001",
+          "completion": "### Instruction:\nWrite a function median(values) that returns the middle value of a sorted list, averaging the two middle values for an even length.\n### Input:\n### Response:\ndef get_list(n):\n    if not in range(n):\n        return False\n    else:\n        if len(num) == 0:\n            if i == 0:\n                if n % i == 0:\n                if i == 0:\n                if i == 0:\n                if i < n:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:",
+          "code": "### Instruction:\nWrite a function median(values) that returns the middle value of a sorted list, averaging the two middle values for an even length.\n### Input:\n### Response:\ndef get_list(n):\n    if not in range(n):\n        return False\n    else:\n        if len(num) == 0:\n            if i == 0:\n                if n % i == 0:\n                if i == 0:\n                if i == 0:\n                if i < n:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:\n                if i == 0:",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.5556,
+          "generated_tokens": 181
+        },
+        {
+          "task_id": "py-arith-002",
+          "sample_id": "py-arith-002",
+          "completion": "### Instruction:\nWrite a function fahrenheit_to_celsius(fahrenheit) that converts Fahrenheit to Celsius.\n### Input:\n### Response:\ns and the user's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's",
+          "code": "### Instruction:\nWrite a function fahrenheit_to_celsius(fahrenheit) that converts Fahrenheit to Celsius.\n### Input:\n### Response:\ns and the user's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 170
+        },
+        {
+          "task_id": "py-arith-003",
+          "sample_id": "py-arith-003",
+          "completion": "### Instruction:\nWrite a function normalize_whitespace(text) that replaces every run of whitespace with a single space and trims the ends.\n### Input:\n### Response:\ns:\n    def __init__(self, name):\n        self.append(self.name, self.name)\n\n    def __init__(self, name, self, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self",
+          "code": "### Instruction:\nWrite a function normalize_whitespace(text) that replaces every run of whitespace with a single space and trims the ends.\n### Input:\n### Response:\ns:\n    def __init__(self, name):\n        self.append(self.name, self.name)\n\n    def __init__(self, name, self, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self.name, self",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 178
+        },
+        {
+          "task_id": "py-list-001",
+          "sample_id": "py-list-001",
+          "completion": "### Instruction:\nUse a list comprehension to return the squares of even numbers in numbers.\n### Input:\n### Response:\n, and the user's a new, and the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nUse a list comprehension to return the squares of even numbers in numbers.\n### Input:\n### Response:\n, and the user's a new, and the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 167
+        },
+        {
+          "task_id": "py-list-002",
+          "sample_id": "py-list-002",
+          "completion": "### Instruction:\nCount how often each word appears in a list using a dictionary.\n### Input:\n### Response:\n, and the user to the data.\n\n\n#include <iostream>\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n</html>\n\n<string>\n\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string",
+          "code": "### Instruction:\nCount how often each word appears in a list using a dictionary.\n### Input:\n### Response:\n, and the user to the data.\n\n\n#include <iostream>\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n</html>\n\n<string>\n\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.6,
+          "generated_tokens": 165
+        },
+        {
+          "task_id": "py-list-003",
+          "sample_id": "py-list-003",
+          "completion": "### Instruction:\nWrite a function that returns the unique items of a list while keeping their order.\n### Input:\n### Response:\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nWrite a function that returns the unique items of a list while keeping their order.\n### Input:\n### Response:\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 169
+        },
+        {
+          "task_id": "py-cond-001",
+          "sample_id": "py-cond-001",
+          "completion": "### Instruction:\nWrite fizzbuzz(n) that prints Fizz for multiples of 3, Buzz for 5, FizzBuzz for both, otherwise the number.\n### Input:\n### Response:\ndef calculate_of_list(n):\n    # Check if the list of the input is a number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the",
+          "code": "### Instruction:\nWrite fizzbuzz(n) that prints Fizz for multiples of 3, Buzz for 5, FizzBuzz for both, otherwise the number.\n### Input:\n### Response:\ndef calculate_of_list(n):\n    # Check if the list of the input is a number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 183
+        },
+        {
+          "task_id": "py-cond-002",
+          "sample_id": "py-cond-002",
+          "completion": "### Instruction:\nPrint the numbers 1 to 10 using a for loop.\n### Input:\n### Response:\n, and the user's a new of the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nPrint the numbers 1 to 10 using a for loop.\n### Input:\n### Response:\n, and the user's a new of the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 164
+        },
+        {
+          "task_id": "py-cond-003",
+          "sample_id": "py-cond-003",
+          "completion": "total = 0\nfor number in range(1, 6):\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "total = 0\nfor number in range(1, 6):\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 154
+        },
+        {
+          "task_id": "py-rec-001",
+          "sample_id": "py-rec-001",
+          "completion": "### Instruction:\nWrite a recursive function sum_list(numbers) that returns the total of a list of numbers.\n### Input:\n### Response:\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nWrite a recursive function sum_list(numbers) that returns the total of a list of numbers.\n### Input:\n### Response:\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 173
+        },
+        {
+          "task_id": "py-rec-002",
+          "sample_id": "py-rec-002",
+          "completion": "### Instruction:\nWrite a recursive function power(base, exponent) that computes base raised to a non-negative integer exponent.\n### Input:\n### Response:\ns and the user's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's",
+          "code": "### Instruction:\nWrite a recursive function power(base, exponent) that computes base raised to a non-negative integer exponent.\n### Input:\n### Response:\ns and the user's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 175
+        },
+        {
+          "task_id": "py-algo-001",
+          "sample_id": "py-algo-001",
+          "completion": "### Instruction:\nWrite binary_search(items, target) that returns the index or -1 for a sorted list.\n### Input:\n### Response:\ns and the user to the function is not in the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nWrite binary_search(items, target) that returns the index or -1 for a sorted list.\n### Input:\n### Response:\ns and the user to the function is not in the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 174
+        },
+        {
+          "task_id": "py-algo-002",
+          "sample_id": "py-algo-002",
+          "completion": "### Instruction:\nWrite two_sum(numbers, target) that returns the indices of two numbers that add up to target, using a dictionary.\n### Input:\n### Response:\n, and the user is a new data, and the function to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nWrite two_sum(numbers, target) that returns the indices of two numbers that add up to target, using a dictionary.\n### Input:\n### Response:\n, and the user is a new data, and the function to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 179
+        },
+        {
+          "task_id": "py-oop-001",
+          "sample_id": "py-oop-001",
+          "completion": "### Instruction:\nWrite a BankAccount class with a balance and a deposit(amount) method.\n### Input:\n### Response:\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nWrite a BankAccount class with a balance and a deposit(amount) method.\n### Input:\n### Response:\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 168
+        },
+        {
+          "task_id": "py-oop-002",
+          "sample_id": "py-oop-002",
+          "completion": "### Instruction:\nWrite a Book class with title and author attributes, and a __str__ method that returns the title followed by ' by ' and the author.\n### Input:\n### Response:\nimport numpy as np\nfrom sklearn.contrib.models import BaseModel\n\ndef test_name(self):\n    \"\"\"A-in-time of the user to the function is not in the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nWrite a Book class with title and author attributes, and a __str__ method that returns the title followed by ' by ' and the author.\n### Input:\n### Response:\nimport numpy as np\nfrom sklearn.contrib.models import BaseModel\n\ndef test_name(self):\n    \"\"\"A-in-time of the user to the function is not in the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 182
+        },
+        {
+          "task_id": "py-exc-001",
+          "sample_id": "py-exc-001",
+          "completion": "### Instruction:\nWrite safe_index(items, index) that returns the item or None when the index is out of range.\n### Input:\n### Response:\ns and the user to the function is a new of the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nWrite safe_index(items, index) that returns the item or None when the index is out of range.\n### Input:\n### Response:\ns and the user to the function is a new of the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 176
+        },
+        {
+          "task_id": "py-exc-002",
+          "sample_id": "py-exc-002",
+          "completion": "### Instruction:\nParse text into an integer and return -1 if the text is not a valid number.\n### Input:\n### Response:\n, and the user to the function to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nParse text into an integer and return -1 if the text is not a valid number.\n### Input:\n### Response:\n, and the user to the function to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 171
+        },
+        {
+          "task_id": "py-file-001",
+          "sample_id": "py-file-001",
+          "completion": "### Instruction:\nRead all lines from a text file using a with statement and return them as a list.\n### Input:\n### Response:\n, we can be used to the user to the model.\n\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n</html>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n",
+          "code": "### Instruction:\nRead all lines from a text file using a with statement and return them as a list.\n### Input:\n### Response:\n, we can be used to the user to the model.\n\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n</html>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.6875,
+          "generated_tokens": 170
+        },
+        {
+          "task_id": "py-file-002",
+          "sample_id": "py-file-002",
+          "completion": "### Instruction:\nWrite each item of a list to a text file, one item per line.\n### Input:\n### Response:\n and the user's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's",
+          "code": "### Instruction:\nWrite each item of a list to a text file, one item per line.\n### Input:\n### Response:\n and the user's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's's",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 169
+        },
+        {
+          "task_id": "py-std-001",
+          "sample_id": "py-std-001",
+          "completion": "### Instruction:\nUse collections.Counter to return the three most common words in words.\n### Input:\n### Response:\n, and the user's a new of the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nUse collections.Counter to return the three most common words in words.\n### Input:\n### Response:\n, and the user's a new of the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 167
+        },
+        {
+          "task_id": "py-std-002",
+          "sample_id": "py-std-002",
+          "completion": "### Instruction:\nUse itertools.combinations to return all pairs from items.\n### Input:\n### Response:\n, and the user's a new of the data.\n\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n</html>\n\n<string>\n\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<",
+          "code": "### Instruction:\nUse itertools.combinations to return all pairs from items.\n### Input:\n### Response:\n, and the user's a new of the data.\n\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n</html>\n\n<string>\n\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.6071,
+          "generated_tokens": 163
+        },
+        {
+          "task_id": "py-types-001",
+          "sample_id": "py-types-001",
+          "completion": "### Instruction:\nWrite a typed function greet(name: str) -> str that returns a greeting.\n### Input:\n### Response:\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nWrite a typed function greet(name: str) -> str that returns a greeting.\n### Input:\n### Response:\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 170
+        },
+        {
+          "task_id": "py-types-002",
+          "sample_id": "py-types-002",
+          "completion": "### Instruction:\nCreate a dataclass Point with integer fields x and y.\n### Input:\n### Response:\n, and the user to the data.\n\n\n\n#include <iostream>\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include",
+          "code": "### Instruction:\nCreate a dataclass Point with integer fields x and y.\n### Input:\n### Response:\n, and the user to the data.\n\n\n\n#include <iostream>\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.5833,
+          "generated_tokens": 162
+        },
+        {
+          "task_id": "py-async-001",
+          "sample_id": "py-async-001",
+          "completion": "### Instruction:\nWrite an async function fetch_delay() that awaits asyncio.sleep(0.1) and returns 'done'.\n### Input:\n### Response:\nssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+          "code": "### Instruction:\nWrite an async function fetch_delay() that awaits asyncio.sleep(0.1) and returns 'done'.\n### Input:\n### Response:\nssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 72
+        },
+        {
+          "task_id": "py-async-002",
+          "sample_id": "py-async-002",
+          "completion": "### Instruction:\nRun two coroutines concurrently with asyncio.gather.\n### Input:\n### Response:\n and the user to the data.\n\n\n\n\n#include <iostream>\n\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#",
+          "code": "### Instruction:\nRun two coroutines concurrently with asyncio.gather.\n### Input:\n### Response:\n and the user to the data.\n\n\n\n\n#include <iostream>\n\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.5833,
+          "generated_tokens": 161
+        },
+        {
+          "task_id": "py-debug-001",
+          "sample_id": "py-debug-001",
+          "completion": "### Instruction:\nFix the off-by-one error: the loop should include 10.\nfor number in range(1, 10):\n### Input:\n```python\nfor number in range(1, 10):\n    print(number)\n```\n### Response:\ndef get_list(n):\n    if len(num):\n        return False\n    else:\n        return True",
+          "code": "for number in range(1, 10):\n    print(number)\n",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 15
+        },
+        {
+          "task_id": "py-debug-002",
+          "sample_id": "py-debug-002",
+          "completion": "### Instruction:\nFix the bug: the condition assigns instead of comparing.\n### Input:\n```python\nif value = 10:\n    print('ten')\n```\n### Response:\n and a number of the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "if value = 10:\n    print('ten')\n",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 11
+        },
+        {
+          "task_id": "py-refactor-001",
+          "sample_id": "py-refactor-001",
+          "completion": "### Instruction:\nRefactor this function to return early instead of using a nested else.\n### Input:\n```python\ndef check(value):\n    if value:\n        return 'yes'\n    else:\n        return 'no'\n```\n### Response:\n\ndef get_name(n):\n    \"\"\"\n    \"\"\"\n    if not in range(n):\n        if not in range(num):\n            if not in range(i):\n                if not in range(n):\n                if not in range(n):\n                if not in range(n):\n                    if not in range(n):\n                if not in range(n):\n                if not in range(n):\n                if not in range(n):\n                if not in range(n):\n                if not in range(n):\n                if not in range(n):\n                if not in range(n):\n                if not in range(n):\n                if not in range(n):",
+          "code": "def check(value):\n    if value:\n        return 'yes'\n    else:\n        return 'no'\n",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 23
+        },
+        {
+          "task_id": "py-refactor-002",
+          "sample_id": "py-refactor-002",
+          "completion": "### Instruction:\nRefactor the index loop to use enumerate.\n### Input:\n```python\nfor index in range(len(items)):\n    print(index, items[index])\n```\n### Response:\n\ndef get_of_name(n):\n    if not in range(n):\n        return False\n    else:\n        return True",
+          "code": "for index in range(len(items)):\n    print(index, items[index])\n",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 19
+        },
+        {
+          "task_id": "py-test-001",
+          "sample_id": "py-test-001",
+          "completion": "### Instruction:\nWrite a unittest.TestCase with one test for add(a, b).\n### Input:\n### Response:\ns and the user to the model.\n\n#include <iostream>\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n</html>\n\n<string>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include",
+          "code": "### Instruction:\nWrite a unittest.TestCase with one test for add(a, b).\n### Input:\n### Response:\ns and the user to the model.\n\n#include <iostream>\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n</html>\n\n<string>\n\n#include <div>\n\n#include <div>\n\n#include <div>\n\n#include",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.52,
+          "generated_tokens": 168
+        },
+        {
+          "task_id": "py-test-002",
+          "sample_id": "py-test-002",
+          "completion": "### Instruction:\nWrite a pytest test that checks is_even(4) is True and is_even(3) is False.\n### Input:\n### Response:\ns\ndef test_array_to_of_equal(n):\n    # Check if the user is not in the same\n    # If the function to the number of the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nWrite a pytest test that checks is_even(4) is True and is_even(3) is False.\n### Input:\n### Response:\ns\ndef test_array_to_of_equal(n):\n    # Check if the user is not in the same\n    # If the function to the number of the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 177
+        },
+        {
+          "task_id": "py-project-001",
+          "sample_id": "py-project-001",
+          "completion": "### Instruction:\nCreate a small package layout with utils.py exposing add and a main.py that imports it.\n### Input:\n### Response:\n, and the user to the model.\n\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n</a>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>",
+          "code": "### Instruction:\nCreate a small package layout with utils.py exposing add and a main.py that imports it.\n### Input:\n### Response:\n, and the user to the model.\n\n\n#include <div>\n\n#include <script>\n\n#include <p>\n\n#include <div>\n\n#include <div>\n</a>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>\n<string>",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.7059,
+          "generated_tokens": 173
+        },
+        {
+          "task_id": "py-project-002",
+          "sample_id": "py-project-002",
+          "completion": "### Instruction:\nWrite a __init__.py that exports the add function from .math_utils.\n### Input:\n```python\nmypkg/math_utils.py\n```\n### Response:\nimport numpy as np\nfrom django.contrib.models import models\n\ndef test_name(self):\n    \"\"\"A-in-time for a list of the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "mypkg/math_utils.py\n",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 8
+        },
+        {
+          "task_id": "py-nl-001",
+          "sample_id": "py-nl-001",
+          "completion": "### Instruction:\nEk Python function likho jo check kare ki number prime hai ya nahi.\n### Input:\n### Response:\n\n\ndef calculate_list(n):\n    \"\"\"\n    if the list of the input is not in the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number",
+          "code": "### Instruction:\nEk Python function likho jo check kare ki number prime hai ya nahi.\n### Input:\n### Response:\n\n\ndef calculate_list(n):\n    \"\"\"\n    if the list of the input is not in the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 175
+        },
+        {
+          "task_id": "py-nl-002",
+          "sample_id": "py-nl-002",
+          "completion": "### Instruction:\nWrite a function that returns the longest word in a sentence.\n### Input:\n### Response:\n, and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "### Instruction:\nWrite a function that returns the longest word in a sentence.\n### Input:\n### Response:\n, and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 165
+        },
+        {
+          "task_id": "py-nl-003",
+          "sample_id": "py-nl-003",
+          "completion": "def is_even(number):\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "code": "def is_even(number):\ns and the user to the given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given given",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 148
+        }
+      ]
+    }
+  ]
+}
