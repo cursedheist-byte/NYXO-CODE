@@ -337,12 +337,39 @@ class RecordStore:
 def _build_targets(
     record_ids: np.ndarray, prompt_lengths: np.ndarray, loss_on_prompt: np.ndarray
 ) -> np.ndarray:
-    """Return the loss mask for a batch: -100 where the target is ignored."""
+    """Return the next-token targets for a batch: -100 where the target is ignored.
 
-    targets = record_ids.astype(np.int64)
+    Position ``t`` predicts the token at ``t + 1``. This is the standard
+    causal-language-modelling convention and it is the same one the Phase-7
+    stack used (``src/model/training.py`` builds ``input_ids = padded[:, :-1]``
+    and ``targets = padded[:, 1:]``).
+
+    Getting this wrong is silent and catastrophic. An earlier version of this
+    function returned ``record_ids`` unchanged, so the model was trained to
+    predict the token it had just been given. Because the modern config ties
+    the LM head to the token embedding and scales the embedding by
+    ``sqrt(embedding_dim)``, the logit of the *input* token is
+    ``||emb(x)||^2 * embedding_dim`` - about 236 at initialisation - so the
+    copy task is solvable before training starts. The training loss collapsed
+    to 1e-4 within two hundred steps while the model learned nothing about
+    language. See ``scripts/diagnose_loss_shift.py`` for the measurement and
+    ``docs/CONTINUOUS_TRAINING_LOG.md`` entry 5 for the full account.
+
+    The prompt mask follows the shift: the token predicted at position ``t``
+    is ``ids[t + 1]``, and that token belongs to the prompt when
+    ``t + 1 < prompt_length``. The boundary therefore sits one position
+    earlier than it would without the shift, which is what makes the first
+    response token supervised - it is predicted from the last prompt token.
+    """
+
+    ids = record_ids.astype(np.int64)
+    targets = np.full(ids.shape, IGNORE_INDEX, dtype=np.int64)
+    targets[:, :-1] = ids[:, 1:]
+
     positions = np.arange(targets.shape[1])[None, :]
+    predicted_position = positions + 1
     prompt = prompt_lengths[:, None]
-    ignore = (~loss_on_prompt[:, None]) & (positions < prompt)
+    ignore = (~loss_on_prompt[:, None]) & (predicted_position < prompt)
     targets[ignore] = IGNORE_INDEX
     return targets
 
@@ -384,6 +411,7 @@ class TokenBudgetBatcher:
         self.max_tokens = max_tokens
         self.max_records = max_records
         self.bucket_tokens = bucket_tokens
+        self.seed = seed
         self.random = random.Random(seed)
         self._length_cache: np.ndarray | None = None
 
@@ -425,7 +453,18 @@ class TokenBudgetBatcher:
         self.random.shuffle(batches)
         return batches
 
-    def epoch_batches(self) -> Iterator[np.ndarray]:
+    def epoch_batches(self, epoch: int = 0) -> Iterator[np.ndarray]:
+        """Yield the batches of one epoch.
+
+        The shuffle depends on the epoch index, so a second pass over the
+        corpus sees the records in a different order. Without this every
+        epoch would replay the identical batch order, which turns the
+        second epoch into a duplicate of the first rather than a fresh
+        pass.
+        """
+
+        if epoch:
+            self.random = random.Random(self.seed + epoch)
         yield from self._batches()
 
     def collate(

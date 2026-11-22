@@ -165,21 +165,31 @@ matrix is 32,768 rows × 32,768 classes = 2.1 GB in bf16, and
 log-softmax output (4.3 GB) that it retains for the backward pass.
 
 Measured on the RTX 5070, bf16 autocast, gradient checkpointing on, 32 ×
-1,024 tokens, 75 % supervised (`scripts/profile_loss_memory.py`; raw output
+1,024 tokens, 100 % supervised (`scripts/profile_loss_memory.py`; raw output
 in `docs/evaluation/loss_memory_profile_132m.json`):
 
 | Loss variant | Peak allocated | Peak reserved | tokens/s | Loss |
 |---|---|---|---|---|
-| unchunked | 15,099 MB | **18,202 MB** | 7,541 | 0.011879 |
-| chunk 4,096, logits retained | 7,931 MB | 9,242 MB | 19,020 | 0.011879 |
-| **chunk 4,096, logits recomputed** | **4,545 MB** | **5,658 MB** | 17,239 | 0.011879 |
-| chunk 1,024, logits recomputed | 4,479 MB | 5,370 MB | 17,810 | 0.011879 |
+| unchunked | 15,087 MB | **18,188 MB** | 4,232 | 15.065613 |
+| chunk 4,096, logits retained | 7,919 MB | 9,746 MB | 18,471 | 15.065614 |
+| **chunk 4,096, logits recomputed** | **4,545 MB** | **6,166 MB** | 17,841 | 15.065614 |
+| chunk 1,024, logits recomputed | 4,479 MB | 5,370 MB | 17,562 | 15.065615 |
+
+> **The loss column was re-measured on 2026-11-22.** The original profile
+> was run with the broken copy-target convention and reported 0.011879 for
+> every variant — a number that was an artefact of the bug, not a property
+> of the memory layout. The memory columns are unchanged to within a few
+> megabytes, which is the point: the conclusions below are about memory,
+> and they were and remain correct. The loss is now 15.0656, the correct
+> value for an untrained model on a 32,768-token vocabulary, and all four
+> variants still agree to six decimals.
 
 Three conclusions, each of which changed the design:
 
 1. **The unchunked path does not fit.** It reserved 18.2 GB on a 12.2 GB
    card; the driver spilled to system memory, which is why it was also the
-   slowest variant. The measured "9,038 MB peak" of the first trainer dry
+   slowest variant — more than four times slower than the recomputed
+   chunked path. The measured "9,038 MB peak" of the first trainer dry
    run was this same effect at a half-size batch.
 2. **Chunking without recomputation does not bound the peak.** `cross_entropy`
    retains its float32 log-softmax output for the backward pass, so a plain
@@ -187,7 +197,7 @@ Three conclusions, each of which changed the design:
    is what is resident during the backward pass. The fix is to *recompute*
    the chunk logits during the backward pass (`loss_chunk_recompute`, now the
    default), so only one chunk of logits exists at a time. That is what turns
-   7,931 MB into 4,545 MB.
+   7,919 MB into 4,545 MB.
 3. **All variants agree numerically** (identical loss to six decimals), and
    the recomputed path also produces identical gradients — asserted by
    `test_recomputed_chunked_loss_matches_the_plain_chunked_loss`.

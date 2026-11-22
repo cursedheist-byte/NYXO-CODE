@@ -53,6 +53,7 @@ from src.tokenizer import NyxoTokenizer  # noqa: E402
 
 BENCHMARK = ROOT / "docs/evaluation/phase7_python_benchmark.json"
 HELDOUT = ROOT / "docs/evaluation/phase7_python_heldout_v1.jsonl"
+HINDI_BENCHMARK = ROOT / "docs/evaluation/hindi_benchmark.json"
 EVAL_DIR = ROOT / "docs/evaluation"
 
 
@@ -99,6 +100,17 @@ def load_heldout() -> list[dict]:
             if line:
                 tasks.append(json.loads(line))
     return tasks
+
+
+def load_hindi() -> list[dict]:
+    """The Hindi/Hinglish suite.
+
+    The same authored task appears once per register, so the English
+    tasks are the control for the Hindi and Hinglish ones.
+    """
+
+    document = json.loads(HINDI_BENCHMARK.read_text(encoding="utf-8"))
+    return document["tasks"]
 
 
 def run_suite(
@@ -176,7 +188,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--tokenizer", type=Path, required=True)
-    parser.add_argument("--suite", choices=("benchmark", "heldout", "both"), default="both")
+    parser.add_argument("--suite", choices=("benchmark", "heldout", "hindi", "both", "all"), default="both")
     parser.add_argument("--max-new-tokens", type=int, default=140)
     parser.add_argument("--repetition-penalty", type=float, default=1.1)
     parser.add_argument("--batch-size", type=int, default=16)
@@ -210,7 +222,7 @@ def main() -> int:
         },
     }
 
-    if args.suite in {"benchmark", "both"}:
+    if args.suite in {"benchmark", "both", "all"}:
         tasks = load_benchmark()
         print(f"benchmark suite: {len(tasks)} tasks", flush=True)
         records = run_suite(
@@ -220,13 +232,34 @@ def main() -> int:
         output["benchmark"] = summarise(records, "benchmark")
         predictions = EVAL_DIR / f"{args.output_tag}_benchmark_predictions.json"
         predictions.write_text(
-            json.dumps({"checkpoint": str(args.checkpoint), "records": records}, indent=2) + "\n",
+            json.dumps(
+                {
+                    "suite": "benchmark",
+                    "decoding": output["decoding"],
+                    # The shape below is what
+                    # ``scripts/evaluate_python_functional.py`` consumes, so
+                    # the Phase-8 generations can be executed by the same
+                    # sandbox that produced the Phase-7 numbers.
+                    "checkpoints": [
+                        {
+                            "label": f"{args.output_tag}/{args.checkpoint.name}",
+                            "path": str(args.checkpoint),
+                            "sha256": digest,
+                            "add_bos": True,
+                            "repetition_penalty": args.repetition_penalty,
+                            "records": records,
+                        }
+                    ],
+                },
+                indent=2,
+            )
+            + "\n",
             encoding="utf-8",
         )
         output["benchmark_predictions"] = str(predictions)
         print(json.dumps(output["benchmark"], indent=2))
 
-    if args.suite in {"heldout", "both"}:
+    if args.suite in {"heldout", "both", "all"}:
         tasks = load_heldout()
         print(f"held-out suite: {len(tasks)} tasks", flush=True)
         records = run_suite(
@@ -236,11 +269,80 @@ def main() -> int:
         output["heldout"] = summarise(records, "heldout")
         predictions = EVAL_DIR / f"{args.output_tag}_heldout_predictions.json"
         predictions.write_text(
-            json.dumps({"checkpoint": str(args.checkpoint), "records": records}, indent=2) + "\n",
+            json.dumps(
+                {
+                    "suite": "heldout",
+                    "decoding": output["decoding"],
+                    "checkpoints": [
+                        {
+                            "label": f"{args.output_tag}/{args.checkpoint.name}",
+                            "path": str(args.checkpoint),
+                            "sha256": digest,
+                            "add_bos": True,
+                            "repetition_penalty": args.repetition_penalty,
+                            "records": records,
+                        }
+                    ],
+                },
+                indent=2,
+            )
+            + "\n",
             encoding="utf-8",
         )
         output["heldout_predictions"] = str(predictions)
         print(json.dumps(output["heldout"], indent=2))
+
+    if args.suite in {"hindi", "all"}:
+        tasks = load_hindi()
+        print(f"hindi suite: {len(tasks)} tasks", flush=True)
+        records = run_suite(
+            model, tokenizer, tasks, "prompt", "task_id",
+            args.max_new_tokens, args.repetition_penalty, args.batch_size, device,
+        )
+        # The per-register summary is the point of this suite: the English
+        # tasks are the control for the Hindi and Hinglish ones, so the
+        # score is reported for each register separately.
+        by_register: dict[str, dict[str, int]] = {}
+        for task, record in zip(tasks, records):
+            register = task.get("register", "unknown")
+            bucket = by_register.setdefault(
+                register, {"tasks": 0, "syntax_valid": 0, "non_empty": 0}
+            )
+            bucket["tasks"] += 1
+            if record.get("syntax_valid"):
+                bucket["syntax_valid"] += 1
+            if record.get("non_empty"):
+                bucket["non_empty"] += 1
+        output["hindi"] = {
+            **summarise(records, "hindi"),
+            "suite": "hindi_hinglish_v1",
+            "by_register": by_register,
+        }
+        predictions = EVAL_DIR / f"{args.output_tag}_hindi_predictions.json"
+        predictions.write_text(
+            json.dumps(
+                {
+                    "suite": "hindi",
+                    "decoding": output["decoding"],
+                    "checkpoints": [
+                        {
+                            "label": f"{args.output_tag}/{args.checkpoint.name}",
+                            "path": str(args.checkpoint),
+                            "sha256": digest,
+                            "add_bos": True,
+                            "repetition_penalty": args.repetition_penalty,
+                            "records": records,
+                        }
+                    ],
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        output["hindi_predictions"] = str(predictions)
+        print(json.dumps(output["hindi"], indent=2, ensure_ascii=False))
 
     path = EVAL_DIR / f"{args.output_tag}.json"
     path.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")

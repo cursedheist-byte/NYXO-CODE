@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -68,6 +69,30 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _atomic_save(payload: Any, destination: Path) -> None:
+    """Write a torch payload so that the file is either complete or absent.
+
+    A machine that reboots in the middle of a write leaves a truncated file
+    behind. The supervisor picks the newest checkpoint that has an optimiser
+    file next to it as the resume point, so a torn file would be selected,
+    would fail to load, and would cost the whole run. Writing to a temporary
+    file in the same directory and renaming it into place makes the
+    checkpoint appear atomically: ``os.replace`` is atomic within a
+    filesystem.
+    """
+
+    temporary = destination.with_name(destination.name + ".tmp")
+    try:
+        with temporary.open("wb") as handle:
+            torch.save(payload, handle)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, destination)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+
+
 def save_modern_checkpoint(
     path: str | Path,
     model: ModernDecoderOnlyTransformer,
@@ -87,11 +112,11 @@ def save_modern_checkpoint(
         "metadata": asdict(metadata),
         "weights": state,
     }
-    torch.save(payload, destination)
+    _atomic_save(payload, destination)
 
     if optimizer is not None:
         optimizer_path = destination.with_name(destination.stem + "_optimizer.pt")
-        torch.save(
+        _atomic_save(
             {
                 "format": "nyxo-modern-optimizer",
                 "format_version": 1,
@@ -108,8 +133,17 @@ def load_modern_checkpoint(
     model: ModernDecoderOnlyTransformer | None = None,
     optimizer: torch.optim.Optimizer | None = None,
     map_location: str = "cpu",
+    allow_missing_optimizer: bool = True,
 ) -> ModernCheckpointMetadata:
-    """Restore a checkpoint into a model and/or optimizer."""
+    """Restore a checkpoint into a model and/or optimizer.
+
+    When ``allow_missing_optimizer`` is set (the default) a missing optimiser
+    file is not an error: the weights are still restored and the optimiser
+    keeps its initial state. That turns a lost optimiser file into a reset
+    of the Adam moments instead of the loss of the run. The step counter and
+    the token count are taken from the checkpoint either way, so the run
+    continues from where it stopped.
+    """
 
     source = Path(path)
     payload = torch.load(source, map_location=map_location, weights_only=False)
@@ -123,10 +157,11 @@ def load_modern_checkpoint(
             raise ValueError(f"checkpoint contains unknown parameters: {sorted(unexpected)[:8]}")
     if optimizer is not None:
         optimizer_path = source.with_name(source.stem + "_optimizer.pt")
-        if not optimizer_path.exists():
+        if optimizer_path.exists():
+            optimizer_payload = torch.load(optimizer_path, map_location=map_location, weights_only=False)
+            optimizer.load_state_dict(optimizer_payload["optimizer"])
+        elif not allow_missing_optimizer:
             raise FileNotFoundError(f"optimizer state not found next to checkpoint: {optimizer_path}")
-        optimizer_payload = torch.load(optimizer_path, map_location=map_location, weights_only=False)
-        optimizer.load_state_dict(optimizer_payload["optimizer"])
     return metadata
 
 

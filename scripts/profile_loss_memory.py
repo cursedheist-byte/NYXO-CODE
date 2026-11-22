@@ -55,10 +55,17 @@ def measure(
     input_ids = torch.randint(
         0, model.vocab_size, (batch_size, seq_len), generator=generator, dtype=torch.long
     ).to(device)
-    targets = input_ids.clone()
+    # Next-token targets: position t predicts the token at t+1. Using the
+    # input tokens as their own targets makes the copy task trivial (the LM
+    # head is tied to the embedding), which flatters the measured loss and
+    # hides a real training-signal bug.
+    targets = torch.full_like(input_ids, -100)
+    targets[:, :-1] = input_ids[:, 1:]
     prompt_tokens = int(seq_len * (1.0 - supervised_fraction))
     if prompt_tokens:
-        targets[:, :prompt_tokens] = -100
+        # The masked span covers the *predicted* tokens, so the boundary is
+        # one position earlier than the span of the prompt itself.
+        targets[:, : max(0, prompt_tokens - 1)] = -100
 
     def step() -> torch.Tensor:
         with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):

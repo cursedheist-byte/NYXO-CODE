@@ -116,14 +116,20 @@ def test_collate_pads_and_masks_targets():
     input_ids, targets, attention_mask = batcher.collate(np.asarray([0, 1]), torch.device("cpu"))
     assert input_ids.shape == (2, 4)
     assert attention_mask.all()
-    # The first record's prompt positions are excluded from the loss.
+    # Position t predicts the token at t+1. The first record's prompt is
+    # ids[0:2], so the target that would reproduce ids[1] is excluded from
+    # the loss, and the first supervised target is ids[2], the first
+    # response token.
     assert targets[0, 0].item() == IGNORE_INDEX
-    assert targets[0, 1].item() == IGNORE_INDEX
-    assert targets[0, 2].item() == 6
-    # The second record trains on everything, including the leading BOS
-    # target at position 0.
-    assert targets[1, 0].item() == BOS
-    assert targets[1, 1].item() == 7
+    assert targets[0, 1].item() == 6
+    assert targets[0, 2].item() == EOS
+    assert targets[0, 3].item() == IGNORE_INDEX
+    # The second record trains on everything, except the final position
+    # which has no successor to predict.
+    assert targets[1, 0].item() == 7
+    assert targets[1, 1].item() == 8
+    assert targets[1, 2].item() == EOS
+    assert targets[1, 3].item() == IGNORE_INDEX
 
 
 def test_packed_corpus_keeps_records_intact_across_chunk_boundaries(tmp_path):

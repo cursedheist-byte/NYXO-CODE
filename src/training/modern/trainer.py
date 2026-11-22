@@ -29,6 +29,7 @@ import os
 import random
 import shutil
 import time
+import inspect
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -108,6 +109,30 @@ def _resolve_dtype(precision: str) -> torch.dtype:
     raise ValueError(f"unsupported precision: {precision}")
 
 
+def _call_factory(factory: Callable[..., Any], epoch: int) -> Any:
+    """Call a batch factory, passing the epoch index when it accepts one.
+
+    A factory that takes no arguments is still supported: older callers and
+    the tests build their batches without caring about the epoch. The check
+    is on the signature rather than on a failed call, so a ``TypeError``
+    raised *inside* a factory is not swallowed.
+    """
+
+    try:
+        signature = inspect.signature(factory)
+    except (TypeError, ValueError):  # pragma: no cover - builtins
+        return factory()
+
+    accepts_positional = any(
+        parameter.kind
+        in (parameter.POSITIONAL_ONLY, parameter.POSITIONAL_OR_KEYWORD)
+        for parameter in signature.parameters.values()
+    )
+    if accepts_positional:
+        return factory(epoch)
+    return factory()
+
+
 def cosine_schedule(step: int, total_steps: int, warmup_steps: int, min_ratio: float) -> float:
     """Linear warmup followed by cosine decay to ``min_ratio`` of the peak."""
 
@@ -168,6 +193,13 @@ class ModernTrainer:
         self.tokens_seen = 0
         self.best_validation_loss: float | None = None
         self.steps_without_improvement = 0
+        #: Position in the data stream. ``epoch`` counts passes over the
+        #: corpus and ``batch_cursor`` counts the batches already consumed
+        #: inside the current epoch. Both are restored on resume so that a
+        #: restarted run continues in the stream instead of replaying the
+        #: data that was already trained on.
+        self.epoch = 0
+        self.batch_cursor = 0
         self._random = random.Random(config.seed)
         torch.manual_seed(config.seed)
 
@@ -227,6 +259,12 @@ class ModernTrainer:
                 "precision": self.config.precision,
                 "learning_rate": self._learning_rate(self.global_step),
                 "gradient_accumulation_steps": self.config.gradient_accumulation_steps,
+                # Where in the data stream this checkpoint was taken. A
+                # resume replays the batches that were already consumed
+                # unless the cursor is restored, so the cursor is part of
+                # the resumable state.
+                "epoch": self.epoch,
+                "batch_cursor": self.batch_cursor,
             },
         )
 
@@ -298,9 +336,13 @@ class ModernTrainer:
             drop(path)
             drop(path.with_name(path.stem + "_optimizer.pt"))
 
-        # The kept checkpoints other than the newest are evaluation
-        # candidates; their optimiser state is what does not fit.
-        for path in weights[-keep:-1]:
+        # The kept checkpoints other than the newest two are evaluation
+        # candidates; their optimiser state is what does not fit. **Two**
+        # checkpoints keep their optimiser state, not one: if the newest one
+        # is torn by a reboot in the middle of a write, the one before it is
+        # still a complete resume point. Losing the Adam moments would be
+        # survivable; losing every checkpoint would not.
+        for path in weights[-keep:-2]:
             drop(path.with_name(path.stem + "_optimizer.pt"))
 
     def load_checkpoint(self, path: str | Path) -> None:
@@ -309,12 +351,24 @@ class ModernTrainer:
         self.tokens_seen = metadata.tokens_seen
         if metadata.validation_loss is not None:
             self.best_validation_loss = metadata.validation_loss
+        optimizer_path = Path(path).with_name(Path(path).stem + "_optimizer.pt")
+        extra = metadata.extra or {}
+        self.epoch = int(extra.get("epoch", 0))
+        self.batch_cursor = int(extra.get("batch_cursor", 0))
         self.logger.log(
             "resumed",
             path=str(path),
             step=self.global_step,
             tokens_seen=self.tokens_seen,
             validation_loss=metadata.validation_loss,
+            optimizer_restored=optimizer_path.exists(),
+            epoch=self.epoch,
+            batch_cursor=self.batch_cursor,
+            note=(
+                None
+                if optimizer_path.exists()
+                else "optimizer state missing; the Adam moments start from zero"
+            ),
         )
 
     # ------------------------------------------------------------------
@@ -401,8 +455,8 @@ class ModernTrainer:
 
     def train(
         self,
-        train_batches: Iterable | Callable[[], Iterable],
-        validation_batches: Iterable | Callable[[], Iterable] | None = None,
+        train_batches: Iterable | Callable[[int], Iterable],
+        validation_batches: Iterable | Callable[[int], Iterable] | None = None,
         on_step: Callable[[dict[str, Any]], None] | None = None,
     ) -> dict[str, Any]:
         """Run the training loop until ``total_steps`` or the data runs out.
@@ -412,6 +466,11 @@ class ModernTrainer:
         needs: a plain generator is exhausted after one pass, and a
         training loop that keeps asking it for batches would spin forever
         on an empty epoch.
+
+        The factory is called with the epoch index, so each epoch can use a
+        different data order. When the run is resumed, the batches that were
+        already consumed in the current epoch are skipped, so a restart does
+        not replay the data that has already been trained on.
         """
 
         self._check_disk()
@@ -425,15 +484,29 @@ class ModernTrainer:
             train_records=len(self.train_store),
             validation_records=len(self.validation_store) if self.validation_store else 0,
             device=str(self.device),
+            epoch=self.epoch,
+            batch_cursor=self.batch_cursor,
         )
 
         stop = False
         while not stop:
-            epoch = train_batches() if callable(train_batches) else train_batches
+            epoch = _call_factory(train_batches, self.epoch) if callable(train_batches) else train_batches
             produced = False
+            # The number of batches already consumed in this epoch, captured
+            # **before** the loop starts. It must not be read from
+            # ``self.batch_cursor`` inside the loop: the cursor grows as the
+            # epoch is consumed, and comparing against the live value makes
+            # the trainer skip every other batch.
+            resume_cursor = self.batch_cursor
+            skipped = 0
             for batch in epoch:
+                if skipped < resume_cursor:
+                    # Already trained on before the run was interrupted.
+                    skipped += 1
+                    continue
                 produced = True
                 stats = self.train_step(batch)
+                self.batch_cursor += 1
                 step = stats["step"]
                 self.logger.log(
                     "step",
@@ -458,7 +531,11 @@ class ModernTrainer:
                     on_step(stats)
 
                 if step % self.config.validation_interval == 0 and validation_batches is not None:
-                    validation_loss = self.validate(validation_batches)
+                    validation_loss = self.validate(
+                        _call_factory(validation_batches, self.epoch)
+                        if callable(validation_batches)
+                        else validation_batches
+                    )
                     self.logger.log(
                         "validation",
                         step=step,
@@ -496,6 +573,13 @@ class ModernTrainer:
                 # train on. Stop rather than spin on empty epochs.
                 self.logger.log("data_exhausted", step=self.global_step)
                 stop = True
+            elif not stop:
+                # The epoch is finished: move on to the next one. The batch
+                # cursor resets because the new epoch starts at its first
+                # batch, and the epoch index changes the data order.
+                self.epoch += 1
+                self.batch_cursor = 0
+                self.logger.log("epoch_complete", epoch=self.epoch, step=self.global_step)
         elapsed = time.perf_counter() - started
         # Weights only: the final artefact is for evaluation, and the
         # resume point is the newest step checkpoint, which keeps its
@@ -508,6 +592,8 @@ class ModernTrainer:
             "best_validation_loss": self.best_validation_loss,
             "elapsed_seconds": round(elapsed, 2),
             "parameters": self.model.parameter_count(),
+            "epoch": self.epoch,
+            "batch_cursor": self.batch_cursor,
         }
         self.logger.log("complete", **summary)
         self.logger.close()

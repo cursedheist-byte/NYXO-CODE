@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-11-22T10:37:36+00:00",
+  "purpose": "Show that the modern trainer's missing next-token shift turned the language-modelling objective into a copy task whose loss collapses at initialisation.",
+  "model": {
+    "embedding_dim": 256,
+    "num_layers": 4,
+    "num_heads": 4,
+    "num_kv_heads": 2,
+    "max_sequence_length": 1024,
+    "tie_embeddings": true,
+    "scale_embeddings": true,
+    "vocab_size": 32768,
+    "parameters": 10750720
+  },
+  "data": {
+    "dataset_dir": "C:\\Users\\Antplay\\NYXO-CODE\\studio\\workspace\\datasets\\nyxo-code-multilang-corpus-v1",
+    "train_records": 638778,
+    "steps": 200,
+    "batches_used": 200,
+    "supervised_fraction": 0.0
+  },
+  "uniform_baseline_loss": 10.397208,
+  "conventions": [
+    {
+      "convention": "legacy_copy",
+      "initial_loss": 5.36619949,
+      "final_loss": 0.50362086,
+      "min_loss": 0.50362086,
+      "curve": [
+        {
+          "step": 1,
+          "loss": 5.36619949
+        },
+        {
+          "step": 20,
+          "loss": 4.42096233
+        },
+        {
+          "step": 40,
+          "loss": 3.16561389
+        },
+        {
+          "step": 60,
+          "loss": 2.35429168
+        },
+        {
+          "step": 80,
+          "loss": 1.52580643
+        },
+        {
+          "step": 100,
+          "loss": 1.18430173
+        },
+        {
+          "step": 120,
+          "loss": 0.98053247
+        },
+        {
+          "step": 140,
+          "loss": 0.8261227
+        },
+        {
+          "step": 160,
+          "loss": 0.58547431
+        },
+        {
+          "step": 180,
+          "loss": 0.55611557
+        },
+        {
+          "step": 200,
+          "loss": 0.50362086
+        }
+      ]
+    },
+    {
+      "convention": "next_token",
+      "initial_loss": 10.43776131,
+      "final_loss": 5.96305227,
+      "min_loss": 5.96305227,
+      "curve": [
+        {
+          "step": 1,
+          "loss": 10.43776131
+        },
+        {
+          "step": 20,
+          "loss": 8.79048347
+        },
+        {
+          "step": 40,
+          "loss": 7.51128292
+        },
+        {
+          "step": 60,
+          "loss": 7.43369865
+        },
+        {
+          "step": 80,
+          "loss": 7.03869677
+        },
+        {
+          "step": 100,
+          "loss": 6.91208887
+        },
+        {
+          "step": 120,
+          "loss": 6.83796644
+        },
+        {
+          "step": 140,
+          "loss": 6.49252605
+        },
+        {
+          "step": 160,
+          "loss": 6.10013437
+        },
+        {
+          "step": 180,
+          "loss": 6.17210293
+        },
+        {
+          "step": 200,
+          "loss": 5.96305227
+        }
+      ]
+    }
+  ],
+  "conclusion": {
+    "legacy_copy_initial_loss": 5.36619949,
+    "legacy_copy_final_loss": 0.50362086,
+    "next_token_initial_loss": 10.43776131,
+    "next_token_final_loss": 5.96305227,
+    "copy_initial_loss_relative_to_uniform": 0.516119,
+    "next_token_initial_loss_relative_to_uniform": 1.0039,
+    "copy_loss_is_degenerate": true,
+    "next_token_loss_is_language_modelling": true,
+    "note": "A copy loss that starts far below ln(vocab_size) means the model was partly echoing its input before training began. A next-token loss that starts at ln(vocab_size) and decreases slowly is the expected language-modelling behaviour."
+  }
+}

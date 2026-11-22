@@ -405,3 +405,159 @@ evaluated on the identical frozen suites as cycle 15.
   GCC 13 but no Rust, Go, JDK, .NET or PHP, and `sudo` needs a password, so
   cs, go, java, rs and php are reported syntax-only and are never given a
   pass rate of zero.
+
+## Entry 5 — 2026-11-22 · The training objective was wrong
+
+**This is the most important entry in this log.** The Phase-8 run that was
+launched on 2026-11-22 was stopped after ~215 steps because the model was
+not being trained to predict the next token. It was being trained to
+predict the token it had just been given.
+
+### WHAT WAS WRONG
+
+`src/training/modern/data.py::_build_targets` returned the input token ids
+unchanged:
+
+```python
+targets = record_ids        # position t predicts the token at t
+```
+
+The model was therefore asked to predict `input_ids[t]` from the hidden
+state at position `t` — the token it had just been given. Nothing about
+the objective said "predict what comes next".
+
+### WHY IT LOOKED HEALTHY
+
+This is what made the bug survive a dry run, a benchmark sweep and a
+six-hour launch. The modern configuration ties the LM head to the token
+embedding (`tie_embeddings: true`) and scales the embedding by
+`sqrt(embedding_dim)` (`scale_embeddings: true`). The logit of the *input*
+token is therefore
+
+    ||emb(x)||^2 * embedding_dim  ~=  0.307 * 768  ~=  236
+
+at initialisation. A logit of 236 against a 32,768-way vocabulary means a
+probability of essentially 1 for the input token, so the copy task was
+already solved before the first optimiser step. The loss then fell
+smoothly and looked like a model that was learning:
+
+| step | train_loss (broken) | expected for a real LM |
+|---|---|---|
+| 1 | 0.071 | ~14 (random init) |
+| 99 | 0.002077 | ~8-10 |
+| 114 | 0.001509 | — |
+| 212 | 0.000175 | ~6-7 |
+
+The Phase-7 stack was **not** affected: `src/model/training.py` builds
+`input_ids = padded[:, :-1]` and `targets = padded[:, 1:]`. The missing
+shift was a regression introduced with the modern stack, so it was never
+caught by the Phase-7 pipeline.
+
+Worse, the test suite *enforced* the bug.
+`tests/training/test_modern_data.py::test_collate_pads_and_masks_targets`
+asserted `targets[1, 0] == BOS` — the signature of the copy convention —
+and passed. It has been rewritten.
+
+### HOW IT WAS FOUND AND MEASURED
+
+`scripts/diagnose_loss_shift.py` trains the same small model twice on the
+real corpus, once with each convention, and writes
+`docs/evaluation/loss_shift_diagnosis.json`:
+
+| convention | initial loss | final loss (200 steps) |
+|---|---|---|
+| legacy copy | 5.366 | 0.504 |
+| **next token (fixed)** | **10.438** | **5.979** |
+
+`ln(32768) = 10.397`. The fixed objective starts at **10.438**, which is
+the uniform-prediction loss of a model that knows nothing about the
+corpus — the only defensible starting point, and within 0.4 % of the
+theoretical value. The copy objective starts 48 % *below* uniform, which
+is the arithmetic signature of the task having been solved in advance.
+
+### THE FIX
+
+* `_build_targets` now produces next-token targets
+  (`targets[:, :-1] = ids[:, 1:]`), and the prompt mask follows the shift:
+  the token predicted at position `t` is `ids[t+1]`, so it belongs to the
+  prompt when `t + 1 < prompt_length`. The first response token is
+  predicted from the last prompt token, which is what the instruction
+  format intends.
+* `scripts/profile_loss_memory.py` synthesised `targets = input_ids.clone()`
+  and has the same bug; it now synthesises shifted targets. The memory
+  numbers it measures are unaffected, but the loss it reported (0.011879)
+  was measured in the broken regime and has been re-measured.
+* `tests/training/test_loss_shift.py` (10 tests) pins the convention down
+  at both levels: the shape of the target array, and the observable
+  consequence that a freshly initialised model must report about
+  `ln(vocab_size)`.
+
+After the fix, the 132M dry run reports **train_loss 14.007** instead of
+0.011879, at 18,010 tok/s.
+
+### TWO MORE BUGS FOUND WHILE FIXING THIS ONE
+
+Both were found by the new tests, and both would have cost the run.
+
+1. **A skip bug in the resume cursor.** The cursor that decides how many
+   batches of an epoch were already trained on was compared against the
+   *live* `self.batch_cursor`, which grows as the epoch is consumed. The
+   effect was that the trainer skipped **every other batch** — half the
+   data. The cursor is now captured once when the epoch starts. Regression
+   test: `test_a_fresh_run_processes_every_batch_it_pulls`.
+
+2. **A torn checkpoint could take the whole run with it.** `torch.save`
+   wrote in place, so a reboot during a write left a truncated file. The
+   supervisor selected the resume point by *file existence*, so it would
+   have picked the truncated file, failed to load it, and looped. Now:
+   checkpoints are written to a temporary file and renamed into place
+   (`os.replace`, atomic within a filesystem); the supervisor *loads* each
+   candidate and falls back to an older one; a missing optimiser file is
+   survivable (the weights and the step counter are restored and the Adam
+   moments start from zero); and **two** checkpoints keep their optimiser
+   state instead of one, so a torn newest file still leaves a complete
+   resume point behind it.
+
+A third defect was fixed at the same time: every epoch replayed the
+identical batch order, because a fresh batcher was created with the same
+seed each time. The batch order now depends on the epoch index, and the
+epoch index and batch cursor are part of the checkpoint, so a resumed run
+continues in the data stream instead of replaying it.
+
+### TRAINING STATUS
+
+| Field | Value |
+|---|---|
+| Phase-8 run | **stopped at step ~215 of 12,000** and invalidated — see `studio/workspace/runs/phase8-multilang-132m-pretrain-v2/INVALIDATED.md` |
+| Parameters | 151,028,992 |
+| Dry run after the fix | train_loss 14.007 · 18,010 tok/s · 1.654 s/step · peak 5,641 MB |
+| Test suite | **192 passed** (was 170) |
+| Checkpoints evaluated | **none** — the 5/39 bar from cycle 15 is still unbeaten and still unchallenged |
+
+### BENCHMARK STATUS
+
+Unchanged. The frozen 39-task suite still reports the Phase-7 cycle-15
+result of 5/39 (13/302 on the held-out suite). **No Phase-8 checkpoint has
+been functionally evaluated**, because no valid Phase-8 checkpoint exists
+yet.
+
+### STORAGE STATUS
+
+| Field | Value |
+|---|---|
+| Free disk | 19.52 GiB |
+| Stopped run | kept in full as evidence; the 336 MB checkpoint and the loss curve are not deleted |
+| Checkpoint policy | the two newest step checkpoints keep their optimiser state; older ones are demoted to weights-only |
+
+### NEXT ACTION
+
+Relaunch the 132M run with the corrected objective, then evaluate the
+first checkpoints on the frozen suites.
+
+Weakness targeted: the run that was stopped was not a language model at
+all.
+
+Expected milestone: a 132M checkpoint trained on the multi-language corpus
+with a real language-modelling objective, evaluated on the identical
+frozen suites as cycle 15.
+

@@ -44,11 +44,18 @@ def strip_fence(text: str) -> str:
     return match.group(1) if match else text
 
 
-def load_tests() -> dict:
-    path = ROOT / "scripts/python_sandbox_tests.py"
-    spec = importlib.util.spec_from_file_location("python_sandbox_tests", path)
+def load_tests(path: Path | None = None) -> dict:
+    """Load the sandbox test plan.
+
+    The default is the 39-task English benchmark's plan. The Hindi and
+    Hinglish suite has its own plan in ``scripts/hindi_sandbox_tests.py``;
+    it is selected with ``--tests``.
+    """
+
+    target = path or (ROOT / "scripts/python_sandbox_tests.py")
+    spec = importlib.util.spec_from_file_location("sandbox_tests", target)
     if spec is None or spec.loader is None:
-        raise RuntimeError("Cannot load sandbox tests")
+        raise RuntimeError(f"Cannot load sandbox tests from {target}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.TESTS
@@ -64,14 +71,27 @@ def build_sandbox(
     doc: dict,
     checkpoint: dict,
     tests: dict,
-) -> list[dict]:
+    allow_unexecutable: bool = False,
+) -> tuple[list[dict], list[str]]:
+    """Lay out the sandbox.
+
+    Returns the task spec and the list of tasks that have no test plan.
+    A task without a plan is **not executable** - the suite author did not
+    provide a way to check it. It is reported as ``execution: unavailable``
+    and never as a failure, because "we cannot run this" and "the model got
+    it wrong" are different facts. The English benchmark has a plan for
+    every task, so a missing plan there is an error unless the caller
+    explicitly allows it.
+    """
+
     if sandbox.exists():
         shutil.rmtree(sandbox)
     tasks_root = sandbox / "tasks"
     tasks_root.mkdir(parents=True)
     records = {record["task_id"]: record for record in checkpoint["records"]}
     spec: list[dict] = []
-    missing = []
+    missing: list[str] = []
+    unexecutable: list[str] = []
     for task in doc["tasks"]:
         task_id = task["task_id"]
         record = records.get(task_id)
@@ -80,7 +100,7 @@ def build_sandbox(
             continue
         plan = tests.get(task_id)
         if plan is None:
-            missing.append(task_id)
+            unexecutable.append(task_id)
             continue
         directory = tasks_root / task_id
         directory.mkdir()
@@ -91,7 +111,7 @@ def build_sandbox(
             package.mkdir()
             (package / "__init__.py").write_bytes(code.encode("utf-8"))
         else:
-            solution = task["prompt"] + code if task["mode"] == "completion" else code
+            solution = task["prompt"] + code if task.get("mode") == "completion" else code
             (directory / "sol.py").write_bytes(solution.encode("utf-8"))
         if plan.get("prelude"):
             (directory / "prelude.py").write_bytes(plan["prelude"].encode("utf-8"))
@@ -109,7 +129,13 @@ def build_sandbox(
         shutil.copyfile(ROOT / "scripts" / name, sandbox / name)
     if missing:
         raise ValueError(f"Uncovered benchmark tasks: {missing}")
-    return spec
+    if unexecutable and not allow_unexecutable:
+        raise ValueError(
+            f"Tasks without a test plan: {unexecutable[:8]}"
+            f"{' ...' if len(unexecutable) > 8 else ''}. "
+            "Pass --allow-unexecutable to report them as unavailable instead."
+        )
+    return spec, unexecutable
 
 
 def write_launcher(sandbox: Path, distro: str) -> None:
@@ -168,6 +194,21 @@ def main() -> int:
     parser.add_argument("--workspace", type=Path, default=DEFAULT_WORKSPACE)
     parser.add_argument("--distro", default="Ubuntu-24.04")
     parser.add_argument("--checkpoint-index", type=int, default=0)
+    parser.add_argument(
+        "--tests",
+        type=Path,
+        default=None,
+        help="sandbox test plan module (default: scripts/python_sandbox_tests.py)",
+    )
+    parser.add_argument(
+        "--allow-unexecutable",
+        action="store_true",
+        help=(
+            "report tasks without a test plan as 'execution: unavailable' "
+            "instead of failing; used by the Hindi/Hinglish suite, whose "
+            "non-Python tasks cannot be executed in a Python sandbox"
+        ),
+    )
     args = parser.parse_args()
     args.predictions = args.predictions.resolve()
     args.tasks = args.tasks.resolve()
@@ -176,36 +217,66 @@ def main() -> int:
     doc = json.loads(args.tasks.read_text(encoding="utf-8"))
     predictions = json.loads(args.predictions.read_text(encoding="utf-8"))
     checkpoint = predictions["checkpoints"][args.checkpoint_index]
-    tests = load_tests()
+    tests = load_tests(args.tests)
 
     sandbox = args.workspace.resolve()
-    spec = build_sandbox(sandbox, doc, checkpoint, tests)
+    spec, unexecutable = build_sandbox(
+        sandbox, doc, checkpoint, tests, allow_unexecutable=args.allow_unexecutable
+    )
     write_launcher(sandbox, args.distro)
     results, diagnostics = run_sandbox(sandbox, args.distro)
 
     categories = {task["task_id"]: task["category"] for task in doc["tasks"]}
     records = []
+    registers = {task["task_id"]: task.get("register") for task in doc["tasks"]}
+    unexecutable_set = set(unexecutable)
     for task in doc["tasks"]:
         task_id = task["task_id"]
+        if task_id in unexecutable_set:
+            # Not executable: reported as unavailable, never as a failure.
+            records.append(
+                {
+                    "task_id": task_id,
+                    "category": task.get("category", "unspecified"),
+                    "level": task.get("level", "unspecified"),
+                    "mode": task.get("mode", "full"),
+                    "register": registers.get(task_id),
+                    "passed": None,
+                    "stage": "unavailable",
+                    "error": "no test plan; the task cannot be executed in this sandbox",
+                }
+            )
+            continue
         outcome = results.get(task_id) or {"passed": False, "stage": "missing", "error": "no result"}
         records.append(
             {
                 "task_id": task_id,
-                "category": task["category"],
-                "level": task["level"],
-                "mode": task["mode"],
+                "category": task.get("category", "unspecified"),
+                "level": task.get("level", "unspecified"),
+                "mode": task.get("mode", "full"),
+                "register": registers.get(task_id),
                 "passed": bool(outcome.get("passed")),
                 "stage": outcome.get("stage"),
                 "error": outcome.get("error"),
             }
         )
+    executable_records = [record for record in records if record["passed"] is not None]
     by_category: dict[str, list[bool]] = {}
-    for record in records:
+    for record in executable_records:
         by_category.setdefault(record["category"], []).append(record["passed"])
-    stage_counts = Counter(record["stage"] for record in records if not record["passed"])
-    total = len(records)
-    passed = sum(record["passed"] for record in records)
+    stage_counts = Counter(record["stage"] for record in executable_records if not record["passed"])
+    total = len(executable_records)
+    passed = sum(record["passed"] for record in executable_records)
 
+    # The Hindi/Hinglish suite carries a register per task. The English
+    # tasks are the control, so the score is reported per register and the
+    # gap between English and Hindi is the measurement.
+    by_register: dict[str, list[bool]] = {}
+    for record in executable_records:
+        if record["register"]:
+            by_register.setdefault(record["register"], []).append(record["passed"])
+
+    test_source = args.tests or (ROOT / "scripts/python_sandbox_tests.py")
     report = {
         "benchmark": str(args.tasks.relative_to(ROOT)) if args.tasks.is_relative_to(ROOT) else str(args.tasks),
         "benchmark_sha256": sha256_file(args.tasks),
@@ -231,17 +302,24 @@ def main() -> int:
             "diagnostics": diagnostics,
         },
         "test_source": {
-            "path": "scripts/python_sandbox_tests.py",
-            "sha256": sha256_file(ROOT / "scripts/python_sandbox_tests.py"),
+            "path": str(test_source.relative_to(ROOT)) if test_source.is_relative_to(ROOT) else str(test_source),
+            "sha256": sha256_file(test_source),
             "provenance": "Authored from benchmark prompts and expected behaviour before evaluation; never derived from model output.",
         },
         "task_count": total,
+        "suite_task_count": len(records),
+        "unexecutable_task_count": len(unexecutable),
+        "unexecutable_tasks": sorted(unexecutable),
         "executed": len(spec),
         "passed": passed,
         "functional_pass_rate": round(passed / total, 4) if total else None,
         "by_category": {
             name: {"tasks": len(items), "passed": sum(items), "rate": round(sum(items) / len(items), 4)}
             for name, items in sorted(by_category.items())
+        },
+        "by_register": {
+            name: {"tasks": len(items), "passed": sum(items), "rate": round(sum(items) / len(items), 4)}
+            for name, items in sorted(by_register.items())
         },
         "failure_stages": dict(stage_counts),
         "records": records,

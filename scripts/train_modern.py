@@ -25,6 +25,7 @@ Examples::
 from __future__ import annotations
 
 import argparse
+import atexit
 import json
 import sys
 import time
@@ -45,6 +46,7 @@ from src.model.modern import (  # noqa: E402
 )
 from src.tokenizer import NyxoTokenizer  # noqa: E402
 from src.training.modern.data import TokenBudgetBatcher, build_record_stores  # noqa: E402
+from src.training.modern.lock import RunLock  # noqa: E402
 from src.training.modern.trainer import ModernTrainer, TrainingConfig  # noqa: E402
 
 
@@ -126,6 +128,21 @@ def main() -> int:
     run_dir = args.output_root / args.run_id
     run_dir.mkdir(parents=True, exist_ok=True)
 
+    # One trainer per run directory. The supervisor's lock protects the
+    # supervisor, but a trainer can also be started directly, and two
+    # trainers writing the same run directory corrupt it: duplicate steps
+    # in the log, two writers fighting over the checkpoints, and twice the
+    # memory on the card.
+    run_lock = RunLock(run_dir / "trainer.lock")
+    if not run_lock.acquire():
+        print(
+            f"another trainer is already writing to {run_dir} (pid {run_lock.owner()})",
+            flush=True,
+        )
+        return 1
+    # Release the lock on every exit path, including an exception.
+    atexit.register(run_lock.release)
+
     training_config = TrainingConfig(
         run_id=args.run_id,
         output_dir=str(run_dir),
@@ -171,7 +188,7 @@ def main() -> int:
         json.dumps(run_metadata, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8"
     )
 
-    def batches(store, max_tokens: int, max_records: int, bucket_tokens: int):
+    def batches(store, max_tokens: int, max_records: int, bucket_tokens: int, epoch: int = 0):
         # The packed corpus is handed to the batcher directly: materialising
         # 500k+ records as Python lists would cost several gigabytes of RAM.
         batcher = TokenBudgetBatcher(
@@ -181,7 +198,7 @@ def main() -> int:
             bucket_tokens=bucket_tokens,
             seed=args.seed,
         )
-        for batch in batcher.epoch_batches():
+        for batch in batcher.epoch_batches(epoch):
             # The trainer's unit of work is a *list* of micro-batches, so
             # that gradient accumulation can split one optimiser step over
             # several forward passes. One collated batch is one micro-batch.
@@ -227,13 +244,15 @@ def main() -> int:
     summary = trainer.train(
         # Factories, not generators: a generator is exhausted after one
         # pass, so a multi-epoch run would spin on empty epochs and every
-        # validation after the first would measure nothing.
-        lambda: batches(
-            train_store, args.max_tokens_per_batch, args.max_records_per_batch, args.bucket_tokens
+        # validation after the first would measure nothing. The epoch index
+        # is passed in so that each epoch sees a different data order and a
+        # resumed run continues where it stopped.
+        lambda epoch: batches(
+            train_store, args.max_tokens_per_batch, args.max_records_per_batch, args.bucket_tokens, epoch
         ),
         (
-            lambda: batches(
-                validation_store, args.max_tokens_per_batch, args.max_records_per_batch, args.bucket_tokens
+            lambda epoch: batches(
+                validation_store, args.max_tokens_per_batch, args.max_records_per_batch, args.bucket_tokens, epoch
             )
             if validation_store
             else None

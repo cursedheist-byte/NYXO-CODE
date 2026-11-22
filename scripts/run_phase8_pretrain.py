@@ -41,29 +41,69 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.training.modern.lock import RunLock  # noqa: E402
+
 TRAINER = ROOT / "scripts/train_modern.py"
 
 
-def newest_resumable_checkpoint(run_dir: Path) -> Path | None:
-    """The newest step checkpoint that still has its optimiser state.
+def step_checkpoints(run_dir: Path) -> list[tuple[int, Path]]:
+    """Every step checkpoint on disk, newest first."""
 
-    Only the newest step keeps the optimiser file (the older ones are
-    demoted to weights-only to save disk), so this is the resume point.
-    """
-
-    best: Path | None = None
-    best_step = -1
+    found: list[tuple[int, Path]] = []
     for path in run_dir.glob("checkpoint_step_*.pt"):
         if path.stem.endswith("_optimizer"):
             continue
-        if not path.with_name(path.stem + "_optimizer.pt").exists():
-            continue
         digits = "".join(character for character in path.stem if character.isdigit())
-        step = int(digits) if digits else 0
-        if step > best_step:
-            best_step = step
-            best = path
-    return best
+        found.append((int(digits) if digits else 0, path))
+    found.sort(key=lambda item: item[0], reverse=True)
+    return found
+
+
+def is_loadable(path: Path, require_optimizer: bool) -> bool:
+    """Check that a checkpoint can actually be opened.
+
+    Existence is not enough: a machine that reboots during a checkpoint
+    write can leave a truncated file, and a resume point that cannot be
+    loaded turns a recoverable crash into the loss of the run. Checkpoints
+    are now written atomically, so a torn file should be impossible going
+    forward, but files written by older code can still be damaged.
+    """
+
+    try:
+        import torch
+
+        payload = torch.load(path, map_location="cpu", weights_only=False)
+        if "weights" not in payload or "metadata" not in payload:
+            return False
+        if require_optimizer:
+            optimizer_path = path.with_name(path.stem + "_optimizer.pt")
+            if not optimizer_path.exists():
+                return False
+            torch.load(optimizer_path, map_location="cpu", weights_only=False)
+        return True
+    except Exception:
+        return False
+
+
+def newest_resumable_checkpoint(run_dir: Path) -> Path | None:
+    """The newest checkpoint that can be resumed from.
+
+    A checkpoint with its optimiser state is preferred: it restores the
+    Adam moments as well as the weights. If no such checkpoint can be
+    loaded, the newest *loadable* weights-only checkpoint is used instead -
+    the trainer accepts a missing optimiser file and starts the Adam
+    moments from zero, which is a far better outcome than restarting the
+    run from scratch.
+    """
+
+    candidates = step_checkpoints(run_dir)
+    for _step, path in candidates:
+        if is_loadable(path, require_optimizer=True):
+            return path
+    for _step, path in candidates:
+        if is_loadable(path, require_optimizer=False):
+            return path
+    return None
 
 
 def free_bytes(path: Path) -> int:
@@ -91,16 +131,18 @@ def main() -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
 
     lock_path = args.log_dir / f"{args.run_id}.lock"
-    if lock_path.exists():
-        try:
-            pid = int(lock_path.read_text(encoding="utf-8").strip())
-            os.kill(pid, 0)
-        except (ValueError, OSError):
-            lock_path.unlink(missing_ok=True)
-        else:
-            print(f"another supervisor is already running (pid {pid})", flush=True)
-            return 1
-    lock_path.write_text(str(os.getpid()), encoding="utf-8")
+    # The lock is checked with a liveness probe that does not disturb the
+    # process it inspects. ``os.kill(pid, 0)`` - the usual Unix idiom -
+    # terminates the process on Windows, which killed the running
+    # supervisor the first time the auto-resume launcher fired, leaving its
+    # trainer orphaned next to a second one.
+    lock = RunLock(lock_path)
+    if not lock.acquire():
+        print(
+            f"another supervisor is already running (pid {lock.owner()})",
+            flush=True,
+        )
+        return 1
 
     event_log = args.log_dir / f"{args.run_id}.jsonl"
 
@@ -160,7 +202,7 @@ def main() -> int:
             time.sleep(args.restart_delay)
         return 1
     finally:
-        lock_path.unlink(missing_ok=True)
+        lock.release()
 
 
 if __name__ == "__main__":
