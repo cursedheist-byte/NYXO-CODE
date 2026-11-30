@@ -203,3 +203,97 @@ new one is used only by later runs.
 This is recorded as a measured, quantified limitation rather than a
 speculation: it is the reason the Hindi slice is worth 159 records today
 and worth thousands once the vocabulary covers the script.
+
+---
+
+## 6. The v3 tokenizer (`phase9-32k-v3`) - the limitation is now closed
+
+### WHY A THIRD VERSION
+
+§5 measured the cost of the missing Devanagari coverage: **7.1 times** more
+tokens for a Hindi instruction than for the same sentence in English. That
+was not a reason to avoid Hindi data; it was the reason the vocabulary had
+to be refitted **first**. The acquired Hindi corpus
+(`docs/DATASET_STRATEGY.md` §8, Apache-2.0, 66,486 records, 31,077,414
+Devanagari characters) made the refit possible.
+
+### WHAT WAS BUILT
+
+| | v2 (`phase8-32k-v1`) | v3 (`phase9-32k-v3`) |
+|---|---|---|
+| Vocabulary size | 32,768 | 32,768 |
+| Special-token ids | 0-10 | 0-10 (unchanged) |
+| Tokenizer corpus | 98,614 samples | **154,589 samples** |
+| Devanagari samples in it | **2** | **40,000** |
+| Characters | ~119 M | 175,194,810 |
+
+The Latin and code side of the corpus is deliberately the same shape as
+v2's - 12,000 samples per mission language - so the comparison isolates
+the Devanagari slice.
+
+### THE MEASURED EFFECT
+
+`scripts/compare_tokenizer_versions.py`, measured on the project's own
+corpora (400 Hindi records, 82 authored Hinglish tasks, 200 records for
+each of the fifteen mission languages). Artefact:
+`docs/evaluation/tokenizer_v1_vs_v3.json`.
+
+| Group | v2 chars/token | v3 chars/token | ratio |
+|---|---|---|---|
+| **Hindi (Devanagari)** | **0.6778** | **1.6162** | **2.38 x better** |
+| **Hinglish** | **2.1912** | **3.0024** | **1.37 x better** |
+| Python | 4.0653 | 4.0594 | 0.999 |
+| JavaScript | 3.8406 | 3.8380 | 0.999 |
+| TypeScript | 3.8970 | 3.8975 | 1.000 |
+| C | 3.5712 | 3.5537 | 0.995 |
+| C++ | 3.9379 | 3.9244 | 0.997 |
+| Java | 4.3357 | 4.3262 | 0.998 |
+| C# | 4.4471 | 4.4326 | 0.997 |
+| Rust | 3.8928 | 3.8962 | 1.001 |
+| Go | 3.3326 | 3.2878 | 0.987 |
+| HTML | 3.6573 | 3.6434 | 0.996 |
+| CSS | 3.2812 | 3.2758 | 0.998 |
+| SQL | 3.9836 | 3.9651 | 0.995 |
+| PHP | 4.0986 | 4.0872 | 0.997 |
+| Bash | 4.0308 | 4.0180 | 0.997 |
+| PowerShell | 4.1614 | 4.1450 | 0.996 |
+
+**The Devanagari penalty falls from 6.00 x to 2.51 x** - how many times
+more expensive a Hindi instruction is than the same text in English, in
+tokens. Every one of the fifteen code languages is unchanged to within
+1.4 %, so the Hindi coverage was not bought with the mission's code
+languages.
+
+Round-trip fidelity is identical between the two versions: 0 failures on
+every group except 3 HTML and 1 CSS records, and those fail identically
+under v2, so they are a property of the sampled text and not a
+regression.
+
+### THE MIGRATION CONTRACT
+
+Unchanged from §3 and tested in
+`tests/tokenizer/test_tokenizer_v3_migration.py`:
+
+* the special-token ids stay at **0-10**, so the namespace does not
+  shift;
+* the v2 artifact still loads and every existing checkpoint remains
+  readable under it;
+* the v3 artifact loads, round-trips Hindi, Hinglish and code;
+* the v3 is measurably better on Devanagari and **not worse on code**;
+* the two versions are independent - a token id means the same thing
+  only inside its own vocabulary.
+
+**What the v3 does not do:** it does not make the existing checkpoints
+loadable under the new vocabulary. A different vocabulary means a
+different embedding table, so a run trained on v2 is a run on v2. The
+v3 is used by later runs, and the v2 checkpoints stay exactly where they
+are.
+
+### WHAT IT UNBLOCKS
+
+The tokenizer was the documented blocker on the mission's Hindi and
+Hinglish requirement: at 6 x the token cost, a Hindi instruction set
+costs proportionally more to train on than its character count suggests,
+and the model has to spend its context budget on bytes instead of meaning.
+At 2.51 x that cost is real but not prohibitive, so the acquired Hindi
+corpus is now worth its compute.

@@ -1,0 +1,40 @@
+{
+  "algorithm": "byte_level_bpe",
+  "artifact_schema_version": 1,
+  "determinism": {
+    "input_order_preserved": true,
+    "normalization": "identity",
+    "seed": null
+  },
+  "project": "NYXO-CODE",
+  "special_token_ids": {
+    "</code>": 9,
+    "<assistant>": 6,
+    "<bos>": 2,
+    "<code>": 8,
+    "<eos>": 3,
+    "<image>": 10,
+    "<pad>": 0,
+    "<system>": 4,
+    "<tool>": 7,
+    "<unk>": 1,
+    "<user>": 5
+  },
+  "tokenizer_version": "phase9-32k-v3",
+  "tokenizers_version": "0.23.3",
+  "tool": "scripts/train_tokenizer.py",
+  "training_input": {
+    "format": "jsonl",
+    "license_status": "original project-authored fixture or owner-approved local input; review required for external data",
+    "paths": [
+      "studio/workspace/multilang_stage/tokenizer_corpus_v3.jsonl"
+    ],
+    "sample_count": 154589,
+    "sha256": {
+      "studio/workspace/multilang_stage/tokenizer_corpus_v3.jsonl": "52c12fcb2b0a1900b27ae5c42861e7285430987827707a880c95833406a5bf85"
+    },
+    "source_kind": "local file",
+    "text_field": "text"
+  },
+  "vocab_size": 32768
+}

@@ -1,0 +1,309 @@
+{
+  "created_at": "2026-11-30T18:20:25+00:00",
+  "old": {
+    "path": "C:\\Users\\Antplay\\NYXO-CODE\\configs\\tokenizer\\phase8_byte_level_bpe_32k_v1",
+    "vocab_size": 32768,
+    "version": "phase8-32k-v1"
+  },
+  "new": {
+    "path": "C:\\Users\\Antplay\\NYXO-CODE\\configs\\tokenizer\\phase9_byte_level_bpe_32k_v3",
+    "vocab_size": 32768,
+    "version": "phase9-32k-v3"
+  },
+  "groups": {
+    "hindi": {
+      "old": {
+        "samples": 400,
+        "characters": 269716,
+        "tokens": 397930,
+        "chars_per_token": 0.6778,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 400,
+        "characters": 269716,
+        "tokens": 166882,
+        "chars_per_token": 1.6162,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 2.3845
+    },
+    "hinglish": {
+      "old": {
+        "samples": 82,
+        "characters": 30429,
+        "tokens": 13887,
+        "chars_per_token": 2.1912,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 82,
+        "characters": 30429,
+        "tokens": 10135,
+        "chars_per_token": 3.0024,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 1.3702
+    },
+    "python": {
+      "old": {
+        "samples": 200,
+        "characters": 251246,
+        "tokens": 61803,
+        "chars_per_token": 4.0653,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 200,
+        "characters": 251246,
+        "tokens": 61893,
+        "chars_per_token": 4.0594,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 0.9985
+    },
+    "javascript": {
+      "old": {
+        "samples": 200,
+        "characters": 144694,
+        "tokens": 37675,
+        "chars_per_token": 3.8406,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 200,
+        "characters": 144694,
+        "tokens": 37700,
+        "chars_per_token": 3.838,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 0.9993
+    },
+    "typescript": {
+      "old": {
+        "samples": 200,
+        "characters": 218477,
+        "tokens": 56063,
+        "chars_per_token": 3.897,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 200,
+        "characters": 218477,
+        "tokens": 56055,
+        "chars_per_token": 3.8975,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 1.0001
+    },
+    "c": {
+      "old": {
+        "samples": 200,
+        "characters": 163356,
+        "tokens": 45743,
+        "chars_per_token": 3.5712,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 200,
+        "characters": 163356,
+        "tokens": 45968,
+        "chars_per_token": 3.5537,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 0.9951
+    },
+    "cpp": {
+      "old": {
+        "samples": 200,
+        "characters": 405947,
+        "tokens": 103088,
+        "chars_per_token": 3.9379,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 200,
+        "characters": 405947,
+        "tokens": 103442,
+        "chars_per_token": 3.9244,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 0.9966
+    },
+    "java": {
+      "old": {
+        "samples": 200,
+        "characters": 384938,
+        "tokens": 88784,
+        "chars_per_token": 4.3357,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 200,
+        "characters": 384938,
+        "tokens": 88978,
+        "chars_per_token": 4.3262,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 0.9978
+    },
+    "csharp": {
+      "old": {
+        "samples": 200,
+        "characters": 431133,
+        "tokens": 96948,
+        "chars_per_token": 4.4471,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 200,
+        "characters": 431133,
+        "tokens": 97265,
+        "chars_per_token": 4.4326,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 0.9967
+    },
+    "rust": {
+      "old": {
+        "samples": 200,
+        "characters": 146482,
+        "tokens": 37629,
+        "chars_per_token": 3.8928,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 200,
+        "characters": 146482,
+        "tokens": 37596,
+        "chars_per_token": 3.8962,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 1.0009
+    },
+    "go": {
+      "old": {
+        "samples": 200,
+        "characters": 133166,
+        "tokens": 39959,
+        "chars_per_token": 3.3326,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 200,
+        "characters": 133166,
+        "tokens": 40503,
+        "chars_per_token": 3.2878,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 0.9866
+    },
+    "html": {
+      "old": {
+        "samples": 200,
+        "characters": 504920,
+        "tokens": 138060,
+        "chars_per_token": 3.6573,
+        "round_trip_failures": 3
+      },
+      "new": {
+        "samples": 200,
+        "characters": 504920,
+        "tokens": 138584,
+        "chars_per_token": 3.6434,
+        "round_trip_failures": 3
+      },
+      "chars_per_token_ratio_new_over_old": 0.9962
+    },
+    "css": {
+      "old": {
+        "samples": 200,
+        "characters": 562906,
+        "tokens": 171554,
+        "chars_per_token": 3.2812,
+        "round_trip_failures": 1
+      },
+      "new": {
+        "samples": 200,
+        "characters": 562906,
+        "tokens": 171840,
+        "chars_per_token": 3.2758,
+        "round_trip_failures": 1
+      },
+      "chars_per_token_ratio_new_over_old": 0.9984
+    },
+    "sql": {
+      "old": {
+        "samples": 200,
+        "characters": 215849,
+        "tokens": 54184,
+        "chars_per_token": 3.9836,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 200,
+        "characters": 215849,
+        "tokens": 54437,
+        "chars_per_token": 3.9651,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 0.9954
+    },
+    "php": {
+      "old": {
+        "samples": 200,
+        "characters": 357036,
+        "tokens": 87111,
+        "chars_per_token": 4.0986,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 200,
+        "characters": 357036,
+        "tokens": 87354,
+        "chars_per_token": 4.0872,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 0.9972
+    },
+    "bash": {
+      "old": {
+        "samples": 200,
+        "characters": 308180,
+        "tokens": 76457,
+        "chars_per_token": 4.0308,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 200,
+        "characters": 308180,
+        "tokens": 76700,
+        "chars_per_token": 4.018,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 0.9968
+    },
+    "powershell": {
+      "old": {
+        "samples": 156,
+        "characters": 228295,
+        "tokens": 54860,
+        "chars_per_token": 4.1614,
+        "round_trip_failures": 0
+      },
+      "new": {
+        "samples": 156,
+        "characters": 228295,
+        "tokens": 55077,
+        "chars_per_token": 4.145,
+        "round_trip_failures": 0
+      },
+      "chars_per_token_ratio_new_over_old": 0.9961
+    }
+  },
+  "summary": {
+    "devanagari_penalty_old": 6.0,
+    "devanagari_penalty_new": 2.51,
+    "note": "the penalty is how many times more expensive a Hindi instruction is than the same text in English, in tokens"
+  }
+}

@@ -89,6 +89,10 @@ PYTHON_V11 = WORKSPACE / "datasets/nyxo-code-python-corpus-v11"
 #: ``scripts/build_hindi_corpus.py``.
 HINDI_RECORDS = WORKSPACE / "datasets/nyxo-code-hindi-v1/hindi_instructions.jsonl"
 
+#: The acquired Hindi instruction corpus, converted into this builder's
+#: schema by ``scripts/prepare_hindi_corpus.py``.
+HINDI_EXTERNAL_RECORDS = WORKSPACE / "datasets/nyxo-code-hindi-v2/hindi_instructions.jsonl"
+
 HUMAN_EVAL = EXTERNAL / "human-eval/HumanEval.jsonl.gz"
 MBPP = EXTERNAL / "mbpp/mbpp.jsonl"
 HELDOUT = ROOT / "docs/evaluation/phase7_python_heldout_v1.jsonl"
@@ -818,6 +822,45 @@ def build_hindi_records() -> list[dict]:
     return records
 
 
+def build_hindi_external_records() -> list[dict]:
+    """Load the acquired Hindi instruction corpus.
+
+    The authored bank is 246 instructions - a seed, not a corpus. This pool
+    is the acquired one: ``sam2ai/hindi_alpaca_dolly_67k`` (Apache-2.0),
+    converted into this builder's schema by
+    ``scripts/prepare_hindi_corpus.py``.
+
+    It is what makes the mission's Hindi requirement real rather than
+    aspirational: without it the corpus holds one Devanagari record out of
+    663,949 and the model has never seen a Hindi instruction at scale.
+    """
+
+    if not HINDI_EXTERNAL_RECORDS.exists():
+        print(
+            f"  no acquired Hindi records at {HINDI_EXTERNAL_RECORDS} - "
+            "run scripts/prepare_hindi_corpus.py first",
+            flush=True,
+        )
+        return []
+
+    records: list[dict] = []
+    with HINDI_EXTERNAL_RECORDS.open("r", encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if not line:
+                continue
+            record = json.loads(line)
+            missing = [
+                field
+                for field in ("pool", "task_type", "category", "language", "prompt", "response", "origin", "provenance")
+                if not record.get(field)
+            ]
+            if missing:
+                raise ValueError(f"acquired Hindi record is missing {missing}")
+            records.append(record)
+    return records
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -866,13 +909,15 @@ def main() -> int:
         print("building instruction records ...", flush=True)
         instruction_records = build_instruction_records()
         hindi_records = build_hindi_records()
-        instruction_records = instruction_records + hindi_records
+        hindi_external_records = build_hindi_external_records()
+        instruction_records = instruction_records + hindi_records + hindi_external_records
         with instruction_path.open("w", encoding="utf-8") as handle:
             for record in instruction_records:
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")
         languages = Counter(r["language"] for r in instruction_records)
         print(f"  {len(instruction_records):,} instruction records")
         print(f"  of which {len(hindi_records):,} are the authored Hindi/Hinglish pool")
+        print(f"  of which {len(hindi_external_records):,} are the acquired Hindi pool")
         print(f"  languages: {dict(languages.most_common())}")
 
     if args.stage in {"units", "all"} and not args.skip_units:

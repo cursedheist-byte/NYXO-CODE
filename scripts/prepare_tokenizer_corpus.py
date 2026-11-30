@@ -75,6 +75,18 @@ def classify_script(text: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
+    parser.add_argument(
+        "--extra-corpus",
+        type=Path,
+        action="append",
+        default=[],
+        help=(
+            "another corpus to scan for the Devanagari slice; repeatable. The "
+            "multi-language corpus holds two Devanagari records, so the "
+            "vocabulary has no merges for the script unless a Hindi corpus "
+            "is added here."
+        ),
+    )
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--per-language", type=int, default=12000)
     parser.add_argument("--devanagari-samples", type=int, default=20000)
@@ -83,31 +95,35 @@ def main() -> int:
 
     if not args.corpus.exists():
         raise FileNotFoundError(f"corpus not found: {args.corpus}")
+    for extra in args.extra_corpus:
+        if not extra.exists():
+            raise FileNotFoundError(f"corpus not found: {extra}")
 
     rng = random.Random(args.seed)
     by_language: dict[str, list[str]] = defaultdict(list)
     devanagari: list[str] = []
     total = 0
 
-    with args.corpus.open("r", encoding="utf-8") as handle:
-        for line in handle:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                record = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            text = record.get("text") or ""
-            if len(text) < 40:
-                continue
-            total += 1
-            language = record.get("language") or "unknown"
-            script = classify_script(text)
-            if script == "devanagari":
-                devanagari.append(text)
-            elif language in PRIORITY:
-                by_language[language].append(text)
+    for corpus_path in [args.corpus, *args.extra_corpus]:
+        with corpus_path.open("r", encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                text = record.get("text") or ""
+                if len(text) < 40:
+                    continue
+                total += 1
+                language = record.get("language") or "unknown"
+                script = classify_script(text)
+                if script == "devanagari":
+                    devanagari.append(text)
+                elif language in PRIORITY:
+                    by_language[language].append(text)
 
     print(f"scanned {total:,} records")
     print(f"devanagari records: {len(devanagari):,}")

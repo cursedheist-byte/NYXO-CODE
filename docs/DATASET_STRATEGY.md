@@ -425,3 +425,91 @@ licence review - and the Devanagari tokenisation cost measured in
 `docs/TOKENIZER_V2_MIGRATION.md` §5.1 means the tokenizer should be
 re-fitted before a large Hindi set is worth the compute.
 
+---
+
+## 8. The acquired Hindi instruction corpus
+
+### WHAT WAS ACQUIRED
+
+| | |
+|---|---|
+| Dataset | `sam2ai/hindi_alpaca_dolly_67k` |
+| Licence | **Apache-2.0** (on the project's permissive allowlist) |
+| Gated | no |
+| Records | 67,017 (alpaca schema: `instruction` / `input` / `output`) |
+| Download | 80,612,350 bytes, one parquet file |
+| Records kept | **66,486** (523 are not predominantly Devanagari) |
+| Devanagari characters | **31,077,414** |
+
+The licence was checked **before** the download, against the allowlist the
+project uses for the cloned repositories (`0BSD`, `Apache-2.0`,
+`BSD-2/3-Clause`, `CC0-1.0`, `ISC`, `MIT`, `Unlicense`, `WTFPL`). Candidates
+with a permissive licence were preferred over larger ones without one:
+`ai4bharat/indic-instruct-data-v0.1` carries 221,000 Hindi instructions,
+but its upstream sources include non-commercial terms and its own card
+declares no licence, so it was **not** used.
+
+Every record carries the source, the licence and the register in its
+`provenance`, and the dataset manifest repeats them.
+
+### WHAT IT IS FOR
+
+Two things, both of which were empty before:
+
+1. **The tokenizer's Devanagari slice.** The `phase8-32k-v1` vocabulary was
+   fitted on a corpus whose Devanagari slice was **two records**, so it has
+   no Devanagari merges at all and a Hindi instruction costs 7.1 times the
+   context budget of the same sentence in English. 66,486 Hindi records
+   change that from a measurement into a fix.
+2. **The model's Hindi instruction-following.** The corpus held **one**
+   Devanagari record out of 663,949. The mission requires Hindi and
+   Hinglish instructions; the model had no data for them.
+
+### WHAT IT IS NOT
+
+It is a **general** instruction corpus, not a coding one. 647 of its 66,486
+answers look like code; the rest are general questions about cycling,
+shareholding, grammar and so on. It therefore teaches the model to *read*
+a Hindi instruction, which the authored bank does not do at scale, and it
+does not replace code-specific Hindi data - that is what the authored bank
+is for. The two are complementary: the authored bank teaches Hindi code,
+the acquired corpus teaches Hindi instruction comprehension.
+
+### HOW IT ENTERS THE CORPUS
+
+`scripts/prepare_hindi_corpus.py` converts the parquet into the corpus
+builder's own schema and writes
+`studio/workspace/datasets/nyxo-code-hindi-v2/hindi_instructions.jsonl`.
+The corpus builder reads it as the `instruction_hindi_external` pool, and
+the tokenizer corpus builder reads the same file as the Devanagari slice.
+
+```powershell
+# 0. download the parquet (once) and convert it
+.venv\Scripts\python.exe scripts\prepare_hindi_corpus.py
+
+# 1-3. rebuild the corpus under a new version
+.venv\Scripts\python.exe scripts\build_multilang_corpus.py --stage instruction
+.venv\Scripts\python.exe scripts\build_multilang_corpus.py --stage units
+.venv\Scripts\python.exe scripts\build_multilang_corpus.py --stage assemble `
+    --dataset-version nyxo-code-multilang-corpus-v3
+
+# 4. the tokenizer corpus now has a real Devanagari slice
+.venv\Scripts\python.exe scripts\prepare_tokenizer_corpus.py `
+    --extra-corpus studio/workspace/datasets/nyxo-code-hindi-v2/hindi_instructions.jsonl `
+    --output studio/workspace/multilang_stage/tokenizer_corpus_v3.jsonl `
+    --devanagari-samples 40000
+
+# 5. fit the v3 vocabulary
+.venv\Scripts\python.exe scripts\train_tokenizer.py `
+    --input studio/workspace/multilang_stage/tokenizer_corpus_v3.jsonl `
+    --input-format jsonl --text-field text `
+    --output-dir configs/tokenizer/phase9_byte_level_bpe_32k_v3 `
+    --vocab-size 32768 --version phase9-32k-v3
+```
+
+The corpus is rebuilt under a **new version** because the contents
+changed, and the vocabulary is a **new artefact directory with a new
+version**, because a different vocabulary means the existing checkpoints
+are no longer loadable. The special-token ids stay at 0-10, so the
+migration contract of `docs/TOKENIZER_V2_MIGRATION.md` §3 holds.
+
