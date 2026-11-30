@@ -113,56 +113,113 @@ the model was trained to echo its input. The measured evidence is in
 **Baseline to beat: cycle 15 — 5/39 frozen, 13/302 held-out strict,
 14/302 name-agnostic, syntax 37/39.**
 
-### 3.1 First measured row — step 250 of 12,000
+### 3.1 First measured rows — step 1,500 and step 2,000 of 12,000
 
-`phase8-multilang-132m-pretrain-v5`, checkpoint
-`checkpoint_step_0000250.pt`, same decoding protocol as every other row
-(greedy, BOS prepended, repetition penalty 1.1 over the full sequence,
-`max_new_tokens` 140).
+`phase8-multilang-132m-pretrain-v5`, checkpoints
+`checkpoint_step_0001500.pt` and `checkpoint_step_0002000.pt`, same decoding
+protocol as every other row (greedy, BOS prepended, repetition penalty 1.1
+over the full sequence, `max_new_tokens` 140).
 
-| Metric | Value |
+| Metric | Step 1,500 | Step 2,000 |
+|---|---|---|
+| Parameters | 151,028,992 | 151,028,992 |
+| Tokens seen | 43,495,128 (step 1,500) | 57,027,776 (step 2,000) |
+| Training loss at the checkpoint | 2.304 (from 14.901 at step 1) | 1.79 (from 14.901 at step 1) |
+| **Frozen 39, functional** | **0 / 39** | **0 / 39** |
+| Frozen 39, syntax valid | 24/39 (11 of them empty strings) | 27/39 |
+| Frozen 39, non-empty | 28/39 | **39/39** |
+| Frozen 39, repeated line rate > 10 % | 13/39 | 25/39 |
+| Mean generated tokens | 62.00 | 87.90 |
+| Failure stages (step 2,000) | — | test 24 · parse 9 · exec 5 · timeout 1 |
+
+**This is not competitive, and the row is recorded because it is the first
+*valid* Phase-8 functional result.** The Phase-7 cycle-15 model scores
+5/39 with 37/39 syntactically valid, so the Phase-8 model at step 2,000 is
+behind on every axis.
+
+### 3.2 Every earlier Phase-8 score was measured on a broken harness
+
+The numbers that preceded this section - **2/39 at step 250** and **0/39
+at step 1,500** - were measured on the wrong string, and the reasoning
+attached to them was wrong with them. Two separate defects sat between the
+checkpoint and the scoreboard. Neither touched a weight; both are fixed,
+and the invalid artefacts are kept under names that say which defect
+produced them.
+
+**Defect 1 — the scored string contained the prompt.** The Phase-7
+protocol scores the *continuation*; `generate_batch` returned the whole
+sequence. Every instruction-mode completion therefore began with the
+prompt template, so the scored program was
+
+```
+### Instruction:
+Write a Python function subtract(a, b) ...
+### Response:
+
+def subtract(a, b): ...
+```
+
+which is not Python. **35 of the 39 failures were parse failures of that
+shape** - the completions looked like nonsense because the thing being
+parsed was nonsense.
+
+**Defect 2 — the batch was right padded and the logits were read at the
+end.** `generate_batch` read `logits[:, -1, :]` from a right-padded
+tensor, so every prompt shorter than the longest one in its batch was
+continued from a context that ends in **padding** - a context the model
+has never seen, because padding is masked out of the loss. It answered
+with padding, which decodes to an empty string: 11 of the 39 completions
+were empty. The Phase-7 evaluation generated one prompt at a time and was
+never affected, so **the two models were not being compared on the same
+question**.
+
+Measured, not assumed - the same prompt alone and next to a longer one:
+
+```
+short alone      : [2, 11, 12, 13, 13, 13, 13, 13, 13, 13, 13, 13]
+short in a batch : [2, 11, 12, 13,  0,  0,  0,  0,  0,  0,  0,  0]
+padding token in the batched continuation? True
+```
+
+**What the model actually does** (step 2,000, after both fixes). The first
+token after a prompt is right - `P(def) = 0.95` for an instruction prompt,
+`P(EOS) = 2.6e-06` - and the failures are specific:
+
+* **repetition degeneration** (`line = line[6:]` repeated until the budget
+  runs out) - the single most common failure, 25 of 39 tasks repeat a line
+  more than 10 % of the time;
+* **the wrong function** (`def is_prime` and `def print_primes` for a
+  fizzbuzz task, `def factorial` for a factorial task): the instruction was
+  not followed at all;
+* **the wrong identifier** (`NameError: name 'subtract' is not defined`):
+  the body was right and the name was not - 6 of the 39 tasks.
+
+Both of the first two are what an undertrained model does, and both improve
+with training: step 2,000 is 17 % of the run and the training loss is still
+falling.
+
+**A corpus hypothesis that was measured and dismissed.** The corpus states
+the identifier its own solution defines in only half of the Python
+instruction records, which looks like the reason the model invents names.
+The same statistic on the Phase-7 corpus - the one that produced the 5/39
+model - is **lower**:
+
+| Corpus | Prompt states the identifier |
 |---|---|
-| Parameters | 151,028,992 |
-| Tokens seen | 7,639,172 (step 250 of 12,000) |
-| Training loss at the checkpoint | 4.788 (from 14.84 at step 1) |
-| **Frozen 39, functional** | **2 / 39** (0.0513) |
-| Frozen 39, syntax (local metric) | 4 / 39 (0.1026) |
-| Frozen 39, non-empty | 39 / 39 |
-| Frozen 39, repeated line rate > 10 % | 8 / 39 |
-| Mean generated tokens | 147.18 |
-| Failure stages | parse 35 · test 2 |
+| `nyxo-code-python-corpus-v11` (Phase-7, 5/39) | **41.5 %** |
+| `nyxo-code-python-corpus-v12` (Phase-7) | 41.5 % |
+| `nyxo-code-multilang-corpus-v1` (Phase-8) | **50.0 %** |
 
-**This is 2 % of the run and it is not competitive.** The Phase-7 cycle-15
-model scores 5/39 with 37/39 syntactically valid, so the Phase-8 model at
-step 250 is behind on every axis. The row is recorded because it is the
-first *measured* Phase-8 functional result, not because it is good.
-
-**Why it scores what it scores.** The completions echo the prompt template
-(`### Instruction: ... ### Response:`) and then degenerate into repetition
-("of the number of the number of ..."). 35 of the 37 failures are parse
-failures of that kind. Two checks were run to make sure this is a property
-of the model and not of the harness:
-
-* **Stripping the echoed prompt does not recover valid code.** Applying
-  the normalisation and re-parsing gives 2/39 syntactically valid
-  completions, *fewer* than the 4/39 measured without it. The
-  normalisation was therefore **not** added to the harness: it would not
-  have helped, and a harness change that happens to flatter the model
-  under test is not made.
-* **The Phase-7 model does not echo.** 0 of the 39 cycle-15 completions
-  start with the prompt template, so the difference is Phase-8-specific
-  at this point in training and not an artefact of the shared protocol.
-
-**The training signal itself was verified directly on the cached corpus.**
-Decoding the first supervised target of real cached records shows it is
-the first token of the *response* (the code), not of the prompt, so the
-next-token alignment is right in the data as well as in the code path.
-The degeneration is what an undertrained model does; the training loss
-was still falling steeply (14.84 → 4.79 in 250 steps).
+The identifier gap is therefore **not** what separates the two models, and
+the corpus was **not** rebuilt for it. The measurement is the reason: without
+it, a run would have been restarted on the strength of a hypothesis the
+comparison refutes.
 
 | Run | Parameters | Frozen 39 | Held-out 302 | Syntax | Notes |
 |---|---|---|---|---|---|
-| `phase8-multilang-132m-pretrain-v5` step 250 | 151,028,992 | **2/39** | — | 4/39 | 7.6M tokens seen; prompt echo plus repetition degeneration |
+| `phase8-multilang-132m-pretrain-v5` step 250 | 151,028,992 | *(void)* | — | — | prompt included in the scored string |
+| `phase8-multilang-132m-pretrain-v5` step 1,500 | 151,028,992 | 0/39 | — | 24/39 | padding in the generation context |
+| `phase8-multilang-132m-pretrain-v5` step 2,000 | 151,028,992 | **0/39** | — | 27/39 | 17 % of the run; degeneration dominates |
 | *pending* | 151,028,992 | — | — | — | later checkpoints of the same run |
 
 The Phase-8 model is evaluated on **three additional axes** that the
@@ -189,7 +246,7 @@ feeds hand-written correct solutions through the exact production path and
 requires them to pass. It currently passes for js and cpp in both the
 canonical and the echoed-opening-brace completion shape.
 
-### 3.1 Planned comparison set
+### 3.3 Planned comparison set
 
 The mission requires comparison against established open-source coding
 models in a similar capability and parameter class. When the first Phase-8
@@ -212,5 +269,10 @@ comparability is made here.
 | `docs/evaluation/loss_memory_profile_132m.json` | vocabulary-projection memory and throughput measurements |
 | `docs/evaluation/loss_memory_b{16,32,48,64}.json` | batch-size sweep for the launch configuration |
 | `docs/evaluation/corpus_verification.json` | independent corpus composition and contamination verification |
-| `docs/evaluation/phase8_*` | Phase-8 generation and evaluation outputs (pending) |
+| `docs/evaluation/phase8-v5-step2000*` | **valid** Phase-8 generation and functional results (step 2,000) |
+| `docs/evaluation/phase8-v5-step1500-PROMPT-INCLUSION-*` | void: the scored string contained the prompt |
+| `docs/evaluation/phase8-v5-step1500-PADDED-BATCH-*` | void: the generation context ended in padding |
+| `docs/evaluation/phase8-v5-step250-PROMPT-INCLUSION-*` | void: the scored string contained the prompt |
+| `docs/evaluation/heldout_reference_functional.json` | the held-out scorer validated on the reference solutions (302/302) |
+| `docs/evaluation/loss_shift_diagnosis.json` | the copy-vs-next-token objective measurement |
 | `studio/workspace/runs/<run_id>/train_log.jsonl` | per-step training telemetry |
