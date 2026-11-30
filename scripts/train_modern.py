@@ -188,7 +188,7 @@ def main() -> int:
         json.dumps(run_metadata, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8"
     )
 
-    def batches(store, max_tokens: int, max_records: int, bucket_tokens: int, epoch: int = 0):
+    def batches(store, max_tokens: int, max_records: int, bucket_tokens: int, epoch: int = 0, start: int = 0):
         # The packed corpus is handed to the batcher directly: materialising
         # 500k+ records as Python lists would cost several gigabytes of RAM.
         batcher = TokenBudgetBatcher(
@@ -198,7 +198,15 @@ def main() -> int:
             bucket_tokens=bucket_tokens,
             seed=args.seed,
         )
-        for batch in batcher.epoch_batches(epoch):
+        for index, batch in enumerate(batcher.epoch_batches(epoch)):
+            if index < start:
+                # Already consumed before the run was interrupted. Skipping
+                # here, before the collate, saves about 50 ms per skipped
+                # batch - this machine is powered off by the hypervisor
+                # without warning, so the run is resumed often, and eight
+                # minutes of pure overhead by step 10,000 is a lot of
+                # training time to lose.
+                continue
             # The trainer's unit of work is a *list* of micro-batches, so
             # that gradient accumulation can split one optimiser step over
             # several forward passes. One collated batch is one micro-batch.
@@ -246,9 +254,11 @@ def main() -> int:
         # pass, so a multi-epoch run would spin on empty epochs and every
         # validation after the first would measure nothing. The epoch index
         # is passed in so that each epoch sees a different data order and a
-        # resumed run continues where it stopped.
-        lambda epoch: batches(
-            train_store, args.max_tokens_per_batch, args.max_records_per_batch, args.bucket_tokens, epoch
+        # resumed run continues where it stopped. The resume cursor is
+        # passed in as well, so the consumed batches are skipped before
+        # they are collated - see ``batches`` above.
+        lambda epoch, start=0: batches(
+            train_store, args.max_tokens_per_batch, args.max_records_per_batch, args.bucket_tokens, epoch, start
         ),
         (
             lambda epoch: batches(

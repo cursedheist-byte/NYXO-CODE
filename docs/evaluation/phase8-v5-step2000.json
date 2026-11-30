@@ -1,0 +1,49 @@
+{
+  "checkpoint": "C:\\Users\\Antplay\\NYXO-CODE\\studio\\workspace\\runs\\phase8-multilang-132m-pretrain-v5\\checkpoint_step_0002000.pt",
+  "checkpoint_sha256": "ae8b397fd1048ae495668fb647970721411fcad9f25c27d9a1df622ad2dc0ad8",
+  "created_at": "2026-11-30T14:41:08+00:00",
+  "parameters": 151028992,
+  "model_config": {
+    "architecture": "modern_decoder_only",
+    "num_layers": 20,
+    "num_heads": 12,
+    "num_kv_heads": 4,
+    "embedding_dim": 768,
+    "ffn_hidden_dim": 2048,
+    "max_sequence_length": 1024,
+    "vocab_size": 32768,
+    "rope_theta": 10000.0,
+    "rms_norm_eps": 1e-06,
+    "dropout": 0.0,
+    "tie_embeddings": true,
+    "use_qk_norm": true,
+    "use_bias": false,
+    "attention_dropout": 0.0,
+    "initializer_std": 0.02,
+    "scale_embeddings": true,
+    "loss_chunk_tokens": 4096,
+    "loss_chunk_recompute": true,
+    "device": "auto",
+    "seed": 1337
+  },
+  "decoding": {
+    "add_bos": true,
+    "temperature": 0.0,
+    "max_new_tokens": 140,
+    "repetition_penalty": 1.1
+  },
+  "benchmark": {
+    "suite": "benchmark",
+    "tasks": 39,
+    "syntax_valid": 27,
+    "syntax_rate": 0.6923,
+    "non_empty": 39,
+    "non_empty_rate": 1.0,
+    "immediate_eos": 0,
+    "immediate_eos_rate": 0.0,
+    "repeated_line_over_10pct": 25,
+    "repeated_line_rate_over_10pct": 0.641,
+    "mean_generated_tokens": 87.9
+  },
+  "benchmark_predictions": "C:\\Users\\Antplay\\NYXO-CODE\\docs\\evaluation\\phase8-v5-step2000_benchmark_predictions.json"
+}

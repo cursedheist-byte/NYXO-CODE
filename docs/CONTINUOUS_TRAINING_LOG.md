@@ -723,3 +723,398 @@ Weakness targeted: the machine's reboots and the lock bug both cost runs
 without producing a single training step.
 
 
+
+
+---
+
+## Entry 7 - 2026-11-24 - The "reboots" are the hypervisor powering the VM off
+
+### WHAT WAS ACTUALLY HAPPENING
+
+Every interruption in this programme was recorded as "the machine rebooted".
+That description was wrong, and it sent the recovery design in the wrong
+direction. The Windows System log settles it:
+
+```
+1074  The process qemu-ga.exe has initiated the power off of computer
+      ANTCLOUD-UAGNTK on behalf of user NT AUTHORITY\SYSTEM for the
+      following reason: Other (Planned) | Shutdown Type: power off
+109   The kernel power manager has initiated a shutdown transition.
+      Shutdown Reason: Kernel API
+6006  The event log service was stopped.
+```
+
+`qemu-ga.exe` is the **QEMU guest agent**, which means this machine is a
+**virtual machine** and the *host* is powering it off. It is not Windows
+Update, not a driver crash, not a blue screen, and not the operator logging
+off. The shutdown is clean and planned, from the hypervisor's side.
+
+Measured power-off times (local):
+
+| Local time | Event | Effect on the run |
+|---|---|---|
+| 2026-11-22 16:13 | `wininit.exe` (legacy API) | killed the v4 run |
+| 2026-11-22 22:20 | `wininit.exe` (legacy API) | - |
+| 2026-11-23 01:30 | `qemu-ga.exe` | **killed v5 at step 1639** |
+| 2026-11-23 16:07 | `qemu-ga.exe` | - |
+| 2026-11-23 17:04 | `wininit.exe` (legacy API) | - |
+| 2026-11-23 21:27 | `qemu-ga.exe` | - |
+| 2026-11-24 00:35 | `qemu-ga.exe` | **killed the resumed run at step 1534** |
+| 2026-11-24 22:12 | (boot) | VM was **down for 21.6 hours** |
+
+The trainer's last log line is timestamped `00:35:03` and the `1074` power-off
+is at `00:35:04` - the trainer was killed *by* the power-off, not by a crash.
+The supervisor logged no `trainer_exited` event, because `subprocess.run`
+never returned: the process tree was destroyed from outside.
+
+### WHY THIS CHANGES THE RECOVERY DESIGN
+
+The expensive mistake was not the power-off. It was the **21.6 hours the VM
+was up on 2026-11-23 with the training idle**, because the supervisor had
+died with the first power-off and nothing restarted it. A 250-step checkpoint
+interval protects the *weights*; it does nothing for the *idle time*.
+
+So the recovery requirement is unchanged, but the target changed:
+
+* A **Startup-folder launcher** fires on **user sign-in**. On this VM the
+  boot is followed by a sign-in (the desktop session and the agent run inside
+  it), so it is viable - but it needs an explicit user decision, because it
+  is a persistent registration outside the project directory.
+* A **SYSTEM at-startup scheduled task** fires on boot with no sign-in, but
+  it needs an elevated PowerShell, and this session is not an administrator.
+* The **agent session itself** is now a third mechanism and the cheapest
+  one: when the VM comes back, the goal resumes this session, and the
+  recovery procedure below is the first thing it does.
+
+### RECOVERY PROCEDURE (do this first, every time)
+
+1. `Get-CimInstance Win32_OperatingSystem | Select LastBootUpTime` - if the
+   boot time is newer than the last log line in
+   `studio/workspace/runs/phase8-multilang-132m-pretrain-v5/train_log.jsonl`,
+   the VM was powered off and the run is dead.
+2. Check for live processes: `Get-Process python`. Zero python processes and
+   a stale `trainer.lock` means nothing is training.
+3. Relaunch the supervisor **with the same run id**. It resumes from the
+   newest *loadable* checkpoint with optimiser state, and `RunLock` reclaims
+   the stale lock:
+
+   ```powershell
+   $proj = 'C:\Users\Antplay\NYXO-CODE'
+   $a = @("$proj\scripts\run_phase8_pretrain.py",
+     '--config',"$proj\configs\model\modern_132m_ctx1024.json",
+     '--dataset-dir',"$proj\studio\workspace\datasets\nyxo-code-multilang-corpus-v1",
+     '--tokenizer',"$proj\configs\tokenizer\phase8_byte_level_bpe_32k_v1",
+     '--steps','12000','--run-id','phase8-multilang-132m-pretrain-v5',
+     '--max-tokens-per-batch','32768','--max-records-per-batch','512','--bucket-tokens','64',
+     '--learning-rate','3e-4','--warmup-steps','300','--checkpoint-interval','250',
+     '--validation-interval','500','--keep-last-checkpoints','24','--min-free-disk','4000000000',
+     '--max-restarts','200','--restart-delay','10')
+   Start-Process -FilePath "$proj\.venv\Scripts\python.exe" -ArgumentList $a `
+     -WorkingDirectory $proj -WindowStyle Hidden -PassThru `
+     -RedirectStandardOutput "$proj\studio\workspace\supervisor\phase8-v5.out.log" `
+     -RedirectStandardError  "$proj\studio\workspace\supervisor\phase8-v5.err.log"
+   ```
+
+4. Confirm it stepped: the `train_log.jsonl` must show a `resumed` event
+   with `optimizer_restored: true`, then a `step` event whose `step` is the
+   checkpoint step + 1 and whose `tokens_seen` continues from the
+   checkpoint's `tokens_seen`.
+
+### TRAINING STATUS
+
+| Field | Value |
+|---|---|
+| Run | `phase8-multilang-132m-pretrain-v5` |
+| Parameters | 151,028,992 |
+| Best checkpoint so far | step 1500, validation loss **2.5507** |
+| Steps completed | 1,639 (step 1500 checkpointed, 1534 reached before the power-off) |
+| Tokens consumed | 47,572,495 of 160,235,224 train tokens (29.7 % of epoch 0) |
+| Train loss | 14.901 at step 1 -> 2.040 at step 1639 |
+| Validation loss | 3.875 (500) -> 2.896 (1000) -> **2.551 (1500)** |
+| Throughput | 15,000-19,000 tok/s, 1-2 s/step when the GPU is free |
+| ETA | ~5.2 h of *uptime* for the remaining 10,361 steps - but uptime is not guaranteed |
+
+### A MEASURED WARNING ABOUT GPU CONTENTION
+
+On 2026-11-24 00:27 the run was resumed while an unrelated application held
+the GPU at 92-100 % utilisation (4,561 MiB of 12,227 MiB, `UnrealEditor`).
+The first steps took **74 seconds each** (356 tok/s) - forty times slower
+than the 15,000-19,000 tok/s the same configuration reached on 2026-11-22.
+The rate recovered to 1-2 s/step only after that application exited.
+
+The trainer and the evaluation share one GPU with 12,227 MiB, and the
+trainer's caching allocator reserves ~7,572 MiB of it. The evaluation
+therefore fits alongside the trainer **only when the GPU is otherwise
+idle**; with another application resident, the evaluator OOMs first and the
+trainer is the one that must not be disturbed.
+
+### BENCHMARK STATUS
+
+The only measured Phase-8 functional result is still **2/39** on the frozen
+suite, at step 250. The step-1500 checkpoint is being scored now. The
+held-out executor (`scripts/evaluate_heldout_functional.py`) has been
+committed with a test suite that pins the protocol, and the reference
+solutions are re-validated against it after every change to it.
+
+### NEXT ACTION
+
+Keep the run alive across power-offs, and measure the step-1500 checkpoint
+on all three suites. The bar to beat is unchanged: **5/39 frozen, 13/302
+held-out strict, 14/302 name-agnostic** (Phase-7 cycle 15).
+
+
+---
+
+## Entry 8 - 2026-11-29 to 2026-11-30 - Two defects in the evaluation harness, and a resume that no longer scales
+
+### WHY THIS ENTRY EXISTS
+
+Entry 7 measured the Phase-8 model at **2/39** on the frozen suite and
+wrote that the number was "not competitive". That number was wrong, and
+so was the reasoning attached to it. The model was never asked the question
+the score claims to answer. Two separate defects sat between the
+checkpoint and the scoreboard, and each of them was large enough to hide
+the model entirely.
+
+Both defects were in the **evaluation** path, not in the training path, so
+no weight was ever affected by them. The training loss, the token counts
+and the checkpoints are unaffected; every *functional score* measured
+before this entry is void and is kept in the repository under a name that
+says so.
+
+### DEFECT 1: THE SCORED STRING CONTAINED THE PROMPT
+
+The Phase-7 protocol scores **the continuation**, because the solution of
+an instruction-mode task is the code the model wrote and not the
+instruction it was given. `scripts/evaluate_python_dev.py` does this
+correctly:
+
+```python
+raw_ids = generated[0, len(prompt_ids):].tolist()   # line 176
+completion = tokenizer.decode(new_ids)
+```
+
+The modern path did not. `generate_batch` returned
+`tokenizer.decode(tokens)` where `tokens` was the **whole sequence**,
+prompt included:
+
+```python
+sequences[row] = [bos] + prompt + generated
+texts.append(tokenizer.decode(tokens))       # the prompt is still in there
+```
+
+Every instruction-mode completion therefore began with the prompt
+template, so the scored program was
+
+```
+### Instruction:
+Write a Python function subtract(a, b) ...
+### Input:
+### Response:
+
+def subtract(a, b): ...
+```
+
+which is not Python. **35 of the 39 frozen-suite failures were parse
+failures of exactly this shape.** The completions looked like nonsense
+because the thing being parsed was nonsense.
+
+The fix returns the continuation and the full sequence separately
+(`GenerationOutput.texts` and `GenerationOutput.full_texts`), and the
+regression test in `tests/model/test_modern_transformer.py` pins the
+distinction.
+
+**Entry 6's "stripping the echoed prompt does not help" conclusion was an
+artefact of the same defect.** That check applied a text *normalisation* to
+the recorded completion and compared the result with a syntax check that
+had also been run on the *un-stripped* string. The two numbers were not
+comparable, so the conclusion drawn from them was not sound. The
+correction is at the source, not in the harness, and the artefact
+directory now names the invalid measurements explicitly.
+
+### DEFECT 2: THE BATCH WAS RIGHT PADDED AND THE LOGITS WERE READ AT THE END
+
+With the prompt removed, the model scored **0/39** and 11 of the 39
+completions were **empty**. Empty completions with
+`immediate_eos: false` and a full 140-token budget mean the model
+generated something that decoded to nothing: **padding**.
+
+The cause is the batching. `generate_batch` right-pads the batch to the
+longest prompt and then reads the logits at the end of the padded
+tensor:
+
+```python
+input_ids = torch.full((len(sequences), max_len), 0, ...)   # right padding
+logits = model(input_ids).logits[:, -1, :]                 # the padded end
+```
+
+For every row whose prompt is shorter than the longest one in its batch,
+the last position of the tensor is a **padding token**, so the model was
+continuing from a context that ends in padding - a context it has never
+seen in training, because padding is masked out of the loss. It answered
+with padding, and padding decodes to the empty string.
+
+This was measured, not assumed. Re-running the old implementation with a
+short prompt alone and the same prompt next to a longer one:
+
+```
+short alone      : [2, 11, 12, 13, 13, 13, 13, 13, 13, 13, 13, 13]
+short in a batch : [2, 11, 12, 13,  0,  0,  0,  0,  0,  0,  0,  0]
+identical?       : False
+padding token in the batched continuation? True
+```
+
+The Phase-7 evaluation was never affected: it generated **one prompt at a
+time**, so there was no padding and no batch. The Phase-8 evaluation used
+a batch of 4, so **every short prompt in every batch was generated from a
+corrupted context**. The two models were never being compared on the same
+question.
+
+The fix keeps the batch right padded - which is what the training path
+does, and it keeps the rotary positions equal to the ones the model was
+trained with - and instead reads each row's logits at **its own last real
+token**, writing each new token into **its own next position**. Causal
+attention means the padding after a row's real tokens cannot influence
+them, so no attention mask is needed and the fast kernel is kept.
+
+### THE MEASURED EFFECT
+
+| Measurement | prompt included | continuation only | continuation only, padding fixed |
+|---|---|---|---|
+| Frozen 39, functional | 2/39 | 0/39 | see the table below |
+| Frozen 39, syntax valid | 4/39 | 24/39 | see the table below |
+| Frozen 39, non-empty | 39/39 | 28/39 | see the table below |
+| Mean generated tokens | 147.18 | 62.00 | see the table below |
+
+The "syntax valid" metric was also flattering the model, because an empty
+string parses as valid Python: `ast.parse("")` succeeds. Of the 24
+"syntax valid" completions, 11 were empty strings. The metric counts an
+empty completion as valid code, and the functional scorer counted it as a
+failure.
+
+### WHAT THE MODEL ACTUALLY DOES (step 1500, before the padding fix)
+
+The completions are not random. The model's first token after a prompt is
+right - `P(def) = 0.95` for an instruction prompt, with
+`P(EOS) = 2.6e-06` - and the failures are specific:
+
+* **the wrong identifier** (`NameError: name 'subtract' is not defined`):
+  the model wrote the correct body under a different name, and 8 of the 39
+  tasks failed this way;
+* **the wrong function** (`def factorial` for a fizzbuzz task, `def
+  find_indices` for a two-sum task): the instruction was not followed at
+  all;
+* **repetition degeneration** (`median = median(median)` until the budget
+  runs out).
+
+### A CORPUS PROPERTY THAT MAKES THE FIRST OF THOSE MORE LIKELY - AND THE COMPARISON THAT DISMISSES IT
+
+The training corpus does **not** teach the model to copy the identifier it
+is given. Measured over 4,000 sampled Python instruction records whose
+response parses and defines a top-level function:
+
+| | Value |
+|---|---|
+| Records with a parseable response defining a function | 2,911 |
+| **Prompt states the identifier its own solution defines** | **1,455 (50.0 %)** |
+| Prompt does not state it - the name is free | 1,456 (50.0 %) |
+
+In half of the Python instruction data the prompt never names the function
+that the answer defines, so the model is being taught that the name is a
+free choice and that a plausible one should be invented. The frozen suite,
+by contrast, asks for a specific identifier in 34 of its 39 tasks.
+
+**This looks like the defect that separates Phase-8 from Phase-7, and it is
+not.** The same statistic on the Phase-7 corpus - the one that produced the
+5/39 model - is **lower**, not higher:
+
+| Corpus | Prompt states the identifier |
+|---|---|
+| `nyxo-code-python-corpus-v11` (Phase-7, 5/39) | **41.5 %** (1,458 of 3,515) |
+| `nyxo-code-python-corpus-v12` (Phase-7) | 41.5 % |
+| `nyxo-code-multilang-corpus-v1` (Phase-8) | **50.0 %** (1,455 of 2,911) |
+
+The Phase-7 model was trained on data that stated the identifier *less*
+often and still scored 5/39. The identifier gap is therefore **not** what
+separates the two models, and rebuilding the corpus to state it in every
+instruction would cost the GPU time it deserves for no measured gain. The
+augmentation was therefore **not** applied. That conclusion is the reason
+the measurement was taken: without it, the corpus would have been rebuilt
+and a run restarted on the strength of a hypothesis that the comparison
+refutes.
+
+What separates the models is more prosaic: Phase-8 was measured at step
+2,000 of 12,000 with a training loss of 1.77, and its failures are
+dominated by **repetition degeneration** (`line = line[6:]` repeated until
+the budget runs out) and by **wrong function** - an instruction that was
+not followed at all. Both are what an undertrained model does, and both
+improve with training.
+
+Other corpus properties were checked and are **sound**: no instruction
+record has an empty response (0 of 17,797 in a 60,000-record sample), every
+instruction prompt starts with `### Instruction:` and ends with
+`### Response:`, and `text` is exactly `prompt + response` everywhere.
+
+The authored Hindi/Hinglish bank does not have the identifier problem - its
+instructions state the identifier and its signature
+(`Write a Python function \`sum_even(numbers)\` with the signature
+\`def sum_even(numbers):\``) - so the fix has a worked example in the
+project already.
+
+Other corpus properties were checked and are **sound**: no instruction
+record has an empty response (0 of 17,797 in a 60,000-record sample), every
+instruction prompt starts with `### Instruction:` and ends with
+`### Response:`, and `text` is exactly `prompt + response` everywhere.
+
+### THE RESUME NO LONGER SCALES WITH THE STEP COUNT
+
+The trainer skipped the already-consumed batches **after** the factory had
+built them, and building a batch costs about 50 ms. The cost of a resume
+therefore grew linearly with the progress: 84 s at step 1500, and about
+eight minutes by step 10,000 - charged against a machine whose uptime is
+not guaranteed.
+
+The batch factory now takes the resume cursor and drops the consumed
+batches **before** it builds them. A factory that takes ``(epoch, start)``
+promises to yield the epoch from ``start`` onwards, and the trainer then
+does not skip them a second time.
+
+| Resume to the first training step | Before | After |
+|---|---|---|
+| 2026-11-23 (step 1500) | 84.0 s | - |
+| 2026-11-24 (step 1500) | 22.0 s | - |
+| 2026-11-29 (step 1500) | 21.0 s | **19.0 s** |
+| 2026-11-29 (step 1500, cursor-aware factory) | - | **19.0 s** |
+
+The cost is now flat in the step count.
+
+### THE VM
+
+Entry 7 identified the power-offs as the hypervisor powering the machine
+off. The pattern has since been confirmed twice over: the VM was **down
+for 21.6 hours** on 2026-11-24, and **down for five days** from 2026-11-24
+to 2026-11-29. The run reached step 2,199 of 12,000 during the windows
+that were available.
+
+### TRAINING STATUS
+
+| Field | Value |
+|---|---|
+| Run | `phase8-multilang-132m-pretrain-v5` |
+| Parameters | 151,028,992 |
+| Newest resumable checkpoint | step 2000, with optimiser state |
+| Steps completed | 2,199 |
+| Tokens consumed | 63,769,217 of 160,235,224 (39.8 % of epoch 0) |
+| Train loss | 14.901 at step 1 -> 1.766 at step 2199 |
+| Validation loss | 3.875 (500) -> 2.896 (1000) -> 2.551 (1500) |
+| Throughput | 17,000-19,200 tok/s, 1-2 s/step |
+| Test suite | **694 passed**, 17 skipped |
+
+### NEXT ACTION
+
+Re-measure the checkpoints with the corrected generation, on the frozen
+suite, the 302-task held-out split and the 246-task Hindi suite. The bar
+to beat is unchanged: **5/39 frozen, 13/302 held-out strict, 14/302
+name-agnostic** (Phase-7 cycle 15). Then decide, on the corrected
+measurements, whether the corpus needs the identifier-stating treatment
+before the run is scaled.

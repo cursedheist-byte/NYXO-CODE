@@ -164,6 +164,13 @@ def run_suite(
 def summarise(records: list[dict], suite: str) -> dict:
     total = len(records)
     syntax = sum(1 for r in records if r["syntax_valid"])
+    # An empty completion parses as valid Python - ``ast.parse("")``
+    # succeeds - so the syntax count alone flatters the model. The count of
+    # completions that are both non-empty and syntactically valid is the
+    # honest version of the same question.
+    syntax_non_empty = sum(
+        1 for r in records if r["syntax_valid"] and r["non_empty"]
+    )
     non_empty = sum(1 for r in records if r["non_empty"])
     immediate_eos = sum(1 for r in records if r["immediate_eos"])
     repeated = sum(1 for r in records if r["repeated_line_rate"] > 0.1)
@@ -172,6 +179,10 @@ def summarise(records: list[dict], suite: str) -> dict:
         "tasks": total,
         "syntax_valid": syntax,
         "syntax_rate": round(syntax / total, 4) if total else 0.0,
+        "syntax_valid_non_empty": syntax_non_empty,
+        "syntax_rate_non_empty": (
+            round(syntax_non_empty / total, 4) if total else 0.0
+        ),
         "non_empty": non_empty,
         "non_empty_rate": round(non_empty / total, 4) if total else 0.0,
         "immediate_eos": immediate_eos,

@@ -248,11 +248,154 @@ def test_generation_stops_at_eos_and_returns_text():
     assert len(output.token_ids[0]) <= 8
 
 
+def test_generation_returns_the_continuation_without_the_prompt():
+    """The completion must be the generated part only.
+
+    The Phase-7 evaluation protocol scores the continuation, because the
+    solution of an instruction-mode task is the code the model wrote and
+    not the instruction it was given. Returning the prompt as part of the
+    completion turns every instruction task into a syntax error and makes
+    a modern checkpoint's score incomparable with the Phase-7 baseline.
+    """
+
+    class _StubTokenizer:
+        def decode(self, ids):
+            return " ".join(str(i) for i in ids)
+
+    config = _config()
+    model = ModernDecoderOnlyTransformer(config)
+    output = generate_batch(
+        model,
+        prompt_ids=[[11, 12, 13]],
+        tokenizer=_StubTokenizer(),
+        max_new_tokens=6,
+        temperature=0.0,
+        repetition_penalty=1.0,
+        bos_token_id=2,
+        eos_token_id=3,
+    )
+    full = output.full_token_ids[0]
+    continuation = output.token_ids[0]
+
+    # The full sequence is the prompt (BOS first) plus the continuation.
+    assert full[:4] == [2, 11, 12, 13]
+    assert full[4:] == continuation
+    assert len(continuation) <= 6
+
+    # The decoded texts carry the same distinction.
+    assert output.full_texts[0].startswith("2 11 12 13 ")
+    assert output.texts[0] == " ".join(str(i) for i in continuation)
+    assert "11 12 13" not in output.texts[0]
+
+
+def test_generation_truncates_the_continuation_at_eos():
+    """An EOS ends the continuation, and it is not part of it."""
+
+    class _StubTokenizer:
+        def decode(self, ids):
+            return " ".join(str(i) for i in ids)
+
+    config = _config()
+    model = ModernDecoderOnlyTransformer(config)
+    output = generate_batch(
+        model,
+        prompt_ids=[[11, 12, 13]],
+        tokenizer=_StubTokenizer(),
+        max_new_tokens=6,
+        temperature=0.0,
+        bos_token_id=2,
+        eos_token_id=3,
+    )
+    for continuation in output.token_ids:
+        assert 3 not in continuation
+
+
 def test_config_validation_rejects_inconsistent_head_counts():
     with pytest.raises(ValueError):
         ModernModelConfig(num_heads=8, num_kv_heads=3, embedding_dim=64)
     with pytest.raises(ValueError):
         ModernModelConfig(embedding_dim=65, num_heads=4)
+
+
+def test_a_prompt_generates_the_same_thing_inside_a_batch():
+    """Batching must not change what a prompt generates.
+
+    The batch is right padded, so the rows have different real lengths. If
+    the generation reads the logits at the end of the *padded* tensor, every
+    short row is continued from a context that ends in padding - a context
+    the model has never seen in training, because padding is masked out of
+    the loss. The model answers with padding, which decodes to an empty
+    string, and the task looks like an empty completion.
+
+    Running a prompt alone and running it next to a longer prompt must
+    therefore give the same continuation.
+    """
+
+    class _StubTokenizer:
+        def decode(self, ids):
+            return " ".join(str(i) for i in ids)
+
+    config = _config()
+    model = ModernDecoderOnlyTransformer(config)
+    model.eval()
+
+    short = [11, 12, 13]
+    long = [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+
+    alone = generate_batch(
+        model,
+        prompt_ids=[short],
+        tokenizer=_StubTokenizer(),
+        max_new_tokens=8,
+        temperature=0.0,
+        repetition_penalty=1.0,
+        bos_token_id=2,
+        eos_token_id=3,
+    )
+    together = generate_batch(
+        model,
+        prompt_ids=[short, long],
+        tokenizer=_StubTokenizer(),
+        max_new_tokens=8,
+        temperature=0.0,
+        repetition_penalty=1.0,
+        bos_token_id=2,
+        eos_token_id=3,
+    )
+    assert alone.token_ids[0] == together.token_ids[0]
+    assert alone.texts[0] == together.texts[0]
+
+
+def test_the_generated_token_lands_in_the_rows_own_position():
+    """Each row's continuation must follow its own prompt, not the padding."""
+
+    class _StubTokenizer:
+        def decode(self, ids):
+            return " ".join(str(i) for i in ids)
+
+    config = _config()
+    model = ModernDecoderOnlyTransformer(config)
+    model.eval()
+
+    prompts = [[11, 12], [21, 22, 23, 24]]
+    output = generate_batch(
+        model,
+        prompt_ids=prompts,
+        tokenizer=_StubTokenizer(),
+        max_new_tokens=4,
+        temperature=0.0,
+        repetition_penalty=1.0,
+        bos_token_id=2,
+        eos_token_id=3,
+    )
+    for row, prompt in enumerate(prompts):
+        # The prompt (with BOS) is the head of the full sequence, and the
+        # continuation is everything after it.
+        assert output.full_token_ids[row][: len(prompt) + 1] == [2] + prompt
+        assert output.token_ids[row] == output.full_token_ids[row][len(prompt) + 1 :]
+        # No padding token may appear in a continuation: padding is what the
+        # model produced when it was fed a padded context.
+        assert 0 not in output.token_ids[row]
 
 
 def test_config_round_trips_through_json(tmp_path):

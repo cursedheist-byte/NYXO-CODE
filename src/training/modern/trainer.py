@@ -109,13 +109,22 @@ def _resolve_dtype(precision: str) -> torch.dtype:
     raise ValueError(f"unsupported precision: {precision}")
 
 
-def _call_factory(factory: Callable[..., Any], epoch: int) -> Any:
-    """Call a batch factory, passing the epoch index when it accepts one.
+def _call_factory(
+    factory: Callable[..., Any], epoch: int, start: int = 0
+) -> Any:
+    """Call a batch factory, passing the epoch index and the resume cursor.
 
     A factory that takes no arguments is still supported: older callers and
-    the tests build their batches without caring about the epoch. The check
-    is on the signature rather than on a failed call, so a ``TypeError``
-    raised *inside* a factory is not swallowed.
+    the tests build their batches without caring about the epoch. A factory
+    that takes two arguments is given ``(epoch, start)`` so that it can
+    **skip the batches that were already consumed** without building them.
+    That matters on this machine: the VM is powered off by the hypervisor
+    without warning, so the run is resumed often, and collating the skipped
+    batches costs about 50 ms each - eight minutes of pure overhead by the
+    time a run reaches step 10,000.
+
+    The check is on the signature rather than on a failed call, so a
+    ``TypeError`` raised *inside* a factory is not swallowed.
     """
 
     try:
@@ -123,14 +132,38 @@ def _call_factory(factory: Callable[..., Any], epoch: int) -> Any:
     except (TypeError, ValueError):  # pragma: no cover - builtins
         return factory()
 
-    accepts_positional = any(
-        parameter.kind
-        in (parameter.POSITIONAL_ONLY, parameter.POSITIONAL_OR_KEYWORD)
+    positional = [
+        parameter
         for parameter in signature.parameters.values()
-    )
-    if accepts_positional:
+        if parameter.kind
+        in (parameter.POSITIONAL_ONLY, parameter.POSITIONAL_OR_KEYWORD)
+    ]
+    if len(positional) >= 2:
+        return factory(epoch, start)
+    if len(positional) == 1:
         return factory(epoch)
     return factory()
+
+
+def _factory_accepts_cursor(factory: Callable[..., Any]) -> bool:
+    """Whether a factory was given the resume cursor.
+
+    A factory that takes ``(epoch, start)`` promises to yield the batches
+    of the epoch **starting at ``start``**. The trainer therefore must not
+    skip them a second time.
+    """
+
+    try:
+        signature = inspect.signature(factory)
+    except (TypeError, ValueError):  # pragma: no cover - builtins
+        return False
+    positional = [
+        parameter
+        for parameter in signature.parameters.values()
+        if parameter.kind
+        in (parameter.POSITIONAL_ONLY, parameter.POSITIONAL_OR_KEYWORD)
+    ]
+    return len(positional) >= 2
 
 
 def cosine_schedule(step: int, total_steps: int, warmup_steps: int, min_ratio: float) -> float:
@@ -490,18 +523,31 @@ class ModernTrainer:
 
         stop = False
         while not stop:
-            epoch = _call_factory(train_batches, self.epoch) if callable(train_batches) else train_batches
-            produced = False
             # The number of batches already consumed in this epoch, captured
             # **before** the loop starts. It must not be read from
             # ``self.batch_cursor`` inside the loop: the cursor grows as the
             # epoch is consumed, and comparing against the live value makes
             # the trainer skip every other batch.
+            #
+            # The cursor is also handed to the factory, so a factory that
+            # takes ``(epoch, start)`` can skip the consumed batches
+            # *without building them*. The trainer still skips them itself,
+            # so a factory that only takes the epoch keeps working.
             resume_cursor = self.batch_cursor
+            cursor_aware = callable(train_batches) and _factory_accepts_cursor(train_batches)
+            epoch = (
+                _call_factory(train_batches, self.epoch, resume_cursor)
+                if callable(train_batches)
+                else train_batches
+            )
+            produced = False
             skipped = 0
             for batch in epoch:
-                if skipped < resume_cursor:
-                    # Already trained on before the run was interrupted.
+                if not cursor_aware and skipped < resume_cursor:
+                    # Already trained on before the run was interrupted. A
+                    # factory that was given the cursor has already dropped
+                    # these batches, so this branch is only reached by a
+                    # factory that ignores it.
                     skipped += 1
                     continue
                 produced = True

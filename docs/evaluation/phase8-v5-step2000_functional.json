@@ -1,0 +1,531 @@
+{
+  "benchmark": "docs\\evaluation\\phase7_python_benchmark.json",
+  "benchmark_sha256": "ba803f47351068ceb16d7fde6035d8a5cb790dd919bc0136980dbaba35769aac",
+  "predictions": "docs\\evaluation\\phase8-v5-step2000_benchmark_predictions.json",
+  "predictions_sha256": "30018fe1c2c85f2edd71aee5444e5920dd3485e65c32759ffec3a1e45c4d3f90",
+  "checkpoint_label": "phase8-v5-step2000/checkpoint_step_0002000.pt",
+  "checkpoint_path": "C:\\Users\\Antplay\\NYXO-CODE\\studio\\workspace\\runs\\phase8-multilang-132m-pretrain-v5\\checkpoint_step_0002000.pt",
+  "checkpoint_sha256": "ae8b397fd1048ae495668fb647970721411fcad9f25c27d9a1df622ad2dc0ad8",
+  "add_bos": true,
+  "repetition_penalty": 1.1,
+  "sandbox": {
+    "engine": "WSL2",
+    "distro": "Ubuntu-24.04",
+    "python": "Python 3.12.3",
+    "user": "nobody (65534)",
+    "network": "private network namespace; loopback only",
+    "mounts": "/mnt masked with tmpfs; code runs from /tmp copy",
+    "address_space_limit_mb": 512,
+    "process_limit": 128,
+    "file_size_limit_mb": 2,
+    "per_task_timeout_seconds": 12,
+    "host_execution": false,
+    "diagnostics": {
+      "exit_code": 0,
+      "stderr_tail": ""
+    }
+  },
+  "test_source": {
+    "path": "scripts\\python_sandbox_tests.py",
+    "sha256": "83804f45616fb27a6436b0b16f467f28b4f2f8a7d64bf915eb46bcdadeac3547",
+    "provenance": "Authored from benchmark prompts and expected behaviour before evaluation; never derived from model output."
+  },
+  "task_count": 39,
+  "suite_task_count": 39,
+  "unexecutable_task_count": 0,
+  "unexecutable_tasks": [],
+  "executed": 39,
+  "passed": 0,
+  "functional_pass_rate": 0.0,
+  "by_category": {
+    "algorithms": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "arithmetic_strings": {
+      "tasks": 3,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "async_python": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "basic_functions": {
+      "tasks": 3,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "classes_oop": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "conditions_loops": {
+      "tasks": 3,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "debugging": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "exception_handling": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "file_handling": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "lists_dicts": {
+      "tasks": 3,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "multi_file_projects": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "natural_language_instructions": {
+      "tasks": 3,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "recursion": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "refactoring": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "stdlib": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "type_hints": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "unit_tests": {
+      "tasks": 2,
+      "passed": 0,
+      "rate": 0.0
+    }
+  },
+  "by_register": {},
+  "failure_stages": {
+    "test": 24,
+    "parse": 9,
+    "exec": 5,
+    "timeout": 1
+  },
+  "records": [
+    {
+      "task_id": "py-basic-001",
+      "category": "basic_functions",
+      "level": 1,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "NameError: name 'subtract' is not defined"
+    },
+    {
+      "task_id": "py-basic-002",
+      "category": "basic_functions",
+      "level": 1,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-basic-003",
+      "category": "basic_functions",
+      "level": 1,
+      "mode": "completion",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-arith-001",
+      "category": "arithmetic_strings",
+      "level": 1,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-arith-002",
+      "category": "arithmetic_strings",
+      "level": 1,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "NameError: name 'fahrenheit_to_celsius' is not defined"
+    },
+    {
+      "task_id": "py-arith-003",
+      "category": "arithmetic_strings",
+      "level": 1,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AttributeError: 'list' object has no attribute 'split'"
+    },
+    {
+      "task_id": "py-list-001",
+      "category": "lists_dicts",
+      "level": 2,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "parse",
+      "error": "SyntaxError: invalid syntax (<unknown>, line 19)"
+    },
+    {
+      "task_id": "py-list-002",
+      "category": "lists_dicts",
+      "level": 2,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "exec",
+      "error": "NameError: name 'word' is not defined"
+    },
+    {
+      "task_id": "py-list-003",
+      "category": "lists_dicts",
+      "level": 2,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: no order-preserving unique function"
+    },
+    {
+      "task_id": "py-cond-001",
+      "category": "conditions_loops",
+      "level": 1,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "NameError: name 'fizzbuzz' is not defined"
+    },
+    {
+      "task_id": "py-cond-002",
+      "category": "conditions_loops",
+      "level": 1,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "exec",
+      "error": "NameError: name 'numbers' is not defined"
+    },
+    {
+      "task_id": "py-cond-003",
+      "category": "conditions_loops",
+      "level": 1,
+      "mode": "completion",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-rec-001",
+      "category": "recursion",
+      "level": 2,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "IndexError: list index out of range"
+    },
+    {
+      "task_id": "py-rec-002",
+      "category": "recursion",
+      "level": 2,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "parse",
+      "error": "SyntaxError: invalid syntax (<unknown>, line 25)"
+    },
+    {
+      "task_id": "py-algo-001",
+      "category": "algorithms",
+      "level": 4,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "timeout",
+      "error": "exceeded 12s"
+    },
+    {
+      "task_id": "py-algo-002",
+      "category": "algorithms",
+      "level": 4,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-oop-001",
+      "category": "classes_oop",
+      "level": 3,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "parse",
+      "error": "SyntaxError: unterminated string literal (detected at line 29) (<unknown>, line 29)"
+    },
+    {
+      "task_id": "py-oop-002",
+      "category": "classes_oop",
+      "level": 3,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "TypeError: Book.__init__() takes 1 positional argument but 3 were given"
+    },
+    {
+      "task_id": "py-exc-001",
+      "category": "exception_handling",
+      "level": 2,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "NameError: name 'safe_index' is not defined"
+    },
+    {
+      "task_id": "py-exc-002",
+      "category": "exception_handling",
+      "level": 2,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "NameError: name 'parse_int' is not defined"
+    },
+    {
+      "task_id": "py-file-001",
+      "category": "file_handling",
+      "level": 2,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "parse",
+      "error": "SyntaxError: invalid syntax (<unknown>, line 21)"
+    },
+    {
+      "task_id": "py-file-002",
+      "category": "file_handling",
+      "level": 6,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "NameError: name 'write_lines' is not defined"
+    },
+    {
+      "task_id": "py-std-001",
+      "category": "stdlib",
+      "level": 3,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "exec",
+      "error": "ModuleNotFoundError: No module named 'numpy'"
+    },
+    {
+      "task_id": "py-std-002",
+      "category": "stdlib",
+      "level": 3,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: no pairs function"
+    },
+    {
+      "task_id": "py-types-001",
+      "category": "type_hints",
+      "level": 2,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "parse",
+      "error": "SyntaxError: invalid syntax (<unknown>, line 2)"
+    },
+    {
+      "task_id": "py-types-002",
+      "category": "type_hints",
+      "level": 3,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "TypeError: Point.__init__() takes 1 positional argument but 3 were given"
+    },
+    {
+      "task_id": "py-async-001",
+      "category": "async_python",
+      "level": 3,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "ValueError: a coroutine was expected, got None"
+    },
+    {
+      "task_id": "py-async-002",
+      "category": "async_python",
+      "level": 3,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "exec",
+      "error": "ImportError: cannot import name 'asyncio' from 'asyncio' (/usr/lib/python3.12/asyncio/__init__.py)"
+    },
+    {
+      "task_id": "py-debug-001",
+      "category": "debugging",
+      "level": 5,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: ('', 'None')"
+    },
+    {
+      "task_id": "py-debug-002",
+      "category": "debugging",
+      "level": 5,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-refactor-001",
+      "category": "refactoring",
+      "level": 5,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-refactor-002",
+      "category": "refactoring",
+      "level": 5,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "exec",
+      "error": "IndexError: list index out of range"
+    },
+    {
+      "task_id": "py-test-001",
+      "category": "unit_tests",
+      "level": 5,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "parse",
+      "error": "SyntaxError: '(' was never closed (<unknown>, line 7)"
+    },
+    {
+      "task_id": "py-test-002",
+      "category": "unit_tests",
+      "level": 5,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "parse",
+      "error": "SyntaxError: invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "task_id": "py-project-001",
+      "category": "multi_file_projects",
+      "level": 6,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "parse",
+      "error": "IndentationError: expected an indented block after function definition on line 24 (<unknown>, line 25)"
+    },
+    {
+      "task_id": "py-project-002",
+      "category": "multi_file_projects",
+      "level": 6,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-nl-001",
+      "category": "natural_language_instructions",
+      "level": 4,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "parse",
+      "error": "SyntaxError: invalid syntax (<unknown>, line 22)"
+    },
+    {
+      "task_id": "py-nl-002",
+      "category": "natural_language_instructions",
+      "level": 4,
+      "mode": "instruction",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    },
+    {
+      "task_id": "py-nl-003",
+      "category": "natural_language_instructions",
+      "level": 1,
+      "mode": "completion",
+      "register": null,
+      "passed": false,
+      "stage": "test",
+      "error": "AssertionError: "
+    }
+  ],
+  "limitations": [
+    "The 12 s timeout and 512 MB limit are generous for these short tasks but can fail pathological completions.",
+    "Tests check the behaviour stated in each benchmark prompt; alternative valid designs that rename unnamed helpers may fail.",
+    "Completion-mode tasks are tested by concatenating the prompt prefix with the generated continuation."
+  ]
+}

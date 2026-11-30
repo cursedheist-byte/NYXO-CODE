@@ -287,3 +287,67 @@ def test_a_resumed_run_does_not_replay_the_batches_it_already_saw(tmp_path):
     assert processed_indices[0] == cursor
     assert processed_indices == list(range(cursor, cursor + len(processed_indices)))
     assert resumed.global_step > 2
+
+
+def test_a_cursor_aware_factory_skips_the_consumed_batches_without_collating(tmp_path):
+    """The factory may drop the consumed batches itself, and cheaply.
+
+    Collating a batch costs about 50 ms on this machine, and the VM is
+    powered off by the hypervisor without warning, so a run is resumed
+    often. If the trainer pulled and collated the consumed batches before
+    skipping them, the resume cost would grow with the step count - eight
+    minutes of pure overhead by step 10,000.
+
+    A factory that takes ``(epoch, start)`` promises to yield the epoch
+    from ``start`` onwards. The trainer must then not skip them again.
+    """
+
+    records = _records()
+    trainer = _trainer(tmp_path, total_steps=2, checkpoint_interval=1)
+    trainer.train(lambda epoch: iter([]))
+    assert trainer.global_step == 0
+
+    collated: list[int] = []
+
+    def factory(epoch: int, start: int = 0):
+        batcher = TokenBudgetBatcher(records, max_tokens=100, max_records=4, seed=1337)
+        for index, batch in enumerate(batcher.epoch_batches(epoch)):
+            if index < start:
+                continue
+            collated.append(index)
+            yield [batcher.collate(batch, torch.device("cpu"))]
+
+    trainer = _trainer(tmp_path, total_steps=3, checkpoint_interval=1)
+    trainer.batch_cursor = 2
+    trainer.train(factory)
+
+    # The first two batches of the epoch were consumed before the resume,
+    # so the factory must not have built them at all.
+    assert collated and collated[0] >= 2
+    assert trainer.global_step == 3
+
+
+def test_the_trainer_does_not_skip_twice_when_the_factory_already_skipped(tmp_path):
+    """A cursor-aware factory and the trainer must not both skip."""
+
+    records = _records()
+    trainer = _trainer(tmp_path, total_steps=2, checkpoint_interval=1)
+    trainer.batch_cursor = 1
+
+    seen: list[int] = []
+
+    def factory(epoch: int, start: int = 0):
+        batcher = TokenBudgetBatcher(records, max_tokens=100, max_records=4, seed=1337)
+        for index, batch in enumerate(batcher.epoch_batches(epoch)):
+            if index < start:
+                continue
+            seen.append(index)
+            yield [batcher.collate(batch, torch.device("cpu"))]
+
+    trainer.train(factory)
+
+    # The batches that were trained on must be contiguous and must start at
+    # the cursor - not at twice the cursor.
+    assert seen
+    assert seen == list(range(seen[0], seen[0] + len(seen)))
+    assert seen[0] == 1
