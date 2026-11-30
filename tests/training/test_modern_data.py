@@ -9,6 +9,7 @@ run can be resumed without losing the optimiser state.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -302,3 +303,102 @@ def test_training_loop_stops_when_the_data_is_exhausted(tmp_path):
     summary = trainer.train(batches())
     assert summary["steps"] < 1000
     assert (tmp_path / "run" / "checkpoint_final.pt").exists()
+# --------------------------------------------------------------------------
+# The token cache must be keyed by corpus *and* vocabulary.
+#
+# The cache key used to be applied with ``Path.with_suffix``, which replaced
+# the last dotted component of ``train.<key>``. That turned every keyed path
+# into ``train.tokens.npy``, so one cache file was shared by every corpus and
+# every tokenizer. A run on a new vocabulary then loaded the old vocabulary's
+# token ids without any warning. These tests pin the key into the file name.
+# --------------------------------------------------------------------------
+
+
+class VersionedStubTokenizer(StubTokenizer):
+    """A stub tokenizer that declares a version, like the real one."""
+
+    def __init__(self, version: str, offset: int = 0) -> None:
+        self.version = version
+        self.offset = offset
+
+    def encode(self, text: str, add_special_tokens: bool = False) -> list[int]:
+        return [id_ + self.offset for id_ in super().encode(text, add_special_tokens=add_special_tokens)]
+
+
+def _cache_path_for(source, tokenizer, cache_dir):
+    from src.training.modern.data import _cache_paths
+
+    return _cache_paths(Path(source), tokenizer, 1024, cache_dir)
+
+
+def test_cache_path_carries_the_key_in_the_file_name(tmp_path):
+    source = tmp_path / "train.jsonl"
+    source.write_text("{}\n", encoding="utf-8")
+    tokens_path, meta_path = _cache_path_for(source, StubTokenizer(), tmp_path)
+    assert tokens_path.name.endswith(".tokens.npy")
+    assert meta_path.name.endswith(".meta.npz")
+    # The key must survive into the name: the file name is longer than the
+    # bare stem, and the two halves differ.
+    assert tokens_path.name != "train.tokens.npy"
+    assert tokens_path.stem != "train"
+    # Both files share the same keyed base, so they can never drift apart.
+    assert tokens_path.name.removesuffix(".tokens.npy") == meta_path.name.removesuffix(".meta.npz")
+    assert tokens_path.name.removesuffix(".tokens.npy").startswith("train.")
+
+
+def test_cache_path_is_stable_for_the_same_corpus_and_tokenizer(tmp_path):
+    source = tmp_path / "train.jsonl"
+    source.write_text("{}\n", encoding="utf-8")
+    first = _cache_path_for(source, VersionedStubTokenizer("v1"), tmp_path)
+    second = _cache_path_for(source, VersionedStubTokenizer("v1"), tmp_path)
+    assert first == second
+
+
+def test_cache_path_changes_when_the_tokenizer_version_changes(tmp_path):
+    source = tmp_path / "train.jsonl"
+    source.write_text("{}\n", encoding="utf-8")
+    old = _cache_path_for(source, VersionedStubTokenizer("v1"), tmp_path)
+    new = _cache_path_for(source, VersionedStubTokenizer("v3"), tmp_path)
+    assert old != new
+
+
+def test_cache_path_changes_when_the_corpus_changes(tmp_path):
+    first = tmp_path / "a.jsonl"
+    first.write_text("{}\n", encoding="utf-8")
+    second = tmp_path / "b.jsonl"
+    second.write_text("{}\n", encoding="utf-8")
+    tokenizer = VersionedStubTokenizer("v1")
+    assert _cache_path_for(first, tokenizer, tmp_path) != _cache_path_for(second, tokenizer, tmp_path)
+
+
+def test_a_cache_built_with_one_tokenizer_is_not_reused_for_another(tmp_path):
+    """The end-to-end guard: a new vocabulary must retokenise, not inherit."""
+    source = tmp_path / "train.jsonl"
+    _write_jsonl(
+        source,
+        [
+            {"sample_id": "a", "prompt": "### Instruction:\nadd one\n### Response:\n", "response": "def f():\n    return 1"},
+            {"sample_id": "b", "prompt": "", "response": "def g():\n    return 2"},
+        ],
+    )
+    cache_dir = tmp_path / "cache"
+    old = VersionedStubTokenizer("v1", offset=0)
+    new = VersionedStubTokenizer("v3", offset=1000)
+
+    old_store = RecordStore(source, old, max_length=64, cache_dir=cache_dir)
+    old_ids = old_store.corpus.record(0).ids
+    assert old_ids
+
+    new_store = RecordStore(source, new, max_length=64, cache_dir=cache_dir)
+    new_ids = new_store.corpus.record(0).ids
+    assert new_ids
+    assert new_ids != old_ids, "the new vocabulary must not read the old vocabulary's cache"
+    # The record opens with BOS and closes with EOS, so the offset applies to
+    # the content tokens in between.
+    assert min(new_ids[1:-1]) >= 1000
+    assert old_ids[1:-1] != new_ids[1:-1]
+
+    # Two caches now exist, one per vocabulary.
+    written = sorted(p.name for p in cache_dir.glob("*.tokens.npy"))
+    assert len(written) == 2
+

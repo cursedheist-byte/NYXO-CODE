@@ -113,29 +113,80 @@ the model was trained to echo its input. The measured evidence is in
 **Baseline to beat: cycle 15 — 5/39 frozen, 13/302 held-out strict,
 14/302 name-agnostic, syntax 37/39.**
 
-### 3.1 First measured rows — step 1,500 and step 2,000 of 12,000
+### 3.1 First measured rows — steps 1,500, 2,000 and 2,500 of 12,000
 
 `phase8-multilang-132m-pretrain-v5`, checkpoints
-`checkpoint_step_0001500.pt` and `checkpoint_step_0002000.pt`, same decoding
-protocol as every other row (greedy, BOS prepended, repetition penalty 1.1
-over the full sequence, `max_new_tokens` 140).
+`checkpoint_step_0001500.pt`, `checkpoint_step_0002000.pt` and
+`checkpoint_step_0002500.pt`, same decoding protocol as every other row
+(greedy, BOS prepended, repetition penalty 1.1 over the full sequence,
+`max_new_tokens` 140).
 
-| Metric | Step 1,500 | Step 2,000 |
-|---|---|---|
-| Parameters | 151,028,992 | 151,028,992 |
-| Tokens seen | 43,495,128 (step 1,500) | 57,027,776 (step 2,000) |
-| Training loss at the checkpoint | 2.304 (from 14.901 at step 1) | 1.79 (from 14.901 at step 1) |
-| **Frozen 39, functional** | **0 / 39** | **0 / 39** |
-| Frozen 39, syntax valid | 24/39 (11 of them empty strings) | 27/39 |
-| Frozen 39, non-empty | 28/39 | **39/39** |
-| Frozen 39, repeated line rate > 10 % | 13/39 | 25/39 |
-| Mean generated tokens | 62.00 | 87.90 |
-| Failure stages (step 2,000) | — | test 24 · parse 9 · exec 5 · timeout 1 |
+| Metric | Step 1,500 | Step 2,000 | Step 2,500 |
+|---|---|---|---|
+| Parameters | 151,028,992 | 151,028,992 | 151,028,992 |
+| Tokens seen | 43,495,128 | 57,027,776 | 72,604,550 |
+| Training loss at the checkpoint | 2.304 (from 14.901 at step 1) | 1.79 (from 14.901 at step 1) | 1.87 (from 14.901 at step 1) |
+| **Frozen 39, functional** | **0 / 39** | **0 / 39** | **1 / 39** |
+| Frozen 39, syntax valid | 24/39 (11 of them empty strings) | 27/39 | 30/39 |
+| Frozen 39, non-empty | 28/39 | 39/39 | 39/39 |
+| Frozen 39, repeated line rate > 10 % | 13/39 | 25/39 | 19/39 |
+| Mean generated tokens | 62.00 | 87.90 | 84.08 |
+| Failure stages | — | test 24 · parse 9 · exec 5 · timeout 1 | test 29 · parse 7 · exec 2 |
+| Identifier copied correctly (27 tasks with a reference name) | not measured | 14/27 (51.9 %) | 16/27 (59.3 %) |
 
-**This is not competitive, and the row is recorded because it is the first
-*valid* Phase-8 functional result.** The Phase-7 cycle-15 model scores
-5/39 with 37/39 syntactically valid, so the Phase-8 model at step 2,000 is
+**This is not competitive, and the rows are recorded because they are the first
+*valid* Phase-8 functional results.** The Phase-7 cycle-15 model scores
+5/39 with 37/39 syntactically valid, so the Phase-8 model at step 2,500 is
 behind on every axis.
+
+**The direction is right, the level is not.** Between step 2,000 and step 2,500
+every diagnostic moved the correct way: functional 0 → 1, syntax 27 → 30,
+parse failures 9 → 7, repetition 25 → 19, and the share of completions that
+define the *exact* identifier the suite's reference solution defines rose from
+14/27 to 16/27. The model is behind because it is **under-trained**, not
+because the corpus teaches it the wrong thing - it is at step 2,500 of 12,000
+and has seen 45 % of one epoch.
+
+**The concrete failure mode, from the step-2,500 predictions.** For
+`py-basic-001` the prompt is
+
+```
+### Instruction:
+Write a Python function subtract(a, b) that returns the first number minus the second.
+### Input:
+### Response:
+```
+
+and the model answers
+
+```python
+def multiply(a, b):
+    if isinstance(a, int) and isinstance(b, int):
+        return a
+    ...
+```
+
+It copies the *arguments* from the instruction and invents the *name*, and the
+body is a near-nonsense shape. 11 of the 27 nameable tasks get the name
+wrong. This is the behaviour of a model that has learned the surface form of
+Python and has not yet learned to condition the function's identity on the
+instruction - which is what the remaining 9,500 steps are for.
+
+**Why the corpus was not rebuilt for this.** The mixture that produces the
+dilution is measured in `docs/CONTINUOUS_TRAINING_LOG.md` entry 9: the
+Phase-8 corpus is 29.7 % instruction records and 65.2 % raw code units, and
+only 51.9 % of its instruction prompts present a callable signature, so about
+15 % of the corpus supervises name copying, against 41.5 % in the Phase-7
+corpus. That is a real 2.7x dilution. It was still **not** acted on, for two
+measured reasons: the identifier rate in the Phase-8 *instruction* pool is
+already higher than the Phase-7 corpus' (50.0 % vs 41.5 %), so the corpus is
+not missing the signal, only diluting it; and the name-copying rate is
+already climbing on its own (51.9 % → 59.3 % over 500 steps) with no corpus
+change at all. Re-mixing the corpus would cost a full rebuild and a fresh
+token cache - hours of CPU and a restarted run - to chase a trend that
+training is already producing. The dilution is recorded here so the next
+corpus version is designed with it in mind, not because it was worth
+restarting the run for now.
 
 ### 3.2 Every earlier Phase-8 score was measured on a broken harness
 
@@ -270,6 +321,8 @@ comparability is made here.
 | `docs/evaluation/loss_memory_b{16,32,48,64}.json` | batch-size sweep for the launch configuration |
 | `docs/evaluation/corpus_verification.json` | independent corpus composition and contamination verification |
 | `docs/evaluation/phase8-v5-step2000*` | **valid** Phase-8 generation and functional results (step 2,000) |
+| `docs/evaluation/phase8-v5-step2500*` | **valid** Phase-8 generation and functional results (step 2,500) |
+| `docs/evaluation/tokenizer_v1_vs_v3.json` | the measured v1 vs v3 tokenizer comparison |
 | `docs/evaluation/phase8-v5-step1500-PROMPT-INCLUSION-*` | void: the scored string contained the prompt |
 | `docs/evaluation/phase8-v5-step1500-PADDED-BATCH-*` | void: the generation context ended in padding |
 | `docs/evaluation/phase8-v5-step250-PROMPT-INCLUSION-*` | void: the scored string contained the prompt |

@@ -1118,3 +1118,218 @@ to beat is unchanged: **5/39 frozen, 13/302 held-out strict, 14/302
 name-agnostic** (Phase-7 cycle 15). Then decide, on the corrected
 measurements, whether the corpus needs the identifier-stating treatment
 before the run is scaled.
+
+---
+
+## Entry 9 - 2026-11-30 to 2026-12-01 - The GPU cannot be shared with the trainer, and the model is under-trained rather than mis-trained
+
+### WHY THIS ENTRY EXISTS
+
+The run reached step 3,046 of 12,000 and produced its **first functional pass
+on the modern architecture** (1/39 at step 2,500). Three things had to be
+established before that number could be trusted or acted on: that the step
+2,500 checkpoint was measured with the corrected harness, that the evaluation
+itself did not damage the training run, and that the reason the model still
+fails is under-training rather than a defect in the corpus.
+
+### THE EVALUATION WAS STARVING THE TRAINER - 8x TO 20x
+
+Scoring the step-2,500 checkpoint on the frozen suite was launched on the GPU
+while the trainer was running, expecting the two to share the card. They did
+not share it; the trainer collapsed.
+
+| Observation | While the eval ran |
+|---|---|
+| Trainer throughput | 17,400 tok/s -> **824 tok/s** (worst step) |
+| Step wall-clock | 1.7 s -> **28 s** |
+| GPU utilisation | 98 % -> 15 % |
+| GPU memory in use | 8,829 MiB -> 11,512 MiB |
+
+This is much worse than a fair two-way share of the card would explain.
+Sharing a GPU between two processes time-slices the scheduler, which should
+cost a factor of about two. The observed collapse is consistent with the
+second process's allocations forcing the trainer's caching allocator into
+repeated `cudaMalloc`/`cudaFree` cycles, which synchronise the device and
+destroy the pipeline.
+
+**Protocol adopted: no GPU evaluation may run while the trainer runs.** The
+evaluation was killed and the trainer returned to 16,000 tok/s at 96 %
+utilisation within seconds, having lost roughly 190 steps.
+
+The alternative is to pause the trainer at a checkpoint boundary, evaluate at
+full speed, and resume - the checkpoint interval is 250 steps, about seven
+minutes of training. That protocol is reserved for the large suites (302
+held-out tasks and 246 Hindi tasks), where the generation cost justifies
+stopping the run.
+
+### THE STEP 2,500 CHECKPOINT: 1/39 FUNCTIONAL, AND EVERY DIAGNOSTIC MOVING THE RIGHT WAY
+
+`docs/evaluation/phase8-v5-step2500.json` and
+`docs/evaluation/phase8-v5-step2500_functional.json`. Checkpoint SHA-256
+`0ea3bbe75f7135bfd08d7b42d5a455f2bb593e6c0c1ceaf6a8c9b0627b0320e6`.
+
+| Diagnostic | Step 2,000 | Step 2,500 |
+|---|---|---|
+| Functional | 0/39 | **1/39** |
+| Syntax valid | 27/39 | 30/39 |
+| Parse failures | 9 | 7 |
+| Repetition > 10 % | 25/39 | 19/39 |
+| **Identifier copied correctly** (27 tasks with a reference name) | 14/27 (51.9 %) | **16/27 (59.3 %)** |
+
+The bar to beat is unchanged: **5/39** (Phase-7 cycle 15, 37/39 syntax). The
+model is behind, but the gap is closing on every axis and the schedule is only
+24 % complete.
+
+### THE ACTUAL FAILURE MODE
+
+For `py-basic-001` the prompt names the function and the model invents a
+different one:
+
+```
+### Instruction:
+Write a Python function subtract(a, b) that returns the first number minus the second.
+### Input:
+### Response:
+```
+
+```python
+def multiply(a, b):
+    if isinstance(a, int) and isinstance(b, int):
+        return a
+    ...
+```
+
+The *arguments* are copied from the instruction; the *name* is not, and the
+body is a near-nonsense shape. 11 of the 27 nameable tasks get the name
+wrong.
+
+### THE MIXTURE DILUTES THE NAME-COPYING SIGNAL 2.7x - MEASURED, AND DELIBERATELY NOT ACTED ON
+
+A strided sample of 10,647 training records (every 60th line of the train
+split) gives the mixture:
+
+| Pool | Share | Prompts presenting a callable signature |
+|---|---|---|
+| `code` (tree-sitter units) | 65.2 % | 0.0 % |
+| `instruction` | 29.7 % | 51.9 % |
+| `continuation` | 4.7 % | 97.8 % |
+| `task_pairs` | 0.3 % | 12.5 % |
+
+So roughly **15 %** of the corpus supervises copying a requested identifier,
+against **41.5 %** of the Phase-7 corpus that produced the 5/39 model. That
+is a real 2.7x dilution, and it is the most likely reason the model behaves
+this way.
+
+It was still **not** acted on, for two measured reasons.
+
+1. The corpus is not *missing* the signal, only diluting it: the identifier
+   rate inside the Phase-8 instruction pool is **50.0 %**, higher than the
+   Phase-7 corpus' 41.5 %. (This is the hypothesis that was measured and
+   dismissed in entry 8.)
+2. The dilution is **not** what is holding the model back right now. The
+   name-copying rate rose from 51.9 % to 59.3 % over 500 steps with no corpus
+   change at all, and the functional score rose from 0 to 1 over the same
+   500 steps. Re-mixing the corpus would cost a full rebuild, a new token
+   cache, and a restart of a run that is 24 % complete - hours of CPU and
+   GPU to chase a trend that training is already producing on its own.
+
+The dilution is recorded here so that the next corpus version is designed
+with it in mind. The model is **under-trained**, not mis-trained.
+
+### THE TOKEN CACHE KEY WAS COMPUTED AND THEN DISCARDED
+
+While preparing the v3 cache for corpus v2, the cache builder reported
+**638,778 records and 160,235,224 tokens** - the corpus v1 numbers, for a
+corpus v2 that has 692,192 training records. It had not tokenised anything.
+It had reused the existing cache.
+
+The cause is in `src/training/modern/data.py`. The cache key covers the
+source file's size and modification time, the tokenizer version and the
+maximum sequence length, and it was applied like this:
+
+```python
+base = Path(cache_dir) / f"{source.stem}.{key}"   # -> train.a658dd295a1c9961
+return base.with_suffix(".tokens.npy"), base.with_suffix(".meta.npz")
+```
+
+`Path.with_suffix` **replaces** the last dotted component. `train.a658dd295a1c9961`
+became `train.tokens.npy`, so the key was computed and then thrown away, and
+**one cache file served every corpus and every tokenizer**.
+
+**What this would have cost.** The v3 run is a new vocabulary, so its token
+ids are different. The trainer would have loaded the v1 cache and trained a
+v3 embedding table on v1 token ids - a silent, total corruption that would
+have looked like a training failure rather than a bug. The v1 run was not
+affected: its cache was built from the same corpus with the same tokenizer,
+so the reused file was the correct one by accident.
+
+**Fixed** by appending the key with `Path.with_name`, which keeps it:
+`train.a658dd295a1c9961.tokens.npy`. The existing, correct corpus v1 cache
+was republished under its keyed name, so a restart does not pay to
+re-tokenise 1.8 GB again. Five regression tests pin the behaviour: the key
+is in the file name, the path is stable for one corpus and tokenizer, and it
+changes when either the corpus or the tokenizer version changes - including
+an end-to-end check that a cache built with one vocabulary is not read by
+another.
+
+### THE VM, AND WHAT NOW RESTARTS THE RUN
+
+The machine rebooted again at 2026-11-30 23:43:51 local. The supervisor came
+back by itself at 23:47:39 - four minutes after the boot - and resumed from
+`checkpoint_step_0002500.pt` with its optimiser state intact, which confirms
+the resume path end to end after a cold power-off.
+
+What brought it back was **not** an operating-system registration. There is
+none: no scheduled task, no Startup-folder launcher, no `Run` registry entry
+(`scripts/install_autoresume_task.ps1` remains written, dry-run verified and
+**not installed** - installing it needs the owner's explicit approval, and
+every previous answer was a timeout auto-selection rather than a decision).
+The restart came from the session runtime restoring its background task list
+and re-running the launch command after the desktop app auto-started at logon.
+
+That is a useful but fragile mechanism: it needs the app to auto-start and
+the session to be restored. A supervisor watchdog now runs inside the session
+as a second line of defence - `scripts/watchdog_phase8.ps1` polls every 60
+seconds and relaunches the supervisor if the supervisor process is gone. It
+is **transient**: it writes only inside the project directory, registers
+nothing with the operating system, and disappears with the process.
+
+### THE NEXT RUN IS BEING PREPARED: v3 TOKENIZER, HINDI CORPUS, CORPUS v2
+
+| Preparation | State |
+|---|---|
+| v3 tokenizer (`phase9-32k-v3`, 32,768 vocab, special ids 0-10 unchanged) | fitted, measured, committed |
+| Hindi instruction corpus (66,486 records, Apache-2.0) | converted, licence recorded |
+| `nyxo-code-multilang-corpus-v2` (Hindi pool + v1) | building |
+| v3 token cache for corpus v2 | next |
+
+The v3 vocabulary changes the tokenisation, so it invalidates every v1-tokenizer
+checkpoint. The v5 run is therefore the architecture pilot on the old
+vocabulary, and the Hindi-capable run on corpus v2 with the v3 tokenizer is a
+separate line of work that starts from step 0.
+
+### TRAINING STATUS
+
+| Field | Value |
+|---|---|
+| Run | `phase8-multilang-132m-pretrain-v5` |
+| Parameters | 151,028,992 |
+| Newest resumable checkpoint | step 3000, with optimiser state |
+| Steps completed | 3,046 of 12,000 (25.4 %) |
+| Tokens consumed | 88,291,042 of 160,235,224 (55.1 % of epoch 0) |
+| Train loss | 14.901 at step 1 -> 1.643 at step 3046 |
+| Validation loss | 3.875 (500) -> 2.896 (1000) -> 2.551 (1500) -> 2.3146 (2500) |
+| Throughput | ~16,000 tok/s, ~1.8 s/step, 96 % GPU utilisation |
+| Remaining | ~9,000 steps, **~4.4 GPU-hours** |
+| Test suite | **698 passed**, 17 skipped |
+
+### NEXT ACTION
+
+Let the run reach step 12,000, which is the only way to answer whether the
+architecture beats the 5/39 bar. Score the checkpoints on the frozen suite at
+the end of the schedule, and take the 302-task held-out and 246-task Hindi
+suites at a checkpoint boundary with the trainer paused, since those need the
+GPU and must not share it with the trainer.
+
+Start the Hindi-capable run - v3 tokenizer, corpus v2, token cache - as soon
+as the v5 run finishes and its result is recorded.

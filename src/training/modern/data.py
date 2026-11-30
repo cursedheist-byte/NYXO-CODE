@@ -50,7 +50,19 @@ def _cache_paths(
     max_length: int,
     cache_dir: str | Path | None,
 ) -> tuple[Path, Path] | None:
-    """Return the cache file paths for a corpus, or ``None`` when disabled."""
+    """Return the cache file paths for a corpus, or ``None`` when disabled.
+
+    The key covers the source file's size and modification time, the
+    tokenizer version and the maximum sequence length, so a rebuilt corpus
+    or a different vocabulary lands on a different cache file.
+
+    The key has to be part of the *file name*. It used to be applied with
+    ``Path.with_suffix``, which replaces the last dotted component - so
+    ``train.<key>`` became ``train`` and every corpus and every tokenizer
+    shared one cache file. A stale cache was then loaded silently, and a run
+    on a new vocabulary would have trained on token ids produced by the old
+    one. The key is now appended with ``with_name``, which keeps it.
+    """
 
     if cache_dir is None:
         return None
@@ -62,7 +74,10 @@ def _cache_paths(
         f"{source.resolve()}|{stat.st_size}|{int(stat.st_mtime)}|{version}|{max_length}".encode()
     ).hexdigest()[:16]
     base = Path(cache_dir) / f"{source.stem}.{key}"
-    return base.with_suffix(".tokens.npy"), base.with_suffix(".meta.npz")
+    return (
+        base.with_name(f"{base.name}.tokens.npy"),
+        base.with_name(f"{base.name}.meta.npz"),
+    )
 
 
 @dataclass
