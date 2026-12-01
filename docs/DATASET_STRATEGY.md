@@ -513,3 +513,78 @@ version**, because a different vocabulary means the existing checkpoints
 are no longer loadable. The special-token ids stay at 0-10, so the
 migration contract of `docs/TOKENIZER_V2_MIGRATION.md` §3 holds.
 
+
+---
+
+## 9. The parked Hindi branch, and the gap that is left
+
+### 9.1 Corpus v2 and the Hindi pool are parked, not deleted
+
+On 2026-12-01 the owner dropped the Hindi and Hinglish requirement: the
+deliverable is an **English + coding** model. Corpus v2 - the version that
+carries the acquired Hindi pool and the Devanagari-optimised v3 vocabulary -
+was therefore parked at step 1,000 of 12,000, and the training run went back
+to **corpus v1**, which has no Hindi pool at all:
+
+| | corpus v1 | corpus v2 (parked) |
+|---|---|---|
+| Train records | 638,778 | 692,192 |
+| Tokens | 160,235,224 | 180,625,424 |
+| Hindi tokens | 0 | 20,704,324 (11.46 %) |
+| In use | **yes - the resumed pilot** | no, kept intact |
+
+Nothing was deleted. Corpus v2, the v3 tokenizer, the v3 token cache, the v3
+checkpoints and every evaluation artefact of that branch remain on disk. The
+Hindi evaluation suite, its sandbox test plan and the authored Hindi corpus
+remain as the record of a branch that was built, measured and then set aside.
+
+### 9.2 The code-side gap is unchanged, and it is the bigger one
+
+Dropping Hindi does not change the **code** coverage. The measured token
+share per language in corpus v2 (1-in-60 sample, 11,537 records, 3,242,752
+tokens, tokenised with the v3 vocabulary) is the same for the non-Hindi
+languages in corpus v1:
+
+| Language | Token share | Total tokens | Tokens seen per epoch |
+|---|---|---|---|
+| python | 39.93 % | 77.69 M | - |
+| typescript | 14.30 % | 27.82 M | - |
+| rust | 12.08 % | 23.51 M | - |
+| go | 5.02 % | 9.76 M | - |
+| javascript | 3.84 % | 7.46 M | - |
+| java | 2.43 % | 4.73 M | -| cpp | 1.94 % | 3.77 M | - |
+| php | 1.36 % | 2.65 M | - |
+| bash | 1.33 % | 2.58 M | - |
+| csharp | 1.29 % | 2.51 M | - |
+| html | 1.19 % | 2.31 M | - |
+| sql | 1.01 % | 1.96 M | - |
+| css | 0.97 % | 1.89 M | 4.16 M |
+| c | 0.52 % | 1.02 M | 2.24 M |
+| **powershell** | **0.022 %** | **0.04 M** | **0.092 M** |
+
+**PowerShell is effectively absent**: 42,000 tokens in the entire corpus, about
+92,000 seen per epoch. A repository scan over the 66 imported repositories
+(46,325 directories) found 36 `.ps1` files in total - the language is not in
+the data, it is barely represented in the sources. Swift, at 1.16 %, has six
+times more data than PowerShell and is not even a declared priority language.
+
+With the Hindi requirement gone, the 15-language code coverage *is* the
+multilingual story, so this gap matters more than it did, not less.
+
+### 9.3 How the acquisition candidates are found and cleared
+
+136 candidate repositories for the thin languages were discovered this session
+with `scripts/discover_language_candidates.py`, which queries the GitHub
+search API per language and licence and writes them into
+`configs/data/repository_candidates.json`. **The API's own `license:` filter is
+only a hint** - it uses GitHub's licence detection, not this project's
+allowlist - so every candidate is then verified by
+`scripts/screen_repositories.py`, which fetches the licence text at the
+pinned commit, hashes it, and applies the Studio allowlist
+(`0BSD`, `Apache-2.0`, `BSD-2/3-Clause`, `CC0-1.0`, `ISC`, `MIT`, `Unlicense`,
+`WTFPL`). A missing, unrecognised, copyleft or conditional licence is never
+auto-approved; it is recorded as `pending` or `excluded` with the evidence
+directory, and stays ineligible for import.
+
+The register is `studio/workspace/license_screen/screening.json` and the
+human-readable summary is `docs/REPOSITORY_LICENSE_REGISTER.md`.

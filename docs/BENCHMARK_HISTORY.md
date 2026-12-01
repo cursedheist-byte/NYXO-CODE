@@ -415,7 +415,79 @@ feeds hand-written correct solutions through the exact production path and
 requires them to pass. It currently passes for js and cpp in both the
 canonical and the echoed-opening-brace completion shape.
 
-### 3.3 Planned comparison set
+### 3.4 The Hindi branch is parked — the deliverable is the English-only run
+
+**On 2026-12-01 at about 19:40 local the owner changed the objective:** drop
+the Hindi and Hinglish requirement, and train an **English + coding**
+specialist. No multilingual instruction understanding is claimed, and none is
+measured, from this point on.
+
+That decision reverses the v5 → v3 switch recorded in entry 11 of
+`docs/CONTINUOUS_TRAINING_LOG.md`, and it does so on the evidence:
+
+| | v3 branch (`phase9-multilang-132m-pretrain-v1`) | v5 branch (`phase8-multilang-132m-pretrain-v5`) |
+|---|---|---|
+| Corpus | v2 — 692,192 records, 160.2 M → 180.6 M tokens, **11.46 % of them Hindi** | v1 — 638,778 records, 160,235,224 tokens, **no Hindi pool** |
+| Tokenizer | `phase9_byte_level_bpe_32k_v3` (Devanagari at 1.6162 chars/token) | `phase8_byte_level_bpe_32k_v1` |
+| Why it existed | the Hindi requirement | the English + code deliverable |
+| Step reached | 1,000 of 12,000 | **3,500 of 12,000** |
+| Best functional score | see below | **3/39 frozen at step 3,250** — the best valid Phase-8 result |
+| Resumable checkpoint on disk | `checkpoint_step_0001000.pt` | `checkpoint_step_0003500.pt` + optimiser state |
+
+**v5 is resumed, not restarted.** It is the English-only configuration, it was
+3,500 steps further along, and it already carries the best measured functional
+result in the project, so continuing it costs nothing and restarting costs
+about 1.8 GPU-hours. It was resumed at 14:13:41Z on 2026-12-01 from
+`checkpoint_step_0003500.pt` with the optimiser state restored
+(`optimizer_restored: true`), at ~15,500 tok/s and 97 % GPU utilisation.
+
+**Nothing is deleted.** The v3 branch stays on disk in full - its corpus, its
+tokenizer, its token cache, its checkpoints and its partial evaluation output
+- labelled as the parked branch rather than the deliverable. The Hindi
+evaluation suite (`docs/evaluation/hindi_benchmark.json`, 246 tasks), its
+sandbox test plan (`scripts/hindi_sandbox_tests.py`) and the authored
+Hindi corpus (`src/training/data/hindi_corpus.py`) also stay: they are the
+record of a branch that was measured and then set aside, and the register
+instrument built for them (`scripts/analyse_hindi_registers.py`) is kept and
+tested.
+
+**What the parked branch had measured.** Its step-1,000 checkpoint was scored
+on the frozen 39-task suite before the branch was stopped
+(`docs/evaluation/phase9-v3-step1000_functional.json`):
+
+| Metric | v3 branch, step 1,000 | v5 branch, step 3,250 |
+|---|---|---|
+| Frozen 39, functional | **2 / 39** | 3 / 39 |
+| Frozen 39, failure stages | parse 15 · test 19 · exec 3 | test 29 · parse 5 · exec 2 |
+| Frozen 39, syntax valid | 24/39 | 31/39 |
+| Frozen 39, non-empty | 39/39 | 39/39 |
+| Frozen 39, repeated line > 10 % | 19/39 | 10/39 |
+| Mean generated tokens | 89.28 | 49.56 |
+| Distinct first lines | 36 / 39 | — |
+| Immediate EOS | 0 / 39 | — |
+
+**These two rows are not a like-for-like comparison** - step 1,000 against
+step 3,250 - and no claim is made that one corpus is better than the other. The
+v5 branch at step 1,000 was never scored, so the honest comparison is not
+available; and a 39-task functional score is too small a sample to carry the
+weight of a corpus decision on its own.
+
+One observation is recorded because it is a real measurement and not a
+conclusion: the parked branch reached 2/39 at step 1,000 while the v5 branch
+was still at 0/39 at step 2,000. Corpus v2 differs from corpus v1 by the
+Hindi pool **and** by a near-duplicate and contamination re-screening that v1
+did not get. Which of the two produced the difference is not established here.
+It is worth one line in the scaling plan rather than a restart of the pilot:
+the 2-3B run should use the **re-screened** corpus with the Hindi pool
+removed, not corpus v1. The pilot is resumed on v5 because it is 3,500 steps
+further along, it already holds the best measured result, and restarting the
+pilot is not a decision a 39-task score can justify.
+
+The held-out suite of the parked branch was **not** completed (about 20 of 302
+tasks) and no held-out number is claimed for it; the partial file is kept as it
+stands.
+
+### 3.5 Planned comparison set
 
 The mission requires comparison against established open-source coding
 models in a similar capability and parameter class. When the first Phase-8
@@ -442,6 +514,7 @@ comparability is made here.
 | `docs/evaluation/phase8-v5-step2500*` | **valid** Phase-8 generation and functional results (step 2,500) |
 | `docs/evaluation/phase8-v5-step3250*` | **valid** Phase-8 generation and functional results (step 3,250), including the first held-out score on any Phase-8 checkpoint |
 | `docs/evaluation/generation_path_comparison.json` | **invalid**: both comparisons ran with the trainer back on the card (see §3.1a) |
+| `docs/evaluation/phase9-v3-step1000_*` | the **parked** Hindi branch: frozen-suite generation and functional result at step 1,000 (2/39) — see §3.4 |
 | `docs/evaluation/tokenizer_v1_vs_v3.json` | the measured v1 vs v3 tokenizer comparison |
 | `docs/evaluation/phase8-v5-step1500-PROMPT-INCLUSION-*` | void: the scored string contained the prompt |
 | `docs/evaluation/phase8-v5-step1500-PADDED-BATCH-*` | void: the generation context ended in padding |

@@ -55,7 +55,8 @@ param(
     [string] $DatasetVersion = 'nyxo-code-multilang-corpus-v1',
     [string] $TokenizerVersion = 'phase8_byte_level_bpe_32k_v1',
     [string] $PauseMarker = '',
-    [int] $StalePauseMinutes = 240
+    [int] $StalePauseMinutes = 240,
+    [int] $KeepLastCheckpoints = 8
 )
 
 $ErrorActionPreference = 'Stop'
@@ -105,7 +106,7 @@ $arguments = @(
     '--warmup-steps', '300',
     '--checkpoint-interval', '250',
     '--validation-interval', '500',
-    '--keep-last-checkpoints', '24',
+    '--keep-last-checkpoints', "$KeepLastCheckpoints",
     '--min-free-disk', '4000000000',
     '--max-restarts', '200',
     '--restart-delay', '10'

@@ -1852,3 +1852,163 @@ points at the v3 run. It needs one explicit "yes" to install.
 | Disk | 13.1 GB free; 8 checkpoints kept, not 24, because a checkpoint pair is 1.49 GB |
 | Test suite | **746 passed**, 17 skipped (was 738) |
 | Commits | `edb2236` watchdog and evaluation fixes · `e3caf77` step-3,250 results and the v3 switch · `3aa050b` the batching finding and the default change |
+
+---
+
+## ENTRY 11 - THE OWNER DROPS HINDI: THE DELIVERABLE IS AN ENGLISH + CODE MODEL
+
+**2026-12-01, about 19:40 local.**
+
+The owner changed the objective: *"arre tu hindi chod na english aur coading
+sikha bas usko"* - drop the Hindi, teach it English and coding, that is all.
+No Hindi or Hinglish instruction understanding is claimed from this point on,
+and none is measured.
+
+### WHAT THAT REVERSES
+
+Entry 10 of this log recorded the opposite decision: v5 was stopped at step
+3,500 and the GPU was moved to the Hindi-capable v3 run (corpus v2, the v3
+Devanagari tokenizer) **because** the mission required Hindi. With that
+requirement gone, the v3 run has no reason to exist, and the run that does
+have a reason to exist is the one that was stopped.
+
+### THE SWITCH
+
+| | v3 branch | **v5 branch (resumed)** |
+|---|---|---|
+| Run id | `phase9-multilang-132m-pretrain-v1` | `phase8-multilang-132m-pretrain-v5` |
+| Corpus | v2 - 692,192 records, 180,625,424 tokens, 11.46 % Hindi | **v1 - 638,778 records, 160,235,224 tokens, no Hindi** |
+| Tokenizer | `phase9_byte_level_bpe_32k_v3` | `phase8_byte_level_bpe_32k_v1` |
+| Step reached | 1,000 of 12,000 | **3,500 of 12,000, resumed** |
+| Best functional score | 2/39 frozen at step 1,000 | **3/39 frozen at step 3,250** |
+
+v5 is **resumed, not restarted**: it is the English-only configuration, it was
+3,500 steps further along, and it already holds the best valid Phase-8 result
+in the project. A restart would have cost about 1.8 GPU-hours for a corpus
+difference that a 39-task score cannot justify.
+
+The resume was verified from the log, not assumed:
+
+```
+{"event": "resumed", "ts": "2026-12-01T14:13:41+00:00",
+ "path": ".../phase8-multilang-132m-pretrain-v5/checkpoint_step_0003500.pt",
+ "step": 3500, "tokens_seen": 101484675,
+ "validation_loss": 2.2024016246866824, "optimizer_restored": true,
+ "epoch": 0, "batch_cursor": 3500}
+{"event": "step", "ts": "2026-12-01T14:13:46+00:00", "step": 3501,
+ "train_loss": 1.626195, "tokens_per_second": 7508.0}
+```
+
+The token cache for corpus v1 was still on disk, so the resume took seconds and
+no re-tokenisation happened.
+
+### WHAT WAS STOPPED, AND WHAT WAS NOT
+
+* The v3 run's three-suite evaluation was stopped mid-flight. The frozen-suite
+  predictions had already been generated, so they were **scored** rather than
+  thrown away: **2/39** at step 1,000 (parse 15, test 19, exec 3). The
+  held-out suite was about 20 tasks into 302 and is **not** scored - a partial
+  suite is not a score. The partial file is kept as it stands.
+* The Hindi suite is **retired from the deliverable** and will no longer
+  consume GPU time. The suite, its sandbox test plan, the authored Hindi
+  corpus and the register instrument built for them all stay on disk, labelled
+  as the record of the parked branch.
+* **Nothing was deleted.** Corpus v2, the v3 tokenizer, the v3 token cache, the
+  v3 checkpoints and every evaluation artefact of that branch remain on disk.
+* The v5 watchdog and the v5 launch path are in place: `scripts/launch_phase8_v5_run.ps1`
+  (new, resuming v5 with `--keep-last-checkpoints 8`), and the watchdog is
+  running for `phase8-multilang-132m-pretrain-v5` with a 240-minute stale-pause
+  window. `scripts/install_autoresume_task.ps1` was repointed at v5 and
+  re-verified by dry run.
+
+### WHAT THE PILOT IS FOR NOW
+
+The pilot's job is to prove the architecture, the data pipeline and the
+evaluation protocol before the 2-3B scaling run. One measurement from the
+parked branch is worth carrying forward: corpus v2 differs from corpus v1 by
+the Hindi pool **and** by a near-duplicate and contamination re-screening that
+v1 never got, and the v3 branch reached 2/39 at step 1,000 where the v5 branch
+was still at 0/39 at step 2,000. The v5 branch at step 1,000 was never
+scored, so that comparison is not available and no conclusion is drawn from it.
+The scaling run should use the **re-screened** corpus with the Hindi pool
+removed; the pilot stays on v5.
+
+### THE REMAINING DATA GAP - UNCHANGED BY THIS DECISION
+
+Dropping Hindi does not touch the code-side gap. The corpus-v2 language-share
+measurement still stands: **PowerShell 0.022 % of tokens** (42,000 tokens in
+the whole corpus), C 0.524 %, CSS 0.971 %. With the Hindi requirement gone,
+the 15-language coverage *is* the multilingual story, so the thin languages
+matter more, not less. 136 candidate repositories for the thin languages were
+discovered through the GitHub search API this session and are being screened
+against the permissive allowlist with the project's own screener, which
+verifies the licence text at a pinned commit rather than trusting the API's
+own licence field.
+
+---
+
+## ENTRY 12 - THE OWNER PAUSES EVERYTHING
+
+**2026-12-01, 19:55 local.** *"stop traning and tasks for sometime until i
+say resume"*.
+
+Everything is stopped and nothing is scheduled to wake up on its own:
+
+| What | State |
+|---|---|
+| Watchdog | stopped (it would otherwise relaunch the supervisor within a minute) |
+| Supervisor | stopped |
+| Trainer | stopped, GPU idle at 743 MiB |
+| Scheduled follow-up | cancelled - no self-check is armed |
+| Licence screening | stopped at 122 of 221 rows; resumable with `--resume` |
+| OS-level auto-resume | **not installed** - so a power-off does not restart anything, which is what "stop until I say resume" means |
+
+### THE RESUME POINT IS VERIFIED, NOT ASSUMED
+
+The run stopped at step 3,824 of 12,000. The resume point is the last
+checkpoint written before the stop, and it was **loaded and checked** after
+the trainer was down:
+
+```
+weights   : checkpoint_step_0003750.pt          352,459,905 bytes
+             training_step 3750, tokens_seen 108,738,235
+             sha256 cee4573ee8dae740cb90067033dc0d68... (matches the digest
+             the trainer logged at write time)
+optimiser : checkpoint_step_0003750_optimizer.pt 1,208,421,195 bytes
+             loads with keys format / format_version / optimizer / metadata
+```
+
+74 steps (3,750 -> 3,824) are lost to the pause, about two and a half minutes
+of training. Nothing else is lost.
+
+### HOW TO RESUME
+
+```powershell
+# 1. the training run (resumes from the newest loadable checkpoint)
+powershell -NoProfile -ExecutionPolicy Bypass -File `
+  C:\Users\Antplay\NYXO-CODE\scripts\launch_phase8_v5_run.ps1
+
+# 2. the watchdog, so a power-off does not cost the run
+powershell -NoProfile -ExecutionPolicy Bypass -File `
+  C:\Users\Antplay\NYXO-CODE\scripts\watchdog_phase8.ps1 `
+  -RunId phase8-multilang-132m-pretrain-v5 -IntervalSeconds 60 `
+  -DatasetVersion nyxo-code-multilang-corpus-v1 `
+  -TokenizerVersion phase8_byte_level_bpe_32k_v1 -StalePauseMinutes 240 `
+  -KeepLastCheckpoints 8
+```
+
+The supervisor takes a lock file and reclaims a stale one, so the leftover
+`trainer.lock` from the stop is not a problem.
+
+### A FLAKY TEST FOUND AND FIXED WHILE PAUSING
+
+`tests/training/test_pause_marker.py::test_a_marker_whose_owner_is_gone_is_stale`
+failed once and then passed. The cause was the test, not the rule: it expired
+the marker with a **zero-second** window, and the system clock on Windows has
+a resolution of about 15 ms, so a file written a moment ago can have an age of
+exactly `0.0` and compare as *not* older than a zero-second window. The
+production rule - a dead owner falls back to the age rule - is unchanged; the
+test now backdates the marker instead, which tests the same rule without
+depending on clock resolution. It has been run five times in a row since.
+
+**Test suite: 752 passed, 17 skipped.**

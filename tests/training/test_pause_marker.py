@@ -56,7 +56,15 @@ def test_a_marker_whose_owner_is_gone_is_stale(tmp_path: Path):
     marker = PauseMarker(tmp_path / "PAUSED", owner_pid=999_999)
     marker.write("paused by a process that is gone")
     assert marker.owner() is None
-    assert marker.is_stale(expiry_seconds=0)
+    # The marker is backdated rather than expired with a zero window: the
+    # system clock on Windows has a resolution of about 15 ms, so a file
+    # written a moment ago can have an age of exactly 0.0 and would then
+    # compare as *not* older than a zero-second window. The rule under test
+    # is "a dead owner falls back to the age rule", and that needs an age
+    # that is unambiguously in the past.
+    old = time.time() - 3_600
+    os.utime(marker.path, (old, old))
+    assert marker.is_stale(expiry_seconds=60)
 
 
 def test_a_marker_with_no_owner_falls_back_to_the_age_rule(tmp_path: Path):

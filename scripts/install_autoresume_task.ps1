@@ -31,8 +31,8 @@
     passed. The default is a dry run that prints exactly what would happen.
 
 .PARAMETER RunId
-    The run id to resume. Defaults to phase9-multilang-132m-pretrain-v1, the
-    Hindi-capable run on corpus v2 with the v3 tokenizer.
+    The run id to resume. Defaults to phase8-multilang-132m-pretrain-v5, the
+    English-only run on corpus v1 with the v1 tokenizer.
 
 .PARAMETER Mode
     ``Startup`` for the Startup-folder launcher (no elevation), or
@@ -55,12 +55,12 @@
 
 [CmdletBinding()]
 param(
-    [string] $RunId = 'phase9-multilang-132m-pretrain-v1',
+    [string] $RunId = 'phase8-multilang-132m-pretrain-v5',
     [ValidateSet('Startup', 'Scheduled')]
     [string] $Mode = 'Startup',
-    [string] $TaskName = 'NYXO-CODE-Phase9-Pretrain',
-    [string] $DatasetVersion = 'nyxo-code-multilang-corpus-v2',
-    [string] $TokenizerVersion = 'phase9_byte_level_bpe_32k_v3',
+    [string] $TaskName = 'NYXO-CODE-Phase8-Pretrain',
+    [string] $DatasetVersion = 'nyxo-code-multilang-corpus-v1',
+    [string] $TokenizerVersion = 'phase8_byte_level_bpe_32k_v1',
     [switch] $Install,
     [switch] $Uninstall
 )
@@ -110,7 +110,7 @@ REM The supervisor takes a lock file, so starting it twice is harmless.
 REM It resumes from the newest checkpoint that can be loaded.
 setlocal
 if not exist "$LogDir" mkdir "$LogDir"
-start "NYXO-CODE-Phase9-Pretrain" /min "$Python" $command >> "$LogDir\autoresume.log" 2>&1
+start "NYXO-CODE-Phase8-Pretrain" /min "$Python" $command >> "$LogDir\autoresume.log" 2>&1
 endlocal
 "@
 }

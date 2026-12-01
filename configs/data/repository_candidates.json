@@ -3,92 +3,1793 @@
   "created_at": "2026-11-05",
   "purpose": "Pre-acquisition candidate register for the NYXO-CODE coding corpus. Every entry must pass the root LICENSE inspection in studio/workspace/license_screen before import.",
   "named": [
-    {"url": "https://github.com/python/cpython", "category": "python_backend", "rationale": "Reference Python implementation, standard-library patterns, C extension boundaries."},
-    {"url": "https://github.com/tiangolo/fastapi", "category": "python_backend", "rationale": "Modern typed API framework, dependency injection, async request handling."},
-    {"url": "https://github.com/pallets/flask", "category": "python_backend", "rationale": "Minimal WSGI framework, application factories, extension interfaces."},
-    {"url": "https://github.com/django/django", "category": "python_backend", "rationale": "Full-stack Python framework, ORM, middleware, admin, migrations."},
-    {"url": "https://github.com/pydantic/pydantic", "category": "python_backend", "rationale": "Runtime validation, type-driven parsing, error modelling."},
-    {"url": "https://github.com/sqlalchemy/sqlalchemy", "category": "python_backend", "rationale": "SQL toolkit and ORM, query construction, transactions, dialects."},
-    {"url": "https://github.com/pytest-dev/pytest", "category": "python_backend", "rationale": "Testing framework internals, fixtures, assertion rewriting."},
-    {"url": "https://github.com/encode/httpx", "category": "python_backend", "rationale": "Synchronous and asynchronous HTTP client design."},
-    {"url": "https://github.com/psf/requests", "category": "python_backend", "rationale": "Widely used HTTP client, session and adapter patterns."},
-    {"url": "https://github.com/python/mypy", "category": "python_backend", "rationale": "Static type checker, type inference and gradual typing."},
-    {"url": "https://github.com/astral-sh/ruff", "category": "python_backend", "rationale": "Fast Rust-based Python linter and formatter architecture."},
-    {"url": "https://github.com/psf/black", "category": "python_backend", "rationale": "Deterministic code formatting, CST transformation."},
-    {"url": "https://github.com/python-poetry/poetry", "category": "python_backend", "rationale": "Dependency resolution, packaging, lockfile handling."},
-    {"url": "https://github.com/astral-sh/uv", "category": "python_backend", "rationale": "High-performance package installer and resolver written in Rust."},
-    {"url": "https://github.com/Textualize/rich", "category": "python_backend", "rationale": "Terminal rendering, layout, Unicode-aware formatting."},
-    {"url": "https://github.com/facebook/react", "category": "javascript_typescript", "rationale": "Component model, reconciliation, hooks, rendering architecture."},
-    {"url": "https://github.com/vitejs/vite", "category": "javascript_typescript", "rationale": "Dev server, module graph, plugin pipeline, production bundling."},
-    {"url": "https://github.com/vercel/next.js", "category": "javascript_typescript", "rationale": "Full-stack React framework, routing, rendering modes, build pipeline."},
-    {"url": "https://github.com/expressjs/express", "category": "javascript_typescript", "rationale": "Minimal Node HTTP framework, middleware composition."},
-    {"url": "https://github.com/prisma/prisma", "category": "javascript_typescript", "rationale": "Type-safe database client, schema language, query engine."},
-    {"url": "https://github.com/microsoft/TypeScript", "category": "javascript_typescript", "rationale": "Type checker and compiler implementation."},
-    {"url": "https://github.com/nodejs/node", "category": "javascript_typescript", "rationale": "JavaScript runtime, event loop, native bindings, standard library."},
-    {"url": "https://github.com/axios/axios", "category": "javascript_typescript", "rationale": "Promise-based HTTP client, interceptors, adapters."},
-    {"url": "https://github.com/tailwindlabs/tailwindcss", "category": "javascript_typescript", "rationale": "Utility-first CSS engine, design tokens, build integration."},
-    {"url": "https://github.com/vuejs/core", "category": "javascript_typescript", "rationale": "Reactive component framework, compiler and runtime."},
-    {"url": "https://github.com/microsoft/vscode", "category": "developer_tools", "rationale": "Large TypeScript application: editor, extensions, services, IPC."},
-    {"url": "https://github.com/git/git", "category": "developer_tools", "rationale": "Version-control internals, object model, plumbing and porcelain."},
-    {"url": "https://github.com/ohmyzsh/ohmyzsh", "category": "developer_tools", "rationale": "Shell configuration, plugins, developer ergonomics."},
-    {"url": "https://github.com/cli/cli", "category": "developer_tools", "rationale": "GitHub CLI: Go command architecture, API client, terminal UX."},
-    {"url": "https://github.com/containers/podman", "category": "developer_tools", "rationale": "Container engine, OCI integration, daemonless architecture."}
+    {
+      "url": "https://github.com/python/cpython",
+      "category": "python_backend",
+      "rationale": "Reference Python implementation, standard-library patterns, C extension boundaries."
+    },
+    {
+      "url": "https://github.com/tiangolo/fastapi",
+      "category": "python_backend",
+      "rationale": "Modern typed API framework, dependency injection, async request handling."
+    },
+    {
+      "url": "https://github.com/pallets/flask",
+      "category": "python_backend",
+      "rationale": "Minimal WSGI framework, application factories, extension interfaces."
+    },
+    {
+      "url": "https://github.com/django/django",
+      "category": "python_backend",
+      "rationale": "Full-stack Python framework, ORM, middleware, admin, migrations."
+    },
+    {
+      "url": "https://github.com/pydantic/pydantic",
+      "category": "python_backend",
+      "rationale": "Runtime validation, type-driven parsing, error modelling."
+    },
+    {
+      "url": "https://github.com/sqlalchemy/sqlalchemy",
+      "category": "python_backend",
+      "rationale": "SQL toolkit and ORM, query construction, transactions, dialects."
+    },
+    {
+      "url": "https://github.com/pytest-dev/pytest",
+      "category": "python_backend",
+      "rationale": "Testing framework internals, fixtures, assertion rewriting."
+    },
+    {
+      "url": "https://github.com/encode/httpx",
+      "category": "python_backend",
+      "rationale": "Synchronous and asynchronous HTTP client design."
+    },
+    {
+      "url": "https://github.com/psf/requests",
+      "category": "python_backend",
+      "rationale": "Widely used HTTP client, session and adapter patterns."
+    },
+    {
+      "url": "https://github.com/python/mypy",
+      "category": "python_backend",
+      "rationale": "Static type checker, type inference and gradual typing."
+    },
+    {
+      "url": "https://github.com/astral-sh/ruff",
+      "category": "python_backend",
+      "rationale": "Fast Rust-based Python linter and formatter architecture."
+    },
+    {
+      "url": "https://github.com/psf/black",
+      "category": "python_backend",
+      "rationale": "Deterministic code formatting, CST transformation."
+    },
+    {
+      "url": "https://github.com/python-poetry/poetry",
+      "category": "python_backend",
+      "rationale": "Dependency resolution, packaging, lockfile handling."
+    },
+    {
+      "url": "https://github.com/astral-sh/uv",
+      "category": "python_backend",
+      "rationale": "High-performance package installer and resolver written in Rust."
+    },
+    {
+      "url": "https://github.com/Textualize/rich",
+      "category": "python_backend",
+      "rationale": "Terminal rendering, layout, Unicode-aware formatting."
+    },
+    {
+      "url": "https://github.com/facebook/react",
+      "category": "javascript_typescript",
+      "rationale": "Component model, reconciliation, hooks, rendering architecture."
+    },
+    {
+      "url": "https://github.com/vitejs/vite",
+      "category": "javascript_typescript",
+      "rationale": "Dev server, module graph, plugin pipeline, production bundling."
+    },
+    {
+      "url": "https://github.com/vercel/next.js",
+      "category": "javascript_typescript",
+      "rationale": "Full-stack React framework, routing, rendering modes, build pipeline."
+    },
+    {
+      "url": "https://github.com/expressjs/express",
+      "category": "javascript_typescript",
+      "rationale": "Minimal Node HTTP framework, middleware composition."
+    },
+    {
+      "url": "https://github.com/prisma/prisma",
+      "category": "javascript_typescript",
+      "rationale": "Type-safe database client, schema language, query engine."
+    },
+    {
+      "url": "https://github.com/microsoft/TypeScript",
+      "category": "javascript_typescript",
+      "rationale": "Type checker and compiler implementation."
+    },
+    {
+      "url": "https://github.com/nodejs/node",
+      "category": "javascript_typescript",
+      "rationale": "JavaScript runtime, event loop, native bindings, standard library."
+    },
+    {
+      "url": "https://github.com/axios/axios",
+      "category": "javascript_typescript",
+      "rationale": "Promise-based HTTP client, interceptors, adapters."
+    },
+    {
+      "url": "https://github.com/tailwindlabs/tailwindcss",
+      "category": "javascript_typescript",
+      "rationale": "Utility-first CSS engine, design tokens, build integration."
+    },
+    {
+      "url": "https://github.com/vuejs/core",
+      "category": "javascript_typescript",
+      "rationale": "Reactive component framework, compiler and runtime."
+    },
+    {
+      "url": "https://github.com/microsoft/vscode",
+      "category": "developer_tools",
+      "rationale": "Large TypeScript application: editor, extensions, services, IPC."
+    },
+    {
+      "url": "https://github.com/git/git",
+      "category": "developer_tools",
+      "rationale": "Version-control internals, object model, plumbing and porcelain."
+    },
+    {
+      "url": "https://github.com/ohmyzsh/ohmyzsh",
+      "category": "developer_tools",
+      "rationale": "Shell configuration, plugins, developer ergonomics."
+    },
+    {
+      "url": "https://github.com/cli/cli",
+      "category": "developer_tools",
+      "rationale": "GitHub CLI: Go command architecture, API client, terminal UX."
+    },
+    {
+      "url": "https://github.com/containers/podman",
+      "category": "developer_tools",
+      "rationale": "Container engine, OCI integration, daemonless architecture."
+    }
   ],
   "discovered": [
-    {"url": "https://github.com/rust-lang/rustlings", "category": "rust", "rationale": "Progressive Rust exercises with compiler-guided feedback."},
-    {"url": "https://github.com/rust-lang/book", "category": "rust", "rationale": "Authoritative Rust language book with runnable examples."},
-    {"url": "https://github.com/tokio-rs/tokio", "category": "rust", "rationale": "Async runtime, task scheduling, I/O drivers."},
-    {"url": "https://github.com/serde-rs/serde", "category": "rust", "rationale": "Serialization framework and derive macros."},
-    {"url": "https://github.com/BurntSushi/ripgrep", "category": "rust", "rationale": "High-performance search tool, regex and filesystem traversal."},
-    {"url": "https://github.com/clap-rs/clap", "category": "rust", "rationale": "Command-line argument parsing and derive API design."},
-    {"url": "https://github.com/gin-gonic/gin", "category": "go", "rationale": "HTTP router and middleware framework."},
-    {"url": "https://github.com/gofiber/fiber", "category": "go", "rationale": "Express-inspired Go web framework."},
-    {"url": "https://github.com/spf13/cobra", "category": "go", "rationale": "Composable CLI command trees, flags, documentation generation."},
-    {"url": "https://github.com/junegunn/fzf", "category": "go", "rationale": "Interactive fuzzy finder, terminal UI, streaming input."},
-    {"url": "https://github.com/caddyserver/caddy", "category": "go", "rationale": "HTTP server with automatic TLS, configuration and modules."},
-    {"url": "https://github.com/go-kit/kit", "category": "go", "rationale": "Service-oriented Go toolkit: transports, endpoints, instrumentation."},
-    {"url": "https://github.com/nlohmann/json", "category": "c_cpp", "rationale": "Header-only JSON library with modern C++ API design."},
-    {"url": "https://github.com/fmtlib/fmt", "category": "c_cpp", "rationale": "Type-safe formatting library and compile-time format strings."},
-    {"url": "https://github.com/google/googletest", "category": "c_cpp", "rationale": "C++ testing framework, assertions, fixtures."},
-    {"url": "https://github.com/jqlang/jq", "category": "c_cpp", "rationale": "JSON query language parser and evaluator."},
-    {"url": "https://github.com/TheAlgorithms/JavaScript", "category": "algorithms", "rationale": "Compact algorithm and data-structure implementations in JavaScript."},
-    {"url": "https://github.com/TheAlgorithms/Go", "category": "algorithms", "rationale": "Algorithms and data structures with Go idioms."},
-    {"url": "https://github.com/TheAlgorithms/Rust", "category": "algorithms", "rationale": "Algorithms and data structures with ownership-aware Rust."},
-    {"url": "https://github.com/trekhleb/javascript-algorithms", "category": "algorithms", "rationale": "Documented algorithm implementations with explanations and tests."},
-    {"url": "https://github.com/jestjs/jest", "category": "testing_debugging", "rationale": "Test runner architecture, matchers, mocking, snapshots."},
-    {"url": "https://github.com/vitest-dev/vitest", "category": "testing_debugging", "rationale": "Vite-native test runner, workers, mocking, coverage."},
-    {"url": "https://github.com/testing-library/react-testing-library", "category": "testing_debugging", "rationale": "User-centric React component testing patterns."},
-    {"url": "https://github.com/tox-dev/tox", "category": "testing_debugging", "rationale": "Multi-environment Python testing and packaging automation."},
-    {"url": "https://github.com/getsentry/sentry-python", "category": "testing_debugging", "rationale": "Error capture, tracing, instrumentation, integrations."},
-    {"url": "https://github.com/pre-commit/pre-commit", "category": "developer_tools", "rationale": "Git hook framework and reproducible tool environments."},
-    {"url": "https://github.com/httpie/cli", "category": "developer_tools", "rationale": "HTTP client CLI with rich request/response handling."},
-    {"url": "https://github.com/lark-parser/lark", "category": "compilers_interpreters", "rationale": "Grammar-based parser and interpreter construction."},
-    {"url": "https://github.com/tree-sitter/tree-sitter", "category": "compilers_interpreters", "rationale": "Incremental parsing, syntax trees, editor integration."},
-    {"url": "https://github.com/antlr/antlr4", "category": "compilers_interpreters", "rationale": "Parser generator, grammars, language tooling."},
-    {"url": "https://github.com/pnpm/pnpm", "category": "package_managers_build", "rationale": "Content-addressable package manager, workspace linking."},
-    {"url": "https://github.com/evanw/esbuild", "category": "package_managers_build", "rationale": "Fast bundler and minifier architecture in Go."},
-    {"url": "https://github.com/rollup/rollup", "category": "package_managers_build", "rationale": "ES module bundling, tree shaking, plugin hooks."},
-    {"url": "https://github.com/pypa/pipx", "category": "package_managers_build", "rationale": "Isolated Python application installation and environments."},
-    {"url": "https://github.com/GoogleCloudPlatform/microservices-demo", "category": "architecture_fullstack", "rationale": "Polyglot microservice system with deployment and observability examples."},
-    {"url": "https://github.com/gothinkster/realworld", "category": "architecture_fullstack", "rationale": "Reference full-stack application implemented across many frameworks."},
-    {"url": "https://github.com/medusajs/medusa", "category": "architecture_fullstack", "rationale": "Modular commerce backend and storefront integration."},
-    {"url": "https://github.com/mkdocs/mkdocs", "category": "documentation_tooling", "rationale": "Static documentation generator, plugin architecture."},
-    {"url": "https://github.com/docsifyjs/docsify", "category": "documentation_tooling", "rationale": "Client-side documentation site rendering."},
-    {"url": "https://github.com/PyCQA/bandit", "category": "security", "rationale": "Static security analysis for Python with plugin checks."},
-    {"url": "https://github.com/gitleaks/gitleaks", "category": "security", "rationale": "Secret detection, regex and entropy rules, scanning workflow."},
-    {"url": "https://github.com/bridgecrewio/checkov", "category": "security", "rationale": "Infrastructure-as-code security and policy analysis."},
-    {"url": "https://github.com/knex/knex", "category": "databases", "rationale": "SQL query builder and migration tooling."},
-    {"url": "https://github.com/typeorm/typeorm", "category": "databases", "rationale": "TypeScript ORM, entities, relations, migrations."},
-    {"url": "https://github.com/sqlalchemy/alembic", "category": "databases", "rationale": "Database migration scripts and revision graph."},
-    {"url": "https://github.com/encode/starlette", "category": "api", "rationale": "ASGI framework primitives: routing, middleware, WebSockets."},
-    {"url": "https://github.com/hapijs/hapi", "category": "api", "rationale": "Configuration-driven Node API framework, validation, lifecycle."},
-    {"url": "https://github.com/graphql/graphql-js", "category": "api", "rationale": "GraphQL reference implementation, schema and execution."},
-    {"url": "https://github.com/sveltejs/svelte", "category": "frontend", "rationale": "Compiler-first reactive UI framework."},
-    {"url": "https://github.com/preactjs/preact", "category": "frontend", "rationale": "Small component framework with hooks and diffing."},
-    {"url": "https://github.com/honojs/hono", "category": "api", "rationale": "Lightweight multi-runtime web framework with typed routes."},
-    {"url": "https://github.com/colinhacks/zod", "category": "frontend", "rationale": "TypeScript-first schema validation with inference."},
-    {"url": "https://github.com/pallets/click", "category": "python_backend", "rationale": "Composable command-line interfaces and parameter types."},
-    {"url": "https://github.com/pallets/jinja", "category": "python_backend", "rationale": "Template engine, sandboxing, compilation pipeline."},
-    {"url": "https://github.com/celery/celery", "category": "python_backend", "rationale": "Distributed task queue, workers, retries, routing."}
-  ]
+    {
+      "url": "https://github.com/rust-lang/rustlings",
+      "category": "rust",
+      "rationale": "Progressive Rust exercises with compiler-guided feedback."
+    },
+    {
+      "url": "https://github.com/rust-lang/book",
+      "category": "rust",
+      "rationale": "Authoritative Rust language book with runnable examples."
+    },
+    {
+      "url": "https://github.com/tokio-rs/tokio",
+      "category": "rust",
+      "rationale": "Async runtime, task scheduling, I/O drivers."
+    },
+    {
+      "url": "https://github.com/serde-rs/serde",
+      "category": "rust",
+      "rationale": "Serialization framework and derive macros."
+    },
+    {
+      "url": "https://github.com/BurntSushi/ripgrep",
+      "category": "rust",
+      "rationale": "High-performance search tool, regex and filesystem traversal."
+    },
+    {
+      "url": "https://github.com/clap-rs/clap",
+      "category": "rust",
+      "rationale": "Command-line argument parsing and derive API design."
+    },
+    {
+      "url": "https://github.com/gin-gonic/gin",
+      "category": "go",
+      "rationale": "HTTP router and middleware framework."
+    },
+    {
+      "url": "https://github.com/gofiber/fiber",
+      "category": "go",
+      "rationale": "Express-inspired Go web framework."
+    },
+    {
+      "url": "https://github.com/spf13/cobra",
+      "category": "go",
+      "rationale": "Composable CLI command trees, flags, documentation generation."
+    },
+    {
+      "url": "https://github.com/junegunn/fzf",
+      "category": "go",
+      "rationale": "Interactive fuzzy finder, terminal UI, streaming input."
+    },
+    {
+      "url": "https://github.com/caddyserver/caddy",
+      "category": "go",
+      "rationale": "HTTP server with automatic TLS, configuration and modules."
+    },
+    {
+      "url": "https://github.com/go-kit/kit",
+      "category": "go",
+      "rationale": "Service-oriented Go toolkit: transports, endpoints, instrumentation."
+    },
+    {
+      "url": "https://github.com/nlohmann/json",
+      "category": "c_cpp",
+      "rationale": "Header-only JSON library with modern C++ API design."
+    },
+    {
+      "url": "https://github.com/fmtlib/fmt",
+      "category": "c_cpp",
+      "rationale": "Type-safe formatting library and compile-time format strings."
+    },
+    {
+      "url": "https://github.com/google/googletest",
+      "category": "c_cpp",
+      "rationale": "C++ testing framework, assertions, fixtures."
+    },
+    {
+      "url": "https://github.com/jqlang/jq",
+      "category": "c_cpp",
+      "rationale": "JSON query language parser and evaluator."
+    },
+    {
+      "url": "https://github.com/TheAlgorithms/JavaScript",
+      "category": "algorithms",
+      "rationale": "Compact algorithm and data-structure implementations in JavaScript."
+    },
+    {
+      "url": "https://github.com/TheAlgorithms/Go",
+      "category": "algorithms",
+      "rationale": "Algorithms and data structures with Go idioms."
+    },
+    {
+      "url": "https://github.com/TheAlgorithms/Rust",
+      "category": "algorithms",
+      "rationale": "Algorithms and data structures with ownership-aware Rust."
+    },
+    {
+      "url": "https://github.com/trekhleb/javascript-algorithms",
+      "category": "algorithms",
+      "rationale": "Documented algorithm implementations with explanations and tests."
+    },
+    {
+      "url": "https://github.com/jestjs/jest",
+      "category": "testing_debugging",
+      "rationale": "Test runner architecture, matchers, mocking, snapshots."
+    },
+    {
+      "url": "https://github.com/vitest-dev/vitest",
+      "category": "testing_debugging",
+      "rationale": "Vite-native test runner, workers, mocking, coverage."
+    },
+    {
+      "url": "https://github.com/testing-library/react-testing-library",
+      "category": "testing_debugging",
+      "rationale": "User-centric React component testing patterns."
+    },
+    {
+      "url": "https://github.com/tox-dev/tox",
+      "category": "testing_debugging",
+      "rationale": "Multi-environment Python testing and packaging automation."
+    },
+    {
+      "url": "https://github.com/getsentry/sentry-python",
+      "category": "testing_debugging",
+      "rationale": "Error capture, tracing, instrumentation, integrations."
+    },
+    {
+      "url": "https://github.com/pre-commit/pre-commit",
+      "category": "developer_tools",
+      "rationale": "Git hook framework and reproducible tool environments."
+    },
+    {
+      "url": "https://github.com/httpie/cli",
+      "category": "developer_tools",
+      "rationale": "HTTP client CLI with rich request/response handling."
+    },
+    {
+      "url": "https://github.com/lark-parser/lark",
+      "category": "compilers_interpreters",
+      "rationale": "Grammar-based parser and interpreter construction."
+    },
+    {
+      "url": "https://github.com/tree-sitter/tree-sitter",
+      "category": "compilers_interpreters",
+      "rationale": "Incremental parsing, syntax trees, editor integration."
+    },
+    {
+      "url": "https://github.com/antlr/antlr4",
+      "category": "compilers_interpreters",
+      "rationale": "Parser generator, grammars, language tooling."
+    },
+    {
+      "url": "https://github.com/pnpm/pnpm",
+      "category": "package_managers_build",
+      "rationale": "Content-addressable package manager, workspace linking."
+    },
+    {
+      "url": "https://github.com/evanw/esbuild",
+      "category": "package_managers_build",
+      "rationale": "Fast bundler and minifier architecture in Go."
+    },
+    {
+      "url": "https://github.com/rollup/rollup",
+      "category": "package_managers_build",
+      "rationale": "ES module bundling, tree shaking, plugin hooks."
+    },
+    {
+      "url": "https://github.com/pypa/pipx",
+      "category": "package_managers_build",
+      "rationale": "Isolated Python application installation and environments."
+    },
+    {
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "category": "architecture_fullstack",
+      "rationale": "Polyglot microservice system with deployment and observability examples."
+    },
+    {
+      "url": "https://github.com/gothinkster/realworld",
+      "category": "architecture_fullstack",
+      "rationale": "Reference full-stack application implemented across many frameworks."
+    },
+    {
+      "url": "https://github.com/medusajs/medusa",
+      "category": "architecture_fullstack",
+      "rationale": "Modular commerce backend and storefront integration."
+    },
+    {
+      "url": "https://github.com/mkdocs/mkdocs",
+      "category": "documentation_tooling",
+      "rationale": "Static documentation generator, plugin architecture."
+    },
+    {
+      "url": "https://github.com/docsifyjs/docsify",
+      "category": "documentation_tooling",
+      "rationale": "Client-side documentation site rendering."
+    },
+    {
+      "url": "https://github.com/PyCQA/bandit",
+      "category": "security",
+      "rationale": "Static security analysis for Python with plugin checks."
+    },
+    {
+      "url": "https://github.com/gitleaks/gitleaks",
+      "category": "security",
+      "rationale": "Secret detection, regex and entropy rules, scanning workflow."
+    },
+    {
+      "url": "https://github.com/bridgecrewio/checkov",
+      "category": "security",
+      "rationale": "Infrastructure-as-code security and policy analysis."
+    },
+    {
+      "url": "https://github.com/knex/knex",
+      "category": "databases",
+      "rationale": "SQL query builder and migration tooling."
+    },
+    {
+      "url": "https://github.com/typeorm/typeorm",
+      "category": "databases",
+      "rationale": "TypeScript ORM, entities, relations, migrations."
+    },
+    {
+      "url": "https://github.com/sqlalchemy/alembic",
+      "category": "databases",
+      "rationale": "Database migration scripts and revision graph."
+    },
+    {
+      "url": "https://github.com/encode/starlette",
+      "category": "api",
+      "rationale": "ASGI framework primitives: routing, middleware, WebSockets."
+    },
+    {
+      "url": "https://github.com/hapijs/hapi",
+      "category": "api",
+      "rationale": "Configuration-driven Node API framework, validation, lifecycle."
+    },
+    {
+      "url": "https://github.com/graphql/graphql-js",
+      "category": "api",
+      "rationale": "GraphQL reference implementation, schema and execution."
+    },
+    {
+      "url": "https://github.com/sveltejs/svelte",
+      "category": "frontend",
+      "rationale": "Compiler-first reactive UI framework."
+    },
+    {
+      "url": "https://github.com/preactjs/preact",
+      "category": "frontend",
+      "rationale": "Small component framework with hooks and diffing."
+    },
+    {
+      "url": "https://github.com/honojs/hono",
+      "category": "api",
+      "rationale": "Lightweight multi-runtime web framework with typed routes."
+    },
+    {
+      "url": "https://github.com/colinhacks/zod",
+      "category": "frontend",
+      "rationale": "TypeScript-first schema validation with inference."
+    },
+    {
+      "url": "https://github.com/pallets/click",
+      "category": "python_backend",
+      "rationale": "Composable command-line interfaces and parameter types."
+    },
+    {
+      "url": "https://github.com/pallets/jinja",
+      "category": "python_backend",
+      "rationale": "Template engine, sandboxing, compilation pipeline."
+    },
+    {
+      "url": "https://github.com/celery/celery",
+      "category": "python_backend",
+      "rationale": "Distributed task queue, workers, retries, routing."
+    },
+    {
+      "url": "https://github.com/ChrisTitusTech/winutil",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: ChrisTitusTech/winutil (19820 KB, 66985 stars, PowerShell, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "MIT",
+      "api_size_kb": 19820,
+      "api_stars": 66985,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/Raphire/Win11Debloat",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: Raphire/Win11Debloat (3992 KB, 64097 stars, PowerShell, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "MIT",
+      "api_size_kb": 3992,
+      "api_stars": 64097,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/zhaoxuya520/reverse-skill",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: zhaoxuya520/reverse-skill (3213 KB, 45552 stars, PowerShell, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "MIT",
+      "api_size_kb": 3213,
+      "api_stars": 45552,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/cmderdev/cmder",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: cmderdev/cmder (3886 KB, 27016 stars, PowerShell, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "MIT",
+      "api_size_kb": 3886,
+      "api_stars": 27016,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/SpotX-Official/SpotX",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: SpotX-Official/SpotX (25637 KB, 23590 stars, PowerShell, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "MIT",
+      "api_size_kb": 25637,
+      "api_stars": 23590,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/dotnet/core",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: dotnet/core (73006 KB, 22076 stars, PowerShell, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "MIT",
+      "api_size_kb": 73006,
+      "api_stars": 22076,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/YerongAI/Office-Tool",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: YerongAI/Office-Tool (43847 KB, 14845 stars, PowerShell, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "MIT",
+      "api_size_kb": 43847,
+      "api_stars": 14845,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/actions/runner-images",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: actions/runner-images (16939 KB, 13634 stars, PowerShell, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "MIT",
+      "api_size_kb": 16939,
+      "api_stars": 13634,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: farag2/Sophia-Script-for-Windows (235112 KB, 10005 stars, PowerShell, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "MIT",
+      "api_size_kb": 235112,
+      "api_stars": 10005,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/javaht/claude-desktop-zh-cn",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: javaht/claude-desktop-zh-cn (15651 KB, 9003 stars, PowerShell, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "MIT",
+      "api_size_kb": 15651,
+      "api_stars": 9003,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/dahlbyk/posh-git",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: dahlbyk/posh-git (2966 KB, 8281 stars, PowerShell, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "MIT",
+      "api_size_kb": 2966,
+      "api_stars": 8281,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/mandiant/flare-vm",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: mandiant/flare-vm (15776 KB, 9387 stars, PowerShell, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 15776,
+      "api_stars": 9387,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/dotnet/blazor",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: dotnet/blazor (228933 KB, 9240 stars, PowerShell, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 228933,
+      "api_stars": 9240,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/mandiant/commando-vm",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: mandiant/commando-vm (16799 KB, 7856 stars, PowerShell, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 16799,
+      "api_stars": 7856,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/chocolatey-archive/chocolatey",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: chocolatey-archive/chocolatey (22803 KB, 2790 stars, PowerShell, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 22803,
+      "api_stars": 2790,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/dfinke/ImportExcel",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: dfinke/ImportExcel (77644 KB, 2751 stars, PowerShell, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 77644,
+      "api_stars": 2751,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/DarkCoderSc/PowerRemoteDesktop",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: DarkCoderSc/PowerRemoteDesktop (24659 KB, 2245 stars, PowerShell, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 24659,
+      "api_stars": 2245,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/silverhack/monkey365",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: silverhack/monkey365 (45894 KB, 1424 stars, PowerShell, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 45894,
+      "api_stars": 1424,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/chocolatey-community/boxstarter",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: chocolatey-community/boxstarter (10251 KB, 1370 stars, PowerShell, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 10251,
+      "api_stars": 1370,
+      "default_branch": "develop"
+    },
+    {
+      "url": "https://github.com/nccgroup/redsnarf",
+      "category": "powershell_backend",
+      "rationale": "Discovered for PowerShell coverage: nccgroup/redsnarf (14251 KB, 1222 stars, PowerShell, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PowerShell",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 14251,
+      "api_stars": 1222,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/DeusData/codebase-memory-mcp",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: DeusData/codebase-memory-mcp (385762 KB, 49428 stars, C, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "MIT",
+      "api_size_kb": 385762,
+      "api_stars": 49428,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/asmvik/yabai",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: asmvik/yabai (7326 KB, 29880 stars, C, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "MIT",
+      "api_size_kb": 7326,
+      "api_stars": 29880,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/libuv/libuv",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: libuv/libuv (18425 KB, 27361 stars, C, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "MIT",
+      "api_size_kb": 18425,
+      "api_stars": 27361,
+      "default_branch": "v1.x"
+    },
+    {
+      "url": "https://github.com/fastfetch-cli/fastfetch",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: fastfetch-cli/fastfetch (20642 KB, 25515 stars, C, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "MIT",
+      "api_size_kb": 20642,
+      "api_stars": 25515,
+      "default_branch": "dev"
+    },
+    {
+      "url": "https://github.com/lvgl/lvgl",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: lvgl/lvgl (596833 KB, 25300 stars, C, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "MIT",
+      "api_size_kb": 596833,
+      "api_stars": 25300,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/antirez/ds4",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: antirez/ds4 (59535 KB, 24502 stars, C, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "MIT",
+      "api_size_kb": 59535,
+      "api_stars": 24502,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/allinurl/goaccess",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: allinurl/goaccess (10136 KB, 21171 stars, C, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "MIT",
+      "api_size_kb": 10136,
+      "api_stars": 21171,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/ffmpegwasm/ffmpeg.wasm",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: ffmpegwasm/ffmpeg.wasm (17934 KB, 18007 stars, C, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "MIT",
+      "api_size_kb": 17934,
+      "api_stars": 18007,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/swaywm/sway",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: swaywm/sway (28933 KB, 17577 stars, C, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "MIT",
+      "api_size_kb": 28933,
+      "api_stars": 17577,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/tursodatabase/libsql",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: tursodatabase/libsql (195182 KB, 17423 stars, C, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "MIT",
+      "api_size_kb": 195182,
+      "api_stars": 17423,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/php/php-src",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: php/php-src (695566 KB, 41888 stars, C, API-reported licence BSD-3-Clause). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "BSD-3-Clause",
+      "api_size_kb": 695566,
+      "api_stars": 41888,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/valkey-io/valkey",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: valkey-io/valkey (307604 KB, 27944 stars, C, API-reported licence BSD-3-Clause). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "BSD-3-Clause",
+      "api_size_kb": 307604,
+      "api_stars": 27944,
+      "default_branch": "unstable"
+    },
+    {
+      "url": "https://github.com/acidanthera/OpenCorePkg",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: acidanthera/OpenCorePkg (247840 KB, 15712 stars, C, API-reported licence BSD-3-Clause). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "BSD-3-Clause",
+      "api_size_kb": 247840,
+      "api_stars": 15712,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/memcached/memcached",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: memcached/memcached (6438 KB, 14316 stars, C, API-reported licence BSD-3-Clause). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "BSD-3-Clause",
+      "api_size_kb": 6438,
+      "api_stars": 14316,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/leandromoreira/ffmpeg-libav-tutorial",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: leandromoreira/ffmpeg-libav-tutorial (6155 KB, 11084 stars, C, API-reported licence BSD-3-Clause). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "BSD-3-Clause",
+      "api_size_kb": 6155,
+      "api_stars": 11084,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/i3/i3",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: i3/i3 (14523 KB, 10634 stars, C, API-reported licence BSD-3-Clause). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "BSD-3-Clause",
+      "api_size_kb": 14523,
+      "api_stars": 10634,
+      "default_branch": "next"
+    },
+    {
+      "url": "https://github.com/huangzworks/redis-3.0-annotated",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: huangzworks/redis-3.0-annotated (5937 KB, 10119 stars, C, API-reported licence BSD-3-Clause). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "BSD-3-Clause",
+      "api_size_kb": 5937,
+      "api_stars": 10119,
+      "default_branch": "unstable"
+    },
+    {
+      "url": "https://github.com/VirusTotal/yara",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: VirusTotal/yara (24571 KB, 10080 stars, C, API-reported licence BSD-3-Clause). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "BSD-3-Clause",
+      "api_size_kb": 24571,
+      "api_stars": 10080,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/Kitware/CMake",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: Kitware/CMake (208529 KB, 8176 stars, C, API-reported licence BSD-3-Clause). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "BSD-3-Clause",
+      "api_size_kb": 208529,
+      "api_stars": 8176,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/antirez/disque",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: antirez/disque (2493 KB, 8075 stars, C, API-reported licence BSD-3-Clause). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "BSD-3-Clause",
+      "api_size_kb": 2493,
+      "api_stars": 8075,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/OpenMathLib/OpenBLAS",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: OpenMathLib/OpenBLAS (79012 KB, 7706 stars, C, API-reported licence BSD-3-Clause). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "BSD-3-Clause",
+      "api_size_kb": 79012,
+      "api_stars": 7706,
+      "default_branch": "develop"
+    },
+    {
+      "url": "https://github.com/Genymobile/scrcpy",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: Genymobile/scrcpy (9409 KB, 156259 stars, C, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 9409,
+      "api_stars": 156259,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/JustVugg/colibri",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: JustVugg/colibri (63755 KB, 54189 stars, C, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 63755,
+      "api_stars": 54189,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/openssl/openssl",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: openssl/openssl (383114 KB, 31592 stars, C, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 383114,
+      "api_stars": 31592,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/ggreer/the_silver_searcher",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: ggreer/the_silver_searcher (2426 KB, 27121 stars, C, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 2426,
+      "api_stars": 27121,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/iovisor/bcc",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: iovisor/bcc (23966 KB, 22773 stars, C, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 23966,
+      "api_stars": 22773,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/SamyPesse/How-to-Make-a-Computer-Operating-System",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: SamyPesse/How-to-Make-a-Computer-Operating-System (5986 KB, 22391 stars, C, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 5986,
+      "api_stars": 22391,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/espressif/esp-idf",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: espressif/esp-idf (468103 KB, 19650 stars, C, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 468103,
+      "api_stars": 19650,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: zephyrproject-rtos/zephyr (996772 KB, 17226 stars, C, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 996772,
+      "api_stars": 17226,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/gojue/ecapture",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: gojue/ecapture (18479 KB, 15593 stars, C, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 18479,
+      "api_stars": 15593,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/FreeRDP/FreeRDP",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: FreeRDP/FreeRDP (100664 KB, 14090 stars, C, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 100664,
+      "api_stars": 14090,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/SoftEtherVPN/SoftEtherVPN",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: SoftEtherVPN/SoftEtherVPN (566270 KB, 13823 stars, C, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 566270,
+      "api_stars": 13823,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/tmux/tmux",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: tmux/tmux (25779 KB, 50724 stars, C, API-reported licence ISC). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "ISC",
+      "api_size_kb": 25779,
+      "api_stars": 50724,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/jart/cosmopolitan",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: jart/cosmopolitan (326417 KB, 21467 stars, C, API-reported licence ISC). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "ISC",
+      "api_size_kb": 326417,
+      "api_stars": 21467,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/yarrick/iodine",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: yarrick/iodine (2289 KB, 8045 stars, C, API-reported licence ISC). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "ISC",
+      "api_size_kb": 2289,
+      "api_stars": 8045,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/jart/blink",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: jart/blink (19938 KB, 7615 stars, C, API-reported licence ISC). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "ISC",
+      "api_size_kb": 19938,
+      "api_stars": 7615,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/jorisvink/kore",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: jorisvink/kore (5798 KB, 3835 stars, C, API-reported licence ISC). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "ISC",
+      "api_size_kb": 5798,
+      "api_stars": 3835,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/jart/sectorlisp",
+      "category": "systems_backend",
+      "rationale": "Discovered for C coverage: jart/sectorlisp (2636 KB, 1532 stars, C, API-reported licence ISC). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C",
+      "api_license": "ISC",
+      "api_size_kb": 2636,
+      "api_stars": 1532,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/PowerShell/PowerShell",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: PowerShell/PowerShell (111869 KB, 56378 stars, C#, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "MIT",
+      "api_size_kb": 111869,
+      "api_stars": 56378,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/files-community/Files",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: files-community/Files (290697 KB, 46927 stars, C#, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "MIT",
+      "api_size_kb": 290697,
+      "api_stars": 46927,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/dotnet/aspnetcore",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: dotnet/aspnetcore (416188 KB, 38551 stars, C#, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "MIT",
+      "api_size_kb": 416188,
+      "api_stars": 38551,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/KnifeLemon/Filee",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: KnifeLemon/Filee (54343 KB, 33063 stars, C#, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "MIT",
+      "api_size_kb": 54343,
+      "api_stars": 33063,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/DevToys-app/DevToys",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: DevToys-app/DevToys (229324 KB, 32339 stars, C#, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "MIT",
+      "api_size_kb": 229324,
+      "api_stars": 32339,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/AvaloniaUI/Avalonia",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: AvaloniaUI/Avalonia (237468 KB, 31901 stars, C#, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "MIT",
+      "api_size_kb": 237468,
+      "api_stars": 31901,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/Devolutions/UniGetUI",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: Devolutions/UniGetUI (949088 KB, 27375 stars, C#, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "MIT",
+      "api_size_kb": 949088,
+      "api_stars": 27375,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/icsharpcode/ILSpy",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: icsharpcode/ILSpy (55146 KB, 27232 stars, C#, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "MIT",
+      "api_size_kb": 55146,
+      "api_stars": 27232,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/dotnet/maui",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: dotnet/maui (2383743 KB, 23319 stars, C#, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "MIT",
+      "api_size_kb": 2383743,
+      "api_stars": 23319,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/dotnet/roslyn",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: dotnet/roslyn (2723028 KB, 20806 stars, C#, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "MIT",
+      "api_size_kb": 2723028,
+      "api_stars": 20806,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/iOfficeAI/OfficeCLI",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: iOfficeAI/OfficeCLI (322991 KB, 33712 stars, C#, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 322991,
+      "api_stars": 33712,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/k1tbyte/Wand-Enhancer",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: k1tbyte/Wand-Enhancer (2343 KB, 33660 stars, C#, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 2343,
+      "api_stars": 33660,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/BCUninstaller/Bulk-Crap-Uninstaller",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: BCUninstaller/Bulk-Crap-Uninstaller (11091 KB, 22876 stars, C#, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 11091,
+      "api_stars": 22876,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/QuantConnect/Lean",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: QuantConnect/Lean (589725 KB, 22811 stars, C#, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 589725,
+      "api_stars": 22811,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/JustArchiNET/ArchiSteamFarm",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: JustArchiNET/ArchiSteamFarm (248179 KB, 13860 stars, C#, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 248179,
+      "api_stars": 13860,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/unoplatform/uno",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: unoplatform/uno (377884 KB, 10138 stars, C#, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 377884,
+      "api_stars": 10138,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/restsharp/RestSharp",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: restsharp/RestSharp (41502 KB, 9806 stars, C#, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 41502,
+      "api_stars": 9806,
+      "default_branch": "dev"
+    },
+    {
+      "url": "https://github.com/FluentValidation/FluentValidation",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: FluentValidation/FluentValidation (20054 KB, 9778 stars, C#, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 20054,
+      "api_stars": 9778,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/JeffreySu/WeiXinMPSDK",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: JeffreySu/WeiXinMPSDK (157952 KB, 8926 stars, C#, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 157952,
+      "api_stars": 8926,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/serilog/serilog",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: serilog/serilog (76726 KB, 8059 stars, C#, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 76726,
+      "api_stars": 8059,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/MassTransit/MassTransit",
+      "category": "csharp_backend",
+      "rationale": "Discovered for C# coverage: MassTransit/MassTransit (54739 KB, 7813 stars, C#, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "C#",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 54739,
+      "api_stars": 7813,
+      "default_branch": "develop"
+    },
+    {
+      "url": "https://github.com/danielmiessler/SecLists",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: danielmiessler/SecLists (3774930 KB, 75071 stars, PHP, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "MIT",
+      "api_size_kb": 3774930,
+      "api_stars": 75071,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/laravel/framework",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: laravel/framework (109391 KB, 35296 stars, PHP, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "MIT",
+      "api_size_kb": 109391,
+      "api_stars": 35296,
+      "default_branch": "13.x"
+    },
+    {
+      "url": "https://github.com/filamentphp/filament",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: filamentphp/filament (612940 KB, 32616 stars, PHP, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "MIT",
+      "api_size_kb": 612940,
+      "api_stars": 32616,
+      "default_branch": "4.x"
+    },
+    {
+      "url": "https://github.com/symfony/symfony",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: symfony/symfony (373570 KB, 31497 stars, PHP, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "MIT",
+      "api_size_kb": 373570,
+      "api_stars": 31497,
+      "default_branch": "8.3"
+    },
+    {
+      "url": "https://github.com/blueimp/jQuery-File-Upload",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: blueimp/jQuery-File-Upload (4611 KB, 30676 stars, PHP, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "MIT",
+      "api_size_kb": 4611,
+      "api_stars": 30676,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/composer/composer",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: composer/composer (31588 KB, 29601 stars, PHP, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "MIT",
+      "api_size_kb": 31588,
+      "api_stars": 29601,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/bagisto/bagisto",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: bagisto/bagisto (433483 KB, 28439 stars, PHP, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "MIT",
+      "api_size_kb": 433483,
+      "api_stars": 28439,
+      "default_branch": "2.5"
+    },
+    {
+      "url": "https://github.com/fzaninotto/Faker",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: fzaninotto/Faker (10094 KB, 26603 stars, PHP, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "MIT",
+      "api_size_kb": 10094,
+      "api_stars": 26603,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/krayin/laravel-crm",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: krayin/laravel-crm (55938 KB, 24242 stars, PHP, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "MIT",
+      "api_size_kb": 55938,
+      "api_stars": 24242,
+      "default_branch": "2.2"
+    },
+    {
+      "url": "https://github.com/livewire/livewire",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: livewire/livewire (52577 KB, 23601 stars, PHP, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "MIT",
+      "api_size_kb": 52577,
+      "api_stars": 23601,
+      "default_branch": "4.x"
+    },
+    {
+      "url": "https://github.com/guzzle/guzzle",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: guzzle/guzzle (14145 KB, 23446 stars, PHP, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "MIT",
+      "api_size_kb": 14145,
+      "api_stars": 23446,
+      "default_branch": "8.6"
+    },
+    {
+      "url": "https://github.com/DesignPatternsPHP/DesignPatternsPHP",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: DesignPatternsPHP/DesignPatternsPHP (6214 KB, 22181 stars, PHP, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "MIT",
+      "api_size_kb": 6214,
+      "api_stars": 22181,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/coollabsio/coolify",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: coollabsio/coolify (124130 KB, 67420 stars, PHP, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 124130,
+      "api_stars": 67420,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/phacility/phabricator",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: phacility/phabricator (144485 KB, 12289 stars, PHP, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 144485,
+      "api_stars": 12289,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/docker-archive-public/docker.labs",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: docker-archive-public/docker.labs (221641 KB, 11881 stars, PHP, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 221641,
+      "api_stars": 11881,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/googleapis/google-api-php-client",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: googleapis/google-api-php-client (17106 KB, 9814 stars, PHP, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 17106,
+      "api_stars": 9814,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/crmeb/CRMEB",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: crmeb/CRMEB (837720 KB, 9494 stars, PHP, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 837720,
+      "api_stars": 9494,
+      "default_branch": "v8.0.0"
+    },
+    {
+      "url": "https://github.com/aisingapore/TagUI",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: aisingapore/TagUI (79734 KB, 6350 stars, PHP, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 79734,
+      "api_stars": 6350,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/pfsense/pfsense",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: pfsense/pfsense (408974 KB, 5804 stars, PHP, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 408974,
+      "api_stars": 5804,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/swoft-cloud/swoft",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: swoft-cloud/swoft (6815 KB, 5528 stars, PHP, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 6815,
+      "api_stars": 5528,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/zircote/swagger-php",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: zircote/swagger-php (9996 KB, 5301 stars, PHP, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 9996,
+      "api_stars": 5301,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/giggsey/libphonenumber-for-php",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: giggsey/libphonenumber-for-php (24062 KB, 5075 stars, PHP, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 24062,
+      "api_stars": 5075,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/easy-swoole/easyswoole",
+      "category": "php_backend",
+      "rationale": "Discovered for PHP coverage: easy-swoole/easyswoole (3125 KB, 4745 stars, PHP, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "PHP",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 3125,
+      "api_stars": 4745,
+      "default_branch": "3.x"
+    },
+    {
+      "url": "https://github.com/ClickHouse/NoiSQL",
+      "category": "sql_backend",
+      "rationale": "Discovered for SQL coverage: ClickHouse/NoiSQL (25928 KB, 294 stars, SQL, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "SQL",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 25928,
+      "api_stars": 294,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/fab-geocommuns/RNB",
+      "category": "sql_backend",
+      "rationale": "Discovered for SQL coverage: fab-geocommuns/RNB (117595 KB, 29 stars, SQL, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "SQL",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 117595,
+      "api_stars": 29,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/cahyadsn/wilayah",
+      "category": "sql_backend",
+      "rationale": "Discovered for SQL coverage: cahyadsn/wilayah (37633 KB, 1355 stars, SQL, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "SQL",
+      "api_license": "MIT",
+      "api_size_kb": 37633,
+      "api_stars": 1355,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/basedosdados/sdk",
+      "category": "sql_backend",
+      "rationale": "Discovered for SQL coverage: basedosdados/sdk (37065 KB, 433 stars, SQL, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "SQL",
+      "api_license": "MIT",
+      "api_size_kb": 37065,
+      "api_stars": 433,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/brunocampos01/banco-de-dados",
+      "category": "sql_backend",
+      "rationale": "Discovered for SQL coverage: brunocampos01/banco-de-dados (256732 KB, 425 stars, SQL, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "SQL",
+      "api_license": "MIT",
+      "api_size_kb": 256732,
+      "api_stars": 425,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/faizanxmulla/sql-portfolio",
+      "category": "sql_backend",
+      "rationale": "Discovered for SQL coverage: faizanxmulla/sql-portfolio (21730 KB, 291 stars, SQL, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "SQL",
+      "api_license": "MIT",
+      "api_size_kb": 21730,
+      "api_stars": 291,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/cahyadsn/wilayah_boundaries",
+      "category": "sql_backend",
+      "rationale": "Discovered for SQL coverage: cahyadsn/wilayah_boundaries (125329 KB, 67 stars, SQL, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "SQL",
+      "api_license": "MIT",
+      "api_size_kb": 125329,
+      "api_stars": 67,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/Nutlope/hallmark",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: Nutlope/hallmark (233523 KB, 64061 stars, CSS, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "MIT",
+      "api_size_kb": 233523,
+      "api_stars": 64061,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/jgthms/bulma",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: jgthms/bulma (117757 KB, 50027 stars, CSS, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "MIT",
+      "api_size_kb": 117757,
+      "api_stars": 50027,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/dhg/Skeleton",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: dhg/Skeleton (6398 KB, 19329 stars, CSS, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "MIT",
+      "api_size_kb": 6398,
+      "api_stars": 19329,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/picocss/pico",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: picocss/pico (10341 KB, 16798 stars, CSS, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "MIT",
+      "api_size_kb": 10341,
+      "api_stars": 16798,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/twbs/ratchet",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: twbs/ratchet (14596 KB, 14718 stars, CSS, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "MIT",
+      "api_size_kb": 14596,
+      "api_stars": 14718,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/philipwalton/solved-by-flexbox",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: philipwalton/solved-by-flexbox (2029 KB, 12900 stars, CSS, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "MIT",
+      "api_size_kb": 2029,
+      "api_stars": 12900,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/devicons/devicon",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: devicons/devicon (131448 KB, 11884 stars, CSS, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "MIT",
+      "api_size_kb": 131448,
+      "api_stars": 11884,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/tachyons-css/tachyons",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: tachyons-css/tachyons (18567 KB, 11729 stars, CSS, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "MIT",
+      "api_size_kb": 18567,
+      "api_stars": 11729,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/spring-projects/spring-petclinic",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: spring-projects/spring-petclinic (11092 KB, 9689 stars, CSS, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 11092,
+      "api_stars": 9689,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: XiaomingX/ai-money-maker-handbook (4311 KB, 8442 stars, CSS, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 4311,
+      "api_stars": 8442,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/jerrykuku/luci-theme-argon",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: jerrykuku/luci-theme-argon (22799 KB, 5667 stars, CSS, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 22799,
+      "api_stars": 5667,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/Chainlift/liftkit",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: Chainlift/liftkit (9845 KB, 3276 stars, CSS, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 9845,
+      "api_stars": 3276,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/zhaoolee/OnlineToolsBook",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: zhaoolee/OnlineToolsBook (436008 KB, 2667 stars, CSS, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 436008,
+      "api_stars": 2667,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/GoogleChrome/web-vitals-extension",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: GoogleChrome/web-vitals-extension (6748 KB, 2374 stars, CSS, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 6748,
+      "api_stars": 2374,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/twitter-archive/recess",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: twitter-archive/recess (2268 KB, 2160 stars, CSS, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 2268,
+      "api_stars": 2160,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/adamzap/landslide",
+      "category": "frontend_backend",
+      "rationale": "Discovered for CSS coverage: adamzap/landslide (3322 KB, 2091 stars, CSS, API-reported licence Apache-2.0). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "CSS",
+      "api_license": "Apache-2.0",
+      "api_size_kb": 3322,
+      "api_stars": 2091,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/PKUFlyingPig/cs-self-learning",
+      "category": "frontend_backend",
+      "rationale": "Discovered for HTML coverage: PKUFlyingPig/cs-self-learning (72063 KB, 76938 stars, HTML, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "HTML",
+      "api_license": "MIT",
+      "api_size_kb": 72063,
+      "api_stars": 76938,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "category": "frontend_backend",
+      "rationale": "Discovered for HTML coverage: cathrynlavery/diagram-design (40747 KB, 76861 stars, HTML, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "HTML",
+      "api_license": "MIT",
+      "api_size_kb": 40747,
+      "api_stars": 76861,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "category": "frontend_backend",
+      "rationale": "Discovered for HTML coverage: shanraisshan/claude-code-best-practice (77944 KB, 69577 stars, HTML, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "HTML",
+      "api_license": "MIT",
+      "api_size_kb": 77944,
+      "api_stars": 69577,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/alpinejs/alpine",
+      "category": "frontend_backend",
+      "rationale": "Discovered for HTML coverage: alpinejs/alpine (9236 KB, 32051 stars, HTML, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "HTML",
+      "api_license": "MIT",
+      "api_size_kb": 9236,
+      "api_stars": 32051,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "category": "frontend_backend",
+      "rationale": "Discovered for HTML coverage: alchaincyf/huashu-design (234048 KB, 31384 stars, HTML, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "HTML",
+      "api_license": "MIT",
+      "api_size_kb": 234048,
+      "api_stars": 31384,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/aishwaryanr/awesome-generative-ai-guide",
+      "category": "frontend_backend",
+      "rationale": "Discovered for HTML coverage: aishwaryanr/awesome-generative-ai-guide (188394 KB, 30459 stars, HTML, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "HTML",
+      "api_license": "MIT",
+      "api_size_kb": 188394,
+      "api_stars": 30459,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/facebookresearch/fastText",
+      "category": "frontend_backend",
+      "rationale": "Discovered for HTML coverage: facebookresearch/fastText (8318 KB, 26497 stars, HTML, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "HTML",
+      "api_license": "MIT",
+      "api_size_kb": 8318,
+      "api_stars": 26497,
+      "default_branch": "main"
+    },
+    {
+      "url": "https://github.com/ColorlibHQ/gentelella",
+      "category": "frontend_backend",
+      "rationale": "Discovered for HTML coverage: ColorlibHQ/gentelella (74286 KB, 21581 stars, HTML, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "HTML",
+      "api_license": "MIT",
+      "api_size_kb": 74286,
+      "api_stars": 21581,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/rough-stuff/rough",
+      "category": "frontend_backend",
+      "rationale": "Discovered for HTML coverage: rough-stuff/rough (6173 KB, 21536 stars, HTML, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "HTML",
+      "api_license": "MIT",
+      "api_size_kb": 6173,
+      "api_stars": 21536,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/Chuyu-Team/Dism-Multi-language",
+      "category": "frontend_backend",
+      "rationale": "Discovered for HTML coverage: Chuyu-Team/Dism-Multi-language (8979 KB, 20872 stars, HTML, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "HTML",
+      "api_license": "MIT",
+      "api_size_kb": 8979,
+      "api_stars": 20872,
+      "default_branch": "master"
+    },
+    {
+      "url": "https://github.com/uikit/uikit",
+      "category": "frontend_backend",
+      "rationale": "Discovered for HTML coverage: uikit/uikit (57908 KB, 18538 stars, HTML, API-reported licence MIT). Licence still to be verified from the licence text at the pinned commit by the screener.",
+      "language": "HTML",
+      "api_license": "MIT",
+      "api_size_kb": 57908,
+      "api_stars": 18538,
+      "default_branch": "develop"
+    }
+  ],
+  "discovered_updated_at": "2026-12-01T14:02:01.354146+00:00"
 }
