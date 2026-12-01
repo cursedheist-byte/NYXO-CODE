@@ -1018,7 +1018,11 @@
       "api_license": "MIT",
       "api_size_kb": 111869,
       "api_stars": 56378,
-      "default_branch": "master"
+      "default_branch": "master",
+      "languages": [
+        "C#",
+        "PowerShell"
+      ]
     },
     {
       "url": "https://github.com/files-community/Files",
@@ -1789,7 +1793,37 @@
       "api_size_kb": 57908,
       "api_stars": 18538,
       "default_branch": "develop"
+    },
+    {
+      "url": "https://github.com/Azure/azure-powershell",
+      "category": "powershell_backend",
+      "rationale": "PowerShell coverage: the largest .ps1 corpus in existence (thousands of modules). Its disk cost is large, so its yield is measured before any decision to spend it.",
+      "language": "PowerShell",
+      "languages": [
+        "PowerShell"
+      ],
+      "origin": "discovered"
+    },
+    {
+      "url": "https://github.com/microsoft/terminal",
+      "category": "powershell_backend",
+      "rationale": "PowerShell coverage: the Windows Terminal build and packaging scripts.",
+      "language": "PowerShell",
+      "languages": [
+        "PowerShell"
+      ],
+      "origin": "discovered"
+    },
+    {
+      "url": "https://github.com/PowerShell/PSReadLine",
+      "category": "powershell_backend",
+      "rationale": "PowerShell coverage: a mature, real-world PowerShell module.",
+      "language": "PowerShell",
+      "languages": [
+        "PowerShell"
+      ],
+      "origin": "discovered"
     }
   ],
-  "discovered_updated_at": "2026-12-01T14:02:01.354146+00:00"
+  "discovered_updated_at": "2026-12-01T15:22:26.677552+00:00"
 }

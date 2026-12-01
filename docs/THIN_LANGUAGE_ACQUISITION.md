@@ -200,17 +200,51 @@ themselves change nothing that is currently in use.
 
 ---
 
-## 6. The decision
+## 6. The disk constraint on the import
 
-| Option | What happens | Disk |
-|---|---|---|
-| **A. Import the 18-repository set** | PowerShell 0.02 % → 2.7 %, C 0.52 % → 4.8 % | ~1.45 GB |
-| **B. Import the 10 highest-density repositories only** | PowerShell 0.02 % → ~1.9 %, C above the floor | ~0.7 GB |
-| **C. Defer** | The corpus stays as it is; PowerShell stays effectively absent | 0 GB |
+The import cannot be sized against "free disk" alone, because the trainer
+writes checkpoints into the same space and refuses to write below a floor.
 
-**Recommendation: A**, with the tail of the list dropped if the disk turns out
-to be tighter than measured (option B is the fallback that keeps the highest
-value per megabyte).
+| Quantity | Value |
+|---|---|
+| Free disk now | 6.98 GB |
+| v5 run directory (8 weight files + 2 optimiser files) | 5.21 GB |
+| Parked v3 branch directory | 3.89 GB (of which **2.42 GB is optimiser state**) |
+| One checkpoint pair written by the trainer | 1.54 GB |
+| Trainer floor (`--min-free-disk`) | 4 GB |
+
+The trainer's disk is at its steady state, and each checkpoint cycle dips by
+1.54 GB before the pruning gives the space back: **free space oscillates
+between 6.98 GB and 5.44 GB.** Importing the full 1.45 GB set would move that
+oscillation to 5.53 GB → 3.99 GB, which dips **below the trainer's 4 GB
+floor**. The trainer would then refuse to write a checkpoint and the run
+would stall — not corrupt, but stop.
+
+Three ways out, in order of preference:
+
+1. **Import the 10 highest-density repositories** (~0.7 GB). The oscillation
+   becomes 6.28 GB → 4.74 GB, which clears the floor. PowerShell still goes
+   from 0.02 % to about 1.9 %.
+2. **Release the parked v3 branch's optimiser state** (2.42 GB). It is not
+   needed for resume — that branch is parked and will never be trained again
+   — and releasing it restores roughly 9.4 GB of free space, which makes the
+   full set safe. The v3 **weights** stay on disk; only the Adam moments for
+   a branch that will never be resumed go.
+3. Import the full set and accept a stalled run. Not acceptable.
+
+---
+
+## 7. The decision
+
+| Option | What happens | Disk | Safe against the 4 GB floor |
+|---|---|---|---|
+| **A. Import the 18-repository set** | PowerShell 0.02 % → 2.7 %, C 0.52 % → 4.8 % | 1.45 GB | only with option 2 below |
+| **B. Import the 10 highest-density repositories only** | PowerShell 0.02 % → ~1.9 %, C above the floor | ~0.7 GB | **yes, on its own** |
+| **C. Defer** | The corpus stays as it is; PowerShell stays effectively absent | 0 GB | yes |
+
+**Recommendation: A plus the v3 optimiser release, or B on its own.** A buys
+1.5 M more PowerShell tokens than B for another 0.75 GB; B is the choice if
+the v3 optimiser state is to stay untouched.
 
 Two related items are still open and are *not* part of this proposal:
 
@@ -218,4 +252,7 @@ Two related items are still open and are *not* part of this proposal:
   at the v5 run, and **not installed** because it needs an explicit yes;
 * the **remaining yield measurements** for PHP, SQL, CSS and HTML, and the
   two PowerShell repositories above, which need the GitHub API allowance to
-  reset.
+  reset. The GitHub core allowance is 60 requests per hour and unauthenticated;
+  the sweep that produced §2 hit it after 60 repositories, so the PHP, SQL,
+  CSS and HTML figures are **not measured yet** and no number is claimed for
+  them.
