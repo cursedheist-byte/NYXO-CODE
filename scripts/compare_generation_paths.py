@@ -26,6 +26,7 @@ if str(ROOT) not in sys.path:
 
 import torch  # noqa: E402
 
+from src.evaluation.batching import batch_plan  # noqa: E402
 from src.model.modern import ModernDecoderOnlyTransformer, ModernModelConfig, generate_batch  # noqa: E402
 from src.model.modern.checkpoint import load_modern_checkpoint  # noqa: E402
 from src.tokenizer import NyxoTokenizer  # noqa: E402
@@ -39,12 +40,13 @@ def load_suite(path: Path) -> list[dict]:
 
 
 def run(model, tokenizer, tasks, use_cache: bool, batch_size: int, max_new_tokens: int,
-        repetition_penalty: float, device: torch.device) -> tuple[list[list[int]], float]:
+        repetition_penalty: float, device: torch.device,
+        bucket_by_length: bool = False) -> tuple[list[list[int]], float]:
     prompts = [tokenizer.encode(task["prompt"], add_special_tokens=False) for task in tasks]
     outputs: list[list[int]] = []
     started = time.perf_counter()
-    for start in range(0, len(prompts), batch_size):
-        chunk = prompts[start:start + batch_size]
+    for batch in batch_plan(prompts, batch_size, bucket_by_length):
+        chunk = [prompts[index] for index in batch]
         result = generate_batch(
             model, chunk, tokenizer,
             max_new_tokens=max_new_tokens,
@@ -68,9 +70,20 @@ def main() -> int:
     parser.add_argument("--max-new-tokens", type=int, default=140)
     parser.add_argument("--repetition-penalty", type=float, default=1.1)
     parser.add_argument("--rounds", type=int, default=3,
-                        help=("measurements rounds; the paths are interleaved and the "
+                        help=("measurement rounds; the paths are interleaved and the "
                               "fastest round of each is reported, so an intermittent "
                               "competing process on the GPU cannot skew the result"))
+    parser.add_argument(
+        "--bucket-by-length",
+        dest="bucket_by_length",
+        action="store_true",
+        help=(
+            "batch the tasks within runs of equal prompt length. The cached "
+            "generator groups a batch by prompt length, so this is what lets "
+            "its cache be filled - but it changes the batch composition, so "
+            "the two paths must be compared under the same policy"
+        ),
+    )
     parser.add_argument("--output", type=Path, default=EVAL / "generation_path_comparison.json")
     args = parser.parse_args()
 
@@ -95,6 +108,7 @@ def main() -> int:
         uncached_ids, uncached_seconds = run(
             model, tokenizer, tasks, False, args.batch_size, args.max_new_tokens,
             args.repetition_penalty, device,
+            args.bucket_by_length,
         )
         uncached_rounds.append(uncached_seconds)
         print(f"round {round_index + 1} uncached: {uncached_seconds:.1f}s", flush=True)
@@ -102,6 +116,7 @@ def main() -> int:
         cached_ids, cached_seconds = run(
             model, tokenizer, tasks, True, args.batch_size, args.max_new_tokens,
             args.repetition_penalty, device,
+            args.bucket_by_length,
         )
         cached_rounds.append(cached_seconds)
         print(f"round {round_index + 1} cached:   {cached_seconds:.1f}s", flush=True)

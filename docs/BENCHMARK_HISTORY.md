@@ -265,13 +265,45 @@ measurement was still running, deleted the pause marker and put the trainer
 back on the card. The step that straddled the relaunch ran at **36 tok/s**
 against 16,768 tok/s normally. The comparison was measuring contention.
 
-The generator was never slower. The two paths were shown to produce
-**39/39 identical token sequences** on the real step-3,250 checkpoint, and
-the cached path's `torch.cat` buffer allocation and per-step host-to-device
-penalty copies have since been removed (a preallocated buffer written in
-place, and a boolean vocabulary mask). The speed comparison has **not** been
-re-measured on a quiet card; until it is, no speed claim is made in either
-direction.
+**The generator is genuinely slower, and the reason is the batching, not the
+cache.** The cached generator groups the rows of a batch by prompt length, so
+that each group needs no padding in its cache. Batched in file order the
+prompts have almost all different lengths, so the groups are singletons:
+
+| suite | cache groups | groups of size 1 | effective rows per group |
+|---|---|---|---|
+| frozen 39 | 37 | **35 (94.6 %)** | **1.05** |
+| held-out 322 | 296 | **274 (92.6 %)** | **1.09** |
+
+The uncached path always gets a batch of 8. The cached path was running
+**8x more sequential decode steps**, each doing one eighth of the work - so
+it was 8x more launch-bound and never got to save anything. A third
+measurement on a quiet card, with the trainer stopped and the pause marker
+fresh, confirmed the direction: the uncached path stayed at **59.0 s** while
+the cached path needed **201.4 s**.
+
+The fix that the measurement points at is a **masked padded cache** - one
+cache per batch, with a key-padding mask so that rows of different lengths
+can share it. That is not implemented, because an explicit attention mask
+disables the FlashAttention kernel, and this project's trainer measured
+**238 tok/s against 7,248 tok/s** when a mask was introduced. The
+intermediate step that *is* implemented is length bucketing
+(`src/evaluation/batching.py`, `--bucket-by-length`), which merges the
+prompts that share a length: it lifts the effective rows per cache group
+from 1.05 to 1.50 on the frozen suite and from 1.09 to 2.25 on the held-out
+split. That is not enough to win, because the prompts have 26 and 138
+distinct lengths respectively.
+
+**The operational consequence: the uncached path is the default.** The two
+paths produce **39/39 identical token sequences** on the real step-3,250
+checkpoint, so the *scores* do not depend on which one is used - only the
+speed does. `scripts/evaluate_modern.py` therefore uses the uncached
+generator by default and takes `--use-cache` to opt into the cached one.
+
+The speed comparison has **not** been re-measured under the corrected
+batching; until it is, the honest statement is that the cached path is
+slower on this hardware and the uncached path is used.
+
 
 
 ### 3.2 Every earlier Phase-8 score was measured on a broken harness

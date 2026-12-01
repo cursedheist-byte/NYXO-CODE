@@ -42,6 +42,7 @@ if str(ROOT) not in sys.path:
 
 import torch  # noqa: E402
 
+from src.evaluation.batching import batch_plan  # noqa: E402
 from src.model.modern import (  # noqa: E402
     ModernDecoderOnlyTransformer,
     ModernModelConfig,
@@ -126,6 +127,7 @@ def run_suite(
     use_cache: bool = True,
     partial_path: Path | None = None,
     resume: bool = False,
+    sort_by_length: bool = False,
 ) -> list[dict]:
     """Generate completions for every task and attach the local metrics.
 
@@ -165,13 +167,13 @@ def run_suite(
             )
 
     pending = [task for task in tasks if task.get(id_key) not in by_id]
-    for start in range(0, len(pending), batch_size):
-        chunk = pending[start : start + batch_size]
-        prompts = [task[prompt_key] for task in chunk]
-        tokenised = [tokenizer.encode(prompt) for prompt in prompts]
+    tokenised = [tokenizer.encode(task[prompt_key]) for task in pending]
+    for batch in batch_plan(tokenised, batch_size, sort_by_length):
+        chunk = [pending[index] for index in batch]
+        tokens = [tokenised[index] for index in batch]
         output = generate_batch(
             model,
-            tokenised,
+            tokens,
             tokenizer=tokenizer,
             max_new_tokens=max_new_tokens,
             temperature=0.0,
@@ -260,7 +262,30 @@ def main() -> int:
         help=(
             "use the uncached generator, which re-runs the whole forward pass "
             "for every decoded token; it is kept so the cached path can be "
-            "cross-checked against it on a real checkpoint"
+            "cross-checked against it on a real checkpoint. This is the "
+            "default, because on this hardware the cached path measured "
+            "3.4x to 4.3x SLOWER (see docs/BENCHMARK_HISTORY.md 3.1a)"
+        ),
+    )
+    parser.add_argument(
+        "--use-cache",
+        action="store_true",
+        help=(
+            "use the key/value-cached generator instead. The two paths "
+            "produce identical token sequences (39/39 on the real "
+            "step-3,250 checkpoint), so the scores are the same; only the "
+            "speed differs, and on this hardware the uncached path is the "
+            "faster one"
+        ),
+    )
+    parser.add_argument(
+        "--bucket-by-length",
+        dest="bucket_by_length",
+        action="store_true",
+        help=(
+            "batch the tasks within runs of equal prompt length, so that the "
+            "cached generator can fill its cache. This changes the batch "
+            "composition, so it is not the recorded protocol"
         ),
     )
     parser.add_argument(
@@ -274,6 +299,13 @@ def main() -> int:
     parser.add_argument("--output-tag", type=str, required=True)
     parser.add_argument("--max-sequence-length", type=int, default=2048)
     args = parser.parse_args()
+    if args.no_cache and args.use_cache:
+        raise SystemExit("--no-cache and --use-cache cannot both be given")
+    # The uncached generator is the default: on this hardware the cached
+    # path measured 3.4x to 4.3x slower, because it cannot batch rows of
+    # different prompt lengths. The two paths produce identical token
+    # sequences, so the scores do not depend on which one is used.
+    use_cache = args.use_cache and not args.no_cache
 
     device = torch.device(args.device if torch.cuda.is_available() else "cpu")
     tokenizer = NyxoTokenizer.from_pretrained(args.tokenizer)
@@ -306,9 +338,10 @@ def main() -> int:
         records = run_suite(
             model, tokenizer, tasks, "prompt", "task_id",
             args.max_new_tokens, args.repetition_penalty, args.batch_size, device,
-            use_cache=not args.no_cache,
+            use_cache=use_cache,
             partial_path=EVAL_DIR / f"{args.output_tag}_benchmark_partial.jsonl",
             resume=args.resume,
+            bucket_by_length=args.bucket_by_length,
         )
         output["benchmark"] = summarise(records, "benchmark")
         predictions = EVAL_DIR / f"{args.output_tag}_benchmark_predictions.json"
@@ -346,9 +379,10 @@ def main() -> int:
         records = run_suite(
             model, tokenizer, tasks, "prompt", "sample_id",
             args.max_new_tokens, args.repetition_penalty, args.batch_size, device,
-            use_cache=not args.no_cache,
+            use_cache=use_cache,
             partial_path=EVAL_DIR / f"{args.output_tag}_heldout_partial.jsonl",
             resume=args.resume,
+            bucket_by_length=args.bucket_by_length,
         )
         output["heldout"] = summarise(records, "heldout")
         predictions = EVAL_DIR / f"{args.output_tag}_heldout_predictions.json"
@@ -382,9 +416,10 @@ def main() -> int:
         records = run_suite(
             model, tokenizer, tasks, "prompt", "task_id",
             args.max_new_tokens, args.repetition_penalty, args.batch_size, device,
-            use_cache=not args.no_cache,
+            use_cache=use_cache,
             partial_path=EVAL_DIR / f"{args.output_tag}_hindi_partial.jsonl",
             resume=args.resume,
+            bucket_by_length=args.bucket_by_length,
         )
         # The per-register summary is the point of this suite: the English
         # tasks are the control for the Hindi and Hinglish ones, so the
