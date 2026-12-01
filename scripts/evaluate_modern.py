@@ -114,6 +114,51 @@ def load_hindi() -> list[dict]:
     return document["tasks"]
 
 
+def gpu_contention() -> dict:
+    """Record what else was on the GPU when the evaluation ran.
+
+    This card is shared with whatever else the owner runs. Unreal Engine
+    5.8 was measured taking 79 % of the card's SM time, and an evaluation
+    taken while it ran is not comparable with one taken on a quiet card.
+    The measurement has to say which it was.
+    """
+
+    if not torch.cuda.is_available():
+        return {"available": False}
+    report: dict = {"available": True}
+    try:
+        report["utilisation_percent"] = round(
+            torch.cuda.utilization(), 1
+        )
+        report["memory_used_mb"] = round(
+            torch.cuda.memory_allocated() / (1024 * 1024), 1
+        )
+    except Exception:  # pragma: no cover - diagnostics only
+        pass
+    try:
+        import subprocess
+
+        output = subprocess.run(
+            [
+                "nvidia-smi",
+                "--query-compute-apps=process_name",
+                "--format=csv,noheader",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=15,
+        ).stdout
+        names = {
+            line.strip()
+            for line in output.splitlines()
+            if line.strip() and "python" not in line.lower()
+        }
+        report["other_gpu_processes"] = sorted(names)
+    except Exception:  # pragma: no cover - diagnostics only
+        report["other_gpu_processes"] = []
+    return report
+
+
 def run_suite(
     model,
     tokenizer,
@@ -329,7 +374,12 @@ def main() -> int:
             "temperature": 0.0,
             "max_new_tokens": args.max_new_tokens,
             "repetition_penalty": args.repetition_penalty,
+            "generator": "cached" if use_cache else "uncached",
+            "batch_composition": (
+                "bucketed by prompt length" if args.bucket_by_length else "file order"
+            ),
         },
+        "gpu_contention": gpu_contention(),
     }
 
     if args.suite in {"benchmark", "both", "all"}:
@@ -341,7 +391,7 @@ def main() -> int:
             use_cache=use_cache,
             partial_path=EVAL_DIR / f"{args.output_tag}_benchmark_partial.jsonl",
             resume=args.resume,
-            bucket_by_length=args.bucket_by_length,
+            sort_by_length=args.bucket_by_length,
         )
         output["benchmark"] = summarise(records, "benchmark")
         predictions = EVAL_DIR / f"{args.output_tag}_benchmark_predictions.json"
@@ -382,7 +432,7 @@ def main() -> int:
             use_cache=use_cache,
             partial_path=EVAL_DIR / f"{args.output_tag}_heldout_partial.jsonl",
             resume=args.resume,
-            bucket_by_length=args.bucket_by_length,
+            sort_by_length=args.bucket_by_length,
         )
         output["heldout"] = summarise(records, "heldout")
         predictions = EVAL_DIR / f"{args.output_tag}_heldout_predictions.json"
@@ -419,7 +469,7 @@ def main() -> int:
             use_cache=use_cache,
             partial_path=EVAL_DIR / f"{args.output_tag}_hindi_partial.jsonl",
             resume=args.resume,
-            bucket_by_length=args.bucket_by_length,
+            sort_by_length=args.bucket_by_length,
         )
         # The per-register summary is the point of this suite: the English
         # tasks are the control for the Hindi and Hinglish ones, so the

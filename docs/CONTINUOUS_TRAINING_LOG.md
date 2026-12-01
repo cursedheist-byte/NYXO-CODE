@@ -1732,3 +1732,123 @@ corpus by construction.
 | Watchdog | `watchdog_phase8.ps1` repointed at this run, 240-minute stale window, owner-liveness check on the pause marker |
 | Checkpoints kept | 8 (not 24) - 13.2 GB free on the disk, and a checkpoint pair is 1.49 GB |
 | Test suite | **738 passed**, 17 skipped (was 729) |
+
+### THE BATCHING FINDING: WHY THE CACHED GENERATOR WAS SLOWER
+
+The third comparison on a quiet card (the trainer stopped, the pause marker
+fresh, Unreal Editor not running) confirmed the direction that the two
+confounded comparisons had suggested: the uncached path stayed at **59.0 s**
+and the cached path needed **201.4 s**. So the cached path really was
+slower, and the contention was not the only reason.
+
+The reason is the batching, and it is measurable without touching the GPU.
+The cached generator groups the rows of a batch by prompt length, so that
+each group needs no padding in its cache. Batched in file order, the
+prompts have almost all different lengths, so the groups are singletons:
+
+| suite | cache groups | groups of size 1 | effective rows per group |
+|---|---|---|---|
+| frozen 39 | 37 | **35 (94.6 %)** | **1.05** |
+| held-out 322 | 296 | **274 (92.6 %)** | **1.09** |
+
+The uncached path always gets a batch of 8. The cached path was running
+**8x more sequential decode steps**, each doing one eighth of the work - so
+it was 8x more launch-bound and never got to save anything. The cache saves
+arithmetic, and on this hardware the arithmetic was never the bottleneck.
+
+`src/evaluation/batching.py` (new) implements the batching policy, with a
+length-bucketed mode that merges the prompts that share a length: it lifts
+the effective rows per cache group from 1.05 to **1.50** on the frozen suite
+and from 1.09 to **2.25** on the held-out split. That is not enough to win,
+because the prompts have 26 and 138 distinct lengths respectively.
+
+**The real fix is a masked padded cache** - one cache per batch, with a
+key-padding mask so that rows of different lengths can share it. It is not
+implemented, because an explicit attention mask disables the FlashAttention
+kernel and this project's trainer measured **238 tok/s against 7,248 tok/s**
+when a mask was introduced. It is recorded as the specified next step.
+
+**The operational consequence: the uncached generator is now the default.**
+The two paths produce **39/39 identical token sequences** on the real
+step-3,250 checkpoint, so the *scores* do not depend on which one is used -
+only the speed does. `scripts/evaluate_modern.py` takes `--use-cache` to opt
+into the cached one. The evaluation artefact now also records the
+generator, the batch composition and the GPU contention, so a measurement
+says what it was measured under.
+
+### THE v3 PIPELINE IS VALIDATED END TO END
+
+The first Phase-9 checkpoint (step 250 of 12,000) was evaluated on the
+frozen suite, which exercises the v3 tokenizer, the corpus v2 pipeline, the
+evaluation harness and the WSL2 functional scorer together.
+
+| check | result |
+|---|---|
+| functional score | **0/39** (parse 30 · test 8 · exec 1) |
+| empty completions | 0/39 |
+| syntax valid | 8/39 |
+| generated tokens | min 10, mean 62.2, max 140 |
+| distinct completion prefixes | 33 of 39 - the prompt reaches the model |
+| v3 tokenizer, Python round trip | `def add(a, b):\n    return a + b\n` -> 13 tokens -> identical |
+| v3 tokenizer, Hindi round trip | `एक Python फंक्शन लिखो जो दो संख्याओं का योग लौटाए।` -> 34 tokens -> identical, **1.471 chars/token** |
+| v3 tokenizer, Python density | 2.462 chars/token, against 0.6778 for v1 |
+
+A step-250 checkpoint of a 12,000-step run is *expected* to be poor. What
+matters is that it is poor the way an under-trained model is poor: it has
+learned the shape of Python and not yet its content -
+
+```python
+def is_array(n):
+    return " + 1
+```
+
+- and not the way a broken pipeline is poor. The completions are distinct
+per prompt, the tokenizer round-trips both scripts exactly, and the
+evaluation and the scorer both ran to completion.
+
+The benchmark suite took **217 s** for 39 tasks, and the held-out suite was
+stopped after 24 of 322 records. The reason is visible in the numbers: this
+early checkpoint repeats to the 140-token cap on most tasks (max 140, mean
+62.2), and the uncached generator's cost grows with the window. The
+measurements worth taking are taken at a checkpoint that no longer repeats,
+which is the step-2,500 one.
+
+**The incremental evaluation did its job twice over.** The evaluation was
+stopped mid-suite, and the 39 benchmark records and 24 held-out records
+survived in `phase9-v3-step250_*_partial.jsonl`. The trainer then resumed
+from the step-250 checkpoint rather than from step 0. Under the old
+harness, stopping an evaluation lost the whole suite *and* the trainer's
+progress since the last checkpoint.
+
+### THE AUTO-RESUME REGISTRATION IS STILL NOT INSTALLED
+
+It was put to the owner a fifth time. The answer came back **selected
+automatically on a timeout, not confirmed**, so it has not been acted on:
+installing a launcher in the Startup folder changes the machine's
+configuration outside the project directory, and that is not done on an
+answer the owner did not give.
+
+The consequence is measured, not hypothetical: the hypervisor powered this
+VM off without warning **five times** today - 23:43:51, 00:27:58 (a
+**12.6-hour** outage), 14:28:28, 15:16:52 and 17:56:40 (an **87-minute**
+outage) - and each one killed the trainer, the watchdog and any in-flight
+measurement. The in-session watchdog is the only protection, and it dies
+with the VM.
+
+`scripts/install_autoresume_task.ps1` is written, dry-run verified and now
+points at the v3 run. It needs one explicit "yes" to install.
+
+### TRAINING STATUS - the v3 run
+
+| Field | Value |
+|---|---|
+| Run | `phase9-multilang-132m-pretrain-v1` |
+| Corpus / tokenizer | corpus v2 / `phase9_byte_level_bpe_32k_v3` |
+| Parameters | 151,028,992 |
+| Steps completed | 318 of 12,000 |
+| Train loss | 9.34 at step 29 -> 4.15 at step 318 |
+| Throughput | 17,687 tok/s, 98 % GPU utilisation |
+| Checkpoints | step 250 (336.1 MB weights + 1,152.4 MB optimiser) |
+| Disk | 13.1 GB free; 8 checkpoints kept, not 24, because a checkpoint pair is 1.49 GB |
+| Test suite | **746 passed**, 17 skipped (was 738) |
+| Commits | `edb2236` watchdog and evaluation fixes · `e3caf77` step-3,250 results and the v3 switch · `3aa050b` the batching finding and the default change |
