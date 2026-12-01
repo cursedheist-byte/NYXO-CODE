@@ -59,6 +59,133 @@ def _repetition_penalty(
     return logits.scatter(1, sequences.clamp(min=0), adjusted)
 
 
+#: The padding token id. The uncached generator pads its batch with it, so a
+#: faithful repetition penalty has to include it.
+PAD_TOKEN_ID = 0
+
+
+def _group_by_prompt_length(prompt_lengths: list[int]) -> list[list[int]]:
+    """Group row indices by prompt length.
+
+    Rows with the same prompt length can be generated together with no
+    padding at all, which is what makes the key/value cache usable without
+    an attention mask.
+    """
+
+    order = sorted(range(len(prompt_lengths)), key=lambda row: (prompt_lengths[row], row))
+    groups: list[list[int]] = []
+    start = 0
+    while start < len(order):
+        stop = start + 1
+        while stop < len(order) and prompt_lengths[order[stop]] == prompt_lengths[order[start]]:
+            stop += 1
+        groups.append(order[start:stop])
+        start = stop
+    return groups
+
+
+def _penalty_sequences(
+    sequences: list[list[int]],
+    rows: list[int],
+    global_max_prompt: int,
+    finished: list[bool],
+    device: torch.device,
+) -> torch.Tensor:
+    """Build the token set the repetition penalty is applied over.
+
+    The uncached generator pads its batch to the longest prompt, so the
+    padding token is part of every shorter row's penalty set - and of a
+    finished row's set too, because its window keeps growing after it
+    stopped. A row that is not padded gets one of its own tokens repeated
+    instead, which leaves the set of penalised tokens unchanged.
+    """
+
+    width = max(len(sequences[row]) for row in rows) + 1
+    padded = torch.zeros((len(rows), width), dtype=torch.long, device=device)
+    for index, row in enumerate(rows):
+        tokens = sequences[row]
+        needs_pad = global_max_prompt > len(tokens) or finished[row]
+        if needs_pad:
+            padded[index, : len(tokens)] = torch.tensor(tokens, dtype=torch.long, device=device)
+            padded[index, len(tokens)] = PAD_TOKEN_ID
+        else:
+            padded[index, : len(tokens)] = torch.tensor(tokens, dtype=torch.long, device=device)
+            padded[index, len(tokens)] = tokens[0]
+    return padded
+
+
+def _generate_cached(
+    model: ModernDecoderOnlyTransformer,
+    sequences: list[list[int]],
+    prompt_lengths: list[int],
+    max_new_tokens: int,
+    temperature: float,
+    top_p: float,
+    repetition_penalty: float,
+    eos_token_id: int | None,
+    device: torch.device,
+) -> list[str]:
+    """Generate with a key/value cache.
+
+    The uncached generator re-runs the whole forward pass for every decoded
+    token, so a 140-token completion costs the sum of every prefix length -
+    roughly sixty times the work it needs to do. This path prefills the
+    prompt once and then decodes one token at a time against the cached keys
+    and values.
+
+    Rows are grouped by prompt length so that no group needs padding: with
+    equal lengths the cache holds exactly each row's own tokens, and the
+    single-token query attends to all of them with no attention mask.
+    """
+
+    batch = len(sequences)
+    global_max_prompt = max(prompt_lengths)
+    num_layers = len(model.blocks)
+    finished = [False] * batch
+    finish_reasons = ["length"] * batch
+
+    for rows in _group_by_prompt_length(prompt_lengths):
+        length = prompt_lengths[rows[0]]
+        ids = torch.tensor(
+            [sequences[row] for row in rows], dtype=torch.long, device=device
+        )
+        past: list = [None] * num_layers
+        next_ids = ids
+        for step in range(max_new_tokens):
+            position = 0 if step == 0 else length + step - 1
+            output = model(next_ids, position_offset=position, past_key_values=past)
+            logits = output.logits[:, -1, :]
+            logits = _repetition_penalty(
+                logits,
+                _penalty_sequences(sequences, rows, global_max_prompt, finished, device),
+                repetition_penalty,
+            )
+            if temperature > 0:
+                probs = F.softmax(logits / temperature, dim=-1)
+                sorted_probs, sorted_idx = torch.sort(probs, descending=True, dim=-1)
+                cumulative = torch.cumsum(sorted_probs, dim=-1)
+                remove = cumulative - sorted_probs > top_p
+                sorted_probs = sorted_probs.masked_fill(remove, 0.0)
+                sorted_probs = sorted_probs / sorted_probs.sum(dim=-1, keepdim=True)
+                choice = torch.multinomial(sorted_probs, 1)
+                next_token = sorted_idx.gather(1, choice).squeeze(1)
+            else:
+                next_token = logits.argmax(dim=-1)
+
+            for index, row in enumerate(rows):
+                if finished[row]:
+                    continue
+                sequences[row].append(int(next_token[index]))
+                if eos_token_id is not None and int(next_token[index]) == eos_token_id:
+                    finished[row] = True
+                    finish_reasons[row] = "eos"
+            if all(finished[row] for row in rows):
+                break
+            next_ids = next_token.unsqueeze(1)
+
+    return finish_reasons
+
+
 def generate_batch(
     model: ModernDecoderOnlyTransformer,
     prompt_ids: list[list[int]],
@@ -70,8 +197,18 @@ def generate_batch(
     bos_token_id: int | None = None,
     eos_token_id: int | None = None,
     device: torch.device | None = None,
+    use_cache: bool = True,
 ) -> GenerationOutput:
-    """Generate continuations for a batch of tokenised prompts."""
+    """Generate continuations for a batch of tokenised prompts.
+
+    ``use_cache`` selects the key/value-cached decoder. The two paths
+    compute the same function - greedy decoding with a repetition penalty
+    over the tokens produced so far - but the cached one prefills the
+    prompt once instead of re-running the whole forward pass for every
+    decoded token. The uncached path is kept so the two can be compared
+    directly; ``scripts/compare_generation_paths.py`` does that on a real
+    checkpoint.
+    """
 
     if not prompt_ids:
         return GenerationOutput(
@@ -112,48 +249,61 @@ def generate_batch(
     finish_reasons = ["length"] * batch
     rows = torch.arange(batch, device=model_device)
 
-    with torch.no_grad():
-        for step in range(max_new_tokens):
-            window = max_prompt + step
-            logits = model(input_ids[:, :window]).logits
-            # The last **real** token of a row is at its own position, not at
-            # the end of the padded tensor. Reading ``logits[:, -1, :]`` here
-            # would feed every short row a context that ends in padding, and
-            # the model - which has never seen a padding token in training -
-            # answers with padding, which decodes to an empty string.
-            index = torch.tensor(
-                [len(sequences[row]) - 1 for row in range(batch)], device=model_device
-            )
-            next_logits = logits[rows, index]
-            next_logits = _repetition_penalty(
-                next_logits, input_ids[:, :window], repetition_penalty
-            )
-            if temperature > 0:
-                probs = F.softmax(next_logits / temperature, dim=-1)
-                sorted_probs, sorted_idx = torch.sort(probs, descending=True, dim=-1)
-                cumulative = torch.cumsum(sorted_probs, dim=-1)
-                remove = cumulative - sorted_probs > top_p
-                sorted_probs = sorted_probs.masked_fill(remove, 0.0)
-                sorted_probs = sorted_probs / sorted_probs.sum(dim=-1, keepdim=True)
-                choice = torch.multinomial(sorted_probs, 1)
-                next_token = sorted_idx.gather(1, choice).squeeze(1)
-            else:
-                next_token = next_logits.argmax(dim=-1)
+    if use_cache:
+        finish_reasons = _generate_cached(
+            model,
+            sequences,
+            prompt_lengths,
+            max_new_tokens,
+            temperature,
+            top_p,
+            repetition_penalty,
+            eos_token_id,
+            model_device,
+        )
+    else:
+        with torch.no_grad():
+            for step in range(max_new_tokens):
+                window = max_prompt + step
+                logits = model(input_ids[:, :window]).logits
+                # The last **real** token of a row is at its own position, not at
+                # the end of the padded tensor. Reading ``logits[:, -1, :]`` here
+                # would feed every short row a context that ends in padding, and
+                # the model - which has never seen a padding token in training -
+                # answers with padding, which decodes to an empty string.
+                index = torch.tensor(
+                    [len(sequences[row]) - 1 for row in range(batch)], device=model_device
+                )
+                next_logits = logits[rows, index]
+                next_logits = _repetition_penalty(
+                    next_logits, input_ids[:, :window], repetition_penalty
+                )
+                if temperature > 0:
+                    probs = F.softmax(next_logits / temperature, dim=-1)
+                    sorted_probs, sorted_idx = torch.sort(probs, descending=True, dim=-1)
+                    cumulative = torch.cumsum(sorted_probs, dim=-1)
+                    remove = cumulative - sorted_probs > top_p
+                    sorted_probs = sorted_probs.masked_fill(remove, 0.0)
+                    sorted_probs = sorted_probs / sorted_probs.sum(dim=-1, keepdim=True)
+                    choice = torch.multinomial(sorted_probs, 1)
+                    next_token = sorted_idx.gather(1, choice).squeeze(1)
+                else:
+                    next_token = next_logits.argmax(dim=-1)
 
-            next_token = torch.where(
-                finished, torch.full_like(next_token, 0), next_token
-            )
-            for row in range(batch):
-                if not finished[row]:
-                    sequences[row].append(int(next_token[row]))
-                    # The new token goes into the row's own next position,
-                    # over the padding that was there.
-                    input_ids[row, len(sequences[row]) - 1] = int(next_token[row])
-                    if eos_token_id is not None and int(next_token[row]) == eos_token_id:
-                        finished[row] = True
-                        finish_reasons[row] = "eos"
-            if bool(finished.all()):
-                break
+                next_token = torch.where(
+                    finished, torch.full_like(next_token, 0), next_token
+                )
+                for row in range(batch):
+                    if not finished[row]:
+                        sequences[row].append(int(next_token[row]))
+                        # The new token goes into the row's own next position,
+                        # over the padding that was there.
+                        input_ids[row, len(sequences[row]) - 1] = int(next_token[row])
+                        if eos_token_id is not None and int(next_token[row]) == eos_token_id:
+                            finished[row] = True
+                            finish_reasons[row] = "eos"
+                if bool(finished.all()):
+                    break
 
     token_ids: list[list[int]] = []
     texts: list[str] = []

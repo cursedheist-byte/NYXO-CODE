@@ -71,6 +71,7 @@ class GroupedQueryAttention(nn.Module):
         hidden_states: torch.Tensor,
         attention_mask: torch.Tensor | None = None,
         position_offset: int = 0,
+        cache: dict | None = None,
     ) -> torch.Tensor:
         """Run causal self-attention.
 
@@ -79,6 +80,12 @@ class GroupedQueryAttention(nn.Module):
         to ``[batch, 1, seq, seq]``; ``None`` selects the fastest causal
         path. ``position_offset`` shifts the rotary positions, which lets a
         packed sequence continue the position counter across documents.
+
+        ``cache`` is an optional single-entry dict used for key/value reuse.
+        When it is given, ``cache["past"]`` holds the previous
+        ``(keys, values)`` pair for this layer - ``None`` on the first call -
+        and the resulting pair is written to ``cache["present"]``. The
+        training path never passes it, so that path is unchanged.
         """
 
         if hidden_states.ndim != 3:
@@ -104,11 +111,23 @@ class GroupedQueryAttention(nn.Module):
             k = k.repeat_interleave(repeats, dim=1)
             v = v.repeat_interleave(repeats, dim=1)
 
+        if cache is not None:
+            past = cache.get("past")
+            if past is not None:
+                past_k, past_v = past
+                k = torch.cat([past_k, k], dim=2)
+                v = torch.cat([past_v, v], dim=2)
+            cache["present"] = (k, v)
+
         mask = attention_mask
         if mask is not None and mask.dim() == 2:
             mask = self._expand_padding_mask(mask, seq_len)
         if mask is not None:
             mask = mask.to(dtype=torch.bool)
+        # With a key/value cache the query is a single token that must attend
+        # to the whole cache, so the causal mask is *not* used in that case:
+        # the cache holds exactly this row's own tokens, in order, and there
+        # is nothing after the query to exclude.
         is_causal = mask is None and seq_len > 1
         out = F.scaled_dot_product_attention(
             q,

@@ -123,6 +123,7 @@ def run_suite(
     repetition_penalty: float,
     batch_size: int,
     device: torch.device,
+    use_cache: bool = True,
 ) -> list[dict]:
     """Generate completions for every task and attach the local metrics."""
 
@@ -141,6 +142,7 @@ def run_suite(
             bos_token_id=2,
             eos_token_id=3,
             device=device,
+            use_cache=use_cache,
         )
         for task, completion, finish in zip(chunk, output.texts, output.finish_reasons):
             code = strip_fence(completion)
@@ -204,6 +206,15 @@ def main() -> int:
     parser.add_argument("--repetition-penalty", type=float, default=1.1)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--device", type=str, default="cuda")
+    parser.add_argument(
+        "--no-cache",
+        action="store_true",
+        help=(
+            "use the uncached generator, which re-runs the whole forward pass "
+            "for every decoded token; it is kept so the cached path can be "
+            "cross-checked against it on a real checkpoint"
+        ),
+    )
     parser.add_argument("--output-tag", type=str, required=True)
     parser.add_argument("--max-sequence-length", type=int, default=2048)
     args = parser.parse_args()
@@ -239,6 +250,7 @@ def main() -> int:
         records = run_suite(
             model, tokenizer, tasks, "prompt", "task_id",
             args.max_new_tokens, args.repetition_penalty, args.batch_size, device,
+            use_cache=not args.no_cache,
         )
         output["benchmark"] = summarise(records, "benchmark")
         predictions = EVAL_DIR / f"{args.output_tag}_benchmark_predictions.json"
@@ -276,6 +288,7 @@ def main() -> int:
         records = run_suite(
             model, tokenizer, tasks, "prompt", "sample_id",
             args.max_new_tokens, args.repetition_penalty, args.batch_size, device,
+            use_cache=not args.no_cache,
         )
         output["heldout"] = summarise(records, "heldout")
         predictions = EVAL_DIR / f"{args.output_tag}_heldout_predictions.json"
@@ -309,6 +322,7 @@ def main() -> int:
         records = run_suite(
             model, tokenizer, tasks, "prompt", "task_id",
             args.max_new_tokens, args.repetition_penalty, args.batch_size, device,
+            use_cache=not args.no_cache,
         )
         # The per-register summary is the point of this suite: the English
         # tasks are the control for the Hindi and Hinglish ones, so the

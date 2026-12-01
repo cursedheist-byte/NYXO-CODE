@@ -69,9 +69,11 @@ class ModernBlock(nn.Module):
         hidden_states: torch.Tensor,
         attention_mask: torch.Tensor | None = None,
         position_offset: int = 0,
+        cache: dict | None = None,
     ) -> torch.Tensor:
         hidden_states = hidden_states + self.attention(
-            self.attn_norm(hidden_states), attention_mask=attention_mask, position_offset=position_offset
+            self.attn_norm(hidden_states), attention_mask=attention_mask, position_offset=position_offset,
+            cache=cache,
         )
         hidden_states = hidden_states + self.feed_forward(self.ffn_norm(hidden_states))
         return hidden_states
@@ -142,6 +144,7 @@ class ModernDecoderOnlyTransformer(nn.Module):
         targets: torch.Tensor | None = None,
         attention_mask: torch.Tensor | None = None,
         position_offset: int = 0,
+        past_key_values: list | None = None,
     ) -> CausalLMOutput:
         if input_ids.ndim != 2:
             raise ValueError("input_ids must have shape [batch_size, sequence_length]")
@@ -160,19 +163,28 @@ class ModernDecoderOnlyTransformer(nn.Module):
             hidden_states = hidden_states * (self.config.embedding_dim ** 0.5)
         hidden_states = self.embedding_dropout(hidden_states)
 
-        for block in self.blocks:
+        for index, block in enumerate(self.blocks):
+            layer_cache = None
+            if past_key_values is not None:
+                layer_cache = {"past": past_key_values[index]}
             if self.use_checkpoint and self.training:
                 hidden_states = checkpoint(
                     block,
                     hidden_states,
                     attention_mask,
                     position_offset,
+                    None,
                     use_reentrant=False,
                 )
             else:
                 hidden_states = block(
-                    hidden_states, attention_mask=attention_mask, position_offset=position_offset
+                    hidden_states,
+                    attention_mask=attention_mask,
+                    position_offset=position_offset,
+                    cache=layer_cache,
                 )
+            if past_key_values is not None:
+                past_key_values[index] = layer_cache["present"]
 
         hidden_states = self.final_norm(hidden_states)
 

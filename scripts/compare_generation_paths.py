@@ -1,0 +1,136 @@
+"""Compare the cached and uncached generation paths on a real checkpoint.
+
+The cached decoder has to compute the same function as the uncached one. On
+a small model the two agree exactly; this checks the same thing on the model
+the evaluation actually scores, and measures what the cache buys.
+
+The two paths are not bit-identical in floating point - the cached path
+reduces the attention over a different tensor shape - so the comparison
+reports how many tasks produce the same token sequence, and what the
+functional score is on each. A handful of greedy decisions can flip on a
+near-tie; a systematically different output would show up as a large
+disagreement.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import torch  # noqa: E402
+
+from src.model.modern import ModernDecoderOnlyTransformer, ModernModelConfig, generate_batch  # noqa: E402
+from src.model.modern.checkpoint import load_modern_checkpoint  # noqa: E402
+from src.tokenizer import NyxoTokenizer  # noqa: E402
+
+EVAL = ROOT / "docs" / "evaluation"
+
+
+def load_suite(path: Path) -> list[dict]:
+    document = json.loads(path.read_text(encoding="utf-8"))
+    return document["tasks"]
+
+
+def run(model, tokenizer, tasks, use_cache: bool, batch_size: int, max_new_tokens: int,
+        repetition_penalty: float, device: torch.device) -> tuple[list[list[int]], float]:
+    prompts = [tokenizer.encode(task["prompt"], add_special_tokens=False) for task in tasks]
+    outputs: list[list[int]] = []
+    started = time.perf_counter()
+    for start in range(0, len(prompts), batch_size):
+        chunk = prompts[start:start + batch_size]
+        result = generate_batch(
+            model, chunk, tokenizer,
+            max_new_tokens=max_new_tokens,
+            temperature=0.0,
+            repetition_penalty=repetition_penalty,
+            bos_token_id=2,
+            eos_token_id=3,
+            device=device,
+            use_cache=use_cache,
+        )
+        outputs.extend(result.token_ids)
+    return outputs, time.perf_counter() - started
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--tokenizer", type=Path, required=True)
+    parser.add_argument("--suite", type=Path, default=EVAL / "phase7_python_benchmark.json")
+    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--max-new-tokens", type=int, default=140)
+    parser.add_argument("--repetition-penalty", type=float, default=1.1)
+    parser.add_argument("--output", type=Path, default=EVAL / "generation_path_comparison.json")
+    args = parser.parse_args()
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    tokenizer = NyxoTokenizer.from_pretrained(args.tokenizer)
+
+    payload = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
+    config = ModernModelConfig.from_dict(payload["metadata"]["model_config"])
+    model = ModernDecoderOnlyTransformer(config)
+    load_modern_checkpoint(args.checkpoint, model, map_location=str(device))
+    model.to(device)
+    model.eval()
+
+    tasks = load_suite(args.suite)
+    print(f"suite: {len(tasks)} tasks", flush=True)
+
+    uncached_ids, uncached_seconds = run(
+        model, tokenizer, tasks, False, args.batch_size, args.max_new_tokens,
+        args.repetition_penalty, device,
+    )
+    print(f"uncached: {uncached_seconds:.1f}s", flush=True)
+
+    cached_ids, cached_seconds = run(
+        model, tokenizer, tasks, True, args.batch_size, args.max_new_tokens,
+        args.repetition_penalty, device,
+    )
+    print(f"cached:   {cached_seconds:.1f}s", flush=True)
+
+    identical = sum(1 for a, b in zip(uncached_ids, cached_ids) if a == b)
+    prefix_matches = 0
+    for a, b in zip(uncached_ids, cached_ids):
+        shared = 0
+        for x, y in zip(a, b):
+            if x != y:
+                break
+            shared += 1
+        prefix_matches += shared
+
+    report = {
+        "checkpoint": str(args.checkpoint),
+        "suite": str(args.suite),
+        "tasks": len(tasks),
+        "decoding": {
+            "add_bos": True,
+            "temperature": 0.0,
+            "max_new_tokens": args.max_new_tokens,
+            "repetition_penalty": args.repetition_penalty,
+            "batch_size": args.batch_size,
+        },
+        "uncached_seconds": round(uncached_seconds, 2),
+        "cached_seconds": round(cached_seconds, 2),
+        "speedup": round(uncached_seconds / max(cached_seconds, 1e-9), 2),
+        "identical_token_sequences": identical,
+        "identical_rate": round(identical / max(1, len(tasks)), 4),
+        "mean_shared_prefix_tokens": round(
+            prefix_matches / max(1, len(tasks)), 2
+        ),
+        "total_uncached_tokens": sum(len(x) for x in uncached_ids),
+        "total_cached_tokens": sum(len(x) for x in cached_ids),
+    }
+    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

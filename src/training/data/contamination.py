@@ -51,6 +51,7 @@ EXTERNAL = WORKSPACE / "external"
 
 HELDOUT = ROOT / "docs/evaluation/phase7_python_heldout_v1.jsonl"
 BENCHMARK = ROOT / "docs/evaluation/phase7_python_benchmark.json"
+HINDI = ROOT / "docs/evaluation/hindi_benchmark.json"
 MBPP = EXTERNAL / "mbpp/mbpp.jsonl"
 HUMAN_EVAL = EXTERNAL / "human-eval/HumanEval.jsonl.gz"
 
@@ -262,6 +263,7 @@ def build_contamination_index(
     benchmark: Path = BENCHMARK,
     mbpp: Path = MBPP,
     human_eval: Path = HUMAN_EVAL,
+    hindi: Path = HINDI,
 ) -> ContaminationIndex:
     """Build the index over every protected evaluation item.
 
@@ -320,6 +322,21 @@ def build_contamination_index(
         tasks = raw.get("tasks", raw if isinstance(raw, list) else [])
         for task in tasks:
             label = f"benchmark:{task.get('task_id', '?')}"
+            index.add(label, task.get("prompt") or task.get("instruction") or "")
+            index.add(label, task.get("expected") or task.get("canonical_solution") or "")
+            index.add(label, task.get("tests") or "")
+
+    if hindi.exists():
+        # The Hindi/Hinglish suite was the one protected set the index did
+        # not cover. Its measured exposure in corpus v2 was zero - none of
+        # the 55,504 Hindi-pool records reaches the 0.30 threshold against
+        # any of the 246 suite tasks - so the corpus needed no rebuild. The
+        # suite is indexed here so that a future build is screened against
+        # it by construction rather than by a one-off measurement.
+        raw = json.loads(hindi.read_text(encoding="utf-8"))
+        tasks = raw.get("tasks", raw if isinstance(raw, list) else [])
+        for task in tasks:
+            label = f"hindi:{task.get('task_id', '?')}"
             index.add(label, task.get("prompt") or task.get("instruction") or "")
             index.add(label, task.get("expected") or task.get("canonical_solution") or "")
             index.add(label, task.get("tests") or "")

@@ -1292,6 +1292,36 @@ The general rule this establishes: **on this machine, anything CPU-heavy that
 runs beside the trainer has to be explicitly de-prioritised.** The trainer is
 GPU-bound, so it should always win the scheduler.
 
+### THE HINDI SUITE IS NOT PROTECTED BY THE CONTAMINATION SCREEN - AND IT DOES NOT NEED TO BE, MEASURED
+
+The contamination index protects the frozen 39-task benchmark, the 302-task
+held-out split, MBPP and HumanEval. The **246-task Hindi/Hinglish suite is
+not in it**, so its exposure had to be measured rather than assumed. It is
+also the suite with the most reason for suspicion, because its 82 authored
+tasks are the same content as the authored Hindi bank that the corpus
+builder adds.
+
+Measured, against both corpora:
+
+| Check | Result |
+|---|---|
+| Authored bank records in corpus v1 | **0** (no `instruction_hindi` pool at all) |
+| Authored bank records in corpus v2 | **0** of the 55,504 Hindi-pool records |
+| Acquired Hindi pool records hitting a Hindi suite task at threshold 0.30 | **0 of 55,504** |
+| Exact prompt matches with the Hindi suite | **0** |
+
+The scan used the project's own `ContaminationIndex.scan` - the same
+coverage/Jaccard rule and the same 0.30 threshold the builder applies to the
+other protected sets - over every one of the 55,504 Hindi-pool records
+against all 246 suite prompts and their expected solutions.
+
+So the Hindi score is a generalisation number and not a training-on-test
+number. The gap in the tooling - the suite being unprotected - is closed in
+`src/training/data/contamination.py`, which now indexes it as well, so a
+future corpus build is screened against it by construction. Corpus v2 needs
+no rebuild: the measured exposure is zero, so screening it would drop
+nothing.
+
 ### THE VM, AND WHAT NOW RESTARTS THE RUN
 
 The machine rebooted again at 2026-11-30 23:43:51 local. The supervisor came

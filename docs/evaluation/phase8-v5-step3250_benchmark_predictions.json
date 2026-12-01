@@ -1,0 +1,449 @@
+{
+  "suite": "benchmark",
+  "decoding": {
+    "add_bos": true,
+    "temperature": 0.0,
+    "max_new_tokens": 140,
+    "repetition_penalty": 1.1
+  },
+  "checkpoints": [
+    {
+      "label": "phase8-v5-step3250/checkpoint_step_0003250.pt",
+      "path": "C:\\Users\\Antplay\\NYXO-CODE\\studio\\workspace\\runs\\phase8-multilang-132m-pretrain-v5\\checkpoint_step_0003250.pt",
+      "sha256": "b66e3bd326e6dfb3597bc49b479915ae50fb1a77cb2f80030c5fa0cbaf942c80",
+      "add_bos": true,
+      "repetition_penalty": 1.1,
+      "records": [
+        {
+          "task_id": "py-basic-001",
+          "sample_id": "py-basic-001",
+          "completion": "def multiply(a, b):\n    if a == 0 or b == 1:\n        return \"Error: Both inputs must be positive.\"\n    else:\n        return a",
+          "code": "def multiply(a, b):\n    if a == 0 or b == 1:\n        return \"Error: Both inputs must be positive.\"\n    else:\n        return a",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 34
+        },
+        {
+          "task_id": "py-basic-002",
+          "sample_id": "py-basic-002",
+          "completion": "def multiply(a, b):\n    if a == 0 or b == 1:\n        return -1\n    else:\n        return a",
+          "code": "def multiply(a, b):\n    if a == 0 or b == 1:\n        return -1\n    else:\n        return a",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 27
+        },
+        {
+          "task_id": "py-basic-003",
+          "sample_id": "py-basic-003",
+          "completion": "\treturn \"Hello, World!\"",
+          "code": "\treturn \"Hello, World!\"",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 7
+        },
+        {
+          "task_id": "py-arith-001",
+          "sample_id": "py-arith-001",
+          "completion": "def median(values):\n    return sum(sorted(values)) / len(values)",
+          "code": "def median(values):\n    return sum(sorted(values)) / len(values)",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 18
+        },
+        {
+          "task_id": "py-arith-002",
+          "sample_id": "py-arith-002",
+          "completion": "def celsius_to_celsius(fahrenheit):\n    return (fahrenheit - 32) * 9 + 32",
+          "code": "def celsius_to_celsius(fahrenheit):\n    return (fahrenheit - 32) * 9 + 32",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 20
+        },
+        {
+          "task_id": "py-arith-003",
+          "sample_id": "py-arith-003",
+          "completion": "def replace_whitespace(text):\n    return text.replace(\" \", \"\")",
+          "code": "def replace_whitespace(text):\n    return text.replace(\" \", \"\")",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 15
+        },
+        {
+          "task_id": "py-list-001",
+          "sample_id": "py-list-001",
+          "completion": "def sum_of_squares(numbers):\n    return sum(map(int, numbers))",
+          "code": "def sum_of_squares(numbers):\n    return sum(map(int, numbers))",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 19
+        },
+        {
+          "task_id": "py-list-002",
+          "sample_id": "py-list-002",
+          "completion": "def count_words(word):\n    words = word.split()\n    return len(words)",
+          "code": "def count_words(word):\n    words = word.split()\n    return len(words)",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 20
+        },
+        {
+          "task_id": "py-list-003",
+          "sample_id": "py-list-003",
+          "completion": "def unique_items(nums):\n    return sorted(nums, key=lambda x: len(x), reverse=True)",
+          "code": "def unique_items(nums):\n    return sorted(nums, key=lambda x: len(x), reverse=True)",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 26
+        },
+        {
+          "task_id": "py-cond-001",
+          "sample_id": "py-cond-001",
+          "completion": "def print_prime(n):\n    if n <= 1 or (n % 2 == 0 and n > 3):\n        print(\"Error: n must be a positive integer.\")\n    else:\n        print(\"Error: n must be a positive integer.\")",
+          "code": "def print_prime(n):\n    if n <= 1 or (n % 2 == 0 and n > 3):\n        print(\"Error: n must be a positive integer.\")\n    else:\n        print(\"Error: n must be a positive integer.\")",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.2,
+          "generated_tokens": 51
+        },
+        {
+          "task_id": "py-cond-002",
+          "sample_id": "py-cond-002",
+          "completion": "for i in range(10):\n    if i % 10 == 0:\n        print(i)",
+          "code": "for i in range(10):\n    if i % 10 == 0:\n        print(i)",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 20
+        },
+        {
+          "task_id": "py-cond-003",
+          "sample_id": "py-cond-003",
+          "completion": "\ttotal += number",
+          "code": "\ttotal += number",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 4
+        },
+        {
+          "task_id": "py-rec-001",
+          "sample_id": "py-rec-001",
+          "completion": "def sum_list(numbers):\n    return sum(numbers)",
+          "code": "def sum_list(numbers):\n    return sum(numbers)",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 13
+        },
+        {
+          "task_id": "py-rec-002",
+          "sample_id": "py-rec-002",
+          "completion": "def power(base, exponent):\n    if base == 0:\n        return base\n    else:\n        return base",
+          "code": "def power(base, exponent):\n    if base == 0:\n        return base\n    else:\n        return base",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.2,
+          "generated_tokens": 22
+        },
+        {
+          "task_id": "py-algo-001",
+          "sample_id": "py-algo-001",
+          "completion": "def find_index(items, target):\n    index = 0\n    while index < len(items):\n        mid = (index + 1) // 2\n        if items[mid] == target:\n            return index\n        elif items[mid] < target:\n            index += 1\n    return -1",
+          "code": "def find_index(items, target):\n    index = 0\n    while index < len(items):\n        mid = (index + 1) // 2\n        if items[mid] == target:\n            return index\n        elif items[mid] < target:\n            index += 1\n    return -1",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 60
+        },
+        {
+          "task_id": "py-algo-002",
+          "sample_id": "py-algo-002",
+          "completion": "def sum_of_three(numbers, target):\n    total = 0\n    for i in range(len(numbers)):\n        if numbers[i] == target:\n            total += sum_of_three(numbers[i], numbers[i])\n    return total",
+          "code": "def sum_of_three(numbers, target):\n    total = 0\n    for i in range(len(numbers)):\n        if numbers[i] == target:\n            total += sum_of_three(numbers[i], numbers[i])\n    return total",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 54
+        },
+        {
+          "task_id": "py-oop-001",
+          "sample_id": "py-oop-001",
+          "completion": "class BankAccount:\n    def __init__(self, balance):\n        self.balance = balance\n\n    def withdraw(self, amount):\n        if not self.balance:\n            raise Exception(\"Insufficient funds\")\n        return self.balance\n\n    def deposit(self, amount):\n        if not self.balance:\n            raise Exception(\"Insufficient funds\")\n        return self.balance\n\n    def deposit(self, amount):\n        if not self.balance:\n            raise Exception(\"Insufficient funds\")\n        return self.balance\n\n    def deposit(self, amount):\n        if not self.balance:\n            raise Exception(\"Insufficient funds\")\n        return self.balance\n\n    def deposit(self, amount):\n        if not self.balance",
+          "code": "class BankAccount:\n    def __init__(self, balance):\n        self.balance = balance\n\n    def withdraw(self, amount):\n        if not self.balance:\n            raise Exception(\"Insufficient funds\")\n        return self.balance\n\n    def deposit(self, amount):\n        if not self.balance:\n            raise Exception(\"Insufficient funds\")\n        return self.balance\n\n    def deposit(self, amount):\n        if not self.balance:\n            raise Exception(\"Insufficient funds\")\n        return self.balance\n\n    def deposit(self, amount):\n        if not self.balance:\n            raise Exception(\"Insufficient funds\")\n        return self.balance\n\n    def deposit(self, amount):\n        if not self.balance",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.5714,
+          "generated_tokens": 140
+        },
+        {
+          "task_id": "py-oop-002",
+          "sample_id": "py-oop-002",
+          "completion": "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\n    def __str__(self):\n        return f\"Title: {self.title}\\nAuthor: {self.author}\"",
+          "code": "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\n    def __str__(self):\n        return f\"Title: {self.title}\\nAuthor: {self.author}\"",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 52
+        },
+        {
+          "task_id": "py-exc-001",
+          "sample_id": "py-exc-001",
+          "completion": "index = items[index]",
+          "code": "index = items[index]",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 6
+        },
+        {
+          "task_id": "py-exc-002",
+          "sample_id": "py-exc-002",
+          "completion": "def parse_number(text):\n    if not isinstance(text, str) or len(text) < 2:\n        raise ValueError(\"Input must be a valid number\")\n\n    if not isinstance(text, str) or len(text) == 2:\n        raise ValueError(\"Input must be a valid number\")\n\n    if not isinstance(text, str) or len(text) != 3:\n        raise ValueError(\"Input must be a valid number\")\n\n    if not isinstance(text, str) or len(text) != 3:\n        raise ValueError(\"Input must be a valid number\")\n\n    if not isinstance(text, str) or len(text) != 3:\n        raise ValueError(\"",
+          "code": "def parse_number(text):\n    if not isinstance(text, str) or len(text) < 2:\n        raise ValueError(\"Input must be a valid number\")\n\n    if not isinstance(text, str) or len(text) == 2:\n        raise ValueError(\"Input must be a valid number\")\n\n    if not isinstance(text, str) or len(text) != 3:\n        raise ValueError(\"Input must be a valid number\")\n\n    if not isinstance(text, str) or len(text) != 3:\n        raise ValueError(\"Input must be a valid number\")\n\n    if not isinstance(text, str) or len(text) != 3:\n        raise ValueError(\"",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.4545,
+          "generated_tokens": 140
+        },
+        {
+          "task_id": "py-file-001",
+          "sample_id": "py-file-001",
+          "completion": "import re\nfrom collections import Counter\n\ndef count_lines(text):\n    # Count the occurrences of each line in the text\n    line_count = Counter(text)\n\n    # Count the occurrences of each line in the text\n    for line, count in re.findall(r'\\b\\w+\\b', text):\n        print(f\"{line}: {count}\")\n\n\n# Example usage:\ncount_lines('Hello World World!')",
+          "code": "import re\nfrom collections import Counter\n\ndef count_lines(text):\n    # Count the occurrences of each line in the text\n    line_count = Counter(text)\n\n    # Count the occurrences of each line in the text\n    for line, count in re.findall(r'\\b\\w+\\b', text):\n        print(f\"{line}: {count}\")\n\n\n# Example usage:\ncount_lines('Hello World World!')",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.1,
+          "generated_tokens": 92
+        },
+        {
+          "task_id": "py-file-002",
+          "sample_id": "py-file-002",
+          "completion": "import re\nfrom collections import Counter\n\ndef count_items(lst):\n    return Counter(re.findall(r'\\b\\w+\\b', lst))",
+          "code": "import re\nfrom collections import Counter\n\ndef count_items(lst):\n    return Counter(re.findall(r'\\b\\w+\\b', lst))",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 34
+        },
+        {
+          "task_id": "py-std-001",
+          "sample_id": "py-std-001",
+          "completion": "import collections\nfrom collections import Counter\n\ndef most_common_words(word):\n    # Count the frequency of each word\n    freq = Counter(word)\n\n    # Count the frequency of each word\n    word_freq = Counter(word)\n\n    # Count the frequency of each word\n    word_freq = Counter(word)\n\n    # Count the frequency of each word\n    word_freq = Counter(word)\n\n    # Count the frequency of each word\n    word_freq = Counter(word)\n\n    # Count the frequency of each word\n    word_freq = Counter(word)\n\n    # Count the frequency of each word\n    word_freq = Counter(word)\n\n    # Count the frequency",
+          "code": "import collections\nfrom collections import Counter\n\ndef most_common_words(word):\n    # Count the frequency of each word\n    freq = Counter(word)\n\n    # Count the frequency of each word\n    word_freq = Counter(word)\n\n    # Count the frequency of each word\n    word_freq = Counter(word)\n\n    # Count the frequency of each word\n    word_freq = Counter(word)\n\n    # Count the frequency of each word\n    word_freq = Counter(word)\n\n    # Count the frequency of each word\n    word_freq = Counter(word)\n\n    # Count the frequency of each word\n    word_freq = Counter(word)\n\n    # Count the frequency",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.6111,
+          "generated_tokens": 140
+        },
+        {
+          "task_id": "py-std-002",
+          "sample_id": "py-std-002",
+          "completion": "def pairs(items):\n    pairs = []\n    for item in items:\n        pairs.append(item)\n    return pairs",
+          "code": "def pairs(items):\n    pairs = []\n    for item in items:\n        pairs.append(item)\n    return pairs",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 25
+        },
+        {
+          "task_id": "py-types-001",
+          "sample_id": "py-types-001",
+          "completion": "def greet(name: str) -> str:\n    return f\"Hello {name}\"",
+          "code": "def greet(name: str) -> str:\n    return f\"Hello {name}\"",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 18
+        },
+        {
+          "task_id": "py-types-002",
+          "sample_id": "py-types-002",
+          "completion": "import dataclasses\nfrom dataclasses import dataclass, field\n\n@dataclass(frozen=True)\nclass Point:\n    x: int\n    y: int\n    z: int",
+          "code": "import dataclasses\nfrom dataclasses import dataclass, field\n\n@dataclass(frozen=True)\nclass Point:\n    x: int\n    y: int\n    z: int",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 36
+        },
+        {
+          "task_id": "py-async-001",
+          "sample_id": "py-async-001",
+          "completion": "import asyncio\nfrom asyncio import sleep\n\nasync def fetch_delay(delay):\n    # Fetch the delay\n    delay = float(delay)\n\n    # Wait for all delay to finish\n    delay = delay / delay\n\n    # Wait for all delay to finish\n    delay = delay / delay\n\n    # Wait for all delay to finish\n    delay = delay / delay\n\n    return delay",
+          "code": "import asyncio\nfrom asyncio import sleep\n\nasync def fetch_delay(delay):\n    # Fetch the delay\n    delay = float(delay)\n\n    # Wait for all delay to finish\n    delay = delay / delay\n\n    # Wait for all delay to finish\n    delay = delay / delay\n\n    # Wait for all delay to finish\n    delay = delay / delay\n\n    return delay",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.3333,
+          "generated_tokens": 74
+        },
+        {
+          "task_id": "py-async-002",
+          "sample_id": "py-async-002",
+          "completion": "import asyncio\nfrom functools import reduce\n\ndef get_running_task(n):\n    if n == 0:\n        return 1\n    else:\n        return n",
+          "code": "import asyncio\nfrom functools import reduce\n\ndef get_running_task(n):\n    if n == 0:\n        return 1\n    else:\n        return n",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 33
+        },
+        {
+          "task_id": "py-debug-001",
+          "sample_id": "py-debug-001",
+          "completion": "for number in range(10):\n    print(number)",
+          "code": "for number in range(10):\n    print(number)",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 12
+        },
+        {
+          "task_id": "py-debug-002",
+          "sample_id": "py-debug-002",
+          "completion": "if value <= 0:\n    print('ten')",
+          "code": "if value <= 0:\n    print('ten')",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 10
+        },
+        {
+          "task_id": "py-refactor-001",
+          "sample_id": "py-refactor-001",
+          "completion": "The function should return the first one that satisfies the given requirements.",
+          "code": "The function should return the first one that satisfies the given requirements.",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 13
+        },
+        {
+          "task_id": "py-refactor-002",
+          "sample_id": "py-refactor-002",
+          "completion": "# Create an empty list called \"index\"\nindex = 0\nfor i in range(len(items)):\n    if items[i] == items[index]:\n        index += 1\n    else:\n        print(f\"{index} - {items[index]}\")",
+          "code": "# Create an empty list called \"index\"\nindex = 0\nfor i in range(len(items)):\n    if items[i] == items[index]:\n        index += 1\n    else:\n        print(f\"{index} - {items[index]}\")",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 54
+        },
+        {
+          "task_id": "py-test-001",
+          "sample_id": "py-test-001",
+          "completion": "import unittest\nfrom unittest.mock import patch, Mock\nfrom unittest.mock import Mock\nfrom unittest.mock import Mock\nfrom unittest.mock import Mock\nfrom unittest.mock import Mock\n\nclass TestMock(unittest.TestCase):\n    def test_add(self):\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock =",
+          "code": "import unittest\nfrom unittest.mock import patch, Mock\nfrom unittest.mock import Mock\nfrom unittest.mock import Mock\nfrom unittest.mock import Mock\nfrom unittest.mock import Mock\n\nclass TestMock(unittest.TestCase):\n    def test_add(self):\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock = Mock()\n        mock =",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.72,
+          "generated_tokens": 140
+        },
+        {
+          "task_id": "py-test-002",
+          "sample_id": "py-test-002",
+          "completion": "import unittest\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest",
+          "code": "import unittest\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest.mock import Mock, Mock\nfrom unittest",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.8235,
+          "generated_tokens": 140
+        },
+        {
+          "task_id": "py-project-001",
+          "sample_id": "py-project-001",
+          "completion": "import unittest\nfrom unittest import TestCase, TestCase, TestCase, TestCase, TestCase, TestCase, TestCase, TestCase, TestCase\n\nclass TestTestCase(unittest.TestCase):\n    def test_add_module_with_tests(self):\n        # Create a new module with the tests\n        self.addCleanup(unittest.TestCase.__name__, \"add\")\n\n    def test_add_module_with_tests(self):\n        # Create a new module with the tests\n        self.addCleanup(unittest.TestCase.__name__, \"test_add_module_with_tests\")\n\n    def test_add_module_with_tests(self):\n        # Create a new module with the tests\n        self",
+          "code": "import unittest\nfrom unittest import TestCase, TestCase, TestCase, TestCase, TestCase, TestCase, TestCase, TestCase, TestCase\n\nclass TestTestCase(unittest.TestCase):\n    def test_add_module_with_tests(self):\n        # Create a new module with the tests\n        self.addCleanup(unittest.TestCase.__name__, \"add\")\n\n    def test_add_module_with_tests(self):\n        # Create a new module with the tests\n        self.addCleanup(unittest.TestCase.__name__, \"test_add_module_with_tests\")\n\n    def test_add_module_with_tests(self):\n        # Create a new module with the tests\n        self",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.3333,
+          "generated_tokens": 140
+        },
+        {
+          "task_id": "py-project-002",
+          "sample_id": "py-project-002",
+          "completion": "import math\n\ndef add(a, b):\n    return (a + b)",
+          "code": "import math\n\ndef add(a, b):\n    return (a + b)",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 18
+        },
+        {
+          "task_id": "py-nl-001",
+          "sample_id": "py-nl-001",
+          "completion": "def is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, n+1):\n        if n % i == 0:\n            return False\n    return True\n\ndef is_prime(n):\n    if n <= 1:\n        return False\n    for _ in range(2, n+1):\n        if n % _ == 0 or n % _ == 0:\n            return False",
+          "code": "def is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, n+1):\n        if n % i == 0:\n            return False\n    return True\n\ndef is_prime(n):\n    if n <= 1:\n        return False\n    for _ in range(2, n+1):\n        if n % _ == 0 or n % _ == 0:\n            return False",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.5,
+          "generated_tokens": 140
+        },
+        {
+          "task_id": "py-nl-002",
+          "sample_id": "py-nl-002",
+          "completion": "def longest_longest_word(sentence):\n    max_length = 0\n    for word in sentence:\n        if len(word) == 1 and len(word) > max_length:\n            max_length = len(word)\n    return max_length",
+          "code": "def longest_longest_word(sentence):\n    max_length = 0\n    for word in sentence:\n        if len(word) == 1 and len(word) > max_length:\n            max_length = len(word)\n    return max_length",
+          "syntax_valid": true,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 53
+        },
+        {
+          "task_id": "py-nl-003",
+          "sample_id": "py-nl-003",
+          "completion": "\treturn (number == 0) and (number == 1)",
+          "code": "\treturn (number == 0) and (number == 1)",
+          "syntax_valid": false,
+          "non_empty": true,
+          "immediate_eos": false,
+          "repeated_line_rate": 0.0,
+          "generated_tokens": 13
+        }
+      ]
+    }
+  ]
+}
