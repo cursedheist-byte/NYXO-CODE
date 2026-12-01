@@ -1,0 +1,638 @@
+{
+  "languages": [
+    "PowerShell",
+    "C#",
+    "PHP",
+    "SQL",
+    "CSS",
+    "C"
+  ],
+  "tokenizer": "C:\\Users\\Antplay\\NYXO-CODE\\configs\\tokenizer\\phase8_byte_level_bpe_32k_v1",
+  "chars_per_token": {
+    "PowerShell": 3.4846,
+    "C#": 4.426,
+    "PHP": 2.7158,
+    "SQL": 3.4057,
+    "CSS": 2.7105,
+    "C": 3.1685
+  },
+  "totals": {
+    "PowerShell": {
+      "files": 2576,
+      "bytes": 18410466,
+      "estimated_tokens": 5283372
+    },
+    "C": {
+      "files": 61623,
+      "bytes": 2540579831,
+      "estimated_tokens": 801824134
+    },
+    "C#": {
+      "files": 19590,
+      "bytes": 151703889,
+      "estimated_tokens": 34275616
+    }
+  },
+  "repositories": [
+    {
+      "repo": "DeusData/codebase-memory-mcp",
+      "language": "C",
+      "spdx": "MIT",
+      "files": 1899,
+      "bytes": 1632365372,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 515185536,
+      "truncated_tree": false
+    },
+    {
+      "repo": "espressif/esp-idf",
+      "language": "C",
+      "spdx": "Apache-2.0",
+      "files": 11148,
+      "bytes": 189351683,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 59760670,
+      "truncated_tree": false
+    },
+    {
+      "repo": "zephyrproject-rtos/zephyr",
+      "language": "C",
+      "spdx": "Apache-2.0",
+      "files": 14019,
+      "bytes": 130760219,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 41268808,
+      "truncated_tree": true
+    },
+    {
+      "repo": "jart/cosmopolitan",
+      "language": "C",
+      "spdx": "ISC",
+      "files": 8229,
+      "bytes": 98016602,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 30934701,
+      "truncated_tree": false
+    },
+    {
+      "repo": "php/php-src",
+      "language": "C",
+      "spdx": "BSD-3-Clause",
+      "files": 2238,
+      "bytes": 89999571,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 28404472,
+      "truncated_tree": false
+    },
+    {
+      "repo": "OpenMathLib/OpenBLAS",
+      "language": "C",
+      "spdx": "BSD-3-Clause",
+      "files": 7051,
+      "bytes": 80724918,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 25477329,
+      "truncated_tree": false
+    },
+    {
+      "repo": "lvgl/lvgl",
+      "language": "C",
+      "spdx": "MIT",
+      "files": 2010,
+      "bytes": 66032531,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 20840312,
+      "truncated_tree": false
+    },
+    {
+      "repo": "dotnet/aspnetcore",
+      "language": "C#",
+      "spdx": "MIT",
+      "files": 10814,
+      "bytes": 72515694,
+      "chars_per_token": 4.426,
+      "estimated_tokens": 16384024,
+      "truncated_tree": false
+    },
+    {
+      "repo": "tursodatabase/libsql",
+      "language": "C",
+      "spdx": "MIT",
+      "files": 673,
+      "bytes": 49807169,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 15719478,
+      "truncated_tree": false
+    },
+    {
+      "repo": "openssl/openssl",
+      "language": "C",
+      "spdx": "Apache-2.0",
+      "files": 2195,
+      "bytes": 33186796,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 10473976,
+      "truncated_tree": false
+    },
+    {
+      "repo": "FreeRDP/FreeRDP",
+      "language": "C",
+      "spdx": "Apache-2.0",
+      "files": 1787,
+      "bytes": 22425670,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 7077692,
+      "truncated_tree": false
+    },
+    {
+      "repo": "Kitware/CMake",
+      "language": "C",
+      "spdx": "BSD-3-Clause",
+      "files": 3563,
+      "bytes": 22364449,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 7058371,
+      "truncated_tree": false
+    },
+    {
+      "repo": "iovisor/bcc",
+      "language": "C",
+      "spdx": "Apache-2.0",
+      "files": 289,
+      "bytes": 21797424,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 6879414,
+      "truncated_tree": false
+    },
+    {
+      "repo": "PowerShell/PowerShell",
+      "language": "C#",
+      "spdx": "MIT",
+      "files": 1276,
+      "bytes": 29422022,
+      "chars_per_token": 4.426,
+      "estimated_tokens": 6647542,
+      "truncated_tree": false
+    },
+    {
+      "repo": "AvaloniaUI/Avalonia",
+      "language": "C#",
+      "spdx": "MIT",
+      "files": 4382,
+      "bytes": 26361788,
+      "chars_per_token": 4.426,
+      "estimated_tokens": 5956120,
+      "truncated_tree": false
+    },
+    {
+      "repo": "JustVugg/colibri",
+      "language": "C",
+      "spdx": "Apache-2.0",
+      "files": 617,
+      "bytes": 16929509,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 5343067,
+      "truncated_tree": false
+    },
+    {
+      "repo": "valkey-io/valkey",
+      "language": "C",
+      "spdx": "BSD-3-Clause",
+      "files": 854,
+      "bytes": 14200704,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 4481838,
+      "truncated_tree": false
+    },
+    {
+      "repo": "acidanthera/OpenCorePkg",
+      "language": "C",
+      "spdx": "BSD-3-Clause",
+      "files": 924,
+      "bytes": 12476757,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 3937748,
+      "truncated_tree": false
+    },
+    {
+      "repo": "KnifeLemon/Filee",
+      "language": "C#",
+      "spdx": "MIT",
+      "files": 1284,
+      "bytes": 16857317,
+      "chars_per_token": 4.426,
+      "estimated_tokens": 3808702,
+      "truncated_tree": false
+    },
+    {
+      "repo": "antirez/ds4",
+      "language": "C",
+      "spdx": "MIT",
+      "files": 149,
+      "bytes": 9837880,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 3104901,
+      "truncated_tree": false
+    },
+    {
+      "repo": "SoftEtherVPN/SoftEtherVPN",
+      "language": "C",
+      "spdx": "Apache-2.0",
+      "files": 317,
+      "bytes": 9052753,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 2857109,
+      "truncated_tree": false
+    },
+    {
+      "repo": "gojue/ecapture",
+      "language": "C",
+      "spdx": "Apache-2.0",
+      "files": 76,
+      "bytes": 8831620,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 2787318,
+      "truncated_tree": false
+    },
+    {
+      "repo": "fastfetch-cli/fastfetch",
+      "language": "C",
+      "spdx": "MIT",
+      "files": 867,
+      "bytes": 6162270,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 1944854,
+      "truncated_tree": false
+    },
+    {
+      "repo": "farag2/Sophia-Script-for-Windows",
+      "language": "PowerShell",
+      "spdx": "MIT",
+      "files": 303,
+      "bytes": 5930515,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 1701921,
+      "truncated_tree": false
+    },
+    {
+      "repo": "silverhack/monkey365",
+      "language": "PowerShell",
+      "spdx": "Apache-2.0",
+      "files": 946,
+      "bytes": 4320067,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 1239759,
+      "truncated_tree": false
+    },
+    {
+      "repo": "huangzworks/redis-3.0-annotated",
+      "language": "C",
+      "spdx": "BSD-3-Clause",
+      "files": 237,
+      "bytes": 3614165,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 1140654,
+      "truncated_tree": false
+    },
+    {
+      "repo": "libuv/libuv",
+      "language": "C",
+      "spdx": "MIT",
+      "files": 379,
+      "bytes": 3445477,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 1087415,
+      "truncated_tree": false
+    },
+    {
+      "repo": "files-community/Files",
+      "language": "C#",
+      "spdx": "MIT",
+      "files": 1235,
+      "bytes": 4794532,
+      "chars_per_token": 4.426,
+      "estimated_tokens": 1083265,
+      "truncated_tree": false
+    },
+    {
+      "repo": "jart/blink",
+      "language": "C",
+      "spdx": "ISC",
+      "files": 352,
+      "bytes": 3326974,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 1050015,
+      "truncated_tree": false
+    },
+    {
+      "repo": "VirusTotal/yara",
+      "language": "C",
+      "spdx": "BSD-3-Clause",
+      "files": 165,
+      "bytes": 3057389,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 964932,
+      "truncated_tree": false
+    },
+    {
+      "repo": "antirez/disque",
+      "language": "C",
+      "spdx": "BSD-3-Clause",
+      "files": 231,
+      "bytes": 2335520,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 737105,
+      "truncated_tree": false
+    },
+    {
+      "repo": "memcached/memcached",
+      "language": "C",
+      "spdx": "BSD-3-Clause",
+      "files": 96,
+      "bytes": 1810900,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 571532,
+      "truncated_tree": false
+    },
+    {
+      "repo": "i3/i3",
+      "language": "C",
+      "spdx": "BSD-3-Clause",
+      "files": 162,
+      "bytes": 1651327,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 521169,
+      "truncated_tree": false
+    },
+    {
+      "repo": "swaywm/sway",
+      "language": "C",
+      "spdx": "MIT",
+      "files": 303,
+      "bytes": 1621129,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 511639,
+      "truncated_tree": false
+    },
+    {
+      "repo": "allinurl/goaccess",
+      "language": "C",
+      "spdx": "MIT",
+      "files": 94,
+      "bytes": 1420278,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 448249,
+      "truncated_tree": false
+    },
+    {
+      "repo": "DevToys-app/DevToys",
+      "language": "C#",
+      "spdx": "MIT",
+      "files": 599,
+      "bytes": 1752536,
+      "chars_per_token": 4.426,
+      "estimated_tokens": 395963,
+      "truncated_tree": false
+    },
+    {
+      "repo": "nccgroup/redsnarf",
+      "language": "PowerShell",
+      "spdx": "Apache-2.0",
+      "files": 2,
+      "bytes": 1361277,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 390655,
+      "truncated_tree": false
+    },
+    {
+      "repo": "ChrisTitusTech/winutil",
+      "language": "PowerShell",
+      "spdx": "MIT",
+      "files": 197,
+      "bytes": 1328393,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 381218,
+      "truncated_tree": false
+    },
+    {
+      "repo": "Genymobile/scrcpy",
+      "language": "C",
+      "spdx": "Apache-2.0",
+      "files": 196,
+      "bytes": 1031409,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 325519,
+      "truncated_tree": false
+    },
+    {
+      "repo": "Raphire/Win11Debloat",
+      "language": "PowerShell",
+      "spdx": "MIT",
+      "files": 137,
+      "bytes": 1102366,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 316353,
+      "truncated_tree": false
+    },
+    {
+      "repo": "ffmpegwasm/ffmpeg.wasm",
+      "language": "C",
+      "spdx": "MIT",
+      "files": 13,
+      "bytes": 829730,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 261868,
+      "truncated_tree": false
+    },
+    {
+      "repo": "actions/runner-images",
+      "language": "PowerShell",
+      "spdx": "MIT",
+      "files": 249,
+      "bytes": 788503,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 226282,
+      "truncated_tree": false
+    },
+    {
+      "repo": "dfinke/ImportExcel",
+      "language": "PowerShell",
+      "spdx": "Apache-2.0",
+      "files": 257,
+      "bytes": 767999,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 220398,
+      "truncated_tree": false
+    },
+    {
+      "repo": "asmvik/yabai",
+      "language": "C",
+      "spdx": "MIT",
+      "files": 47,
+      "bytes": 667864,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 210782,
+      "truncated_tree": false
+    },
+    {
+      "repo": "SamyPesse/How-to-Make-a-Computer-Operating-System",
+      "language": "C",
+      "spdx": "Apache-2.0",
+      "files": 338,
+      "bytes": 561688,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 177272,
+      "truncated_tree": false
+    },
+    {
+      "repo": "chocolatey-community/boxstarter",
+      "language": "PowerShell",
+      "spdx": "Apache-2.0",
+      "files": 190,
+      "bytes": 611463,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 175475,
+      "truncated_tree": false
+    },
+    {
+      "repo": "yarrick/iodine",
+      "language": "C",
+      "spdx": "ISC",
+      "files": 73,
+      "bytes": 454071,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 143307,
+      "truncated_tree": false
+    },
+    {
+      "repo": "javaht/claude-desktop-zh-cn",
+      "language": "PowerShell",
+      "spdx": "MIT",
+      "files": 17,
+      "bytes": 382010,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 109628,
+      "truncated_tree": false
+    },
+    {
+      "repo": "SpotX-Official/SpotX",
+      "language": "PowerShell",
+      "spdx": "MIT",
+      "files": 35,
+      "bytes": 370024,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 106188,
+      "truncated_tree": false
+    },
+    {
+      "repo": "zhaoxuya520/reverse-skill",
+      "language": "PowerShell",
+      "spdx": "MIT",
+      "files": 41,
+      "bytes": 348024,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 99874,
+      "truncated_tree": false
+    },
+    {
+      "repo": "dahlbyk/posh-git",
+      "language": "PowerShell",
+      "spdx": "MIT",
+      "files": 34,
+      "bytes": 280354,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 80455,
+      "truncated_tree": false
+    },
+    {
+      "repo": "ggreer/the_silver_searcher",
+      "language": "C",
+      "spdx": "Apache-2.0",
+      "files": 23,
+      "bytes": 241439,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 76199,
+      "truncated_tree": false
+    },
+    {
+      "repo": "chocolatey-archive/chocolatey",
+      "language": "PowerShell",
+      "spdx": "Apache-2.0",
+      "files": 112,
+      "bytes": 264033,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 75771,
+      "truncated_tree": false
+    },
+    {
+      "repo": "DarkCoderSc/PowerRemoteDesktop",
+      "language": "PowerShell",
+      "spdx": "Apache-2.0",
+      "files": 6,
+      "bytes": 206417,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 59236,
+      "truncated_tree": false
+    },
+    {
+      "repo": "jart/sectorlisp",
+      "language": "C",
+      "spdx": "ISC",
+      "files": 4,
+      "bytes": 152089,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 48000,
+      "truncated_tree": false
+    },
+    {
+      "repo": "dotnet/blazor",
+      "language": "PowerShell",
+      "spdx": "Apache-2.0",
+      "files": 32,
+      "bytes": 145252,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 41683,
+      "truncated_tree": false
+    },
+    {
+      "repo": "cmderdev/cmder",
+      "language": "PowerShell",
+      "spdx": "MIT",
+      "files": 14,
+      "bytes": 99719,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 28617,
+      "truncated_tree": false
+    },
+    {
+      "repo": "mandiant/flare-vm",
+      "language": "PowerShell",
+      "spdx": "Apache-2.0",
+      "files": 2,
+      "bytes": 82078,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 23554,
+      "truncated_tree": false
+    },
+    {
+      "repo": "leandromoreira/ffmpeg-libav-tutorial",
+      "language": "C",
+      "spdx": "BSD-3-Clause",
+      "files": 5,
+      "bytes": 34485,
+      "chars_per_token": 3.1685,
+      "estimated_tokens": 10883,
+      "truncated_tree": false
+    },
+    {
+      "repo": "YerongAI/Office-Tool",
+      "language": "PowerShell",
+      "spdx": "MIT",
+      "files": 2,
+      "bytes": 21972,
+      "chars_per_token": 3.4846,
+      "estimated_tokens": 6305,
+      "truncated_tree": false
+    }
+  ]
+}
