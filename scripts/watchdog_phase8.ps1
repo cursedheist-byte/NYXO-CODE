@@ -116,7 +116,15 @@ while ($true) {
     }
 
     if (Test-Path $PauseMarker) {
-        Write-WatchdogLog "poll $iteration : pause marker present, not relaunching"
+        # A marker that is older than the pause window is stale - it would
+        # otherwise survive a reboot and silence the watchdog for good.
+        $markerAge = (Get-Date) - (Get-Item $PauseMarker).LastWriteTime
+        if ($markerAge.TotalMinutes -le 30) {
+            Write-WatchdogLog ("poll $iteration : pause marker present ({0:N0} min old), not relaunching" -f $markerAge.TotalMinutes)
+        } else {
+            Write-WatchdogLog ("poll $iteration : pause marker is stale ({0:N0} min old), ignoring it" -f $markerAge.TotalMinutes)
+            Remove-Item $PauseMarker -Force -ErrorAction SilentlyContinue
+        }
     } elseif (Test-SupervisorRunning) {
         Write-WatchdogLog "poll $iteration : supervisor alive, nothing to do"
     } else {
