@@ -1272,6 +1272,26 @@ changes when either the corpus or the tokenizer version changes - including
 an end-to-end check that a cache built with one vocabulary is not read by
 another.
 
+### CPU CONTENTION: THE TOKEN-CACHE BUILDER STARVES THE TRAINER
+
+Building the v3 token cache runs the Rust tokenizer's `encode_batch`, which
+**parallelises internally and took 29 threads** across this machine's 14
+logical CPUs. The trainer needs only one or two cores for its data loader, but
+the default fair-share scheduler on Windows did not give them to it.
+
+| Token-cache builder priority | Trainer throughput |
+|---|---|
+| Normal | 4,514 - 6,849 tok/s |
+| **BelowNormal** | **18,992 tok/s** |
+
+Setting the builder's process class to `BelowNormal` restored the trainer to
+full speed while the cache build continued - the build simply took longer. No
+work was lost and the trainer stopped losing steps.
+
+The general rule this establishes: **on this machine, anything CPU-heavy that
+runs beside the trainer has to be explicitly de-prioritised.** The trainer is
+GPU-bound, so it should always win the scheduler.
+
 ### THE VM, AND WHAT NOW RESTARTS THE RUN
 
 The machine rebooted again at 2026-11-30 23:43:51 local. The supervisor came
@@ -1279,6 +1299,27 @@ back by itself at 23:47:39 - four minutes after the boot - and resumed from
 `checkpoint_step_0002500.pt` with its optimiser state intact, which confirms
 the resume path end to end after a cold power-off.
 
+**A 12.6-hour outage followed.** The VM booted at 2026-12-01 00:27:58, ran
+the trainer for about 19 minutes to step 3,197, and was then powered off
+again. It came back at 13:22:45 the same day. That single gap is longer
+than all the training done in the preceding week, and it killed the trainer,
+the supervisor, the watchdog and the v3 token-cache build at the same time.
+
+The damage was bounded by design and by luck in equal measure:
+
+| What was lost | What survived |
+|---|---|
+| 197 steps of training past the last checkpoint | `checkpoint_step_0003000.pt` and its optimiser state |
+| the in-flight v3 token-cache build | the corpus, the keyed corpus v1 cache, all evaluation artefacts |
+| the watchdog and the supervisor | every commit, and the corpus v2 build |
+
+The trainer resumed at 19,247 tok/s straight after the restart, because the
+**keyed** token cache was found on disk and no re-tokenisation was needed -
+which is the concrete payoff of fixing the cache key. On the previous
+restart the same resume cost 7.5 minutes of re-tokenisation because the
+cache file could not be found under its new name.
+
+### WHAT NOW RESTARTS THE RUN
 What brought it back was **not** an operating-system registration. There is
 none: no scheduled task, no Startup-folder launcher, no `Run` registry entry
 (`scripts/install_autoresume_task.ps1` remains written, dry-run verified and
