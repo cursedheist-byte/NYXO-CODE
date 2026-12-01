@@ -1,0 +1,20 @@
+{
+  "checkpoint": "C:\\Users\\Antplay\\NYXO-CODE\\studio\\workspace\\runs\\phase8-multilang-132m-pretrain-v5\\checkpoint_step_0003250.pt",
+  "suite": "C:\\Users\\Antplay\\NYXO-CODE\\docs\\evaluation\\phase7_python_benchmark.json",
+  "tasks": 39,
+  "decoding": {
+    "add_bos": true,
+    "temperature": 0.0,
+    "max_new_tokens": 140,
+    "repetition_penalty": 1.1,
+    "batch_size": 8
+  },
+  "uncached_seconds": 59.02,
+  "cached_seconds": 201.41,
+  "speedup": 0.29,
+  "identical_token_sequences": 39,
+  "identical_rate": 1.0,
+  "mean_shared_prefix_tokens": 49.56,
+  "total_uncached_tokens": 1933,
+  "total_cached_tokens": 1933
+}

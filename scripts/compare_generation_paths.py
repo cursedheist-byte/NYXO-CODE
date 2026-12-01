@@ -67,6 +67,10 @@ def main() -> int:
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--max-new-tokens", type=int, default=140)
     parser.add_argument("--repetition-penalty", type=float, default=1.1)
+    parser.add_argument("--rounds", type=int, default=3,
+                        help=("measurements rounds; the paths are interleaved and the "
+                              "fastest round of each is reported, so an intermittent "
+                              "competing process on the GPU cannot skew the result"))
     parser.add_argument("--output", type=Path, default=EVAL / "generation_path_comparison.json")
     args = parser.parse_args()
 
@@ -83,17 +87,27 @@ def main() -> int:
     tasks = load_suite(args.suite)
     print(f"suite: {len(tasks)} tasks", flush=True)
 
-    uncached_ids, uncached_seconds = run(
-        model, tokenizer, tasks, False, args.batch_size, args.max_new_tokens,
-        args.repetition_penalty, device,
-    )
-    print(f"uncached: {uncached_seconds:.1f}s", flush=True)
+    uncached_rounds: list[float] = []
+    cached_rounds: list[float] = []
+    uncached_ids: list[list[int]] = []
+    cached_ids: list[list[int]] = []
+    for round_index in range(max(1, args.rounds)):
+        uncached_ids, uncached_seconds = run(
+            model, tokenizer, tasks, False, args.batch_size, args.max_new_tokens,
+            args.repetition_penalty, device,
+        )
+        uncached_rounds.append(uncached_seconds)
+        print(f"round {round_index + 1} uncached: {uncached_seconds:.1f}s", flush=True)
 
-    cached_ids, cached_seconds = run(
-        model, tokenizer, tasks, True, args.batch_size, args.max_new_tokens,
-        args.repetition_penalty, device,
-    )
-    print(f"cached:   {cached_seconds:.1f}s", flush=True)
+        cached_ids, cached_seconds = run(
+            model, tokenizer, tasks, True, args.batch_size, args.max_new_tokens,
+            args.repetition_penalty, device,
+        )
+        cached_rounds.append(cached_seconds)
+        print(f"round {round_index + 1} cached:   {cached_seconds:.1f}s", flush=True)
+
+    uncached_best = min(uncached_rounds)
+    cached_best = min(cached_rounds)
 
     identical = sum(1 for a, b in zip(uncached_ids, cached_ids) if a == b)
     prefix_matches = 0
@@ -116,9 +130,12 @@ def main() -> int:
             "repetition_penalty": args.repetition_penalty,
             "batch_size": args.batch_size,
         },
-        "uncached_seconds": round(uncached_seconds, 2),
-        "cached_seconds": round(cached_seconds, 2),
-        "speedup": round(uncached_seconds / max(cached_seconds, 1e-9), 2),
+        "rounds": len(uncached_rounds),
+        "uncached_seconds": round(uncached_best, 2),
+        "cached_seconds": round(cached_best, 2),
+        "speedup": round(uncached_best / max(cached_best, 1e-9), 2),
+        "uncached_round_seconds": [round(x, 2) for x in uncached_rounds],
+        "cached_round_seconds": [round(x, 2) for x in cached_rounds],
         "identical_token_sequences": identical,
         "identical_rate": round(identical / max(1, len(tasks)), 4),
         "mean_shared_prefix_tokens": round(
@@ -126,6 +143,11 @@ def main() -> int:
         ),
         "total_uncached_tokens": sum(len(x) for x in uncached_ids),
         "total_cached_tokens": sum(len(x) for x in cached_ids),
+        "note": (
+            "The fastest round of each path is reported. The GPU on this machine "
+            "is shared with whatever else the owner is running, so the minimum "
+            "is the least contended measurement."
+        ),
     }
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))

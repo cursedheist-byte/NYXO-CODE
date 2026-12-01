@@ -1272,6 +1272,56 @@ changes when either the corpus or the tokenizer version changes - including
 an end-to-end check that a cache built with one vocabulary is not read by
 another.
 
+### SOMETHING ELSE WAS USING THE GPU: UNREAL ENGINE 5.8
+
+Two measurements that should have agreed did not, and the reason turned out
+to be nothing to do with the project. `nvidia-smi` showed **89 % utilisation
+and 229 W with no project process running at all**, and `nvidia-smi pmon`
+named the culprit:
+
+```
+0  14432  C+G  79  0  -  -  -  -  UnrealEditor.exe
+```
+
+An Unreal Engine 5.8 editor session, with a Live Coding console attached -
+so an active project, not a leftover background service. It was taking
+**79 % of the card's SM time**.
+
+This matters twice over:
+
+* it confounded every timing taken while it was running - one identical
+  model forward measured 188 ms with Unreal up and 61 ms with it gone;
+* it made the "a concurrent evaluation starves the trainer" finding
+  ambiguous, because the trainer's collapse could have been either cause.
+
+**Nothing of the user's was touched.** Closing an editor with a live project
+can lose unsaved work, so it was reported rather than acted on. It happened
+to be closed by the time of the next measurement, and the clean numbers
+below are from the quiet GPU.
+
+The general lesson: **on this machine the GPU is shared with whatever else
+the owner is running, and a benchmark that is not taken on a quiet card
+measures the other process.** `docs/evaluation/` records the decoding
+settings for every number, and from here on a throughput figure is only
+quoted when the card was quiet.
+
+### THE WATCHDOG RELAUNCHES THE TRAINER DURING A MANUAL PAUSE
+
+Pausing the trainer by killing it does not work: the watchdog sees no
+supervisor process and starts one within a minute, so the measurement runs
+against a contended GPU. The pause has to be **announced** with the marker
+the watchdog honours, and the marker has to be removed afterwards.
+
+That is what `scripts/watchdog_phase8.ps1`'s `PAUSED` marker is for, and it
+now appears in the watchdog's own log:
+
+```
+poll 12 : pause marker present (1 min old), not relaunching
+```
+
+A marker older than 30 minutes is treated as stale and removed, so a
+power-off in the middle of a pause cannot silence the watchdog for good.
+
 ### CPU CONTENTION: THE TOKEN-CACHE BUILDER STARVES THE TRAINER
 
 Building the v3 token cache runs the Rust tokenizer's `encode_batch`, which
@@ -1404,3 +1454,158 @@ GPU and must not share it with the trainer.
 
 Start the Hindi-capable run - v3 tokenizer, corpus v2, token cache - as soon
 as the v5 run finishes and its result is recorded.
+
+---
+
+## Entry 10 - 2026-12-01 - The watchdog was restarting the trainer during the evaluation, and the evaluation could not survive a kill
+
+### THE MEASUREMENTS THAT WERE WRONG, AND WHY
+
+Two generation-path comparisons were recorded in this session, and **both were
+confounded**. The uncached path measured 42.65 s and 59.02 s; the cached path
+measured 183.75 s and 201.41 s. Both comparisons reported the cached path
+**slower** than the uncached one, by a factor of 3.4 to 4.3 - which
+contradicts what a key/value cache does to the arithmetic.
+
+The cause was found in the watchdog log, not in the generator:
+
+```
+2026-12-01T10:19:13Z poll 26 : pause marker present (29 min old), not relaunching
+2026-12-01T10:20:13Z poll 27 : pause marker is stale (30 min old), ignoring it
+2026-12-01T10:21:14Z poll 28 : supervisor NOT running, relaunching
+2026-12-01T10:21:14Z poll 28 : supervisor launched
+```
+
+The watchdog's stale-marker window was **30 minutes**. A three-suite
+evaluation of the 39-task frozen suite, the 322-task held-out suite and the
+246-task Hindi suite takes considerably longer than that. So the watchdog
+declared the pause over **while the measurement was still running**, deleted
+the marker and put the trainer back on the card.
+
+The damage is measurable in the training log. The step that straddles the
+relaunch:
+
+| ts | step | tok/s |
+|---|---|---|
+| 10:33:49Z | 3,251 | **36.1** |
+
+The trainer had been running at 17,400 tok/s before the pause and 16,768
+tok/s after the resume. A step at 36 tok/s is the trainer and a GPU
+evaluation sharing the card - the same collapse measured earlier in this
+project (17,400 -> 824 tok/s).
+
+So the cached path was never actually slower. **The comparison was measuring
+contention, not the generator.** Both recorded comparisons are invalid and
+are labelled as such.
+
+The same defect explains the three evaluation failures. Every one of them
+died partway through the held-out suite, with exit code `4294967295`
+(0xFFFFFFFF) and **no traceback** - the signature of `TerminateProcess`,
+not of a Python exception:
+
+| run | started | died | tasks completed | exit |
+|---|---|---|---|---|
+| `nyxo_pause_eval.py` | 08:09:00Z | 08:32:24Z | 128/322 held-out | 4294967295 |
+| `nyxo_measure_eval.py` #1 | 09:17:14Z | 09:24:29Z | 56/322 held-out | 4294967295 |
+| `nyxo_measure_eval.py` #2 | 09:55:00Z | (power-off) | 322/322 held-out, Hindi lost | 4294967295 |
+
+The Windows Application log holds **no** Python crash entry for any of them,
+and the System log shows `nvlddmkm` driver resets in the same windows. The
+evaluations were killed, not crashed.
+
+### WHAT ELSE CONTRIBUTED: THE CARD IS SHARED, AND THE MACHINE REBOOTS
+
+Two independent causes of the same symptom:
+
+| cause | evidence | effect |
+|---|---|---|
+| watchdog relaunched the trainer mid-measurement | watchdog log, 10:20:13Z | 36 tok/s step; measurement invalid |
+| Unreal Engine 5.8 on the same card | `nvidia-smi pmon`: `UnrealEditor.exe` | 79 % of SM time; every wall-clock number confounded |
+| hypervisor power-off | Event ID 41, five times this session | trainer, evaluator and watchdog all die |
+
+The power-offs are now: 23:43:51, 00:27:58 (-> 13:22:45, a **12.6-hour
+outage**), 14:28:28, 15:16:52 and **17:56:40**. The last one cost 87 minutes
+of wall clock and killed the in-flight evaluation.
+
+### FIXES
+
+**1. The pause marker now carries a heartbeat and an owner.**
+`src/training/modern/pause.py` (new). The marker records the pid of the
+process that holds the pause and is rewritten while the work proceeds. The
+watchdog's rule is now:
+
+* a marker whose **owner is alive** is never reclaimed, whatever its age;
+* a marker whose owner is gone falls back to the age rule;
+* a marker with no owner recorded (written by hand) falls back to the age
+  rule, exactly as before.
+
+The stale window also went from **30 minutes to 240** (a parameter,
+`-StalePauseMinutes`), which alone covers a full three-suite evaluation.
+
+**2. The evaluation is incremental and resumable.** `scripts/evaluate_modern.py`
+now appends each batch's records to a per-suite `*_partial.jsonl` and takes
+`--resume`, which reuses the tasks that are already there. A kill now costs
+at most the batch in flight, instead of the whole suite. This is the fix for
+the failure mode that actually destroyed three runs.
+
+**3. A per-row bug in the repetition penalty was found by the new test.**
+`_penalty_mask` applied the padding rule to the whole group using the
+**first** row's prompt length, so a row longer than the group's first row
+was wrongly penalised for the padding token. The rule is now per row. The
+test that caught it is
+`tests/model/test_generation_cache.py::test_penalty_mask_includes_the_padding_token_for_padded_rows`.
+
+**4. The cached path's buffer is preallocated and written in place.**
+`src/model/modern/attention.py`. The earlier implementation built the cache
+with `torch.cat`, which allocates a new block every step, and `cudaFree` is
+a device-wide synchronisation. The repetition penalty now uses a boolean
+vocabulary mask instead of rebuilding a token list per step, which removed 16
+host-to-device copies per step. A new test pins the property that matters:
+the cache tensor objects are **the same objects** across steps, and the
+`filled` counter grows.
+
+**5. The generation-path comparison interleaves its rounds and reports the
+minimum** of each path (`scripts/compare_generation_paths.py`), so an
+intermittent competing GPU process cannot skew the result.
+
+### TRAINING STATUS
+
+| Field | Value |
+|---|---|
+| Run | `phase8-multilang-132m-pretrain-v5` |
+| Parameters | 151,028,992 |
+| Newest resumable checkpoint | step 3,250, with optimiser state |
+| Steps completed | 3,271 of 12,000 (27.3 %) |
+| Tokens consumed | 94,839,618 |
+| Train loss | 1.6526 at step 3,383 (before the power-off); 1.8882 at step 3,271 (after the resume) |
+| Throughput | **16,768 tok/s** after the resume, 98 % GPU utilisation |
+| Test suite | **738 passed**, 17 skipped (was 729) |
+
+### WHAT THE SURVIVING STEP-3,250 PREDICTIONS SAY
+
+The power-off at 17:56:40 killed the Hindi suite, but the frozen and
+held-out predictions had already been written to disk. Their local metrics:
+
+| suite | tasks | syntax valid | non-empty | mean generated tokens |
+|---|---|---|---|---|
+| frozen benchmark | 39 | 31 (79.5 %) | 39 (100 %) | 49.56 |
+| held-out | 322 | 141 (43.8 %) | 322 (100 %) | 45.84 |
+
+The held-out syntax rate of **43.8 %** is far below the frozen suite's
+79.5 %, and both are below the Phase-7 reference (94.87 % syntax on the
+frozen suite). The held-out split is the harder set - it contains raw-code
+HumanEval prompts and MBPP rows whose function names their prompts do not
+state - so some of that gap is expected. The functional scores are what
+decide it, and they are being scored now.
+
+### NEXT ACTION
+
+Re-run the comparison on a quiet card with the trainer paused and the fixed
+watchdog in place, so the cached path's speed is measured rather than
+assumed. Complete the Hindi suite, which is the only measurement that has
+never been taken on any Phase-8 checkpoint.
+
+Take the v5-versus-v3 decision: the v5 run cannot satisfy the Hindi
+requirement, and a v3 run on corpus v2 answers the same architectural
+question for about 1.6 GPU-hours more than finishing v5 does, while the v5
+checkpoints and every measurement of them stay on disk as the pilot record.

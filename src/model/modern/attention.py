@@ -112,12 +112,27 @@ class GroupedQueryAttention(nn.Module):
             v = v.repeat_interleave(repeats, dim=1)
 
         if cache is not None:
-            past = cache.get("past")
-            if past is not None:
-                past_k, past_v = past
-                k = torch.cat([past_k, k], dim=2)
-                v = torch.cat([past_v, v], dim=2)
-            cache["present"] = (k, v)
+            # The key/value cache is **preallocated once** and written in
+            # place. Building it with ``torch.cat`` instead allocates a new
+            # block on every step - and ``cudaFree`` is a device-wide
+            # synchronisation, so that path spent most of its time draining
+            # the device instead of doing arithmetic. The buffer is sized
+            # once, by the caller, and the slice handed to the attention is a
+            # view of it.
+            filled = cache.get("filled", 0)
+            if cache.get("k") is None:
+                capacity = cache["capacity"]
+                cache["k"] = torch.zeros(
+                    batch_size, self.num_heads, capacity, self.head_dim,
+                    dtype=k.dtype, device=k.device,
+                )
+                cache["v"] = torch.zeros_like(cache["k"])
+            cache["k"][:, :, filled : filled + seq_len, :] = k
+            cache["v"][:, :, filled : filled + seq_len, :] = v
+            filled += seq_len
+            cache["filled"] = filled
+            k = cache["k"][:, :, :filled]
+            v = cache["v"][:, :, :filled]
 
         mask = attention_mask
         if mask is not None and mask.dim() == 2:

@@ -35,6 +35,14 @@
     the trainer. While the marker exists the watchdog does not relaunch the
     supervisor. Remove the file to resume the watchdog's protection.
 
+.PARAMETER StalePauseMinutes
+    How old a pause marker may be before the watchdog treats it as stale and
+    resumes the trainer. The marker exists so a power-off cannot silence the
+    watchdog for good, but a *deliberate* pause is not a power-off: the
+    evaluation that writes the marker refreshes it periodically, so a marker
+    that is being refreshed is never stale. The default is generous enough
+    to cover a full three-suite evaluation of the 322-task held-out suite.
+
 .EXAMPLE
     pwsh -File scripts/watchdog_phase8.ps1 -RunId phase8-multilang-132m-pretrain-v5
 #>
@@ -46,7 +54,8 @@ param(
     [int] $MaxIterations = 0,
     [string] $DatasetVersion = 'nyxo-code-multilang-corpus-v1',
     [string] $TokenizerVersion = 'phase8_byte_level_bpe_32k_v1',
-    [string] $PauseMarker = ''
+    [string] $PauseMarker = '',
+    [int] $StalePauseMinutes = 240
 )
 
 $ErrorActionPreference = 'Stop'
@@ -118,12 +127,42 @@ while ($true) {
     if (Test-Path $PauseMarker) {
         # A marker that is older than the pause window is stale - it would
         # otherwise survive a reboot and silence the watchdog for good.
+        #
+        # The window is measured from the marker's *last write*, and the
+        # process that pauses the trainer refreshes it while it works, so a
+        # pause in progress is never mistaken for a stale one. The default
+        # window is deliberately generous: a full three-suite evaluation of
+        # the 322-task held-out suite takes longer than a short window, and
+        # a window that expires mid-evaluation puts the trainer back on the
+        # card and corrupts the measurement.
         $markerAge = (Get-Date) - (Get-Item $PauseMarker).LastWriteTime
-        if ($markerAge.TotalMinutes -le 30) {
+        if ($markerAge.TotalMinutes -le $StalePauseMinutes) {
             Write-WatchdogLog ("poll $iteration : pause marker present ({0:N0} min old), not relaunching" -f $markerAge.TotalMinutes)
         } else {
-            Write-WatchdogLog ("poll $iteration : pause marker is stale ({0:N0} min old), ignoring it" -f $markerAge.TotalMinutes)
-            Remove-Item $PauseMarker -Force -ErrorAction SilentlyContinue
+            # The marker also names the process that owns it. If that
+            # process is still running, the pause is live and the age is
+            # irrelevant - the owner refreshes the marker and the age only
+            # grows because it has not been refreshed recently.
+            $ownerPid = $null
+            try {
+                $ownerLine = Select-String -Path $PauseMarker -Pattern '^pid=(\d+)$' -ErrorAction Stop |
+                    Select-Object -First 1
+                if ($ownerLine) {
+                    $ownerPid = [int]$ownerLine.Matches[0].Groups[1].Value
+                }
+            } catch {
+                $ownerPid = $null
+            }
+            $ownerAlive = $false
+            if ($ownerPid) {
+                $ownerAlive = $null -ne (Get-Process -Id $ownerPid -ErrorAction SilentlyContinue)
+            }
+            if ($ownerAlive) {
+                Write-WatchdogLog ("poll $iteration : pause marker is {0:N0} min old but its owner (pid {1}) is alive, not relaunching" -f $markerAge.TotalMinutes, $ownerPid)
+            } else {
+                Write-WatchdogLog ("poll $iteration : pause marker is stale ({0:N0} min old, limit {1} min), ignoring it" -f $markerAge.TotalMinutes, $StalePauseMinutes)
+                Remove-Item $PauseMarker -Force -ErrorAction SilentlyContinue
+            }
         }
     } elseif (Test-SupervisorRunning) {
         Write-WatchdogLog "poll $iteration : supervisor alive, nothing to do"

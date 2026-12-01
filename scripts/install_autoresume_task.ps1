@@ -54,10 +54,12 @@
 
 [CmdletBinding()]
 param(
-    [string] $RunId = 'phase8-multilang-132m-pretrain-v4',
+    [string] $RunId = 'phase9-multilang-132m-pretrain-v1',
     [ValidateSet('Startup', 'Scheduled')]
     [string] $Mode = 'Startup',
-    [string] $TaskName = 'NYXO-CODE-Phase8-Pretrain',
+    [string] $TaskName = 'NYXO-CODE-Phase9-Pretrain',
+    [string] $DatasetVersion = 'nyxo-code-multilang-corpus-v2',
+    [string] $TokenizerVersion = 'phase9_byte_level_bpe_32k_v3',
     [switch] $Install,
     [switch] $Uninstall
 )
@@ -78,8 +80,8 @@ if (-not (Test-Path $Supervisor)) { throw "supervisor not found: $Supervisor" }
 $arguments = @(
     $Supervisor,
     '--config', (Join-Path $Root 'configs\model\modern_132m_ctx1024.json'),
-    '--dataset-dir', (Join-Path $Root 'studio\workspace\datasets\nyxo-code-multilang-corpus-v1'),
-    '--tokenizer', (Join-Path $Root 'configs\tokenizer\phase8_byte_level_bpe_32k_v1'),
+    '--dataset-dir', (Join-Path $Root "studio\workspace\datasets\$DatasetVersion"),
+    '--tokenizer', (Join-Path $Root "configs\tokenizer\$TokenizerVersion"),
     '--steps', '12000',
     '--run-id', $RunId,
     '--max-tokens-per-batch', '32768',

@@ -166,7 +166,9 @@ class ModernDecoderOnlyTransformer(nn.Module):
         for index, block in enumerate(self.blocks):
             layer_cache = None
             if past_key_values is not None:
-                layer_cache = {"past": past_key_values[index]}
+                # The cache dict is filled in place by the attention, so the
+                # list does not have to be rebuilt between steps.
+                layer_cache = past_key_values[index]
             if self.use_checkpoint and self.training:
                 hidden_states = checkpoint(
                     block,
@@ -183,8 +185,6 @@ class ModernDecoderOnlyTransformer(nn.Module):
                     position_offset=position_offset,
                     cache=layer_cache,
                 )
-            if past_key_values is not None:
-                past_key_values[index] = layer_cache["present"]
 
         hidden_states = self.final_norm(hidden_states)
 

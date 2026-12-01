@@ -108,31 +108,75 @@ def test_cached_generation_agrees_under_a_strong_penalty():
     assert cached.token_ids == uncached.token_ids
 
 
-def test_penalty_sequence_includes_the_padding_token_for_padded_rows():
+def test_penalty_mask_includes_the_padding_token_for_padded_rows():
     """The uncached generator pads to the longest prompt, so the padding token
     is part of every shorter row's penalty set - and of a finished row's set
     too, because its window keeps growing after it stopped."""
-    from src.model.modern.generation import PAD_TOKEN_ID, _penalty_sequences
+    from src.model.modern.generation import PAD_TOKEN_ID, _penalty_mask
 
     sequences = [[1, 2, 3], [4, 5, 6, 7]]
     finished = [False, False]
-    padded = _penalty_sequences(
+    mask = _penalty_mask(
         sequences, [0, 1], global_max_prompt=4, finished=finished,
-        device=torch.device("cpu"),
+        vocab_size=16, device=torch.device("cpu"),
     )
     # Row 0 is shorter than the longest prompt, so it is padded.
-    assert PAD_TOKEN_ID in padded[0].tolist()
+    assert bool(mask[0, PAD_TOKEN_ID])
     # Row 1 is the longest, so it is not padded; the spare slot repeats one
     # of its own tokens, which leaves the penalised set unchanged.
-    assert PAD_TOKEN_ID not in padded[1].tolist()
-    assert set(padded[1].tolist()) == set(sequences[1])
+    assert not bool(mask[1, PAD_TOKEN_ID])
+    assert set(torch.nonzero(mask[1]).flatten().tolist()) == set(sequences[1])
 
     # A finished row is padded even when it is the longest one.
-    padded_finished = _penalty_sequences(
+    mask_finished = _penalty_mask(
         sequences, [1], global_max_prompt=4, finished=[False, True],
-        device=torch.device("cpu"),
+        vocab_size=16, device=torch.device("cpu"),
     )
-    assert PAD_TOKEN_ID in padded_finished[0].tolist()
+    assert bool(mask_finished[0, PAD_TOKEN_ID])
+
+
+def test_penalty_mask_is_a_boolean_vocabulary_mask():
+    """The penalty set is a boolean mask over the vocabulary, not a token list.
+
+    Rebuilding a token-id list on every decode step meant copying a
+    hundred-odd ids to the device per step; the mask is updated in place.
+    """
+    from src.model.modern.generation import _penalty_mask
+
+    sequences = [[1, 2, 3]]
+    mask = _penalty_mask(
+        sequences, [0], global_max_prompt=3, finished=[False],
+        vocab_size=16, device=torch.device("cpu"),
+    )
+    assert mask.dtype == torch.bool
+    assert mask.shape == (1, 16)
+    assert set(torch.nonzero(mask[0]).flatten().tolist()) == {1, 2, 3}
+
+
+def test_cache_buffer_is_written_in_place_and_never_reallocated():
+    """The cache buffer is allocated once and reused.
+
+    Building it with ``torch.cat`` allocated a fresh block every step, and
+    ``cudaFree`` is a device-wide synchronisation - which is what made the
+    cached path slower than the uncached one.
+    """
+    model = _model()
+    model.eval()
+    past = [
+        {"capacity": 8, "filled": 0, "k": None, "v": None} for _ in model.blocks
+    ]
+    with torch.no_grad():
+        model(torch.tensor([[1, 2, 3, 4]]), past_key_values=past)
+    first = [entry["k"] for entry in past]
+    first_ids = [id(entry["k"]) for entry in past]
+    assert all(entry is not None for entry in first)
+    assert all(entry["filled"] == 4 for entry in past)
+
+    with torch.no_grad():
+        model(torch.tensor([[5]]), position_offset=4, past_key_values=past)
+    # The same tensor objects are reused, and the counter grew by one.
+    assert all(id(entry["k"]) == first_ids[i] for i, entry in enumerate(past))
+    assert all(entry["filled"] == 5 for entry in past)
 
 
 def test_cached_generation_handles_rows_of_equal_length_together():
@@ -163,10 +207,14 @@ def test_cached_path_does_not_change_the_training_forward():
     ids = torch.tensor([[1, 2, 3, 4]])
     with torch.no_grad():
         plain = model(ids).logits
-        past: list = [None] * len(model.blocks)
+        past: list = [
+            {"capacity": 8, "filled": 0, "k": None, "v": None}
+            for _ in model.blocks
+        ]
         cached = model(ids, past_key_values=past).logits
     assert torch.allclose(plain, cached, atol=1e-6)
-    assert all(entry is not None for entry in past)
+    assert all(entry["k"] is not None for entry in past)
+    assert all(entry["filled"] == 4 for entry in past)
 
 
 def test_cached_generation_stops_at_the_end_of_sequence_token():

@@ -124,12 +124,49 @@ def run_suite(
     batch_size: int,
     device: torch.device,
     use_cache: bool = True,
+    partial_path: Path | None = None,
+    resume: bool = False,
 ) -> list[dict]:
-    """Generate completions for every task and attach the local metrics."""
+    """Generate completions for every task and attach the local metrics.
 
-    records: list[dict] = []
-    for start in range(0, len(tasks), batch_size):
-        chunk = tasks[start : start + batch_size]
+    The records are appended to ``partial_path`` after every batch, so a
+    process that is killed - by a GPU driver reset, a power-off, or a
+    manual stop - loses at most the batch that was in flight. With
+    ``resume`` set, a later run picks the finished tasks up from that file
+    instead of generating them a second time.
+
+    That matters here because this evaluation runs on a card that is shared
+    with the owner's editor and is reset by the hypervisor without warning.
+    Before this change a kill lost the whole suite: three attempts in a row
+    died partway through the held-out tasks and every one of them had to
+    start again from the first task.
+    """
+
+    by_id: dict[str, dict] = {}
+    if partial_path is not None and resume and partial_path.exists():
+        with partial_path.open("r", encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError:
+                    # A batch cut in half by a kill leaves a truncated
+                    # line. It is dropped and the task is generated again.
+                    continue
+                key = record.get("task_id")
+                if key is not None:
+                    by_id[key] = record
+        if by_id:
+            print(
+                f"  resuming: {len(by_id)} of {len(tasks)} tasks already generated",
+                flush=True,
+            )
+
+    pending = [task for task in tasks if task.get(id_key) not in by_id]
+    for start in range(0, len(pending), batch_size):
+        chunk = pending[start : start + batch_size]
         prompts = [task[prompt_key] for task in chunk]
         tokenised = [tokenizer.encode(prompt) for prompt in prompts]
         output = generate_batch(
@@ -144,23 +181,34 @@ def run_suite(
             device=device,
             use_cache=use_cache,
         )
+        batch_records = []
         for task, completion, finish in zip(chunk, output.texts, output.finish_reasons):
             code = strip_fence(completion)
-            records.append(
-                {
-                    "task_id": task[id_key],
-                    "sample_id": task.get("sample_id", task[id_key]),
-                    "completion": completion,
-                    "code": code,
-                    "syntax_valid": is_valid_python(code),
-                    "non_empty": bool(code.strip()),
-                    "immediate_eos": finish == "eos" and len(code.strip()) == 0,
-                    "repeated_line_rate": round(repeated_line_rate(code), 4),
-                    "generated_tokens": len(tokenizer.encode(code)) if code.strip() else 0,
-                }
-            )
-        print(f"  {min(start + batch_size, len(tasks))}/{len(tasks)} generated", flush=True)
-    return records
+            record = {
+                "task_id": task[id_key],
+                "sample_id": task.get("sample_id", task[id_key]),
+                "completion": completion,
+                "code": code,
+                "syntax_valid": is_valid_python(code),
+                "non_empty": bool(code.strip()),
+                "immediate_eos": finish == "eos" and len(code.strip()) == 0,
+                "repeated_line_rate": round(repeated_line_rate(code), 4),
+                "generated_tokens": len(tokenizer.encode(code)) if code.strip() else 0,
+            }
+            by_id[task[id_key]] = record
+            batch_records.append(record)
+        if partial_path is not None and batch_records:
+            with partial_path.open("a", encoding="utf-8") as handle:
+                for record in batch_records:
+                    handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+                handle.flush()
+        print(
+            f"  {len(by_id)}/{len(tasks)} generated",
+            flush=True,
+        )
+    # The records are returned in task order, so a caller can zip them
+    # against the task list even when some tasks were resumed.
+    return [by_id[task[id_key]] for task in tasks if task[id_key] in by_id]
 
 
 def summarise(records: list[dict], suite: str) -> dict:
@@ -215,6 +263,14 @@ def main() -> int:
             "cross-checked against it on a real checkpoint"
         ),
     )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help=(
+            "reuse the tasks already generated into the per-suite partial "
+            "file, so an evaluation that was killed does not start over"
+        ),
+    )
     parser.add_argument("--output-tag", type=str, required=True)
     parser.add_argument("--max-sequence-length", type=int, default=2048)
     args = parser.parse_args()
@@ -251,6 +307,8 @@ def main() -> int:
             model, tokenizer, tasks, "prompt", "task_id",
             args.max_new_tokens, args.repetition_penalty, args.batch_size, device,
             use_cache=not args.no_cache,
+            partial_path=EVAL_DIR / f"{args.output_tag}_benchmark_partial.jsonl",
+            resume=args.resume,
         )
         output["benchmark"] = summarise(records, "benchmark")
         predictions = EVAL_DIR / f"{args.output_tag}_benchmark_predictions.json"
@@ -289,6 +347,8 @@ def main() -> int:
             model, tokenizer, tasks, "prompt", "sample_id",
             args.max_new_tokens, args.repetition_penalty, args.batch_size, device,
             use_cache=not args.no_cache,
+            partial_path=EVAL_DIR / f"{args.output_tag}_heldout_partial.jsonl",
+            resume=args.resume,
         )
         output["heldout"] = summarise(records, "heldout")
         predictions = EVAL_DIR / f"{args.output_tag}_heldout_predictions.json"
@@ -323,6 +383,8 @@ def main() -> int:
             model, tokenizer, tasks, "prompt", "task_id",
             args.max_new_tokens, args.repetition_penalty, args.batch_size, device,
             use_cache=not args.no_cache,
+            partial_path=EVAL_DIR / f"{args.output_tag}_hindi_partial.jsonl",
+            resume=args.resume,
         )
         # The per-register summary is the point of this suite: the English
         # tasks are the control for the Hindi and Hinglish ones, so the

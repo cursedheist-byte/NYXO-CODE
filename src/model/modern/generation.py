@@ -84,34 +84,43 @@ def _group_by_prompt_length(prompt_lengths: list[int]) -> list[list[int]]:
     return groups
 
 
-def _penalty_sequences(
+def _penalty_mask(
     sequences: list[list[int]],
     rows: list[int],
     global_max_prompt: int,
     finished: list[bool],
+    vocab_size: int,
     device: torch.device,
 ) -> torch.Tensor:
-    """Build the token set the repetition penalty is applied over.
+    """Build the boolean mask of the tokens the repetition penalty applies to.
 
     The uncached generator pads its batch to the longest prompt, so the
     padding token is part of every shorter row's penalty set - and of a
     finished row's set too, because its window keeps growing after it
-    stopped. A row that is not padded gets one of its own tokens repeated
-    instead, which leaves the set of penalised tokens unchanged.
+    stopped. A row that is not padded never sees the padding token.
+
+    A mask over the vocabulary is used rather than a list of token ids,
+    because rebuilding that list on every decode step meant copying a
+    hundred-odd ids to the device per step.
     """
 
-    width = max(len(sequences[row]) for row in rows) + 1
-    padded = torch.zeros((len(rows), width), dtype=torch.long, device=device)
+    mask = torch.zeros(len(rows), vocab_size, dtype=torch.bool, device=device)
     for index, row in enumerate(rows):
         tokens = sequences[row]
-        needs_pad = global_max_prompt > len(tokens) or finished[row]
-        if needs_pad:
-            padded[index, : len(tokens)] = torch.tensor(tokens, dtype=torch.long, device=device)
-            padded[index, len(tokens)] = PAD_TOKEN_ID
-        else:
-            padded[index, : len(tokens)] = torch.tensor(tokens, dtype=torch.long, device=device)
-            padded[index, len(tokens)] = tokens[0]
-    return padded
+        if tokens:
+            mask[index, torch.tensor(tokens, dtype=torch.long, device=device)] = True
+        # A row shorter than the longest prompt is padded in the uncached
+        # generator, so the padding token is in its penalty set. The rule is
+        # per row: the rows of a group share a prompt length in production,
+        # but the function has to be right for any set of rows it is handed.
+        if global_max_prompt > len(tokens):
+            mask[index, PAD_TOKEN_ID] = True
+        # A finished row keeps growing its window in the uncached generator
+        # without writing any more tokens, so the padding token enters its
+        # penalty set as well.
+        if finished[row]:
+            mask[index, PAD_TOKEN_ID] = True
+    return mask
 
 
 def _generate_cached(
@@ -141,6 +150,7 @@ def _generate_cached(
     batch = len(sequences)
     global_max_prompt = max(prompt_lengths)
     num_layers = len(model.blocks)
+    vocab_size = model.config.vocab_size
     finished = [False] * batch
     finish_reasons = ["length"] * batch
 
@@ -149,17 +159,28 @@ def _generate_cached(
         ids = torch.tensor(
             [sequences[row] for row in rows], dtype=torch.long, device=device
         )
-        past: list = [None] * num_layers
+        # The cache is allocated once, at its final size, and written in
+        # place. Allocating it per step would mean a ``cudaFree`` per step,
+        # and ``cudaFree`` synchronises the whole device.
+        capacity = length + max_new_tokens
+        past: list = [
+            {"capacity": capacity, "filled": 0, "k": None, "v": None}
+            for _ in range(num_layers)
+        ]
+        seen = _penalty_mask(
+            sequences, rows, global_max_prompt, finished, vocab_size, device
+        )
+        row_index = torch.arange(len(rows), device=device)
         next_ids = ids
         for step in range(max_new_tokens):
             position = 0 if step == 0 else length + step - 1
             output = model(next_ids, position_offset=position, past_key_values=past)
             logits = output.logits[:, -1, :]
-            logits = _repetition_penalty(
-                logits,
-                _penalty_sequences(sequences, rows, global_max_prompt, finished, device),
-                repetition_penalty,
-            )
+            if repetition_penalty != 1.0:
+                penalised = torch.where(
+                    logits < 0, logits * repetition_penalty, logits / repetition_penalty
+                )
+                logits = torch.where(seen, penalised, logits)
             if temperature > 0:
                 probs = F.softmax(logits / temperature, dim=-1)
                 sorted_probs, sorted_idx = torch.sort(probs, descending=True, dim=-1)
@@ -172,6 +193,7 @@ def _generate_cached(
             else:
                 next_token = logits.argmax(dim=-1)
 
+            seen[row_index, next_token] = True
             for index, row in enumerate(rows):
                 if finished[row]:
                     continue
@@ -179,6 +201,9 @@ def _generate_cached(
                 if eos_token_id is not None and int(next_token[index]) == eos_token_id:
                     finished[row] = True
                     finish_reasons[row] = "eos"
+                    # A finished row's window keeps growing, so the padding
+                    # token enters its penalty set.
+                    seen[index, PAD_TOKEN_ID] = True
             if all(finished[row] for row in rows):
                 break
             next_ids = next_token.unsqueeze(1)
