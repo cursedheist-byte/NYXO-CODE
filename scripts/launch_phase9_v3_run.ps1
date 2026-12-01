@@ -37,6 +37,14 @@
     The run id. It must be stable across restarts, because that is what the
     supervisor resumes from.
 
+.PARAMETER KeepLastCheckpoints
+    How many step checkpoints to keep. The default is 8 rather than the
+    Phase-8 pilot's 24: this machine has 13.2 GB free and a checkpoint pair
+    is 1.49 GB, so 24 would leave no headroom for the checkpoint the
+    trainer is trying to write. The trainer also refuses to write a
+    checkpoint below 4 GB free, so an over-full policy would stop the run
+    rather than slow it down.
+
 .EXAMPLE
     pwsh -File scripts/launch_phase9_v3_run.ps1
 #>
@@ -46,7 +54,8 @@ param(
     [int] $Steps = 12000,
     [string] $RunId = 'phase9-multilang-132m-pretrain-v1',
     [string] $DatasetVersion = 'nyxo-code-multilang-corpus-v2',
-    [string] $TokenizerVersion = 'phase9_byte_level_bpe_32k_v3'
+    [string] $TokenizerVersion = 'phase9_byte_level_bpe_32k_v3',
+    [int] $KeepLastCheckpoints = 8
 )
 
 $ErrorActionPreference = 'Stop'
@@ -81,7 +90,7 @@ $arguments = @(
     '--warmup-steps', '300',
     '--checkpoint-interval', '250',
     '--validation-interval', '500',
-    '--keep-last-checkpoints', '24',
+    '--keep-last-checkpoints', "$KeepLastCheckpoints",
     '--min-free-disk', '4000000000',
     '--max-restarts', '200',
     '--restart-delay', '10'

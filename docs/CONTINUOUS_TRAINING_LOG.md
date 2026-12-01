@@ -1609,3 +1609,126 @@ Take the v5-versus-v3 decision: the v5 run cannot satisfy the Hindi
 requirement, and a v3 run on corpus v2 answers the same architectural
 question for about 1.6 GPU-hours more than finishing v5 does, while the v5
 checkpoints and every measurement of them stay on disk as the pilot record.
+
+### THE STEP-3,250 RESULTS, AND THE v5 -> v3 DECISION
+
+The power-off at 17:56:40 killed the Hindi suite, but the frozen and held-out
+predictions had already been written to disk, so they were scored.
+
+| suite | tasks | functional | syntax valid | non-empty | mean generated tokens |
+|---|---|---|---|---|---|
+| frozen 39 | 39 | **3/39** (was 1/39) | 31/39 (was 30) | 39/39 | **49.56** (was 84.08) |
+| held-out 302 | 302 | **6/302 strict, 8/302 name-agnostic** | 141/322 | 322/322 | 45.84 |
+| Hindi 246 | 246 | not measured | — | — | — |
+
+Failure stages: frozen `test 29 · parse 5 · exec 2` (was `parse 7`);
+held-out `test 253 · exec 6 · parse 37`.
+
+The held-out split had **never** been scored on model output for any Phase-8
+checkpoint. It is now, and it is the first number of any kind for that
+suite.
+
+| held-out subset | tasks | strict | name-agnostic |
+|---|---|---|---|
+| authored | 48 | 3 | 3 |
+| human-eval | 164 | 3 | 3 |
+| mbpp | 90 | **0** | 2 |
+
+**The MBPP zero is under-specification, not a copying failure.** 0 of the 90
+MBPP prompts state the function name their test calls: the prompt reads
+"Write a python function to find minimum sum of factors of a given number"
+and the test calls `find_Min_Sum`. A name that was never given cannot be
+copied. The name-agnostic 2/90 is the honest measure.
+
+**The identifier-copying rate fell while the functional score rose.** The
+figure already recorded for steps 2,000 and 2,500 (14/27 and 16/27) was
+re-derived before being extended, by searching the rule space for the rule
+that reproduces both values exactly. It is: the denominator is the 27 frozen
+tasks whose reference solution defines at least one function name and is not
+dunder-only, and a task counts when the model's completion contains a
+`def <name>` whose name the reference also defines.
+
+| checkpoint | identifier copied | strict (must parse) | mean tokens | functional |
+|---|---|---|---|---|
+| step 2,000 | 14/27 (51.9 %) | 10/27 | 87.90 | 0/39 |
+| step 2,500 | 16/27 (59.3 %) | 12/27 | 84.08 | 1/39 |
+| step 3,250 | **11/27 (40.7 %)** | 9/27 | **49.56** | **3/39** |
+
+The generations show the mechanism. `py-arith-002` asks for
+`fahrenheit_to_celsius(fahrenheit)`: at step 2,500 the model wrote
+`def fahrenheit_to_celsius(celsius)` - right name, wrong body - and at step
+3,250 it wrote `def celsius_to_celsius(fahrenheit)`. `py-algo-001` asks for
+`binary_search(items, target)`: right name at step 2,500,
+`def find_index(items, target)` at step 3,250.
+
+**The model learned to stop early.** Mean completion length fell 41 % in 750
+steps, repetition over 10 % fell from 19/39 to 10/39, and parse failures
+fell from 7 to 5 - but a short answer leaves no room to settle on the name
+the prompt asked for, so the model commits to a generic name it has seen
+often (`find_index`, `print_prime`, `count_words`). The earlier reading -
+"the copying rate is climbing on its own, 51.9 % -> 59.3 % over 500 steps,
+so training is already producing it" - **does not hold at step 3,250**.
+
+This is recorded as a regression because it is one. It does not change the
+corpus decision: the identifier signal is present in the corpus
+(50.0 % of the instruction pool states a callable signature against the
+Phase-7 corpus' 41.5 %), so the corpus is diluting the signal, not missing
+it. What it changes is that **mean completion length has to be tracked
+alongside the copying rate**, because a model that keeps getting shorter
+will keep failing on the 24 frozen tasks whose prompt does not state the
+name.
+
+### THE DECISION: v5 IS STOPPED, THE HINDI-CAPABLE v3 RUN STARTS
+
+The v5 run was stopped at step 3,500 and the GPU was moved to
+`phase9-multilang-132m-pretrain-v1`.
+
+| | v5 (stopped) | v3 (running) |
+|---|---|---|
+| corpus | v1, 638,778 records, 160,235,224 tokens | **v2, 692,192 records, 180,625,424 tokens** |
+| tokenizer | `phase8_byte_level_bpe_32k_v1` | **`phase9_byte_level_bpe_32k_v3`** |
+| Hindi in training | **none** | 66,486 records, 20,704,324 tokens = **11.46 % of tokens** |
+| Devanagari encoding | 0.6778 chars/token | **1.6162 chars/token (2.38x)** |
+| schedule | 12,000 steps, 3,500 done | 12,000 steps, from 0 |
+| remaining GPU-hours | 4.1 | 5.9 |
+
+The reasoning:
+
+1. **The v5 run cannot satisfy the Hindi requirement, and no amount of
+   further training changes that.** Its tokenizer has no Devanagari coverage
+   and its corpus has no Hindi pool. Every remaining GPU-hour spent on it
+   buys a model that cannot be the deliverable.
+2. **The v3 run answers the same architectural question.** Same
+   architecture, same hyperparameters, same 12,000-step schedule. The only
+   differences are the corpus and the vocabulary, so a v3 score at step
+   12,000 is directly comparable to a v5 score at step 12,000.
+3. **The information is not lost by stopping v5 early.** The step-3,250
+   measurement - 3/39 frozen, 6/302 held-out strict, and the terseness
+   finding - is recorded, and the v5 checkpoints stay on disk as the pilot's
+   record.
+4. **The cost is about 1.8 GPU-hours more than finishing v5**, and at the
+   observed duty cycle (the hypervisor powers the VM off without warning,
+   five times this session, once for 87 minutes) that difference is worth
+   far less than the wall-clock it frees.
+
+The switch is a decision about the *pilot*, not about the mission's
+architecture or its mixture: the architecture, the schedule, the learning
+rate and the optimiser are unchanged. The corpus and the vocabulary were
+already built, measured, licence-checked and committed before this
+decision, and the contamination index protects the Hindi suite from the v2
+corpus by construction.
+
+### TRAINING STATUS - the v3 run
+
+| Field | Value |
+|---|---|
+| Run | `phase9-multilang-132m-pretrain-v1` |
+| Corpus / tokenizer | corpus v2 / `phase9_byte_level_bpe_32k_v3` |
+| Parameters | 151,028,992 |
+| Steps completed | 84 of 12,000 at the time of writing |
+| Train loss | 9.34 at step 29 -> 6.87 at step 84 |
+| Throughput | 14,453 - 16,141 tok/s, 98 % GPU utilisation |
+| Token cache | `train.64bdbc0d75267b44` - 692,192 records / 180,625,424 tokens, loaded in 82 s (no re-tokenisation) |
+| Watchdog | `watchdog_phase8.ps1` repointed at this run, 240-minute stale window, owner-liveness check on the pause marker |
+| Checkpoints kept | 8 (not 24) - 13.2 GB free on the disk, and a checkpoint pair is 1.49 GB |
+| Test suite | **738 passed**, 17 skipped (was 729) |

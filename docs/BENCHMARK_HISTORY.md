@@ -113,64 +113,106 @@ the model was trained to echo its input. The measured evidence is in
 **Baseline to beat: cycle 15 — 5/39 frozen, 13/302 held-out strict,
 14/302 name-agnostic, syntax 37/39.**
 
-### 3.1 First measured rows — steps 1,500, 2,000 and 2,500 of 12,000
+### 3.1 First measured rows — steps 1,500, 2,000, 2,500 and 3,250 of 12,000
 
 `phase8-multilang-132m-pretrain-v5`, checkpoints
-`checkpoint_step_0001500.pt`, `checkpoint_step_0002000.pt` and
-`checkpoint_step_0002500.pt`, same decoding protocol as every other row
-(greedy, BOS prepended, repetition penalty 1.1 over the full sequence,
-`max_new_tokens` 140).
+`checkpoint_step_0001500.pt`, `checkpoint_step_0002000.pt`,
+`checkpoint_step_0002500.pt` and `checkpoint_step_0003250.pt`, same decoding
+protocol as every other row (greedy, BOS prepended, repetition penalty 1.1
+over the full sequence, `max_new_tokens` 140).
 
-| Metric | Step 1,500 | Step 2,000 | Step 2,500 |
-|---|---|---|---|
-| Parameters | 151,028,992 | 151,028,992 | 151,028,992 |
-| Tokens seen | 43,495,128 | 57,027,776 | 72,604,550 |
-| Training loss at the checkpoint | 2.304 (from 14.901 at step 1) | 1.79 (from 14.901 at step 1) | 1.87 (from 14.901 at step 1) |
-| **Frozen 39, functional** | **0 / 39** | **0 / 39** | **1 / 39** |
-| Frozen 39, syntax valid | 24/39 (11 of them empty strings) | 27/39 | 30/39 |
-| Frozen 39, non-empty | 28/39 | 39/39 | 39/39 |
-| Frozen 39, repeated line rate > 10 % | 13/39 | 25/39 | 19/39 |
-| Mean generated tokens | 62.00 | 87.90 | 84.08 |
-| Failure stages | — | test 24 · parse 9 · exec 5 · timeout 1 | test 29 · parse 7 · exec 2 |
-| Identifier copied correctly (27 tasks with a reference name) | not measured | 14/27 (51.9 %) | 16/27 (59.3 %) |
+| Metric | Step 1,500 | Step 2,000 | Step 2,500 | Step 3,250 |
+|---|---|---|---|---|
+| Parameters | 151,028,992 | 151,028,992 | 151,028,992 | 151,028,992 |
+| Tokens seen | 43,495,128 | 57,027,776 | 72,604,550 | 94,220,597 |
+| Training loss at the checkpoint | 2.304 (from 14.901 at step 1) | 1.79 (from 14.901 at step 1) | 1.87 (from 14.901 at step 1) | 1.65 |
+| **Frozen 39, functional** | **0 / 39** | **0 / 39** | **1 / 39** | **3 / 39** |
+| Frozen 39, syntax valid | 24/39 (11 of them empty strings) | 27/39 | 30/39 | 31/39 |
+| Frozen 39, non-empty | 28/39 | 39/39 | 39/39 | 39/39 |
+| Frozen 39, repeated line rate > 10 % | 13/39 | 25/39 | 19/39 | 10/39 |
+| Mean generated tokens | 62.00 | 87.90 | 84.08 | **49.56** |
+| Failure stages | — | test 24 · parse 9 · exec 5 · timeout 1 | test 29 · parse 7 · exec 2 | test 29 · parse 5 · exec 2 |
+| Identifier copied correctly (27 tasks with a reference name) | not measured | 14/27 (51.9 %) | 16/27 (59.3 %) | **11/27 (40.7 %)** |
+| **Held-out 302, functional** | not measured | not measured | not measured | **6/302 strict · 8/302 name-agnostic** |
+| Held-out 302, syntax valid | not measured | not measured | not measured | 141/322 (43.8 %) |
 
 **This is not competitive, and the rows are recorded because they are the first
 *valid* Phase-8 functional results.** The Phase-7 cycle-15 model scores
-5/39 with 37/39 syntactically valid, so the Phase-8 model at step 2,500 is
+5/39 with 37/39 syntactically valid, so the Phase-8 model at step 3,250 is
 behind on every axis.
 
-**The direction is right, the level is not.** Between step 2,000 and step 2,500
-every diagnostic moved the correct way: functional 0 → 1, syntax 27 → 30,
-parse failures 9 → 7, repetition 25 → 19, and the share of completions that
-define the *exact* identifier the suite's reference solution defines rose from
-14/27 to 16/27. The model is behind because it is **under-trained**, not
-because the corpus teaches it the wrong thing - it is at step 2,500 of 12,000
-and has seen 45 % of one epoch.
+**The direction is right, the level is not — and the step-3,250 row changes
+the picture.** Between step 2,000 and step 2,500 every diagnostic moved the
+correct way: functional 0 → 1, syntax 27 → 30, parse failures 9 → 7,
+repetition 25 → 19, and the share of completions that define the *exact*
+identifier the suite's reference solution defines rose from 14/27 to 16/27.
 
-**The concrete failure mode, from the step-2,500 predictions.** For
-`py-basic-001` the prompt is
+Between step 2,500 and step 3,250 the **functional score and the syntax rate
+rose again** (1 → 3, 30 → 31) and repetition fell sharply (19 → 10) — but the
+**identifier-copying rate fell** (16/27 → 11/27) and the **mean completion
+length collapsed by 41 %** (84.08 → 49.56 tokens). Those two facts are
+connected, and the generations show how.
+
+**The model learned to stop early, and stopping early is now costing it the
+identifier.** Three tasks, side by side, from
+`docs/evaluation/phase8-v5-step{2500,3250}_benchmark_predictions.json`:
+
+| task | prompt asks for | step 2,500 wrote | step 3,250 wrote |
+|---|---|---|---|
+| `py-arith-002` | `fahrenheit_to_celsius(fahrenheit)` | `def fahrenheit_to_celsius(celsius)` — **right name**, wrong body | `def celsius_to_celsius(fahrenheit)` — wrong name |
+| `py-algo-001` | `binary_search(items, target)` | `def binary_search(items, target)` — **right name**, wrong body | `def find_index(items, target)` — wrong name |
+| `py-basic-001` | `subtract(a, b)` | `def multiply(a, b)` — wrong name, 49 tokens | `def multiply(a, b)` — wrong name, 34 tokens |
+
+At step 2,500 the model produced a long, repetitive answer that usually *named
+the right function* and then got the body wrong. At step 3,250 it produces a
+short, clean answer that names a **generic** function it has seen often —
+`find_index`, `print_prime`, `count_words`, `celsius_to_celsius` — and commits
+to it immediately. A longer answer leaves more opportunity to settle on the
+name the prompt asked for; a 34-token answer does not.
+
+The consequence is visible in the numbers: fewer syntax errors (7 → 5) and
+much less repetition (19 → 10) because the model stops before it can repeat
+itself into a broken answer, and a better functional score (1 → 3) because a
+short wrong answer is still a *complete* answer that can be executed. But the
+copying rate falls, and 24 of the 39 frozen tasks do not state the required
+name at all — so the name has to come from the prompt, every time.
+
+**A note on the earlier 14/27 → 16/27 reading.** That figure was re-derived
+before it was extended, by searching the rule space for the rule that
+reproduces both recorded values. The rule is: the denominator is the 27
+frozen tasks whose reference solution defines at least one function name and
+is not a dunder-only task, and a task counts when the model's completion
+contains a `def <name>` whose name the reference solution also defines. It
+reproduces 14/27 and 16/27 exactly, so step 3,250 is measured with the same
+rule and the three numbers are comparable. Under a stricter measure - the
+model's code must **parse** and define the function - the same series reads
+10/27, 12/27 and 9/27.
+
+**The held-out split, scored for the first time on any Phase-8 checkpoint.**
+
+| suite | tasks | passed strict | passed name-agnostic |
+|---|---|---|---|
+| all | 302 | 6 | 8 |
+| authored | 48 | 3 | 3 |
+| human-eval | 164 | 3 | 3 |
+| mbpp | 90 | **0** | 2 |
+
+The MBPP block needs a caveat that the frozen suite does not: **0 of the 90
+MBPP prompts state the function name their test calls.** The prompt is
 
 ```
 ### Instruction:
-Write a Python function subtract(a, b) that returns the first number minus the second.
+Write a python function to find minimum sum of factors of a given number.
 ### Input:
 ### Response:
 ```
 
-and the model answers
-
-```python
-def multiply(a, b):
-    if isinstance(a, int) and isinstance(b, int):
-        return a
-    ...
-```
-
-It copies the *arguments* from the instruction and invents the *name*, and the
-body is a near-nonsense shape. 11 of the 27 nameable tasks get the name
-wrong. This is the behaviour of a model that has learned the surface form of
-Python and has not yet learned to condition the function's identity on the
-instruction - which is what the remaining 9,500 steps are for.
+and the test calls `find_Min_Sum`. The model cannot copy a name it was never
+given, so MBPP's 0/90 strict is **under-specification, not a copying
+failure**, and the name-agnostic 2/90 is the honest measure. This is the same
+property the five frozen tasks have always had (`py-list-002`, `py-exc-002`,
+`py-file-001`, `py-file-002`, `py-async-002`), and it caps the attainable
+frozen score at about 33-34/39.
 
 **Why the corpus was not rebuilt for this.** The mixture that produces the
 dilution is measured in `docs/CONTINUOUS_TRAINING_LOG.md` entry 9: the
@@ -180,13 +222,57 @@ only 51.9 % of its instruction prompts present a callable signature, so about
 corpus. That is a real 2.7x dilution. It was still **not** acted on, for two
 measured reasons: the identifier rate in the Phase-8 *instruction* pool is
 already higher than the Phase-7 corpus' (50.0 % vs 41.5 %), so the corpus is
-not missing the signal, only diluting it; and the name-copying rate is
+not missing the signal, only diluting it; and the name-copying rate was
 already climbing on its own (51.9 % → 59.3 % over 500 steps) with no corpus
 change at all. Re-mixing the corpus would cost a full rebuild and a fresh
 token cache - hours of CPU and a restarted run - to chase a trend that
 training is already producing. The dilution is recorded here so the next
 corpus version is designed with it in mind, not because it was worth
 restarting the run for now.
+
+**What the step-3,250 row changed about the plan.** The copying rate falling
+while the functional score rose was not anticipated, and it moves the
+diagnosis from "under-trained" to "under-trained *and* becoming terse". The
+terseness is a symptom of the same thing: the model is learning the shape of
+a short answer before it has learned to use the instruction to decide what
+the answer is. It is not a reason to rebuild the corpus - the identifier
+signal is present in the corpus - but it is a reason to watch the length
+statistic alongside the copying rate, because a model that keeps getting
+shorter will keep failing on the 24 tasks that require a name it has to
+read out of the prompt.
+
+**The v5 run was stopped at step 3,500 and the Hindi-capable run started.**
+The reasoning is recorded in `docs/CONTINUOUS_TRAINING_LOG.md` entry 10. In
+short: the v5 run cannot satisfy the Hindi requirement at all, because its
+tokenizer has no Devanagari coverage and its corpus has no Hindi pool, so
+every remaining GPU-hour spent on it buys a model that cannot be the
+deliverable. The Phase-9 run (`phase9-multilang-132m-pretrain-v1`) is the
+same architecture and the same 12,000-step schedule on corpus v2 with the v3
+tokenizer, so it answers the same architectural question *and* produces the
+only model that can satisfy the mission. The v5 checkpoints and every
+measurement of them stay on disk as the pilot record.
+
+### 3.1a The two recorded generation-path comparisons are invalid
+
+`docs/evaluation/generation_path_comparison.json` records a key/value-cached
+generation path measured at **0.23x and 0.29x** the speed of the uncached one -
+the cache appearing to be 3.4x to 4.3x *slower*. Both comparisons are
+**invalid**, and the cause was not in the generator.
+
+The watchdog's stale-pause window was 30 minutes. A three-suite evaluation
+takes longer than that, so the watchdog declared the pause over while the
+measurement was still running, deleted the pause marker and put the trainer
+back on the card. The step that straddled the relaunch ran at **36 tok/s**
+against 16,768 tok/s normally. The comparison was measuring contention.
+
+The generator was never slower. The two paths were shown to produce
+**39/39 identical token sequences** on the real step-3,250 checkpoint, and
+the cached path's `torch.cat` buffer allocation and per-step host-to-device
+penalty copies have since been removed (a preallocated buffer written in
+place, and a boolean vocabulary mask). The speed comparison has **not** been
+re-measured on a quiet card; until it is, no speed claim is made in either
+direction.
+
 
 ### 3.2 Every earlier Phase-8 score was measured on a broken harness
 
@@ -322,6 +408,8 @@ comparability is made here.
 | `docs/evaluation/corpus_verification.json` | independent corpus composition and contamination verification |
 | `docs/evaluation/phase8-v5-step2000*` | **valid** Phase-8 generation and functional results (step 2,000) |
 | `docs/evaluation/phase8-v5-step2500*` | **valid** Phase-8 generation and functional results (step 2,500) |
+| `docs/evaluation/phase8-v5-step3250*` | **valid** Phase-8 generation and functional results (step 3,250), including the first held-out score on any Phase-8 checkpoint |
+| `docs/evaluation/generation_path_comparison.json` | **invalid**: both comparisons ran with the trainer back on the card (see §3.1a) |
 | `docs/evaluation/tokenizer_v1_vs_v3.json` | the measured v1 vs v3 tokenizer comparison |
 | `docs/evaluation/phase8-v5-step1500-PROMPT-INCLUSION-*` | void: the scored string contained the prompt |
 | `docs/evaluation/phase8-v5-step1500-PADDED-BATCH-*` | void: the generation context ended in padding |
