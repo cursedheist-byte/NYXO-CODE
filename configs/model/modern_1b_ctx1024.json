@@ -1,0 +1,23 @@
+{
+  "architecture": "modern_decoder_only",
+  "attention_dropout": 0.0,
+  "device": "auto",
+  "dropout": 0.0,
+  "embedding_dim": 1536,
+  "ffn_hidden_dim": 4096,
+  "initializer_std": 0.02,
+  "loss_chunk_recompute": true,
+  "loss_chunk_tokens": 4096,
+  "max_sequence_length": 1024,
+  "num_heads": 24,
+  "num_kv_heads": 4,
+  "num_layers": 39,
+  "rms_norm_eps": 1e-06,
+  "rope_theta": 10000.0,
+  "scale_embeddings": true,
+  "seed": 1337,
+  "tie_embeddings": true,
+  "use_bias": false,
+  "use_qk_norm": true,
+  "vocab_size": 32768
+}
