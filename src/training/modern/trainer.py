@@ -66,6 +66,16 @@ class TrainingConfig:
     beta2: float = 0.95
     eps: float = 1e-8
     precision: str = "bf16"
+    #: ``adamw`` (default, fused, 8 bytes of state per parameter) or
+    #: ``adafactor`` (factored second moment, effectively constant state).
+    #: AdamW state for a 1.6 B model is 12.6 GB and cannot fit in a 12 GB
+    #: card; Adafactor state is a few megabytes, which is what makes a 1B
+    #: model trainable on this hardware at all.
+    optimizer: str = "adamw"
+    #: Wrap the model in ``torch.compile``. Off by default because the first
+    #: step pays a multi-minute compilation cost that is only repaid on long
+    #: runs.
+    compile_model: bool = False
     gradient_checkpointing: bool = True
     #: Supply an explicit padding mask to the attention. This is **off by
     #: default**: with right padding and causal attention the mask is
@@ -220,6 +230,10 @@ class ModernTrainer:
         self.dtype = _resolve_dtype(config.precision)
         self.model.to(self.device)
         self.model.enable_checkpointing(config.gradient_checkpointing)
+        if config.compile_model:
+            # ``dynamic=False`` lets the compiler specialise for the fixed
+            # (batch, seq) shapes that bucketed batching produces.
+            self.model = torch.compile(self.model, dynamic=False)
 
         self.optimizer = optimizer or self._build_optimizer()
         self.global_step = 0
@@ -251,6 +265,20 @@ class ModernTrainer:
             {"params": decay, "weight_decay": self.config.weight_decay},
             {"params": no_decay, "weight_decay": 0.0},
         ]
+        kind = (self.config.optimizer or "adamw").lower()
+        if kind == "adafactor":
+            # An absolute learning rate with relative_step disabled keeps the
+            # external cosine schedule in charge; the default Adafactor
+            # behaviour would silently replace it with its own.
+            return torch.optim.Adafactor(
+                groups,
+                lr=self.config.learning_rate,
+                beta2_decay=-0.8,
+                eps=(None, 1e-3),
+                d=1.0,
+            )
+        if kind != "adamw":
+            raise ValueError(f"unknown optimizer {self.config.optimizer!r}")
         kwargs: dict[str, Any] = dict(
             lr=self.config.learning_rate,
             betas=(self.config.beta1, self.config.beta2),
@@ -298,6 +326,13 @@ class ModernTrainer:
                 # the resumable state.
                 "epoch": self.epoch,
                 "batch_cursor": self.batch_cursor,
+                # CPU and CUDA RNG states, so a resumed run draws the same
+                # dropout and sampling stream instead of silently
+                # re-randomising on every restart.
+                "rng_state": torch.get_rng_state(),
+                "cuda_rng_state": (
+                    torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+                ),
             },
         )
 
@@ -388,6 +423,24 @@ class ModernTrainer:
         extra = metadata.extra or {}
         self.epoch = int(extra.get("epoch", 0))
         self.batch_cursor = int(extra.get("batch_cursor", 0))
+        # ``torch.load(map_location=<cuda>)`` moves these byte tensors onto the
+        # GPU, but set_rng_state only accepts a CPU ByteTensor. Without the
+        # copy below every resume dies here with "RNG state must be a
+        # torch.ByteTensor" before a single step runs.
+        rng_state = extra.get("rng_state")
+        if rng_state is not None:
+            torch.set_rng_state(rng_state.detach().to("cpu", torch.uint8))
+        cuda_rng_state = extra.get("cuda_rng_state")
+        if cuda_rng_state is not None and torch.cuda.is_available():
+            torch.cuda.set_rng_state_all(
+                [state.detach().to("cpu", torch.uint8) for state in cuda_rng_state]
+            )
+        # Loading a 2 GB state dict leaves the caching allocator holding large
+        # blocks. Without this the allocator reserves past the card limit on
+        # the next steps (measured 13,064 MB reserved on a 12,227 MB GPU) and
+        # every step degrades to a crawl.
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
         self.logger.log(
             "resumed",
             path=str(path),

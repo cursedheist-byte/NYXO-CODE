@@ -72,6 +72,24 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--weight-decay", type=float, default=0.1)
     parser.add_argument("--max-grad-norm", type=float, default=1.0)
     parser.add_argument("--precision", choices=("bf16", "fp16", "fp32"), default="bf16")
+    parser.add_argument(
+        "--prefetch",
+        type=int,
+        default=4,
+        help="batches to collate ahead on a worker thread; 0 disables",
+    )
+    parser.add_argument(
+        "--compile",
+        dest="compile_model",
+        action="store_true",
+        help="wrap the model in torch.compile (pays a long first-step cost)",
+    )
+    parser.add_argument(
+        "--optimizer",
+        choices=("adamw", "adafactor"),
+        default="adamw",
+        help="adamw keeps 8 bytes of state per parameter; adafactor keeps ~0",
+    )
     parser.add_argument("--no-gradient-checkpointing", action="store_true")
     parser.add_argument("--validation-interval", type=int, default=500)
     parser.add_argument("--checkpoint-interval", type=int, default=1000)
@@ -155,6 +173,8 @@ def main() -> int:
         max_grad_norm=args.max_grad_norm,
         weight_decay=args.weight_decay,
         precision=args.precision,
+        optimizer=args.optimizer,
+        compile_model=args.compile_model,
         gradient_checkpointing=not args.no_gradient_checkpointing,
         use_padding_mask=args.use_padding_mask,
         validation_interval=args.validation_interval,
@@ -198,19 +218,53 @@ def main() -> int:
             bucket_tokens=bucket_tokens,
             seed=args.seed,
         )
-        for index, batch in enumerate(batcher.epoch_batches(epoch)):
-            if index < start:
-                # Already consumed before the run was interrupted. Skipping
-                # here, before the collate, saves about 50 ms per skipped
-                # batch - this machine is powered off by the hypervisor
-                # without warning, so the run is resumed often, and eight
-                # minutes of pure overhead by step 10,000 is a lot of
-                # training time to lose.
-                continue
-            # The trainer's unit of work is a *list* of micro-batches, so
-            # that gradient accumulation can split one optimiser step over
-            # several forward passes. One collated batch is one micro-batch.
-            yield [batcher.collate(batch, trainer.device)]
+        def pending():
+            for index, batch in enumerate(batcher.epoch_batches(epoch)):
+                if index < start:
+                    # Already consumed before the run was interrupted. Skipping
+                    # here, before the collate, saves about 50 ms per skipped
+                    # batch - this machine is powered off by the hypervisor
+                    # without warning, so the run is resumed often, and eight
+                    # minutes of pure overhead by step 10,000 is a lot of
+                    # training time to lose.
+                    continue
+                yield batch
+
+        # The trainer's unit of work is a *list* of micro-batches, so that
+        # gradient accumulation can split one optimiser step over several
+        # forward passes. One collated batch is one micro-batch.
+        #
+        # Collation is pure CPU work (gather records, pad, build tensors) and
+        # was previously done between steps, leaving the GPU idle. Measured
+        # end-to-end throughput was 21-37% below the in-step figure for that
+        # reason. Preparing the next batches on a worker thread overlaps that
+        # work with the current step's kernels. Device copies stay on the
+        # main thread so that all CUDA work remains on one stream.
+        if args.prefetch <= 0:
+            for batch in pending():
+                yield [batcher.collate(batch, trainer.device)]
+            return
+
+        from collections import deque
+        from concurrent.futures import ThreadPoolExecutor
+
+        queue: deque = deque()
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            def submit_next() -> bool:
+                batch = next(source, None)
+                if batch is None:
+                    return False
+                queue.append(pool.submit(batcher.collate, batch, "cpu"))
+                return True
+
+            source = pending()
+            for _ in range(args.prefetch):
+                if not submit_next():
+                    break
+            while queue:
+                prepared = queue.popleft().result()
+                submit_next()
+                yield [tuple(tensor.to(trainer.device, non_blocking=True) for tensor in prepared)]
 
     if args.dry_run:
         started = time.perf_counter()
