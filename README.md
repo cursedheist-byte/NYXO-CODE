@@ -5,12 +5,10 @@ model research and product project. Its purpose is to understand a developer's
 intent, reason about software, work across codebases, interpret relevant visual
 references, and assist with reliable software engineering workflows.
 
-> **Current status: Phase 5B — coding intelligence data foundation complete; acquisition and training pending approval.**
+> **Current status: model and training experiments are in progress.** The current checkpoints are experimental; no production coding capability, benchmark result, or commercial readiness is claimed here.
 >
-> The tokenizer subsystem, tiny decoder-only Transformer reference model,
-> synthetic-fixture data/training pipeline, first 5M technical pilot, and Phase
-> 5B coding-data/evaluation foundation are implemented and tested. No production
-> corpus, 10M+ training, vision encoder, coding agent, or Phase 6 work has started.
+> The repository contains configurable decoder-only models, dataset input, resumable training, validation/loss tracking, and evaluation tooling.
+> Approved production data rights, a production-grade coding model, and commercial readiness have not been established.
 
 ## Vision
 
@@ -155,8 +153,48 @@ directories intentionally contain no placeholder AI behavior.
 
 ## Current operating rule
 
-Meaningful Phase 5 scaling training does not begin until the project owner
-reviews the Phase 5B foundation and approves representative data, permissions,
-tokenizer policy, compute/storage, mixture, and experiment scope. The project
-has created no production training data, downloaded no pretrained model weights,
-and made no capability claims.
+Experimental training is underway. Production-scale training still requires
+owner review of data permissions, tokenizer policy, compute/storage, and the
+training mixture. The project has not established commercial data rights or
+production coding capability, and makes no benchmark or commercial-readiness
+claim here.
+
+## Training pipeline
+
+Create a reproducible architecture config for a target parameter count. The
+generator selects a compatible width, depth, attention layout, and feed-forward
+width, then prints the exact calculated count:
+
+```powershell
+python scripts/create_model_config.py --target 100M --output configs/model/modern_100m_ctx1024.json
+python scripts/create_model_config.py --target 300M --output configs/model/modern_300m_ctx1024.json
+python scripts/create_model_config.py --target 1B --output configs/model/modern_1b_ctx1024.json
+```
+
+Create an isolated environment, install a PyTorch build matching the machine
+from the [official selector](https://pytorch.org/get-started/locally/), then
+install the remaining training dependencies:
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install --upgrade pip
+# Install the selected PyTorch command from the official selector above.
+.venv\Scripts\python.exe -m pip install -r requirements-training.txt
+```
+
+Pass a custom dataset directory and tokenizer to the trainer. The directory
+must contain `train.jsonl`; `validation.jsonl` is optional. Checkpoint resume,
+validation, and loss logging are built into `scripts/train_modern.py`:
+
+```powershell
+.venv\Scripts\python.exe scripts\train_modern.py `
+  --config configs\model\modern_300m_ctx1024.json `
+  --dataset-dir path\to\your-dataset `
+  --tokenizer configs\tokenizer\phase9_byte_level_bpe_32k_v3 `
+  --run-id my-coding-run --steps 1000
+```
+
+Resume a run with `--resume path\to\checkpoint_step_*.pt`. Select architecture
+and training settings for the available hardware; a 1B config does not imply
+that it will fit or train well on every GPU. Model weights, datasets, token
+caches, and run outputs are excluded from Git by `.gitignore`.

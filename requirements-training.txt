@@ -1,0 +1,3 @@
+# Install a PyTorch wheel for your OS/CUDA first: https://pytorch.org/get-started/locally/
+numpy>=2.0
+tokenizers>=0.21
