@@ -183,8 +183,16 @@ py -3.12 -m venv .venv
 ```
 
 Pass a custom dataset directory and tokenizer to the trainer. The directory
-must contain `train.jsonl`; `validation.jsonl` is optional. Checkpoint resume,
-validation, and loss logging are built into `scripts/train_modern.py`:
+must contain `train.jsonl`; `validation.jsonl` is optional. Each JSONL line can
+be an instruction pair (`prompt` and `response`) or a plain-text record (`text`):
+
+```json
+{"prompt":"Write a function that adds two numbers.","response":"def add(a, b): return a + b"}
+{"text":"def multiply(a, b): return a * b"}
+```
+
+Checkpoint resume, validation, and loss logging are built into
+`scripts/train_modern.py`:
 
 ```powershell
 .venv\Scripts\python.exe scripts\train_modern.py `
